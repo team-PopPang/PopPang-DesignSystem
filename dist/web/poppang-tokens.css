@@ -1,0 +1,19 @@
+/* 생성 파일. 직접 고치지 않는다. PopPang-DesignSystem의 tokens/web/에서 만든다. */
+/* 원천 버전 0.1.0 */
+
+:root {
+  --pp-color-role-page-background: #fbf7f2;
+  --pp-color-role-surface: #ffffff;
+  --pp-color-role-surface-muted: #f6efe8;
+  --pp-color-role-text-strong: #2a211b;
+  --pp-color-role-text-muted: #6e5c50;
+  --pp-color-role-brand: #e8503c;
+  --pp-color-role-brand-strong: #bc3a28;
+  --pp-color-role-brand-deep: #9e2f1f;
+  --pp-color-role-border-soft: #eee0d5;
+  --pp-color-role-focus: #2f6fed;
+  --pp-color-role-state-open: #1e7f5c;
+  --pp-color-role-state-upcoming: #b7791f;
+  --pp-font-family-base: "Pretendard";
+  --pp-radius-card: 1rem;
+}
