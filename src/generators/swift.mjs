@@ -1,0 +1,77 @@
+import { appGroups, bytes, num } from './names.mjs';
+
+// S-CoreDream 굵기 번호 → PostScript 이름 (iOS UIFont+SCDream.swift와 같은 이름)
+const POSTSCRIPT = { 3: 'S-CoreDream-3Light', 4: 'S-CoreDream-4Regular', 5: 'S-CoreDream-5Medium', 6: 'S-CoreDream-6Bold', 7: 'S-CoreDream-7ExtraBold' };
+
+export function generateSwift(model, { version }) {
+  const g = appGroups(model);
+  const color = (hex) => {
+    const [r, gr, b] = bytes(hex);
+    return `Color(red: 0x${r} / 255, green: 0x${gr} / 255, blue: 0x${b} / 255)`;
+  };
+  const doc = (d, indent) => (d ? `${indent}/// ${d}\n` : '');
+  const L = [];
+  L.push('// 생성 파일. 직접 고치지 않는다. PopPang-DesignSystem의 tokens/app/에서 만든다.');
+  L.push(`// 원천 버전 ${version}`);
+  L.push('');
+  L.push('import SwiftUI');
+  L.push('');
+  L.push('/// Poppang Design 앱 세트 토큰(iOS · Android 공통)');
+  L.push('public enum PPTokens {');
+  L.push('    /// 원천 버전');
+  L.push(`    public static let sourceVersion = "${version}"`);
+  L.push('');
+  L.push('    /// 팔레트: 역할 색이 가리키는 원래 색');
+  L.push('    public enum Palette {');
+  for (const p of g.palette) L.push(`        public static let ${p.name} = ${color(p.hex)}`);
+  L.push('    }');
+  L.push('');
+  L.push('    /// 역할 색: 화면은 이 이름만 쓴다');
+  L.push('    public enum Role {');
+  for (const r of g.roles) L.push(`${doc(r.description, '        ')}        public static let ${r.name} = ${r.ref ? `Palette.${r.ref}` : color(r.hex)}`);
+  L.push('    }');
+  L.push('');
+  L.push('    /// 여백과 간격(pt)');
+  L.push('    public enum Spacing {');
+  for (const s of g.spacing) L.push(`${doc(s.description, '        ')}        public static let ${s.name}: CGFloat = ${num(s.value)}`);
+  L.push('    }');
+  L.push('');
+  L.push('    /// 모서리 둥글기(pt)');
+  L.push('    public enum Radius {');
+  for (const s of g.radius) L.push(`${doc(s.description, '        ')}        public static let ${s.name}: CGFloat = ${num(s.value)}`);
+  L.push('    }');
+  L.push('');
+  L.push('    /// 글자 크기(pt)');
+  L.push('    public enum FontSize {');
+  for (const s of g.fontSize) L.push(`        public static let ${s.name}: CGFloat = ${num(s.value)}`);
+  L.push('    }');
+  L.push('');
+  L.push('    /// 글자 크기 대비 행간 배수');
+  L.push(`    public static let lineHeightRatio: Double = ${num(g.lineHeightRatio)}`);
+  L.push('    /// 글자 크기 대비 자간 비율');
+  L.push(`    public static let letterSpacingRatio: Double = ${num(g.letterSpacingRatio)}`);
+  L.push('    /// 글꼴 패밀리');
+  L.push(`    public static let fontFamily = "${g.fontFamily}"`);
+  L.push('');
+  L.push('    /// 굵기. 값은 S-CoreDream 파일 번호');
+  L.push('    public enum FontWeight: Int, CaseIterable, Sendable {');
+  for (const w of g.weights) L.push(`        case ${w.name} = ${w.step}`);
+  L.push('');
+  L.push('        /// PostScript 이름(UIFont(name:size:)에 넘긴다)');
+  L.push('        public var postScriptName: String {');
+  L.push('            switch self {');
+  for (const w of g.weights) L.push(`            case .${w.name}: "${POSTSCRIPT[w.step]}"`);
+  L.push('            }');
+  L.push('        }');
+  L.push('');
+  L.push('        /// 글꼴 파일 이름(확장자 없음)');
+  L.push('        public var fileName: String { "SCDream\\(rawValue)" }');
+  L.push('    }');
+  L.push('');
+  L.push('    /// 글자 스타일마다 기본 굵기');
+  L.push('    public enum DefaultWeight {');
+  for (const d of g.defaultWeights) L.push(`        public static let ${d.name}: FontWeight = .${d.weight}`);
+  L.push('    }');
+  L.push('}');
+  return `${L.join('\n')}\n`;
+}
