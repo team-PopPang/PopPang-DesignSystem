@@ -1,0 +1,38 @@
+---
+title: 타이포
+description: 앱 세트의 글자 스타일 11개와 굵기 · 글꼴이에요. 견본은 토큰 값으로 실제 크기 · 굵기 · 행간 · 자간을 칠해요.
+---
+
+import TypeSpecimen from '../../src/components/tokens/TypeSpecimen.astro';
+import TokenTable from '../../src/components/tokens/TokenTable.astro';
+
+## 글자 스타일
+
+스타일마다 크기와 기본 굵기가 정해져 있어요. 행간과 자간은 모든 스타일이 같은 배수를 써서, 글자 크기에 배수를 곱해 정해요.
+
+<TypeSpecimen />
+
+- 굵기는 글꼴 파일 번호(3~7)를 써요. 견본에서는 번호에 100을 곱한 CSS 굵기로 칠해요. 예를 들어 bold 6은 CSS 600이에요.
+- 이 사이트는 글꼴 파일을 싣지 않아요. 글꼴이 설치되어 있지 않으면 시스템 글꼴로 보여요.
+
+## 굵기
+
+<TokenTable set="app" kind="font-weight" category={null} />
+
+## 스타일별 기본 굵기
+
+<TokenTable set="app" kind="font-weight" category="default" />
+
+## 행간 · 자간
+
+<TokenTable set="app" kind="line-height" />
+
+<TokenTable set="app" kind="letter-spacing" />
+
+## 글꼴
+
+앱과 웹은 글꼴을 따로 정해요.
+
+<TokenTable set="app" kind="font-family" />
+
+<TokenTable set="web" kind="font-family" />
