@@ -159,6 +159,11 @@ input:focus-visible {
   margin-top: 0;
 }
 
+/* 목차 링크로 간 제목이 고정 머리에 가리지 않게 해요(D-54). */
+.docs-article :is(h2, h3) {
+  scroll-margin-top: 5rem;
+}
+
 .docs-description {
   color: var(--pp-color-role-text-muted);
 }
