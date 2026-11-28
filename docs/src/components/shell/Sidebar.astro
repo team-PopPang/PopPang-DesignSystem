@@ -1,0 +1,37 @@
+---
+// page tree(meta.json 순서)를 그대로 그려요. JS 없이 정적이에요(D-34).
+import type { Node, Root } from 'fumadocs-core/page-tree';
+
+interface Props {
+  tree: Root;
+  current: string;
+}
+
+const { tree, current } = Astro.props;
+const same = (a: string, b: string) => a.replace(/\/$/, '') === b.replace(/\/$/, '');
+
+function flatten(nodes: Node[]): Node[] {
+  return nodes.flatMap((node) =>
+    node.type === 'folder' ? [{ type: 'separator', name: node.name } as Node, ...(node.index ? [node.index] : []), ...flatten(node.children)] : [node],
+  );
+}
+const items = flatten(tree.children);
+---
+
+<nav class="sidebar" data-sidebar aria-label="문서 목차">
+  <ul>
+    {
+      items.map((node) =>
+        node.type === 'separator' ? (
+          <li class="sidebar-separator">{node.name}</li>
+        ) : node.type === 'page' ? (
+          <li>
+            <a href={node.url} aria-current={same(node.url, current) ? 'page' : undefined}>
+              {node.name}
+            </a>
+          </li>
+        ) : null,
+      )
+    }
+  </ul>
+</nav>

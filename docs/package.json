@@ -1,0 +1,25 @@
+{
+  "name": "poppang-design-docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Poppang Design 문서 사이트 (Astro + Fumadocs)",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@fumadocs/astro": "0.3.0",
+    "astro": "7.4.13",
+    "fumadocs-core": "16.19.7",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/mdx": "^2.0.13",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0"
+  }
+}

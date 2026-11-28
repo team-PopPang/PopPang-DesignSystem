@@ -1,0 +1,29 @@
+---
+title: Poppang Design
+description: 팝팡 앱(iOS · Android · React Native)과 웹이 함께 쓰는 디자인 토큰 문서예요.
+---
+
+import { getTokens } from '../lib/tokens';
+
+## 두 세트
+
+Poppang Design은 토큰을 두 세트로 나눠요. 세트마다 지원 플랫폼이 따로 있어요.
+
+| 세트 | 플랫폼 | 토큰 수 |
+| --- | --- | --- |
+| 앱 세트 | iOS · Android · React Native | {getTokens({ set: 'app' }).length} |
+| 웹 세트 | 웹 | {getTokens({ set: 'web' }).length} |
+
+- 앱 세트는 iOS 값을 기준으로 iOS · Android · React Native가 같은 색 · 크기 · 글꼴을 써요.
+- 웹 세트는 앱과 다를 수 있어요. 이름이 같아도 값이 다를 수 있어요.
+- 값은 앱 코드에서 스크립트로 가져오지 않아요. AI가 코드를 분석해 후보를 내고, 사람이 고른 것만 원천에 더해요.
+
+## 쪽 안내
+
+- [색](foundations/color): 팔레트와 역할 색 스와치
+- [타이포](foundations/typography): 글꼴 크기 · 굵기 견본
+- [간격](foundations/spacing) · [반경](foundations/radius)
+- [토큰 레퍼런스](foundations/tokens): 토큰 전체 표
+- [통일 규칙](foundations/unification): 앱과 웹이 어떻게 다른지
+- [플랫폼 지원](platforms): 플랫폼별 지원 상태
+- [설치 안내](get-started/installation)

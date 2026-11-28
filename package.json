@@ -7,10 +7,16 @@
   "engines": {
     "node": ">=24"
   },
+  "workspaces": [
+    "docs"
+  ],
   "scripts": {
     "test": "vitest run",
     "generate": "node scripts/generate.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "docs:dev": "npm run dev -w docs",
+    "docs:build": "npm run build -w docs",
+    "docs:check": "vitest run -c docs/vitest.out.config.mjs"
   },
   "devDependencies": {
     "vitest": "^3.2.4"
