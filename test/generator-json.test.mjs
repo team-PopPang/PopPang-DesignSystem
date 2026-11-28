@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { generateCss } from '../src/generators/css.mjs';
 import { generateJson } from '../src/generators/json.mjs';
 import { generateKotlin } from '../src/generators/kotlin.mjs';
+import { generateReactNative } from '../src/generators/react-native.mjs';
 import { generateSwift } from '../src/generators/swift.mjs';
 import { appModel, expected, sourceVersion, webModel } from './helpers/app-model.mjs';
 
@@ -37,14 +38,14 @@ describe('generator-json', () => {
       values: { 'theme-light': '$color.palette.main-orange' },
       resolved: { 'theme-light': '#FF7A00' },
       aliasChain: ['$color.role.brand', '$color.palette.main-orange'],
-      platforms: ['ios', 'android'],
-      names: { swift: 'PPTokens.Role.brand', kotlin: 'PPColor.brand', css: null },
+      platforms: ['ios', 'android', 'react-native'],
+      names: { swift: 'PPTokens.Role.brand', kotlin: 'PPColor.brand', reactNative: 'ppTokens.color.brand', css: null },
     });
     const webBrand = byId('web', '$color.role.brand');
     expect(webBrand).toMatchObject({
       resolved: { 'theme-light': '#E8503C' },
       platforms: ['web'],
-      names: { swift: null, kotlin: null, css: '--pp-color-role-brand' },
+      names: { swift: null, kotlin: null, reactNative: null, css: '--pp-color-role-brand' },
     });
   });
 
@@ -52,11 +53,13 @@ describe('generator-json', () => {
     const swift = generateSwift(app, { version: '0.1.0' });
     const kotlin = generateKotlin(app, { version: '0.1.0' });
     const css = generateCss(web, { version: '0.1.0' });
+    const rn = generateReactNative(app, { version: '0.1.0' });
     const last = (n) => n.split('.').pop();
     for (const t of doc.tokens) {
       if (t.names.swift) expect(swift, t.id).toMatch(new RegExp(`(let|case) ${last(t.names.swift)}\\b`));
       if (t.names.kotlin) expect(kotlin, t.id).toMatch(new RegExp(`(val |\\n    )${last(t.names.kotlin)}\\b`));
       if (t.names.css) expect(css, t.id).toContain(`${t.names.css}:`);
+      if (t.names.reactNative) expect(rn, t.id).toMatch(new RegExp(`\\b${last(t.names.reactNative)}:`));
     }
   });
 });

@@ -3,7 +3,7 @@ metadata:
   id: font-weight
   name: Font Weight
   set: app
-  platforms: [ios, android]
+  platforms: [ios, android, react-native]
 data:
   collection: global
   tokens:

@@ -1,8 +1,8 @@
 # PopPang-DesignSystem
 
-Poppang Design의 토큰 원천과 생성기예요. 당근 SEED Design처럼 토큰 원천 하나에서 iOS · Android · 웹 코드를 만들고, 다음 단계에서 문서 사이트 · 라이브러리 · MCP로 키워요.
+Poppang Design의 토큰 원천과 생성기예요. 당근 SEED Design처럼 토큰 원천 하나에서 iOS · Android · React Native · 웹 코드를 만들고, 다음 단계에서 문서 사이트 · 라이브러리 · MCP로 키워요.
 
-- 앱 세트(`tokens/app/`): iOS · Android가 같이 쓰는 값이에요. iOS 기준으로 색 · 크기 · 글꼴을 통일해요.
+- 앱 세트(`tokens/app/`): iOS · Android · React Native가 같이 쓰는 값이에요. iOS 기준으로 색 · 크기 · 글꼴을 통일해요. React Native 화면은 iOS · Android 앱 안에 들어가서 같은 값을 써요.
 - 웹 세트(`tokens/web/`): 웹만 쓰는 값이에요. 앱 세트와 이름이 같아도 값은 독립이에요.
 - 값은 앱 코드에서 스크립트로 가져오지 않아요. AI가 코드를 분석해 만든 후보 표(`analysis/candidates.md`)에서 사람이 채택 · 수정한 것만 원천에 들어가요.
 - 기획과 결정: second-brain `work/poppang/projects/design-system/02_process/01_design-system-tokens/tech-spec.md`
@@ -15,7 +15,7 @@ Node 24 이상이 필요해요(`.nvmrc`).
 | --- | --- |
 | `npm install` | 의존성 설치 |
 | `npm test` | 전체 테스트(원천 검사, 후보 표 일치, 생성기, 통일 검사, generate · check, 이 문서의 표) |
-| `npm run generate` | 원천을 검사하고 `dist/` 파일 4개를 다시 만들어요. 검사가 실패하면 쓰지 않아요 |
+| `npm run generate` | 원천을 검사하고 `dist/` 파일 5개를 다시 만들어요. 검사가 실패하면 쓰지 않아요 |
 | `npm run check` | `dist/`가 원천에서 다시 만든 결과와 같은지 봐요. 다르면 종료 코드 1 |
 
 ## 폴더
@@ -25,10 +25,11 @@ analysis/candidates.md   AI 코드 분석 후보 표(판정: 채택 · 수정 ·
 tokens/app/              앱 세트 원천(Rootage 형식 YAML 7개)
 tokens/web/              웹 세트 원천(YAML 4개)
 src/model/               원천 읽기 · 검사(alias · 모드 · 이름 · 지원 플랫폼)
-src/generators/          Swift · Kotlin · CSS · JSON 생성기
+src/generators/          Swift · Kotlin · React Native · CSS · JSON 생성기
 scripts/                 generate · check
 dist/ios/PPTokens.swift  앱 세트 → SwiftUI (앱 코드 의존 없음)
 dist/android/PPTokens.kt 앱 세트 → Compose (com.poppang.design.tokens)
+dist/react-native/tokens.ts 앱 세트 → React Native (ppTokens, as const)
 dist/web/poppang-tokens.css 웹 세트 → :root --pp-* (rem)
 dist/json/tokens.json    두 세트 · 값 · alias 체인 · 지원 플랫폼 · 세 플랫폼 이름
 ```
@@ -42,79 +43,79 @@ dist/json/tokens.json    두 세트 · 값 · alias 체인 · 지원 플랫폼 �
 
 ## 통일 표
 
-### 1. 앱 세트 (iOS · Android 공통, 원천 버전 0.1.0)
+### 1. 앱 세트 (iOS · Android · React Native 공통, 원천 버전 0.2.0)
 
-| 토큰 | 값 | Swift | Kotlin | 설명 |
-| --- | --- | --- | --- | --- |
-| `$color.palette.main-orange` | `#FF7A00` | `PPTokens.Palette.mainOrange` | `PPPalette.mainOrange` |  |
-| `$color.palette.sub-orange2` | `#FFF6ED` | `PPTokens.Palette.subOrange2` | `PPPalette.subOrange2` |  |
-| `$color.palette.main-black` | `#333333` | `PPTokens.Palette.mainBlack` | `PPPalette.mainBlack` |  |
-| `$color.palette.sub-black` | `#000000` | `PPTokens.Palette.subBlack` | `PPPalette.subBlack` |  |
-| `$color.palette.main-gray` | `#777777` | `PPTokens.Palette.mainGray` | `PPPalette.mainGray` |  |
-| `$color.palette.main-gray2` | `#AAAAAA` | `PPTokens.Palette.mainGray2` | `PPPalette.mainGray2` |  |
-| `$color.palette.main-gray3` | `#CCCCCC` | `PPTokens.Palette.mainGray3` | `PPPalette.mainGray3` |  |
-| `$color.palette.main-gray4` | `#F8F8F8` | `PPTokens.Palette.mainGray4` | `PPPalette.mainGray4` |  |
-| `$color.palette.main-gray5` | `#EEEEEE` | `PPTokens.Palette.mainGray5` | `PPPalette.mainGray5` |  |
-| `$color.palette.main-white` | `#F1F1F1` | `PPTokens.Palette.mainWhite` | `PPPalette.mainWhite` |  |
-| `$color.palette.sub-white` | `#FFFFFF` | `PPTokens.Palette.subWhite` | `PPPalette.subWhite` |  |
-| `$color.palette.main-red` | `#DD0000` | `PPTokens.Palette.mainRed` | `PPPalette.mainRed` |  |
-| `$color.palette.main-green` | `#006813` | `PPTokens.Palette.mainGreen` | `PPPalette.mainGreen` |  |
-| `$color.role.brand` | `$color.palette.main-orange` → `#FF7A00` | `PPTokens.Role.brand` | `PPColor.brand` | 주요 버튼 배경, 강조 글자 · 아이콘 |
-| `$color.role.brand-subtle` | `$color.palette.sub-orange2` → `#FFF6ED` | `PPTokens.Role.brandSubtle` | `PPColor.brandSubtle` | 브랜드 색을 옅게 깐 배경 |
-| `$color.role.text-primary` | `$color.palette.main-black` → `#333333` | `PPTokens.Role.textPrimary` | `PPColor.textPrimary` | 본문 글자 |
-| `$color.role.text-strong` | `$color.palette.sub-black` → `#000000` | `PPTokens.Role.textStrong` | `PPColor.textStrong` | 가장 진한 글자 |
-| `$color.role.text-secondary` | `$color.palette.main-gray` → `#777777` | `PPTokens.Role.textSecondary` | `PPColor.textSecondary` | 보조 설명 글자 |
-| `$color.role.text-tertiary` | `$color.palette.main-gray2` → `#AAAAAA` | `PPTokens.Role.textTertiary` | `PPColor.textTertiary` | 안내 · 비활성 글자 |
-| `$color.role.text-on-brand` | `$color.palette.main-white` → `#F1F1F1` | `PPTokens.Role.textOnBrand` | `PPColor.textOnBrand` | 브랜드 색 배경 위의 글자 |
-| `$color.role.background` | `$color.palette.sub-white` → `#FFFFFF` | `PPTokens.Role.background` | `PPColor.background` | 기본 화면 배경 |
-| `$color.role.background-secondary` | `$color.palette.main-gray4` → `#F8F8F8` | `PPTokens.Role.backgroundSecondary` | `PPColor.backgroundSecondary` | 구역을 나누는 옅은 회색 배경 |
-| `$color.role.border` | `$color.palette.main-gray3` → `#CCCCCC` | `PPTokens.Role.border` | `PPColor.border` | 입력창 · 카드 테두리 |
-| `$color.role.divider` | `$color.palette.main-gray5` → `#EEEEEE` | `PPTokens.Role.divider` | `PPColor.divider` | 구분선 |
-| `$color.role.error` | `$color.palette.main-red` → `#DD0000` | `PPTokens.Role.error` | `PPColor.error` | 오류 안내 |
-| `$color.role.success` | `$color.palette.main-green` → `#006813` | `PPTokens.Role.success` | `PPColor.success` | 성공 안내 |
-| `$color.role.tab-selected` | `#A3172B` | `PPTokens.Role.tabSelected` | `PPColor.tabSelected` | 탭바에서 고른 탭의 아이콘 · 글자 (팔레트 없이 직접 값) |
-| `$dimension.s4` | `4px` | `PPTokens.Spacing.s4` | `PPSpacing.s4` |  |
-| `$dimension.s5` | `5px` | `PPTokens.Spacing.s5` | `PPSpacing.s5` |  |
-| `$dimension.s8` | `8px` | `PPTokens.Spacing.s8` | `PPSpacing.s8` |  |
-| `$dimension.s10` | `10px` | `PPTokens.Spacing.s10` | `PPSpacing.s10` |  |
-| `$dimension.s12` | `12px` | `PPTokens.Spacing.s12` | `PPSpacing.s12` |  |
-| `$dimension.s15` | `15px` | `PPTokens.Spacing.s15` | `PPSpacing.s15` |  |
-| `$dimension.s20` | `20px` | `PPTokens.Spacing.s20` | `PPSpacing.s20` |  |
-| `$dimension.s24` | `24px` | `PPTokens.Spacing.s24` | `PPSpacing.s24` |  |
-| `$dimension.screen-horizontal` | `$dimension.s15` → `15px` | `PPTokens.Spacing.screenHorizontal` | `PPSpacing.screenHorizontal` | 화면 좌우 여백 |
-| `$font-family.base` | `S-CoreDream` | `PPTokens.fontFamily` | `PPTypography.FONT_FAMILY` |  |
-| `$font-size.display` | `26px` | `PPTokens.FontSize.display` | `PPFontSize.display` |  |
-| `$font-size.title1` | `20px` | `PPTokens.FontSize.title1` | `PPFontSize.title1` |  |
-| `$font-size.title2` | `18px` | `PPTokens.FontSize.title2` | `PPFontSize.title2` |  |
-| `$font-size.title3` | `17px` | `PPTokens.FontSize.title3` | `PPFontSize.title3` |  |
-| `$font-size.body1` | `15px` | `PPTokens.FontSize.body1` | `PPFontSize.body1` |  |
-| `$font-size.body2` | `14px` | `PPTokens.FontSize.body2` | `PPFontSize.body2` |  |
-| `$font-size.body3` | `13px` | `PPTokens.FontSize.body3` | `PPFontSize.body3` |  |
-| `$font-size.body4` | `12px` | `PPTokens.FontSize.body4` | `PPFontSize.body4` |  |
-| `$font-size.caption1` | `11px` | `PPTokens.FontSize.caption1` | `PPFontSize.caption1` |  |
-| `$font-size.caption2` | `10px` | `PPTokens.FontSize.caption2` | `PPFontSize.caption2` |  |
-| `$font-size.caption3` | `9px` | `PPTokens.FontSize.caption3` | `PPFontSize.caption3` |  |
-| `$line-height.ratio` | `1.4` | `PPTokens.lineHeightRatio` | `PPTypography.LINE_HEIGHT_RATIO` | 글자 크기 대비 행간 배수 |
-| `$letter-spacing.ratio` | `0.02` | `PPTokens.letterSpacingRatio` | `PPTypography.LETTER_SPACING_RATIO` | 글자 크기 대비 자간 비율 |
-| `$font-weight.light` | `3` | `PPTokens.FontWeight.light` | `PPFontWeight.Light` |  |
-| `$font-weight.regular` | `4` | `PPTokens.FontWeight.regular` | `PPFontWeight.Regular` |  |
-| `$font-weight.medium` | `5` | `PPTokens.FontWeight.medium` | `PPFontWeight.Medium` |  |
-| `$font-weight.bold` | `6` | `PPTokens.FontWeight.bold` | `PPFontWeight.Bold` |  |
-| `$font-weight.extra-bold` | `7` | `PPTokens.FontWeight.extraBold` | `PPFontWeight.ExtraBold` |  |
-| `$font-weight.default.display` | `$font-weight.extra-bold` → `7` | `PPTokens.DefaultWeight.display` | `PPDefaultWeight.display` |  |
-| `$font-weight.default.title1` | `$font-weight.bold` → `6` | `PPTokens.DefaultWeight.title1` | `PPDefaultWeight.title1` |  |
-| `$font-weight.default.title2` | `$font-weight.bold` → `6` | `PPTokens.DefaultWeight.title2` | `PPDefaultWeight.title2` |  |
-| `$font-weight.default.title3` | `$font-weight.bold` → `6` | `PPTokens.DefaultWeight.title3` | `PPDefaultWeight.title3` |  |
-| `$font-weight.default.body1` | `$font-weight.medium` → `5` | `PPTokens.DefaultWeight.body1` | `PPDefaultWeight.body1` |  |
-| `$font-weight.default.body2` | `$font-weight.medium` → `5` | `PPTokens.DefaultWeight.body2` | `PPDefaultWeight.body2` |  |
-| `$font-weight.default.body3` | `$font-weight.regular` → `4` | `PPTokens.DefaultWeight.body3` | `PPDefaultWeight.body3` |  |
-| `$font-weight.default.body4` | `$font-weight.regular` → `4` | `PPTokens.DefaultWeight.body4` | `PPDefaultWeight.body4` |  |
-| `$font-weight.default.caption1` | `$font-weight.regular` → `4` | `PPTokens.DefaultWeight.caption1` | `PPDefaultWeight.caption1` |  |
-| `$font-weight.default.caption2` | `$font-weight.light` → `3` | `PPTokens.DefaultWeight.caption2` | `PPDefaultWeight.caption2` |  |
-| `$font-weight.default.caption3` | `$font-weight.regular` → `4` | `PPTokens.DefaultWeight.caption3` | `PPDefaultWeight.caption3` |  |
-| `$radius.small` | `5px` | `PPTokens.Radius.small` | `PPRadius.small` | 버튼 · 입력창 |
-| `$radius.medium` | `10px` | `PPTokens.Radius.medium` | `PPRadius.medium` | 카드 · 이미지 |
-| `$radius.large` | `16px` | `PPTokens.Radius.large` | `PPRadius.large` | 시트 · 큰 카드 |
+| 토큰 | 값 | Swift | Kotlin | React Native | 설명 |
+| --- | --- | --- | --- | --- | --- |
+| `$color.palette.main-orange` | `#FF7A00` | `PPTokens.Palette.mainOrange` | `PPPalette.mainOrange` | `ppTokens.palette.mainOrange` |  |
+| `$color.palette.sub-orange2` | `#FFF6ED` | `PPTokens.Palette.subOrange2` | `PPPalette.subOrange2` | `ppTokens.palette.subOrange2` |  |
+| `$color.palette.main-black` | `#333333` | `PPTokens.Palette.mainBlack` | `PPPalette.mainBlack` | `ppTokens.palette.mainBlack` |  |
+| `$color.palette.sub-black` | `#000000` | `PPTokens.Palette.subBlack` | `PPPalette.subBlack` | `ppTokens.palette.subBlack` |  |
+| `$color.palette.main-gray` | `#777777` | `PPTokens.Palette.mainGray` | `PPPalette.mainGray` | `ppTokens.palette.mainGray` |  |
+| `$color.palette.main-gray2` | `#AAAAAA` | `PPTokens.Palette.mainGray2` | `PPPalette.mainGray2` | `ppTokens.palette.mainGray2` |  |
+| `$color.palette.main-gray3` | `#CCCCCC` | `PPTokens.Palette.mainGray3` | `PPPalette.mainGray3` | `ppTokens.palette.mainGray3` |  |
+| `$color.palette.main-gray4` | `#F8F8F8` | `PPTokens.Palette.mainGray4` | `PPPalette.mainGray4` | `ppTokens.palette.mainGray4` |  |
+| `$color.palette.main-gray5` | `#EEEEEE` | `PPTokens.Palette.mainGray5` | `PPPalette.mainGray5` | `ppTokens.palette.mainGray5` |  |
+| `$color.palette.main-white` | `#F1F1F1` | `PPTokens.Palette.mainWhite` | `PPPalette.mainWhite` | `ppTokens.palette.mainWhite` |  |
+| `$color.palette.sub-white` | `#FFFFFF` | `PPTokens.Palette.subWhite` | `PPPalette.subWhite` | `ppTokens.palette.subWhite` |  |
+| `$color.palette.main-red` | `#DD0000` | `PPTokens.Palette.mainRed` | `PPPalette.mainRed` | `ppTokens.palette.mainRed` |  |
+| `$color.palette.main-green` | `#006813` | `PPTokens.Palette.mainGreen` | `PPPalette.mainGreen` | `ppTokens.palette.mainGreen` |  |
+| `$color.role.brand` | `$color.palette.main-orange` → `#FF7A00` | `PPTokens.Role.brand` | `PPColor.brand` | `ppTokens.color.brand` | 주요 버튼 배경, 강조 글자 · 아이콘 |
+| `$color.role.brand-subtle` | `$color.palette.sub-orange2` → `#FFF6ED` | `PPTokens.Role.brandSubtle` | `PPColor.brandSubtle` | `ppTokens.color.brandSubtle` | 브랜드 색을 옅게 깐 배경 |
+| `$color.role.text-primary` | `$color.palette.main-black` → `#333333` | `PPTokens.Role.textPrimary` | `PPColor.textPrimary` | `ppTokens.color.textPrimary` | 본문 글자 |
+| `$color.role.text-strong` | `$color.palette.sub-black` → `#000000` | `PPTokens.Role.textStrong` | `PPColor.textStrong` | `ppTokens.color.textStrong` | 가장 진한 글자 |
+| `$color.role.text-secondary` | `$color.palette.main-gray` → `#777777` | `PPTokens.Role.textSecondary` | `PPColor.textSecondary` | `ppTokens.color.textSecondary` | 보조 설명 글자 |
+| `$color.role.text-tertiary` | `$color.palette.main-gray2` → `#AAAAAA` | `PPTokens.Role.textTertiary` | `PPColor.textTertiary` | `ppTokens.color.textTertiary` | 안내 · 비활성 글자 |
+| `$color.role.text-on-brand` | `$color.palette.main-white` → `#F1F1F1` | `PPTokens.Role.textOnBrand` | `PPColor.textOnBrand` | `ppTokens.color.textOnBrand` | 브랜드 색 배경 위의 글자 |
+| `$color.role.background` | `$color.palette.sub-white` → `#FFFFFF` | `PPTokens.Role.background` | `PPColor.background` | `ppTokens.color.background` | 기본 화면 배경 |
+| `$color.role.background-secondary` | `$color.palette.main-gray4` → `#F8F8F8` | `PPTokens.Role.backgroundSecondary` | `PPColor.backgroundSecondary` | `ppTokens.color.backgroundSecondary` | 구역을 나누는 옅은 회색 배경 |
+| `$color.role.border` | `$color.palette.main-gray3` → `#CCCCCC` | `PPTokens.Role.border` | `PPColor.border` | `ppTokens.color.border` | 입력창 · 카드 테두리 |
+| `$color.role.divider` | `$color.palette.main-gray5` → `#EEEEEE` | `PPTokens.Role.divider` | `PPColor.divider` | `ppTokens.color.divider` | 구분선 |
+| `$color.role.error` | `$color.palette.main-red` → `#DD0000` | `PPTokens.Role.error` | `PPColor.error` | `ppTokens.color.error` | 오류 안내 |
+| `$color.role.success` | `$color.palette.main-green` → `#006813` | `PPTokens.Role.success` | `PPColor.success` | `ppTokens.color.success` | 성공 안내 |
+| `$color.role.tab-selected` | `#A3172B` | `PPTokens.Role.tabSelected` | `PPColor.tabSelected` | `ppTokens.color.tabSelected` | 탭바에서 고른 탭의 아이콘 · 글자 (팔레트 없이 직접 값) |
+| `$dimension.s4` | `4px` | `PPTokens.Spacing.s4` | `PPSpacing.s4` | `ppTokens.spacing.s4` |  |
+| `$dimension.s5` | `5px` | `PPTokens.Spacing.s5` | `PPSpacing.s5` | `ppTokens.spacing.s5` |  |
+| `$dimension.s8` | `8px` | `PPTokens.Spacing.s8` | `PPSpacing.s8` | `ppTokens.spacing.s8` |  |
+| `$dimension.s10` | `10px` | `PPTokens.Spacing.s10` | `PPSpacing.s10` | `ppTokens.spacing.s10` |  |
+| `$dimension.s12` | `12px` | `PPTokens.Spacing.s12` | `PPSpacing.s12` | `ppTokens.spacing.s12` |  |
+| `$dimension.s15` | `15px` | `PPTokens.Spacing.s15` | `PPSpacing.s15` | `ppTokens.spacing.s15` |  |
+| `$dimension.s20` | `20px` | `PPTokens.Spacing.s20` | `PPSpacing.s20` | `ppTokens.spacing.s20` |  |
+| `$dimension.s24` | `24px` | `PPTokens.Spacing.s24` | `PPSpacing.s24` | `ppTokens.spacing.s24` |  |
+| `$dimension.screen-horizontal` | `$dimension.s15` → `15px` | `PPTokens.Spacing.screenHorizontal` | `PPSpacing.screenHorizontal` | `ppTokens.spacing.screenHorizontal` | 화면 좌우 여백 |
+| `$font-family.base` | `S-CoreDream` | `PPTokens.fontFamily` | `PPTypography.FONT_FAMILY` | `ppTokens.fontFamily` |  |
+| `$font-size.display` | `26px` | `PPTokens.FontSize.display` | `PPFontSize.display` | `ppTokens.fontSize.display` |  |
+| `$font-size.title1` | `20px` | `PPTokens.FontSize.title1` | `PPFontSize.title1` | `ppTokens.fontSize.title1` |  |
+| `$font-size.title2` | `18px` | `PPTokens.FontSize.title2` | `PPFontSize.title2` | `ppTokens.fontSize.title2` |  |
+| `$font-size.title3` | `17px` | `PPTokens.FontSize.title3` | `PPFontSize.title3` | `ppTokens.fontSize.title3` |  |
+| `$font-size.body1` | `15px` | `PPTokens.FontSize.body1` | `PPFontSize.body1` | `ppTokens.fontSize.body1` |  |
+| `$font-size.body2` | `14px` | `PPTokens.FontSize.body2` | `PPFontSize.body2` | `ppTokens.fontSize.body2` |  |
+| `$font-size.body3` | `13px` | `PPTokens.FontSize.body3` | `PPFontSize.body3` | `ppTokens.fontSize.body3` |  |
+| `$font-size.body4` | `12px` | `PPTokens.FontSize.body4` | `PPFontSize.body4` | `ppTokens.fontSize.body4` |  |
+| `$font-size.caption1` | `11px` | `PPTokens.FontSize.caption1` | `PPFontSize.caption1` | `ppTokens.fontSize.caption1` |  |
+| `$font-size.caption2` | `10px` | `PPTokens.FontSize.caption2` | `PPFontSize.caption2` | `ppTokens.fontSize.caption2` |  |
+| `$font-size.caption3` | `9px` | `PPTokens.FontSize.caption3` | `PPFontSize.caption3` | `ppTokens.fontSize.caption3` |  |
+| `$line-height.ratio` | `1.4` | `PPTokens.lineHeightRatio` | `PPTypography.LINE_HEIGHT_RATIO` | `ppTokens.lineHeightRatio` | 글자 크기 대비 행간 배수 |
+| `$letter-spacing.ratio` | `0.02` | `PPTokens.letterSpacingRatio` | `PPTypography.LETTER_SPACING_RATIO` | `ppTokens.letterSpacingRatio` | 글자 크기 대비 자간 비율 |
+| `$font-weight.light` | `3` | `PPTokens.FontWeight.light` | `PPFontWeight.Light` | `ppTokens.fontWeight.light` |  |
+| `$font-weight.regular` | `4` | `PPTokens.FontWeight.regular` | `PPFontWeight.Regular` | `ppTokens.fontWeight.regular` |  |
+| `$font-weight.medium` | `5` | `PPTokens.FontWeight.medium` | `PPFontWeight.Medium` | `ppTokens.fontWeight.medium` |  |
+| `$font-weight.bold` | `6` | `PPTokens.FontWeight.bold` | `PPFontWeight.Bold` | `ppTokens.fontWeight.bold` |  |
+| `$font-weight.extra-bold` | `7` | `PPTokens.FontWeight.extraBold` | `PPFontWeight.ExtraBold` | `ppTokens.fontWeight.extraBold` |  |
+| `$font-weight.default.display` | `$font-weight.extra-bold` → `7` | `PPTokens.DefaultWeight.display` | `PPDefaultWeight.display` | `ppTokens.defaultWeight.display` |  |
+| `$font-weight.default.title1` | `$font-weight.bold` → `6` | `PPTokens.DefaultWeight.title1` | `PPDefaultWeight.title1` | `ppTokens.defaultWeight.title1` |  |
+| `$font-weight.default.title2` | `$font-weight.bold` → `6` | `PPTokens.DefaultWeight.title2` | `PPDefaultWeight.title2` | `ppTokens.defaultWeight.title2` |  |
+| `$font-weight.default.title3` | `$font-weight.bold` → `6` | `PPTokens.DefaultWeight.title3` | `PPDefaultWeight.title3` | `ppTokens.defaultWeight.title3` |  |
+| `$font-weight.default.body1` | `$font-weight.medium` → `5` | `PPTokens.DefaultWeight.body1` | `PPDefaultWeight.body1` | `ppTokens.defaultWeight.body1` |  |
+| `$font-weight.default.body2` | `$font-weight.medium` → `5` | `PPTokens.DefaultWeight.body2` | `PPDefaultWeight.body2` | `ppTokens.defaultWeight.body2` |  |
+| `$font-weight.default.body3` | `$font-weight.regular` → `4` | `PPTokens.DefaultWeight.body3` | `PPDefaultWeight.body3` | `ppTokens.defaultWeight.body3` |  |
+| `$font-weight.default.body4` | `$font-weight.regular` → `4` | `PPTokens.DefaultWeight.body4` | `PPDefaultWeight.body4` | `ppTokens.defaultWeight.body4` |  |
+| `$font-weight.default.caption1` | `$font-weight.regular` → `4` | `PPTokens.DefaultWeight.caption1` | `PPDefaultWeight.caption1` | `ppTokens.defaultWeight.caption1` |  |
+| `$font-weight.default.caption2` | `$font-weight.light` → `3` | `PPTokens.DefaultWeight.caption2` | `PPDefaultWeight.caption2` | `ppTokens.defaultWeight.caption2` |  |
+| `$font-weight.default.caption3` | `$font-weight.regular` → `4` | `PPTokens.DefaultWeight.caption3` | `PPDefaultWeight.caption3` | `ppTokens.defaultWeight.caption3` |  |
+| `$radius.small` | `5px` | `PPTokens.Radius.small` | `PPRadius.small` | `ppTokens.radius.small` | 버튼 · 입력창 |
+| `$radius.medium` | `10px` | `PPTokens.Radius.medium` | `PPRadius.medium` | `ppTokens.radius.medium` | 카드 · 이미지 |
+| `$radius.large` | `16px` | `PPTokens.Radius.large` | `PPRadius.large` | `ppTokens.radius.large` | 시트 · 큰 카드 |
 
 ### 2. 분석 시점 Android 코드와의 차이 (참고)
 
@@ -155,9 +156,9 @@ PopPang-AOS `26831e2` 기준이에요. 앱 UI는 사람이 이 저장소와 앱 
 
 | 차수 | 목표 | 상태 |
 | --- | --- | --- |
-| 1차 | 토큰 원천 · 통일 규칙 · 생성기 | 이 저장소 `v0.1.0` |
+| 1차 | 토큰 원천 · 통일 규칙 · 생성기(React Native 포함) | 이 저장소 `v0.2.0` |
 | 2차 | 문서 사이트(Astro + Fumadocs)에서 토큰을 렌더링해 보여 주기 | 다음 |
-| 3차 | 라이브러리: iOS SPM · Android Maven · 웹 npm (조직 안 배포) | 다음 |
+| 3차 | 라이브러리: iOS SPM · Android Maven · React Native npm · 웹 npm (조직 안 배포) | 다음 |
 | 4차 | llms.txt · 문서 MCP · Skill | 다음 |
 | 5차 이후 | 컴포넌트(플랫폼마다 지원을 따로 가짐) | 다음 |
 

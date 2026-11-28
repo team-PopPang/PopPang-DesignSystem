@@ -5,13 +5,13 @@ import { appModel, webModel } from './helpers/app-model.mjs';
 const root = new URL('../', import.meta.url).pathname;
 const read = (f) => (existsSync(`${root}${f}`) ? readFileSync(`${root}${f}`, 'utf8') : '');
 const STATES = ['ready', 'in-progress', 'not-ready', 'deprecated', 'not-planned'];
-const ROWS = ['토큰 원천', '앱 세트', '웹 세트', 'iOS 패키지', 'Android 패키지', 'npm 패키지', '문서 사이트', 'MCP'];
+const ROWS = ['토큰 원천', '앱 세트', '웹 세트', 'iOS 패키지', 'Android 패키지', 'React Native 패키지', 'npm 패키지', '문서 사이트', 'MCP'];
 
 function statusTable(md) {
   const rows = {};
   for (const line of md.split('\n')) {
     const cells = line.split('|').slice(1, -1).map((c) => c.trim());
-    if (cells.length === 5 && ROWS.includes(cells[0])) rows[cells[0]] = { ios: cells[1], android: cells[2], web: cells[3] };
+    if (cells.length === 6 && ROWS.includes(cells[0])) rows[cells[0]] = { ios: cells[1], android: cells[2], reactNative: cells[3], web: cells[4] };
   }
   return rows;
 }
@@ -37,10 +37,11 @@ describe('docs-tables', () => {
 
   it('한 플랫폼 묶음에만 있는 행은 다른 열이 not-planned다', () => {
     const rows = statusTable(read('STATUS.md'));
-    expect(rows['웹 세트']).toMatchObject({ ios: 'not-planned', android: 'not-planned', web: 'ready' });
-    expect(rows['앱 세트']).toMatchObject({ ios: 'ready', android: 'ready', web: 'not-planned' });
-    expect(rows['iOS 패키지']).toMatchObject({ android: 'not-planned', web: 'not-planned' });
-    expect(rows['Android 패키지']).toMatchObject({ ios: 'not-planned', web: 'not-planned' });
-    expect(rows['npm 패키지']).toMatchObject({ ios: 'not-planned', android: 'not-planned' });
+    expect(rows['웹 세트']).toMatchObject({ ios: 'not-planned', android: 'not-planned', reactNative: 'not-planned', web: 'ready' });
+    expect(rows['앱 세트']).toMatchObject({ ios: 'ready', android: 'ready', reactNative: 'ready', web: 'not-planned' });
+    expect(rows['iOS 패키지']).toMatchObject({ android: 'not-planned', reactNative: 'not-planned', web: 'not-planned' });
+    expect(rows['Android 패키지']).toMatchObject({ ios: 'not-planned', reactNative: 'not-planned', web: 'not-planned' });
+    expect(rows['React Native 패키지']).toMatchObject({ ios: 'not-planned', android: 'not-planned', web: 'not-planned' });
+    expect(rows['npm 패키지']).toMatchObject({ ios: 'not-planned', android: 'not-planned', reactNative: 'not-planned' });
   });
 });

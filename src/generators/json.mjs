@@ -24,6 +24,21 @@ function appNames(id) {
 
 const cssName = (id) => `--pp-${id.slice(1).replace(/\./g, '-')}`;
 
+// 앱 세트 토큰의 React Native 이름. react-native.mjs가 내는 ppTokens 경로와 같아야 한다(테스트가 본다).
+function reactNativeName(id) {
+  const [kind, category] = id.slice(1).split('.');
+  const name = camel(id);
+  const group = {
+    color: category === 'palette' ? 'palette' : 'color',
+    dimension: 'spacing',
+    radius: 'radius',
+    'font-size': 'fontSize',
+    'font-weight': category === 'default' ? 'defaultWeight' : 'fontWeight',
+  }[kind];
+  if (group) return `ppTokens.${group}.${name}`;
+  return { 'line-height': 'ppTokens.lineHeightRatio', 'letter-spacing': 'ppTokens.letterSpacingRatio', 'font-family': 'ppTokens.fontFamily' }[kind] ?? null;
+}
+
 function entry(model, token) {
   const parts = token.id.slice(1).split('.');
   const resolved = {};
@@ -33,7 +48,9 @@ function entry(model, token) {
     resolved[mode] = r.value;
     if (r.chain.length > aliasChain.length) aliasChain = r.chain;
   }
-  const names = model.set === 'web' ? { swift: null, kotlin: null, css: cssName(token.id) } : { ...appNames(token.id), css: null };
+  const names = model.set === 'web'
+    ? { swift: null, kotlin: null, reactNative: null, css: cssName(token.id) }
+    : { ...appNames(token.id), reactNative: reactNativeName(token.id), css: null };
   return {
     id: token.id,
     set: model.set,
@@ -56,7 +73,7 @@ export function generateJson({ app, web }, { version }) {
       sourceVersion: version,
     },
     sets: {
-      app: { platforms: ['ios', 'android'], description: '앱 세트(iOS · Android 공통)' },
+      app: { platforms: ['ios', 'android', 'react-native'], description: '앱 세트(iOS · Android · React Native 공통)' },
       web: { platforms: ['web'], description: '웹 세트(앱 세트와 값 독립)' },
     },
     tokens: [...[...app.tokens.values()].map((t) => entry(app, t)), ...[...web.tokens.values()].map((t) => entry(web, t))],

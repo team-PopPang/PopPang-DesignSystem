@@ -1,6 +1,6 @@
 // 원천 모델을 검사한다. 오류가 없으면 빈 배열을 돌려준다.
 // code: name-invalid · collection-missing · mode-missing · alias-missing · alias-cycle · platform-invalid · set-mismatch
-export const PLATFORMS = ['ios', 'android', 'web'];
+export const PLATFORMS = ['ios', 'android', 'react-native', 'web'];
 const NAME = /^\$[a-z][a-z0-9-]*(\.[a-z0-9][a-z0-9_-]*)+$/;
 
 export const isAlias = (value) => typeof value === 'string' && value.startsWith('$');

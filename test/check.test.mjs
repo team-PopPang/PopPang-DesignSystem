@@ -1,5 +1,6 @@
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { sourceVersion } from './helpers/app-model.mjs';
 import { run, tempRoot } from './helpers/temp-root.mjs';
 
 describe('check', () => {
@@ -24,7 +25,7 @@ describe('check', () => {
     const dir = tempRoot();
     run('generate', dir);
     const pkg = `${dir}/package.json`;
-    writeFileSync(pkg, readFileSync(pkg, 'utf8').replace('"version": "0.1.0"', '"version": "0.1.1"'));
+    writeFileSync(pkg, readFileSync(pkg, 'utf8').replace(`"version": "${sourceVersion()}"`, '"version": "99.0.0"'));
     expect(run('check', dir).status).toBe(1);
   });
 
