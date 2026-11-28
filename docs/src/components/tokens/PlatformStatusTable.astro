@@ -1,0 +1,99 @@
+---
+// STATUS.md를 빌드 때 읽어 9행 × 4열로 보여요(R12, D-41). 표를 못 읽으면 parseStatus가 빌드를 멈춰요.
+import { getStatus } from '../../../lib/status';
+
+const rows = getStatus();
+const PLATFORMS = [
+  ['ios', 'iOS'],
+  ['android', 'Android'],
+  ['reactNative', 'React Native'],
+  ['web', '웹'],
+] as const;
+const LABEL: Record<string, string> = {
+  ready: '준비됨',
+  'in-progress': '진행 중',
+  'not-ready': '아직',
+  deprecated: '중단 예정',
+  'not-planned': '계획 없음',
+};
+// 메모의 `코드` 표시를 code로 나눠요.
+const parts = (memo: string) => memo.split('`').map((text, i) => ({ text, code: i % 2 === 1 }));
+---
+
+<div class="status-wrap">
+  <table class="platform-status">
+    <thead>
+      <tr>
+        <th>항목</th>
+        {PLATFORMS.map(([, name]) => <th>{name}</th>)}
+        <th>메모</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr data-status-row={row.item}>
+            <th scope="row">{row.item}</th>
+            {PLATFORMS.map(([key]) => (
+              <td data-platform={key} data-state={row[key]}>
+                <span class={`badge badge-${row[key]}`} title={LABEL[row[key]]}>
+                  {row[key]}
+                </span>
+              </td>
+            ))}
+            <td class="status-memo">{parts(row.memo).map((p) => (p.code ? <code>{p.text}</code> : p.text))}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .status-wrap {
+    overflow-x: auto;
+    margin: 1rem 0 2rem;
+  }
+  .platform-status {
+    font-size: 0.875rem;
+  }
+  .platform-status th[scope='row'] {
+    white-space: nowrap;
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid var(--pp-color-role-border-soft);
+    background: var(--pp-color-role-surface-muted);
+    color: var(--pp-color-role-text-muted);
+  }
+  .badge-ready {
+    background: var(--pp-color-role-state-open);
+    border-color: var(--pp-color-role-state-open);
+    color: var(--pp-color-role-surface);
+  }
+  .badge-in-progress {
+    background: var(--pp-color-role-state-upcoming);
+    border-color: var(--pp-color-role-state-upcoming);
+    color: var(--pp-color-role-surface);
+  }
+  .badge-not-ready {
+    color: var(--pp-color-role-text-strong);
+  }
+  .badge-deprecated {
+    color: var(--pp-color-role-brand-deep);
+  }
+  .badge-not-planned {
+    background: transparent;
+  }
+  .status-memo {
+    min-width: 9rem;
+  }
+  .status-memo code {
+    overflow-wrap: anywhere;
+  }
+</style>
