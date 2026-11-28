@@ -26,4 +26,5 @@ function check(set) {
 
 describe('candidates-sync', () => {
   it('앱 세트 원천이 후보 표와 같다', () => check('app'));
+  it('웹 세트 원천이 후보 표와 같다', () => check('web'));
 });

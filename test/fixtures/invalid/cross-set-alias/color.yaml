@@ -1,0 +1,12 @@
+kind: Tokens
+metadata:
+  id: color
+  name: Color
+  set: web
+  platforms: [web]
+data:
+  collection: color
+  tokens:
+    $color.role.brand:
+      values:
+        theme-light: $color.palette.main-orange

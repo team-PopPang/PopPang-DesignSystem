@@ -1,0 +1,45 @@
+kind: Tokens
+metadata:
+  id: color
+  name: Color
+  set: web
+  platforms: [web]
+data:
+  collection: color
+  tokens:
+    $color.role.page-background:
+      values:
+        theme-light: "#FBF7F2"
+    $color.role.surface:
+      values:
+        theme-light: "#FFFFFF"
+    $color.role.surface-muted:
+      values:
+        theme-light: "#F6EFE8"
+    $color.role.text-strong:
+      values:
+        theme-light: "#2A211B"
+    $color.role.text-muted:
+      values:
+        theme-light: "#6E5C50"
+    $color.role.brand:
+      values:
+        theme-light: "#E8503C"
+    $color.role.brand-strong:
+      values:
+        theme-light: "#BC3A28"
+    $color.role.brand-deep:
+      values:
+        theme-light: "#9E2F1F"
+    $color.role.border-soft:
+      values:
+        theme-light: "#EEE0D5"
+    $color.role.focus:
+      values:
+        theme-light: "#2F6FED"
+    $color.role.state-open:
+      values:
+        theme-light: "#1E7F5C"
+    $color.role.state-upcoming:
+      values:
+        theme-light: "#B7791F"

@@ -10,6 +10,14 @@ describe('validate', () => {
     expect(validateSet(loadSet(new URL('../tokens/app/', import.meta.url).pathname, 'app'))).toEqual([]);
   });
 
+  it('웹 세트 원천은 오류가 없다', () => {
+    expect(validateSet(loadSet(new URL('../tokens/web/', import.meta.url).pathname, 'web'))).toEqual([]);
+  });
+
+  it('웹 세트가 앱 세트 이름을 가리키면 오류다', () => {
+    expect(codes(fixture('cross-set-alias'), 'web')).toContain('alias-missing');
+  });
+
   it('같은 세트에 없는 토큰을 가리키는 alias는 오류다', () => {
     expect(codes(fixture('broken-alias'))).toContain('alias-missing');
   });

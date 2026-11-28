@@ -2,8 +2,8 @@
 
 AI가 앱 · 웹 코드를 읽어 만든 토큰 후보예요. 사람이 행마다 판정(채택 · 수정 · 제외)을 정하고, 채택 · 수정한 행만 원천 `tokens/`에 들어가요. 원천은 이 표와 하나하나 같아야 해요(`npm test -- candidates-sync`).
 
-- 분석한 코드: PopPang-iOS `origin/main` `36c5d09`(`Projects/Shared/DSKit/Sources/`), PopPang-AOS `main` `26831e2`(`app/src/main/java/com/poppang/PopPang/ui/theme/`)
-- 판정 상태: 앱 세트 행은 AI 제안을 사용자가 그대로 승인했어요(2026-11-28). 값을 바꾸려면 판정을 `수정`으로 두고 제안 값을 고친 뒤 원천을 같이 고쳐요.
+- 분석한 코드: PopPang-iOS `origin/main` `36c5d09`(`Projects/Shared/DSKit/Sources/`), PopPang-AOS `main` `26831e2`(`app/src/main/java/com/poppang/PopPang/ui/theme/`), PopPang-FE `main` `d5d746d`(`src/shared/styles/globals.css`, `src/app/layout.tsx`)
+- 판정 상태: 앱 세트 행은 AI 제안을 사용자가 그대로 승인했어요(2026-11-28). 웹 세트 행은 AI 제안이고 사용자 확인 전이에요. 값을 바꾸려면 판정을 `수정`으로 두고 제안 값을 고친 뒤 원천을 같이 고쳐요.
 - 제안 값은 원천 YAML에 들어가는 값 그대로예요. `$`로 시작하면 같은 세트의 다른 토큰을 가리켜요.
 
 ## 앱 세트 (iOS · AOS 공통)
@@ -103,3 +103,24 @@ AI가 앱 · 웹 코드를 읽어 만든 토큰 후보예요. 사람이 행마�
 | app | `$color.palette.register-chip-border` | registerChipBorder #E0E0E0 (`UIConstants.swift:55`) | 없음 |  | 제외 | 온보딩 · 가입 화면 전용 색 |
 | app | `$color.palette.register-chip-selected` | registerChipSelected #FFF3E8 (`UIConstants.swift:57`) | 없음 |  | 제외 | 온보딩 · 가입 화면 전용 색 |
 | app | `$color.palette.register-valid` | registerValid #1A8C3D (`UIConstants.swift:59`) | 없음 |  | 제외 | 온보딩 · 가입 화면 전용 색 |
+
+## 웹 세트 (웹만, 앱 세트와 값 독립)
+
+| 세트 | 토큰 | 웹 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- |
+| web | `$color.role.page-background` | --page-background #FBF7F2 (`globals.css:4`) | `#FBF7F2` | 채택 |  |
+| web | `$color.role.surface` | --surface #FFFFFF (`globals.css:5`) | `#FFFFFF` | 채택 |  |
+| web | `$color.role.surface-muted` | --surface-muted #F6EFE8 (`globals.css:6`) | `#F6EFE8` | 채택 |  |
+| web | `$color.role.text-strong` | --text-strong #2A211B (`globals.css:7`) | `#2A211B` | 채택 | 앱 세트에도 같은 이름이 있음(앱 #000000). 값은 독립(D-29) |
+| web | `$color.role.text-muted` | --text-muted #6E5C50 (`globals.css:8`) | `#6E5C50` | 채택 |  |
+| web | `$color.role.brand` | --brand #E8503C (`globals.css:9`) | `#E8503C` | 채택 | 앱 세트에도 같은 이름이 있음(앱 #FF7A00). 값은 독립(D-29) |
+| web | `$color.role.brand-strong` | --brand-strong #BC3A28 (`globals.css:10`) | `#BC3A28` | 채택 |  |
+| web | `$color.role.brand-deep` | --brand-deep #9E2F1F (`globals.css:11`) | `#9E2F1F` | 채택 |  |
+| web | `$color.role.border-soft` | --border-soft #EEE0D5 (`globals.css:12`) | `#EEE0D5` | 채택 |  |
+| web | `$color.role.focus` | --focus #2F6FED (`globals.css:13`) | `#2F6FED` | 채택 |  |
+| web | `$color.role.state-open` | --state-open #1E7F5C (`globals.css:14`) | `#1E7F5C` | 채택 |  |
+| web | `$color.role.state-upcoming` | --state-upcoming #B7791F (`globals.css:15`) | `#B7791F` | 채택 |  |
+| web | `$radius.card` | --radius-card 1rem (`globals.css:33`) | `16px` | 채택 | CSS 출력은 1rem |
+| web | `$font-family.base` | Pretendard Variable (`layout.tsx:10-14`, `globals.css:31`) | `Pretendard` | 채택 | 대체 글꼴 스택(Noto Sans KR 등)은 넣지 않음 |
+| web | `$dimension.container-content` | --container-content 72rem (`globals.css:32`) |  | 제외 | 레이아웃 폭. 1차 토큰 종류 밖 |
+| web | `$shadow.card` | --shadow-card 0 0.35rem 1.1rem rgb(80 50 30 / 0.07) (`globals.css:34`) |  | 제외 | 그림자 토큰은 1차 범위 밖(D-8 범위 표) |

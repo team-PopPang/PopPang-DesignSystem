@@ -1,0 +1,13 @@
+kind: Tokens
+metadata:
+  id: radius
+  name: Radius
+  set: web
+  platforms: [web]
+data:
+  collection: global
+  tokens:
+    $radius.card:
+      description: 카드
+      values:
+        default: 16px

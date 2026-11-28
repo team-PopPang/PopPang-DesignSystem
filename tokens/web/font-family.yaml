@@ -1,0 +1,12 @@
+kind: Tokens
+metadata:
+  id: font-family
+  name: Font Family
+  set: web
+  platforms: [web]
+data:
+  collection: global
+  tokens:
+    $font-family.base:
+      values:
+        default: Pretendard
