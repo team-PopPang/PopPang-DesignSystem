@@ -3,7 +3,7 @@
 AI가 앱 · 웹 코드를 읽어 만든 토큰 후보예요. 사람이 행마다 판정(채택 · 수정 · 제외)을 정하고, 채택 · 수정한 행만 원천 `tokens/`에 들어가요. 원천은 이 표와 하나하나 같아야 해요(`npm test -- candidates-sync`).
 
 - 분석한 코드: PopPang-iOS `origin/main` `36c5d09`(`Projects/Shared/DSKit/Sources/`), PopPang-AOS `main` `26831e2`(`app/src/main/java/com/poppang/PopPang/ui/theme/`)
-- 판정 상태: **AI 제안이에요. 사용자 확인 전이에요.** 값을 바꾸려면 판정을 `수정`으로 두고 제안 값을 고친 뒤 원천을 같이 고쳐요.
+- 판정 상태: 앱 세트 행은 AI 제안을 사용자가 그대로 승인했어요(2026-11-28). 값을 바꾸려면 판정을 `수정`으로 두고 제안 값을 고친 뒤 원천을 같이 고쳐요.
 - 제안 값은 원천 YAML에 들어가는 값 그대로예요. `$`로 시작하면 같은 세트의 다른 토큰을 가리켜요.
 
 ## 앱 세트 (iOS · AOS 공통)
