@@ -4,7 +4,7 @@
 
 | 항목 | iOS | Android | React Native | 웹 | 메모 |
 | --- | --- | --- | --- | --- | --- |
-| 토큰 원천 | ready | ready | ready | ready | `tokens/`, 원천 버전 0.2.0 |
+| 토큰 원천 | ready | ready | ready | ready | `tokens/`, 원천 버전 0.3.0 |
 | 앱 세트 | ready | ready | ready | not-planned | `dist/ios/PPTokens.swift` · `dist/android/PPTokens.kt` · `dist/react-native/tokens.ts` |
 | 웹 세트 | not-planned | not-planned | not-planned | ready | `dist/web/poppang-tokens.css` |
 | iOS 패키지 | not-ready | not-planned | not-planned | not-planned | 3차: SPM |

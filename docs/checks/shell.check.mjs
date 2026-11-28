@@ -1,10 +1,13 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { readOut, BASE } from './out.mjs';
+
+const VERSION = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version;
 
 describe('shell', () => {
   it('홈에 원천 버전 문구와 base가 붙은 사이드바 링크가 있어요', () => {
     const html = readOut('index.html');
-    expect(html).toContain('원천 버전 0.2.0');
+    expect(html).toContain(`원천 버전 ${VERSION}`);
     const nav = html.match(/<nav[^>]*data-sidebar[^>]*>([\s\S]*?)<\/nav>/);
     expect(nav, '사이드바 nav[data-sidebar]').not.toBeNull();
     const hrefs = [...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);

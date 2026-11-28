@@ -56,7 +56,7 @@ docs/checks/             빌드 결과 검사(npm run docs:check)
 
 ## 통일 표
 
-### 1. 앱 세트 (iOS · Android · React Native 공통, 원천 버전 0.2.0)
+### 1. 앱 세트 (iOS · Android · React Native 공통, 원천 버전 0.3.0)
 
 | 토큰 | 값 | Swift | Kotlin | React Native | 설명 |
 | --- | --- | --- | --- | --- | --- |
@@ -170,7 +170,7 @@ PopPang-AOS `26831e2` 기준이에요. 앱 UI는 사람이 이 저장소와 앱 
 | 차수 | 목표 | 상태 |
 | --- | --- | --- |
 | 1차 | 토큰 원천 · 통일 규칙 · 생성기(React Native 포함) | 이 저장소 `v0.2.0` |
-| 2차 | 문서 사이트(Astro + Fumadocs)에서 토큰을 렌더링해 보여 주기 | 이 저장소, https://team-poppang.github.io/poppang-design/ |
+| 2차 | 문서 사이트(Astro + Fumadocs)에서 토큰을 렌더링해 보여 주기 | 이 저장소 `v0.3.0`, https://team-poppang.github.io/poppang-design/ |
 | 3차 | 라이브러리: iOS SPM · Android Maven · React Native npm · 웹 npm (조직 안 배포) | 다음 |
 | 4차 | llms.txt · 문서 MCP · Skill | 다음 |
 | 5차 이후 | 컴포넌트(플랫폼마다 지원을 따로 가짐) | 다음 |
