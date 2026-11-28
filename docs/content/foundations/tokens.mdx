@@ -1,0 +1,20 @@
+---
+title: 토큰 레퍼런스
+description: 앱 세트와 웹 세트의 토큰 전체 표예요. 값은 원천에서 만든 tokens.json에서 읽어요.
+---
+
+import TokenTable from '../../src/components/tokens/TokenTable.astro';
+
+같은 이름이어도 앱 세트와 웹 세트의 값은 따로 정해요. 행 이름을 누르면 그 행 주소를 얻을 수 있어요. 전체 데이터는 사이트 주소 뒤 `tokens/tokens.json`으로도 받을 수 있어요.
+
+## 앱 세트
+
+iOS · Android · React Native가 함께 쓰는 값이에요. alias 체인은 역할 토큰이 가리키는 팔레트 토큰까지 보여요.
+
+<TokenTable set="app" />
+
+## 웹 세트
+
+웹에서 쓰는 값이에요. CSS 변수로 나가요.
+
+<TokenTable set="web" />
