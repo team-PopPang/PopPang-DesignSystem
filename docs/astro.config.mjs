@@ -8,6 +8,8 @@ export default defineConfig({
   site: 'https://team-poppang.github.io',
   base: '/poppang-design',
   outDir: './out',
+  // 모든 쪽 주소 끝에 '/'를 붙여 MDX 상대 링크가 dev와 배포본에서 같게 풀려요(D-53).
+  trailingSlash: 'always',
   compressHTML: true,
   integrations: [react(), fumadocs({ collections: { docs: { dir: 'content' } } })],
   vite: {

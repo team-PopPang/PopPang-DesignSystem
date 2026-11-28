@@ -1,6 +1,7 @@
 ---
 // page tree(meta.json 순서)를 그대로 그려요. JS 없이 정적이에요(D-34).
 import type { Node, Root } from 'fumadocs-core/page-tree';
+import { withSlash } from '../../url';
 
 interface Props {
   tree: Root;
@@ -26,7 +27,7 @@ const items = flatten(tree.children);
           <li class="sidebar-separator">{node.name}</li>
         ) : node.type === 'page' ? (
           <li>
-            <a href={node.url} aria-current={same(node.url, current) ? 'page' : undefined}>
+            <a href={node.external ? node.url : withSlash(node.url)} aria-current={same(node.url, current) ? 'page' : undefined}>
               {node.name}
             </a>
           </li>

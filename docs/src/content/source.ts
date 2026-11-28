@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { loader } from 'fumadocs-core/source';
 import type { AdvancedIndex } from 'fumadocs-core/search/server';
 import { toFumadocsSource } from '@fumadocs/astro/source';
-import { BASE } from '../url';
+import { BASE, withSlash } from '../url';
 import { anchorId, getTokens } from '../../lib/tokens';
 
 async function createSource() {
@@ -34,7 +34,7 @@ export async function getSearchIndexes(): Promise<AdvancedIndex[]> {
         id: page.url,
         title: page.data.title ?? '',
         description: page.data.description,
-        url: page.url,
+        url: withSlash(page.url),
         structuredData,
       } satisfies AdvancedIndex;
     }),
@@ -46,7 +46,7 @@ export async function getSearchIndexes(): Promise<AdvancedIndex[]> {
         title: token.id,
         description: token.description ?? undefined,
         breadcrumbs: ['토큰 레퍼런스', token.set === 'app' ? '앱 세트' : '웹 세트'],
-        url: `${BASE}/foundations/tokens#${anchorId(token)}`,
+        url: `${BASE}/foundations/tokens/#${anchorId(token)}`,
         structuredData: {
           headings: [],
           contents: [

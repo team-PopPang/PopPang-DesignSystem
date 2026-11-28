@@ -12,6 +12,20 @@ describe('shell', () => {
     for (const href of hrefs) expect(href.startsWith(`${BASE}/`) || href === BASE).toBe(true);
   });
 
+  it('사이드바와 홈 본문 링크가 base 아래 끝 / 주소로 풀려요(D-53)', () => {
+    const html = readOut('index.html');
+    const nav = html.match(/<nav[^>]*data-sidebar[^>]*>([\s\S]*?)<\/nav>/)[1];
+    for (const [, href] of nav.matchAll(/href="([^"]+)"/g)) expect(href).toMatch(/\/$/);
+    const article = html.match(/<article[^>]*>([\s\S]*?)<\/article>/)[1];
+    const links = [...article.matchAll(/href="([^"#][^"]*)"/g)].map((m) => m[1]);
+    expect(links.length).toBeGreaterThan(0);
+    for (const href of links) {
+      const url = new URL(href, `https://example.test${BASE}/`);
+      expect(url.pathname.startsWith(`${BASE}/`)).toBe(true);
+      expect(url.pathname).toMatch(/\/$/);
+    }
+  });
+
   it('검색 색인에 홈 제목과 토큰 id가 있어요', () => {
     const json = readOut('api/search.json');
     expect(() => JSON.parse(json)).not.toThrow();
