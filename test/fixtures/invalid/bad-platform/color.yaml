@@ -1,0 +1,12 @@
+kind: Tokens
+metadata:
+  id: color
+  name: Color
+  set: app
+  platforms: [ios, flutter]
+data:
+  collection: color
+  tokens:
+    $color.palette.main-orange:
+      values:
+        theme-light: "#FF7A00"

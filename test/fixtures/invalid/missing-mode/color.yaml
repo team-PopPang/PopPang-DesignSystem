@@ -1,0 +1,12 @@
+kind: Tokens
+metadata:
+  id: color
+  name: Color
+  set: app
+  platforms: [ios, android]
+data:
+  collection: color
+  tokens:
+    $color.palette.main-orange:
+      values:
+        default: "#FF7A00"

@@ -1,0 +1,37 @@
+kind: Tokens
+metadata:
+  id: dimension
+  name: Dimension
+  set: app
+  platforms: [ios, android]
+data:
+  collection: global
+  tokens:
+    $dimension.s4:
+      values:
+        default: 4px
+    $dimension.s5:
+      values:
+        default: 5px
+    $dimension.s8:
+      values:
+        default: 8px
+    $dimension.s10:
+      values:
+        default: 10px
+    $dimension.s12:
+      values:
+        default: 12px
+    $dimension.s15:
+      values:
+        default: 15px
+    $dimension.s20:
+      values:
+        default: 20px
+    $dimension.s24:
+      values:
+        default: 24px
+    $dimension.screen-horizontal:
+      description: 화면 좌우 여백
+      values:
+        default: $dimension.s15

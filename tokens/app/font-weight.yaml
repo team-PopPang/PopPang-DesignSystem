@@ -1,0 +1,59 @@
+kind: Tokens
+metadata:
+  id: font-weight
+  name: Font Weight
+  set: app
+  platforms: [ios, android]
+data:
+  collection: global
+  tokens:
+    # 굵기 이름 → S-CoreDream 파일 번호 (light 3 ~ extra-bold 7)
+    $font-weight.light:
+      values:
+        default: 3
+    $font-weight.regular:
+      values:
+        default: 4
+    $font-weight.medium:
+      values:
+        default: 5
+    $font-weight.bold:
+      values:
+        default: 6
+    $font-weight.extra-bold:
+      values:
+        default: 7
+    # 글자 스타일마다 기본 굵기
+    $font-weight.default.display:
+      values:
+        default: $font-weight.extra-bold
+    $font-weight.default.title1:
+      values:
+        default: $font-weight.bold
+    $font-weight.default.title2:
+      values:
+        default: $font-weight.bold
+    $font-weight.default.title3:
+      values:
+        default: $font-weight.bold
+    $font-weight.default.body1:
+      values:
+        default: $font-weight.medium
+    $font-weight.default.body2:
+      values:
+        default: $font-weight.medium
+    $font-weight.default.body3:
+      values:
+        default: $font-weight.regular
+    $font-weight.default.body4:
+      values:
+        default: $font-weight.regular
+    $font-weight.default.caption1:
+      values:
+        default: $font-weight.regular
+    $font-weight.default.caption2:
+      values:
+        default: $font-weight.light
+    $font-weight.default.caption3:
+      values:
+        default: $font-weight.regular

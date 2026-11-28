@@ -1,0 +1,15 @@
+kind: Tokens
+metadata:
+  id: color
+  name: Color
+  set: app
+  platforms: [ios, android]
+data:
+  collection: color
+  tokens:
+    $color.role.a:
+      values:
+        theme-light: $color.role.b
+    $color.role.b:
+      values:
+        theme-light: $color.role.a

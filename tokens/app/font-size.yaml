@@ -1,0 +1,50 @@
+kind: Tokens
+metadata:
+  id: font-size
+  name: Font Size
+  set: app
+  platforms: [ios, android]
+data:
+  collection: global
+  tokens:
+    $font-size.display:
+      values:
+        default: 26px
+    $font-size.title1:
+      values:
+        default: 20px
+    $font-size.title2:
+      values:
+        default: 18px
+    $font-size.title3:
+      values:
+        default: 17px
+    $font-size.body1:
+      values:
+        default: 15px
+    $font-size.body2:
+      values:
+        default: 14px
+    $font-size.body3:
+      values:
+        default: 13px
+    $font-size.body4:
+      values:
+        default: 12px
+    $font-size.caption1:
+      values:
+        default: 11px
+    $font-size.caption2:
+      values:
+        default: 10px
+    $font-size.caption3:
+      values:
+        default: 9px
+    $line-height.ratio:
+      description: 글자 크기 대비 행간 배수
+      values:
+        default: 1.4
+    $letter-spacing.ratio:
+      description: 글자 크기 대비 자간 비율
+      values:
+        default: 0.02

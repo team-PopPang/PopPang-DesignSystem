@@ -1,0 +1,12 @@
+kind: Tokens
+metadata:
+  id: color
+  name: Color
+  set: app
+  platforms: [ios, android]
+data:
+  collection: color
+  tokens:
+    mainOrange:
+      values:
+        theme-light: "#FF7A00"

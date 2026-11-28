@@ -1,0 +1,12 @@
+kind: Tokens
+metadata:
+  id: font-family
+  name: Font Family
+  set: app
+  platforms: [ios, android]
+data:
+  collection: global
+  tokens:
+    $font-family.base:
+      values:
+        default: S-CoreDream

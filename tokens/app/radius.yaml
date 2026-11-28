@@ -1,0 +1,21 @@
+kind: Tokens
+metadata:
+  id: radius
+  name: Radius
+  set: app
+  platforms: [ios, android]
+data:
+  collection: global
+  tokens:
+    $radius.small:
+      description: 버튼 · 입력창
+      values:
+        default: 5px
+    $radius.medium:
+      description: 카드 · 이미지
+      values:
+        default: 10px
+    $radius.large:
+      description: 시트 · 큰 카드
+      values:
+        default: 16px
