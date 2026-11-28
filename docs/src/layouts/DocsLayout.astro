@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import type { TOCItemType } from 'fumadocs-core/toc';
+import SiteHeader from '../components/shell/SiteHeader.astro';
+import Sidebar from '../components/shell/Sidebar.astro';
+import Toc from '../components/shell/Toc.astro';
+import { getPageTree } from '../content/source';
+
+interface Props {
+  title: string;
+  description?: string;
+  url: string;
+  toc: TOCItemType[];
+}
+
+const { title, description, url, toc } = Astro.props;
+const tree = await getPageTree();
+const pageTitle = title === 'Poppang Design' ? title : `${title} · Poppang Design`;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body>
+    <SiteHeader />
+    <div class="docs">
+      <Sidebar tree={tree} current={url} />
+      <main class="docs-main">
+        <article class="docs-article">
+          <h1>{title}</h1>
+          {description && <p class="docs-description">{description}</p>}
+          <slot />
+        </article>
+      </main>
+      <Toc toc={toc} />
+    </div>
+  </body>
+</html>

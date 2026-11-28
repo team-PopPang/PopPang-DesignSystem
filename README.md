@@ -1,11 +1,13 @@
 # PopPang-DesignSystem
 
-Poppang Design의 토큰 원천과 생성기예요. 당근 SEED Design처럼 토큰 원천 하나에서 iOS · Android · React Native · 웹 코드를 만들고, 다음 단계에서 문서 사이트 · 라이브러리 · MCP로 키워요.
+Poppang Design의 토큰 원천 · 생성기 · 문서 사이트예요. 당근 SEED Design처럼 토큰 원천 하나에서 iOS · Android · React Native · 웹 코드를 만들고, 문서 사이트에서 렌더링해 보여 줘요. 다음 단계에서 라이브러리 · MCP로 키워요.
+
+문서 사이트: https://team-poppang.github.io/poppang-design/
 
 - 앱 세트(`tokens/app/`): iOS · Android · React Native가 같이 쓰는 값이에요. iOS 기준으로 색 · 크기 · 글꼴을 통일해요. React Native 화면은 iOS · Android 앱 안에 들어가서 같은 값을 써요.
 - 웹 세트(`tokens/web/`): 웹만 쓰는 값이에요. 앱 세트와 이름이 같아도 값은 독립이에요.
 - 값은 앱 코드에서 스크립트로 가져오지 않아요. AI가 코드를 분석해 만든 후보 표(`analysis/candidates.md`)에서 사람이 채택 · 수정한 것만 원천에 들어가요.
-- 기획과 결정: second-brain `work/poppang/projects/design-system/02_process/01_design-system-tokens/tech-spec.md`
+- 기획과 결정: second-brain `work/poppang/projects/design-system/`의 `design-system/01_design-system-tokens`(1차 토큰) · `design-system/02_design-docs-site`(2차 문서 사이트) 기능 폴더의 `tech-spec.md`
 
 ## 명령
 
@@ -17,6 +19,9 @@ Node 24 이상이 필요해요(`.nvmrc`).
 | `npm test` | 전체 테스트(원천 검사, 후보 표 일치, 생성기, 통일 검사, generate · check, 이 문서의 표) |
 | `npm run generate` | 원천을 검사하고 `dist/` 파일 5개를 다시 만들어요. 검사가 실패하면 쓰지 않아요 |
 | `npm run check` | `dist/`가 원천에서 다시 만든 결과와 같은지 봐요. 다르면 종료 코드 1 |
+| `npm run docs:dev` | 문서 사이트 개발 서버(http://localhost:4321/poppang-design/) |
+| `npm run docs:build` | 문서 사이트를 `docs/out/`에 빌드해요 |
+| `npm run docs:check` | 빌드한 `docs/out/`을 검사해요(쪽 · 토큰 앵커 83개 · 스와치 · JSON 바이트 · 링크). `docs:build` 뒤에 돌려요. 이름으로 거를 수 있어요(`npm run docs:check -- color`) |
 
 ## 폴더
 
@@ -32,6 +37,12 @@ dist/android/PPTokens.kt 앱 세트 → Compose (com.poppang.design.tokens)
 dist/react-native/tokens.ts 앱 세트 → React Native (ppTokens, as const)
 dist/web/poppang-tokens.css 웹 세트 → :root --pp-* (rem)
 dist/json/tokens.json    두 세트 · 값 · alias 체인 · 지원 플랫폼 · 세 플랫폼 이름
+docs/                    문서 사이트(npm workspace, Astro + Fumadocs)
+docs/content/            쪽 MDX 9개와 meta.json(사이드바 순서)
+docs/src/components/     토큰 표 · 스와치 · 타이포 견본 · 플랫폼 지원 표
+docs/lib/                tokens.json · STATUS.md를 읽는 함수
+docs/checks/             빌드 결과 검사(npm run docs:check)
+.github/workflows/docs.yml  검사 · 빌드 · main push 때 공개 저장소 Pages 배포
 ```
 
 ## 규칙
@@ -40,6 +51,8 @@ dist/json/tokens.json    두 세트 · 값 · alias 체인 · 지원 플랫폼 �
 - 원천에 토큰을 더하거나 값을 바꾸려면 먼저 `analysis/candidates.md`에 행을 두고 판정을 정해요. 원천은 후보 표의 채택 · 수정 행과 같아야 해요(`npm test -- candidates-sync`).
 - 토큰 이름은 `$<종류>.<분류>.<이름>`이고 iOS 이름을 kebab-case로 바꿔 써요(`mainOrange` → `main-orange`). CSS 변수는 `--pp-<종류>-<분류>-<이름>`이에요.
 - 다크 모드는 아직 값이 없어요. `color` 컬렉션 모드는 `theme-light` 하나예요.
+- 문서 쪽 MDX에는 토큰 값(hex · px)을 직접 쓰지 않아요. 컴포넌트가 `dist/json/tokens.json`에서 꺼내요(`npm test -- content-literals`).
+- 문서 사이트는 main push 때 CI가 `docs/out`을 공개 저장소 `team-PopPang/poppang-design`에 올려 GitHub Pages로 게시해요. 이 저장소와 후보 표는 비공개 그대로예요. 인증은 그 저장소의 deploy key와 이 저장소 secret `PAGES_DEPLOY_KEY`예요.
 
 ## 통일 표
 
@@ -157,7 +170,7 @@ PopPang-AOS `26831e2` 기준이에요. 앱 UI는 사람이 이 저장소와 앱 
 | 차수 | 목표 | 상태 |
 | --- | --- | --- |
 | 1차 | 토큰 원천 · 통일 규칙 · 생성기(React Native 포함) | 이 저장소 `v0.2.0` |
-| 2차 | 문서 사이트(Astro + Fumadocs)에서 토큰을 렌더링해 보여 주기 | 다음 |
+| 2차 | 문서 사이트(Astro + Fumadocs)에서 토큰을 렌더링해 보여 주기 | 이 저장소, https://team-poppang.github.io/poppang-design/ |
 | 3차 | 라이브러리: iOS SPM · Android Maven · React Native npm · 웹 npm (조직 안 배포) | 다음 |
 | 4차 | llms.txt · 문서 MCP · Skill | 다음 |
 | 5차 이후 | 컴포넌트(플랫폼마다 지원을 따로 가짐) | 다음 |

@@ -1,0 +1,33 @@
+---
+// 쪽 안 목차(h2 · h3). scroll-spy 없이 정적 목록이에요(D-34).
+import type { TOCItemType } from 'fumadocs-core/toc';
+import { isValidElement, type ReactNode } from 'react';
+
+interface Props {
+  toc: TOCItemType[];
+}
+
+function textOf(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join('');
+  if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
+  return '';
+}
+
+const items = Astro.props.toc.filter((item) => item.depth >= 2 && item.depth <= 3);
+---
+
+{
+  items.length > 0 && (
+    <aside class="toc" aria-label="이 쪽 목차">
+      <p class="toc-title">이 쪽에서</p>
+      <ul>
+        {items.map((item) => (
+          <li class={`toc-depth-${item.depth}`}>
+            <a href={item.url}>{textOf(item.title)}</a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )
+}

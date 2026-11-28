@@ -1,0 +1,70 @@
+---
+// 토큰 하나를 kind에 맞게 그려요. 값은 tokens.json의 resolved에서 꺼내요(MDX에 값을 쓰지 않음, R16).
+import { displayValue, type Token } from '../../../lib/tokens';
+
+interface Props {
+  token: Token;
+}
+
+const { token } = Astro.props;
+const value = displayValue(token);
+const SAMPLE = '가';
+---
+
+{
+  token.kind === 'color' ? (
+    <span class="pv pv-color" style={{ background: value }} aria-hidden="true" />
+  ) : token.kind === 'dimension' ? (
+    <span class="pv pv-bar" style={{ width: value }} aria-hidden="true" />
+  ) : token.kind === 'radius' ? (
+    <span class="pv pv-radius" style={{ borderRadius: value }} aria-hidden="true" />
+  ) : token.kind === 'font-size' ? (
+    <span class="pv pv-text" style={{ fontSize: value }}>{SAMPLE}</span>
+  ) : token.kind === 'font-weight' ? (
+    // 앱 굵기 번호 n → CSS n×100(D-43)
+    <span class="pv pv-text" style={{ fontWeight: Number(value) * 100 }}>{SAMPLE}</span>
+  ) : token.kind === 'font-family' ? (
+    <span class="pv pv-text" style={{ fontFamily: `"${value}", system-ui` }}>가나 Aa</span>
+  ) : token.kind === 'line-height' ? (
+    <span class="pv pv-lines" style={{ lineHeight: value }}>
+      가나다
+      <br />
+      라마바
+    </span>
+  ) : token.kind === 'letter-spacing' ? (
+    <span class="pv pv-text" style={{ letterSpacing: `${value}em` }}>가나다</span>
+  ) : (
+    <span class="pv">—</span>
+  )
+}
+
+<style>
+  .pv {
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .pv-color {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--pp-color-role-border-soft);
+  }
+  .pv-bar {
+    height: 0.75rem;
+    border-radius: 0.125rem;
+    background: var(--pp-color-role-brand);
+  }
+  .pv-radius {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 2px solid var(--pp-color-role-brand);
+    background: var(--pp-color-role-surface-muted);
+  }
+  .pv-text,
+  .pv-lines {
+    white-space: nowrap;
+  }
+  .pv-lines {
+    font-size: 0.75rem;
+  }
+</style>

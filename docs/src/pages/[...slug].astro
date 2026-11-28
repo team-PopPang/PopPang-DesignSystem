@@ -1,0 +1,19 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import { listPages } from '../content/source';
+
+export async function getStaticPaths() {
+  const pages = await listPages();
+  return pages.map((page) => ({
+    params: { slug: page.slugs.join('/') || undefined },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const { body: Content, toc } = await page.data.load();
+---
+
+<DocsLayout title={page.data.title ?? ''} description={page.data.description} url={page.url} toc={toc}>
+  <Content />
+</DocsLayout>

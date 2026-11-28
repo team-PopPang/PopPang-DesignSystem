@@ -1,0 +1,11 @@
+---
+import SearchDialog from '../search/SearchDialog';
+import { sourceVersion } from '../../../lib/tokens';
+import { withBase } from '../../url';
+---
+
+<header class="site-header">
+  <a class="site-title" href={withBase('/')}>Poppang Design</a>
+  <span class="site-version">원천 버전 {sourceVersion()}</span>
+  <SearchDialog client:idle from={withBase('/api/search.json')} />
+</header>

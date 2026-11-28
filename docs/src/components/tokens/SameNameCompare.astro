@@ -1,0 +1,68 @@
+---
+// 두 세트에 같은 이름으로 있는 토큰 3개의 앱 · 웹 값을 나란히 보여요(R13, D-39). 값은 서로 독립이에요(1차 D-29).
+import { anchorId, displayValue, sameNameTokens } from '../../../lib/tokens';
+import TokenPreview from './TokenPreview.astro';
+
+const pairs = sameNameTokens();
+---
+
+<div class="same-wrap">
+  <table class="same-name">
+    <thead>
+      <tr>
+        <th>이름</th>
+        <th>앱 세트 (iOS · Android · React Native)</th>
+        <th>웹 세트</th>
+        <th>관계</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        pairs.map((pair) => (
+          <tr data-same-name={pair.id}>
+            <td>
+              <code>{pair.id}</code>
+            </td>
+            <td>
+              <span class="same-cell">
+                <TokenPreview token={pair.app} />
+                <a href={`../tokens/#${anchorId(pair.app)}`}>
+                  <code>{displayValue(pair.app)}</code>
+                </a>
+              </span>
+            </td>
+            <td>
+              <span class="same-cell">
+                <TokenPreview token={pair.web} />
+                <a href={`../tokens/#${anchorId(pair.web)}`}>
+                  <code>{displayValue(pair.web)}</code>
+                </a>
+              </span>
+            </td>
+            <td>값은 독립</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .same-wrap {
+    overflow-x: auto;
+    margin: 1rem 0 2rem;
+  }
+  .same-name td {
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .same-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .same-cell a {
+    color: inherit;
+    text-decoration: none;
+  }
+</style>

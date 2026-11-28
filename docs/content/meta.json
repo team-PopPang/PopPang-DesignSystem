@@ -1,0 +1,16 @@
+{
+  "title": "Poppang Design",
+  "pages": [
+    "index",
+    "---기초---",
+    "foundations/color",
+    "foundations/typography",
+    "foundations/spacing",
+    "foundations/radius",
+    "foundations/tokens",
+    "---규칙과 지원---",
+    "foundations/unification",
+    "platforms",
+    "get-started/installation"
+  ]
+}

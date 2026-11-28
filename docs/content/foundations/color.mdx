@@ -1,0 +1,33 @@
+---
+title: 색
+description: 앱 세트의 팔레트 · 역할 색과 웹 세트의 역할 색이에요. 값은 원천에서 만든 tokens.json에서 읽어요.
+---
+
+import ColorSwatchGrid from '../../src/components/tokens/ColorSwatchGrid.astro';
+import TokenTable from '../../src/components/tokens/TokenTable.astro';
+
+색은 두 단계로 나눠요. 팔레트는 색 자체에 붙인 이름이고, 역할은 화면에서 쓰는 자리에 붙인 이름이에요. 화면 코드는 역할 이름을 써요. 앱 세트와 웹 세트는 값을 따로 정해서, 이름이 같아도 색이 다를 수 있어요.
+
+## 앱 팔레트
+
+iOS · Android · React Native가 함께 쓰는 팔레트예요.
+
+<ColorSwatchGrid set="app" category="palette" />
+
+## 앱 역할
+
+역할마다 가리키는 팔레트를 함께 보여요. `tab-selected`는 팔레트를 거치지 않고 값을 직접 가져요.
+
+<ColorSwatchGrid set="app" category="role" />
+
+## 웹 역할
+
+웹 세트에는 팔레트가 없고 역할 색만 있어요.
+
+<ColorSwatchGrid set="web" category="role" />
+
+## 앱 역할 표
+
+역할마다 가리키는 팔레트와 쓰는 자리예요. 칸 이름을 누르면 토큰 레퍼런스의 해당 행으로 가요.
+
+<TokenTable set="app" kind="color" category="role" />

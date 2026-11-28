@@ -11,5 +11,5 @@
 | Android 패키지 | not-planned | not-ready | not-planned | not-planned | 3차: GitHub Packages Maven |
 | React Native 패키지 | not-planned | not-planned | not-ready | not-planned | 3차: GitHub Packages npm |
 | npm 패키지 | not-planned | not-planned | not-planned | not-ready | 3차: GitHub Packages npm(웹) |
-| 문서 사이트 | not-ready | not-ready | not-ready | not-ready | 2차 |
+| 문서 사이트 | ready | ready | ready | ready | 2차: https://team-poppang.github.io/poppang-design/ |
 | MCP | not-ready | not-ready | not-ready | not-ready | 4차 |
