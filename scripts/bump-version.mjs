@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 // 원천 버전을 올려요(R19, D-64 · D-66). 릴리스 워크플로(release.yml)가 부르고, 손으로도 쓸 수 있어요.
 //   node scripts/bump-version.mjs <patch|minor|major|X.Y.Z> [--root <저장소>]
-// 바꾸는 것: 루트 · packages/* package.json version, Tailwind 테마 · React 패키지의 웹 peer 범위, package-lock.json,
+// 바꾸는 것: 루트 · packages/* package.json version, 같은 저장소 패키지를 가리키는 peer 범위(웹 · RN 토큰), package-lock.json,
 // dist 8파일(npm run generate), test/expected/ 버전 줄. docs/package.json은 건드리지 않아요.
 // CHANGELOG.md에 "## X.Y.Z" 절이 없으면 아무것도 바꾸지 않고 종료 코드 1이에요.
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -15,8 +15,12 @@ const root = rootIndex === -1 ? path.resolve(here, '..') : path.resolve(args[roo
 // --root 값 자리는 빼고, 처음 나오는 -- 없는 인자가 버전이에요.
 const arg = args.find((a, i) => !a.startsWith('--') && !(rootIndex !== -1 && i === rootIndex + 1));
 
-const PACKAGES = ['web', 'tailwind4-theme', 'react-native', 'react'];
-const WEB = '@team-poppang/poppang-design-web';
+const PACKAGES = ['web', 'tailwind4-theme', 'react-native', 'react', 'react-native-components'];
+// 다른 패키지가 peer로 가리키는 이 저장소 패키지. 버전을 올리면 peer 범위도 ^X.Y.Z로 맞춰요(D-117).
+const PEERS = ['@team-poppang/poppang-design-web', '@team-poppang/poppang-design-react-native'];
+const bumpPeers = (deps) => {
+  for (const name of PEERS) if (deps?.[name]) deps[name] = `^${next}`;
+};
 const fail = (message) => {
   console.error(message);
   process.exit(1);
@@ -53,7 +57,7 @@ for (const name of PACKAGES) {
   const f = `packages/${name}/package.json`;
   const pkg = readJson(f);
   pkg.version = next;
-  if (pkg.peerDependencies?.[WEB]) pkg.peerDependencies[WEB] = `^${next}`;
+  bumpPeers(pkg.peerDependencies);
   writeJson(f, pkg);
 }
 const lock = readJson('package-lock.json');
@@ -63,7 +67,7 @@ for (const name of PACKAGES) {
   const entry = lock.packages[`packages/${name}`];
   if (!entry) fail(`package-lock.json에 packages/${name}이 없어요. npm install을 먼저 해요.`);
   entry.version = next;
-  if (entry.peerDependencies?.[WEB]) entry.peerDependencies[WEB] = `^${next}`;
+  bumpPeers(entry.peerDependencies);
 }
 writeJson('package-lock.json', lock);
 
