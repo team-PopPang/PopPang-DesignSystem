@@ -5,7 +5,7 @@ import { appModel, webModel } from './helpers/app-model.mjs';
 const root = new URL('../', import.meta.url).pathname;
 const read = (f) => (existsSync(`${root}${f}`) ? readFileSync(`${root}${f}`, 'utf8') : '');
 const STATES = ['ready', 'in-progress', 'not-ready', 'deprecated', 'not-planned'];
-const ROWS = ['토큰 원천', '앱 세트', '웹 세트', 'iOS 패키지', 'Android 패키지', 'React Native 패키지', 'npm 패키지', '문서 사이트', 'MCP'];
+const ROWS = ['토큰 원천', '앱 세트', '웹 세트', 'iOS 패키지', 'Android 패키지', 'React Native 패키지', 'npm 패키지', '문서 사이트', '컴포넌트', 'MCP'];
 
 function statusTable(md) {
   const rows = {};

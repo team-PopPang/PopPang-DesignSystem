@@ -1,8 +1,8 @@
-// STATUS.md를 읽어 플랫폼 지원 표로 바꾼다. 규칙은 test/docs-tables.test.mjs와 같다(6칸 · 행 이름 9개).
+// STATUS.md를 읽어 플랫폼 지원 표로 바꾼다. 규칙은 test/docs-tables.test.mjs와 같다(6칸 · 행 이름 10개).
 import raw from '../../STATUS.md?raw';
 
 export const STATES = ['ready', 'in-progress', 'not-ready', 'deprecated', 'not-planned'] as const;
-export const ROWS = ['토큰 원천', '앱 세트', '웹 세트', 'iOS 패키지', 'Android 패키지', 'React Native 패키지', 'npm 패키지', '문서 사이트', 'MCP'] as const;
+export const ROWS = ['토큰 원천', '앱 세트', '웹 세트', 'iOS 패키지', 'Android 패키지', 'React Native 패키지', 'npm 패키지', '문서 사이트', '컴포넌트', 'MCP'] as const;
 
 export interface StatusRow {
   item: string;
