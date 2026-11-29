@@ -44,7 +44,8 @@ enum class PopPangButtonSize(val minHeight: Dp, val fontSize: TextUnit) {
 
 /**
  * Poppang Design Button(앱 세트). 값은 PopPang-DesignSystem `components/app/button.yaml`이에요.
- * 이 파일을 앱에 복사해 두고 패키지 이름만 앱에 맞게 바꿔요. Compose foundation만 써요(M3 Button 아님).
+ * 패키지로 쓰기: `com.poppang.design:poppang-design-android-components`를 받아요. 직접 코딩: 이 파일을 앱에 복사하고 패키지 이름을 앱에 맞게 바꾼 뒤 토큰 artifact `poppang-design-android`만 받아요. 한 앱에 둘을 섞지 않아요.
+ * Compose foundation만 써요(M3 Button 아님).
  * [fontFamily]에는 앱의 S-CoreDream FontFamily(`R.font`)를 넘겨요. 글자 굵기는 Bold예요.
  */
 @Composable

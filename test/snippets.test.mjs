@@ -74,6 +74,27 @@ describe('snippets', () => {
     }
   });
 
+  it('앱 예제는 패키지 이름으로 컴포넌트를 불러와요(D-113)', () => {
+    const files = (p) => ['button', 'chip'].flatMap((id) => readdirSync(`${root}docs/examples/${p}/${id}`).map((f) => `${root}docs/examples/${p}/${id}/${f}`));
+    for (const f of files('ios')) expect(read(f), f).toMatch(/^import PopPangDesignComponents$/m);
+    for (const f of files('react-native')) {
+      expect(read(f), f).toContain("from '@team-poppang/poppang-design-react-native-components'");
+      expect(read(f), f).not.toMatch(/from '\.\/PopPang/);
+    }
+    for (const f of files('android')) expect(read(f), f).toMatch(/^import com\.poppang\.design\.components\./m);
+  });
+
+  it('구현 코드 머리 주석이 패키지로 쓰기와 직접 코딩을 함께 안내해요', () => {
+    const pkg = { ios: 'PopPangDesignComponents', android: 'poppang-design-android-components', 'react-native': '@team-poppang/poppang-design-react-native-components' };
+    for (const [p, files] of Object.entries(REGISTRY)) {
+      for (const f of files) {
+        const text = read(`${root}docs/registry/${p}/${f}`);
+        expect(text, `${p}/${f}`).toContain(pkg[p]);
+        expect(text, `${p}/${f}`).toContain('직접 코딩');
+      }
+    }
+  });
+
   it('구현 코드는 토큰(PPTokens · PPColor · ppTokens)을 써요', () => {
     const token = { ios: 'PPTokens.', android: 'PPColor.', 'react-native': 'ppTokens.' };
     for (const [p, files] of Object.entries(REGISTRY)) for (const f of files) expect(read(`${root}docs/registry/${p}/${f}`), `${p}/${f}`).toContain(token[p]);

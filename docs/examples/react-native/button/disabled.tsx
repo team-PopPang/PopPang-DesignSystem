@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
 import {ppTokens} from '@team-poppang/poppang-design-react-native';
-import {PopPangButton} from './PopPangButton';
+import {PopPangButton} from '@team-poppang/poppang-design-react-native-components';
 
 export default function ButtonDisabled() {
   return (

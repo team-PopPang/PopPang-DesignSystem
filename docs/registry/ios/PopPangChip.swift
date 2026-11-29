@@ -2,7 +2,8 @@ import PopPangDesign
 import SwiftUI
 
 /// Poppang Design Chip(앱 세트). 값은 PopPang-DesignSystem `components/app/chip.yaml`이에요.
-/// 이 파일을 앱에 복사해 두고 `PopPangChip("디저트", isSelected: selected) { selected.toggle() }`로 써요.
+/// 패키지로 쓰기: SPM product `PopPangDesignComponents`를 받고 `import PopPangDesignComponents`. 직접 코딩: 이 파일을 앱에 복사하고 토큰 product `PopPangDesign`만 받아요. 한 앱에 둘을 섞지 않아요.
+/// `PopPangChip("디저트", isSelected: selected) { selected.toggle() }`로 써요.
 /// 선택 상태는 부르는 쪽이 가져요. 비활성 상태는 없어요.
 public struct PopPangChip: View {
     private let title: String
