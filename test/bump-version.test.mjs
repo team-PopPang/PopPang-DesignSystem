@@ -66,6 +66,20 @@ describe('bump-version', () => {
     expect(read(dir, 'package.json')).toBe(before);
   });
 
+  it('--root 없이 저장소 안에서 돌려도 첫 인자를 버전으로 읽어요', () => {
+    const [major, minor] = sourceVersion().split('.').map(Number);
+    const next = `${major}.${minor + 1}.0`;
+    const dir = copyRepo(`## ${next}\n`);
+    // 스크립트를 사본에 복사해 사본을 저장소 루트로 삼게 해요(실제 저장소는 건드리지 않음).
+    cpSync(path.join(root, 'scripts'), path.join(dir, 'scripts'), { recursive: true });
+    cpSync(path.join(root, 'src'), path.join(dir, 'src'), { recursive: true });
+    cpSync(path.join(root, 'node_modules/yaml'), path.join(dir, 'node_modules/yaml'), { recursive: true });
+    const r = spawnSync(process.execPath, [path.join(dir, 'scripts/bump-version.mjs'), 'minor'], { encoding: 'utf8' });
+    expect(r.status, r.stderr).toBe(0);
+    expect(json(dir, 'package.json').version).toBe(next);
+    expect(json(root, 'package.json').version).toBe(sourceVersion());
+  });
+
   it('지금과 같거나 형식이 틀린 버전은 종료 코드 1이에요', () => {
     const dir = copyRepo(`## ${sourceVersion()}\n`);
     expect(bump(dir, sourceVersion()).status).toBe(1);
