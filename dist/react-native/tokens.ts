@@ -1,9 +1,9 @@
 // 생성 파일. 직접 고치지 않는다. PopPang-DesignSystem의 tokens/app/에서 만든다.
-// 원천 버전 0.3.0
+// 원천 버전 0.4.0
 
 /** Poppang Design 앱 세트 토큰(iOS · Android · React Native 공통) */
 export const ppTokens = {
-  sourceVersion: '0.3.0',
+  sourceVersion: '0.4.0',
   /** 팔레트: 역할 색이 가리키는 원래 색 */
   palette: {
     mainOrange: '#FF7A00',

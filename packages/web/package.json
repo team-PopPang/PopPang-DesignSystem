@@ -1,6 +1,6 @@
 {
   "name": "@team-poppang/poppang-design-web",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Poppang Design 웹 토큰: CSS 변수(--pp-*)와 tokens.json",
   "repository": {
     "type": "git",
