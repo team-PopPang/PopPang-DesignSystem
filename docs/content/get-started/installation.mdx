@@ -5,14 +5,14 @@ description: 플랫폼별 패키지를 받는 방법이에요. 모든 패키지�
 
 import InstallSnippet from '../../src/components/install/InstallSnippet.astro';
 
-패키지 6개가 원천 버전 하나를 같이 써요. 아래 코드의 버전은 이 사이트의 원천 버전이에요. 패키지는 모두 비공개라서, team-PopPang 조직 저장소를 읽을 수 있는 GitHub 계정과 `read:packages` 권한이 있는 토큰이 필요해요.
+패키지 8개(SPM 1 · Maven 2 · npm 5)가 원천 버전 하나를 같이 써요. 아래 코드의 버전은 이 사이트의 원천 버전이에요. 패키지는 모두 비공개라서, team-PopPang 조직 저장소를 읽을 수 있는 GitHub 계정과 `read:packages` 권한이 있는 토큰이 필요해요.
 
 | 플랫폼 | 패키지 | 받는 곳 |
 | --- | --- | --- |
-| iOS | `PopPangDesign`(SPM) | git 태그 |
-| Android | `com.poppang.design:poppang-design-android` | GitHub Packages Maven |
+| iOS | `PopPangDesign`(SPM, product `PopPangDesign` · `PopPangDesignComponents`) | git 태그 |
+| Android | `com.poppang.design:poppang-design-android`, `com.poppang.design:poppang-design-android-components` | GitHub Packages Maven |
 | 웹 | `@team-poppang/poppang-design-web`, `@team-poppang/poppang-design-tailwind4-theme`, `@team-poppang/poppang-design-react` | GitHub Packages npm |
-| React Native | `@team-poppang/poppang-design-react-native` | GitHub Packages npm |
+| React Native | `@team-poppang/poppang-design-react-native`, `@team-poppang/poppang-design-react-native-components` | GitHub Packages npm |
 
 글꼴 파일(S-CoreDream · Pretendard)은 패키지에 들어 있지 않아요. 지금처럼 앱이 글꼴을 가지고 등록해요.
 
@@ -34,6 +34,12 @@ Tuist를 쓰면 `Tuist/Package.swift`에 패키지를 더하고 `tuist install`�
 
 <InstallSnippet kind="ios-use" />
 
+### 4. 컴포넌트
+
+Button · Chip은 같은 패키지의 product `PopPangDesignComponents`로 받아요. 토큰 product는 따라와요. 패키지 대신 소스를 복사해 직접 코딩하려면 컴포넌트 쪽 설치 절의 "직접 코딩"을 봐요([Button](../../components/button/)).
+
+<InstallSnippet kind="ios-components" />
+
 ## Android
 
 ### 1. 인증
@@ -51,6 +57,12 @@ Tuist를 쓰면 `Tuist/Package.swift`에 패키지를 더하고 `tuist install`�
 ### 3. 쓰기
 
 `com.poppang.design.tokens` 패키지의 `PPPalette` · `PPColor` · `PPSpacing` · `PPRadius` · `PPFontSize`를 Compose에서 바로 써요. 굵기(`PPFontWeight`)는 글꼴 파일 이름(`scdreamN`)을 담고 있어서, 앱의 `R.font`에 잇는 코드는 앱이 가져요.
+
+### 4. 컴포넌트
+
+Button · Chip은 artifact `poppang-design-android-components`로 받아요. 토큰 artifact와 Compose ui · runtime은 따라와요. 글꼴은 `fontFamily` 인자로 앱의 S-CoreDream을 넘겨요. 직접 코딩은 컴포넌트 쪽 설치 절을 봐요.
+
+<InstallSnippet kind="gradle-components" />
 
 ## 웹
 
@@ -78,7 +90,7 @@ Tailwind 테마는 CSS 변수를 가리키므로 2단계의 `poppang-tokens.css`
 
 ### 4. React 컴포넌트
 
-Button · Chip 같은 컴포넌트는 React 패키지로 받아요. 스타일은 웹 패키지의 CSS 두 개(`poppang-tokens.css` · `poppang-components.css`)를 진입점에서 함께 불러와야 보여요. 컴포넌트마다 쓰는 법은 [Button](../../components/button/) 쪽을 봐요. 앱(iOS · Android · React Native)은 패키지 대신 컴포넌트 쪽의 구현 코드를 복사해 써요.
+Button · Chip 같은 컴포넌트는 React 패키지로 받아요. 스타일은 웹 패키지의 CSS 두 개(`poppang-tokens.css` · `poppang-components.css`)를 진입점에서 함께 불러와야 보여요. 컴포넌트마다 쓰는 법은 [Button](../../components/button/) 쪽을 봐요. 앱(iOS · Android · React Native)은 각 절의 "4. 컴포넌트"를 봐요.
 
 <InstallSnippet kind="react-install" />
 
@@ -97,3 +109,9 @@ Button · Chip 같은 컴포넌트는 React 패키지로 받아요. 스타일은
 ### 3. 쓰기
 
 <InstallSnippet kind="rn-use" />
+
+### 4. 컴포넌트
+
+Button · Chip은 `@team-poppang/poppang-design-react-native-components`로 받아요. 토큰 패키지는 peer라 함께 설치해요. 글꼴은 앱이 `ppTokens.fontWeight`의 파일 이름으로 등록해요. 직접 코딩은 컴포넌트 쪽 설치 절을 봐요.
+
+<InstallSnippet kind="rn-components" />
