@@ -31,7 +31,8 @@ import com.poppang.design.tokens.PPSpacing
 
 /**
  * Poppang Design Chip(앱 세트). 값은 PopPang-DesignSystem `components/app/chip.yaml`이에요.
- * 이 파일을 앱에 복사해 두고 패키지 이름만 앱에 맞게 바꿔요. 선택 상태는 부르는 쪽이 가져요. 비활성 상태는 없어요.
+ * 패키지로 쓰기: `com.poppang.design:poppang-design-android-components`를 받아요. 직접 코딩: 이 파일을 앱에 복사하고 패키지 이름을 앱에 맞게 바꾼 뒤 토큰 artifact `poppang-design-android`만 받아요. 한 앱에 둘을 섞지 않아요.
+ * 선택 상태는 부르는 쪽이 가져요. 비활성 상태는 없어요.
  * [fontFamily]에는 앱의 S-CoreDream FontFamily(`R.font`)를 넘겨요. 선택하면 ExtraBold, 아니면 Light예요.
  */
 @Composable

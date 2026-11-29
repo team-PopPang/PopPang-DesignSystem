@@ -39,22 +39,41 @@ describe.each(['button', 'chip'])('components: %s', (id) => {
 
   it('코드 탭은 예제 파일 수만큼 있고 Shiki로 하이라이트하고 복사 버튼이 있어요', () => {
     const page = html();
-    // 설치 카드의 탭 4개(앱 3 · 웹 1)를 빼면 예제 파일 수와 같아요.
-    expect((page.match(/data-platform-tab=/g) ?? []).length - 4).toBe(exampleFiles(id).length);
+    // 설치 카드 두 개의 탭(패키지로 쓰기 4 · 직접 코딩 3)을 빼면 예제 파일 수와 같아요.
+    expect((page.match(/data-platform-tab=/g) ?? []).length - 7).toBe(exampleFiles(id).length);
     expect(page).toContain('class="shiki');
-    // 예제 카드마다 하나 + 설치 카드 하나
-    expect((page.match(/<button[^>]*data-widget="copy"/g) ?? []).length).toBe(webExamples(id).length + 1);
+    // 예제 카드마다 하나 + 설치 카드 두 개
+    expect((page.match(/<button[^>]*data-widget="copy"/g) ?? []).length).toBe(webExamples(id).length + 2);
   });
 
-  it('설치 절에 앱 3개 구현 코드와 웹 설치 탭이 있어요', () => {
-    const page = html();
-    const start = page.indexOf('data-install-card');
-    expect(start, 'data-install-card').toBeGreaterThan(-1);
-    const card = page.slice(start, page.indexOf('<h2', start));
-    const tabs = [...card.matchAll(/data-platform-tab="([a-z-]+)"/g)].map((m) => m[1]);
-    expect(tabs).toEqual(['ios', 'android', 'react-native', 'web']);
-    expect(card).toContain(id === 'button' ? 'PopPangButtonStyle' : 'PopPangChip');
-    expect(card).toContain('poppang-components.css');
+  // 설치 절: 패키지로 쓰기(탭 4) · 직접 코딩(앱 탭 3) 카드 두 개(D-115 · D-119).
+  const installCard = (page, way) => {
+    const start = page.indexOf(`data-install-card="${way}"`);
+    expect(start, `data-install-card="${way}"`).toBeGreaterThan(-1);
+    const next = page.slice(start + 1).search(/data-install-card=|<h[23][\s>]/);
+    return page.slice(start, next === -1 ? undefined : start + 1 + next);
+  };
+  const tabsOf = (card) => [...card.matchAll(/data-platform-tab="([a-z-]+)"/g)].map((m) => m[1]);
+
+  it('설치 절 "패키지로 쓰기" 카드는 플랫폼 4개의 설치 · import예요', () => {
+    const card = installCard(html(), 'package');
+    expect(tabsOf(card)).toEqual(['ios', 'android', 'react-native', 'web']);
+    for (const s of ['PopPangDesignComponents', 'poppang-design-android-components', 'poppang-design-react-native-components', 'poppang-components.css']) expect(card, s).toContain(s);
+  });
+
+  it('설치 절 "직접 코딩" 카드는 앱 3개 구현 코드 원문이에요(웹 없음)', () => {
+    const card = installCard(html(), 'source');
+    expect(tabsOf(card)).toEqual(['ios', 'android', 'react-native']);
+    expect(card).toContain(id === 'button' ? 'PopPangButtonStyle.swift' : 'PopPangChip.swift');
+    // Shiki가 토큰마다 span으로 나눠서 글자만 모아 봐요.
+    const text = card.replace(/<[^>]+>/g, '');
+    expect(text).toContain(id === 'button' ? 'struct PopPangButtonStyle' : 'struct PopPangChip');
+  });
+
+  it('설치 카드마다 탭 id가 달라요', () => {
+    const ids = [...html().matchAll(/<button[^>]*role="tab"[^>]*id="(install-[^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.length).toBe(7);
   });
 
   it('사양 표 행 수가 components.json 정의 값 수와 같아요', () => {

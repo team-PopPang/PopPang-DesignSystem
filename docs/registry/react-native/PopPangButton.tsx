@@ -7,7 +7,8 @@ export type PopPangButtonSize = 'large' | 'medium' | 'small';
 
 /**
  * Poppang Design Button(앱 세트). 값은 PopPang-DesignSystem `components/app/button.yaml`이에요.
- * 이 파일을 앱에 복사해 두고 써요. 글꼴은 `ppTokens.fontWeight.bold`(S-CoreDream 파일 이름)가 앱에 등록돼 있어야 해요.
+ * 패키지로 쓰기: `@team-poppang/poppang-design-react-native-components`를 토큰 패키지와 함께 설치해요. 직접 코딩: 이 파일을 앱에 복사하고 토큰 패키지 `@team-poppang/poppang-design-react-native`만 설치해요. 한 앱에 둘을 섞지 않아요.
+ * 글꼴은 `ppTokens.fontWeight.bold`(S-CoreDream 파일 이름)가 앱에 등록돼 있어야 해요.
  */
 export function PopPangButton({
   title,

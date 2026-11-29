@@ -16,9 +16,15 @@ import ComponentInstall from '../../src/components/example/ComponentInstall.astr
 
 웹은 React 패키지 `@team-poppang/poppang-design-react`를 설치하고, 웹 패키지의 `poppang-tokens.css`와 `poppang-components.css`를 함께 불러와요. 패키지 레지스트리 설정은 [설치 안내](../../get-started/installation/)를 봐요.
 
-앱(iOS · Android · React Native)은 패키지에 컴포넌트를 넣지 않아요. 아래 구현 코드를 앱에 복사해 두고, 토큰은 각 플랫폼 패키지(`PopPangDesign` · `poppang-design-android` · `poppang-design-react-native`)에서 가져와요.
+앱(iOS · Android · React Native)은 두 방법 중 하나를 골라요. 패키지로 받아 쓰거나, 같은 소스를 앱에 복사해 직접 코딩해요.
 
-<ComponentInstall id="chip" />
+### 패키지로 쓰기
+
+<ComponentInstall id="chip" way="package" />
+
+### 직접 코딩
+
+<ComponentInstall id="chip" way="source" />
 
 ## 예제
 

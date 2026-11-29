@@ -1,6 +1,6 @@
 # Poppang Design 릴리스(D-66 · D-73 · D-74). Actions 화면의 Run workflow 버튼이나
 #   gh workflow run release.yml -f bump=minor -f dry_run=true
-# 로 실행해요. 버전 올리기 → 검사 → (dry_run이 아니면) [REL] 커밋 · 태그 push → Maven → npm 4개 → 문서 재배포.
+# 로 실행해요. 버전 올리기 → 검사 → (dry_run이 아니면) [REL] 커밋 · 태그 push → Maven 2개 → npm 5개 → 문서 재배포.
 # 같은 버전은 레지스트리에 다시 올릴 수 없어서, 실패하기 쉬운 Maven을 npm보다 먼저 올려요.
 # git 태그는 지울 수 있지만 레지스트리 버전은 다시 쓸 수 없어서 git push를 레지스트리보다 먼저 해요.
 name: release
@@ -53,6 +53,7 @@ jobs:
         run: |
           xcodebuild -version
           xcodebuild -scheme PopPangDesign -destination 'generic/platform=iOS Simulator' build
+          xcodebuild -scheme PopPangDesignComponents -destination 'generic/platform=iOS Simulator' build
 
       - name: setup-node
         uses: actions/setup-node@v4
@@ -123,12 +124,12 @@ jobs:
           npm run docs:build
           npm run docs:check
 
-      - name: dry-run publish (npm 4 · Maven local)
+      - name: dry-run publish (npm 5 · Maven 2 local)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for w in web tailwind4-theme react-native react; do npm publish --dry-run -w "packages/$w"; done
-          ./android/gradlew -p android :tokens:publishReleasePublicationToLocalRepository --console=plain
+          for w in web tailwind4-theme react-native react react-native-components; do npm publish --dry-run -w "packages/$w"; done
+          ./android/gradlew -p android :tokens:publishReleasePublicationToLocalRepository :components:publishReleasePublicationToLocalRepository --console=plain
 
       - name: commit · tag · push
         if: ${{ !inputs.dry_run }}
@@ -153,14 +154,14 @@ jobs:
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./android/gradlew -p android :tokens:publishReleasePublicationToGitHubPackagesRepository --console=plain
+        run: ./android/gradlew -p android :tokens:publishReleasePublicationToGitHubPackagesRepository :components:publishReleasePublicationToGitHubPackagesRepository --console=plain
 
       - name: npm publish
         if: ${{ !inputs.dry_run }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for w in web tailwind4-theme react-native react; do npm publish -w "packages/$w"; done
+          for w in web tailwind4-theme react-native react react-native-components; do npm publish -w "packages/$w"; done
 
       - name: docs redeploy
         if: ${{ !inputs.dry_run }}
@@ -175,5 +176,5 @@ jobs:
         run: |
           {
             echo "## Poppang Design $VERSION"
-            if [ "$DRY_RUN" = true ]; then echo "dry run: push · 배포하지 않았어요."; else echo "태그 v$VERSION · Maven · npm 4개를 배포했어요."; fi
+            if [ "$DRY_RUN" = true ]; then echo "dry run: push · 배포하지 않았어요."; else echo "태그 v$VERSION · Maven 2개 · npm 5개를 배포했어요."; fi
           } >> "$GITHUB_STEP_SUMMARY"

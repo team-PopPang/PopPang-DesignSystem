@@ -7,7 +7,7 @@ import { sourceVersion } from './helpers/app-model.mjs';
 
 // scripts/bump-version.mjs(R19)를 저장소 사본에서 돌려 봐요. 실제 저장소 파일은 건드리지 않아요.
 const root = new URL('../', import.meta.url).pathname;
-const PKGS = ['web', 'tailwind4-theme', 'react-native', 'react'];
+const PKGS = ['web', 'tailwind4-theme', 'react-native', 'react', 'react-native-components'];
 const DIST = ['dist/ios/PPTokens.swift', 'dist/android/PPTokens.kt', 'dist/react-native/tokens.ts', 'dist/web/poppang-tokens.css', 'dist/web/poppang-tailwind4-theme.css', 'dist/json/tokens.json', 'dist/json/components.json', 'dist/web/poppang-components.css'];
 const EXPECTED = { 'dist/ios/PPTokens.swift': 'PPTokens.swift', 'dist/android/PPTokens.kt': 'PPTokens.kt', 'dist/react-native/tokens.ts': 'tokens.ts', 'dist/web/poppang-tokens.css': 'poppang-tokens.css', 'dist/web/poppang-tailwind4-theme.css': 'poppang-tailwind4-theme.css', 'dist/json/tokens.json': 'tokens.json', 'dist/json/components.json': 'components.json', 'dist/web/poppang-components.css': 'poppang-components.css' };
 const read = (dir, f) => readFileSync(path.join(dir, f), 'utf8');
@@ -36,11 +36,13 @@ describe('bump-version', () => {
     expect(json(dir, 'package.json').version).toBe('9.9.9');
     for (const p of PKGS) expect(json(dir, `packages/${p}/package.json`).version, p).toBe('9.9.9');
     for (const p of ['tailwind4-theme', 'react']) expect(json(dir, `packages/${p}/package.json`).peerDependencies['@team-poppang/poppang-design-web'], p).toBe('^9.9.9');
+    expect(json(dir, 'packages/react-native-components/package.json').peerDependencies['@team-poppang/poppang-design-react-native']).toBe('^9.9.9');
     const lock = json(dir, 'package-lock.json');
     expect(lock.version).toBe('9.9.9');
     expect(lock.packages[''].version).toBe('9.9.9');
     for (const p of PKGS) expect(lock.packages[`packages/${p}`].version, p).toBe('9.9.9');
     for (const p of ['tailwind4-theme', 'react']) expect(lock.packages[`packages/${p}`].peerDependencies['@team-poppang/poppang-design-web'], p).toBe('^9.9.9');
+    expect(lock.packages['packages/react-native-components'].peerDependencies['@team-poppang/poppang-design-react-native']).toBe('^9.9.9');
     expect(read(dir, 'docs/package.json')).toBe(docsBefore);
     for (const f of DIST) {
       expect(read(dir, f), f).toContain('9.9.9');

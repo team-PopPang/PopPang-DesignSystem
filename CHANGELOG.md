@@ -1,6 +1,12 @@
 # 변경 기록
 
-Poppang Design의 버전별 변경이에요. 패키지 6개(iOS · Android · 웹 · Tailwind 테마 · React Native · React 컴포넌트)가 원천 버전 하나를 같이 써요. 릴리스 워크플로는 이 파일에 `## X.Y.Z` 절이 있어야 그 버전을 내요.
+Poppang Design의 버전별 변경이에요. 패키지 8개(iOS SPM · Android 토큰 · Android 컴포넌트 · 웹 · Tailwind 테마 · React · React Native 토큰 · React Native 컴포넌트)가 원천 버전 하나를 같이 써요. iOS SPM은 product 두 개(`PopPangDesign` · `PopPangDesignComponents`)를 내요. 릴리스 워크플로는 이 파일에 `## X.Y.Z` 절이 있어야 그 버전을 내요.
+
+## 0.6.0
+
+- 앱 컴포넌트 패키지: iOS SPM product `PopPangDesignComponents`, Android `com.poppang.design:poppang-design-android-components`, npm `@team-poppang/poppang-design-react-native-components`로 Button · Chip을 받아요. 소스는 문서의 직접 코딩 원문(`docs/registry`)과 같아요.
+- 문서 컴포넌트 쪽 설치 절이 "패키지로 쓰기"와 "직접 코딩" 두 카드가 됐어요. 앱 예제는 패키지 이름으로 불러와요.
+- 설치 안내 쪽 iOS · Android · React Native 절에 "4. 컴포넌트"를 더했어요. 토큰 값과 컴포넌트 값은 0.5.0과 같아요.
 
 ## 0.5.0
 

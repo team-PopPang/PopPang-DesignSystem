@@ -10,9 +10,10 @@ import { fileURLToPath } from 'node:url';
 //   node scripts/check-snippets.mjs --swift  → SwiftUI typecheck (macOS 전용, 로컬 · release.yml swift job)
 //   - 웹 예제(docs/examples/web): React 패키지 원본(packages/react/src)으로 풀어요.
 //   - React Native 구현 · 예제(docs/registry/react-native · docs/examples/react-native): react-native 0.86 타입,
-//     ppTokens는 dist/react-native/tokens.ts로 풀어요. 예제의 './PopPangButton'은 rootDirs로 registry를 봐요.
-// --swift: dist/ios/PPTokens.swift를 PopPangDesign 모듈로 먼저 만들고(앱처럼 `import PopPangDesign`), 컴포넌트마다
-//   registry + 그 컴포넌트 예제를 typecheck해요. 예제 파일 이름(preview.swift)이 컴포넌트끼리 같아서 한 번에 넣지 않아요(D-104).
+//     ppTokens는 dist/react-native/tokens.ts로, 예제의 컴포넌트 패키지 이름은 docs/registry/react-native/index.ts로 풀어요(D-113 · D-114).
+// --swift: dist/ios/PPTokens.swift를 PopPangDesign 모듈로, docs/registry/ios를 PopPangDesignComponents 모듈로 먼저 만들고
+//   (SPM product와 같은 두 모듈), 컴포넌트마다 그 컴포넌트 예제만 typecheck해요. 예제 파일 이름(preview.swift)이
+//   컴포넌트끼리 같아서 한 번에 넣지 않아요(D-104 · D-114).
 // Kotlin은 Gradle :snippets 모듈이에요.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const r = (p) => path.join(root, p);
@@ -45,10 +46,12 @@ const PROJECTS = {
       lib: ['es2022'],
       types: ['react-native'],
       typeRoots: [r('node_modules/@types'), r('node_modules')],
-      rootDirs: [r('docs/registry/react-native'), r('docs/examples/react-native/button'), r('docs/examples/react-native/chip')],
-      paths: { '@team-poppang/poppang-design-react-native': [r('dist/react-native/tokens.ts')] },
+      paths: {
+        '@team-poppang/poppang-design-react-native': [r('dist/react-native/tokens.ts')],
+        '@team-poppang/poppang-design-react-native-components': [r('docs/registry/react-native/index.ts')],
+      },
     },
-    include: [r('docs/registry/react-native/**/*.tsx'), r('docs/examples/react-native/**/*.tsx')],
+    include: [r('docs/registry/react-native/**/*.ts'), r('docs/registry/react-native/**/*.tsx'), r('docs/examples/react-native/**/*.tsx')],
   },
 };
 
@@ -70,9 +73,15 @@ if (process.argv.includes('--swift')) {
   };
   run('PopPangDesign 모듈', ['-emit-module', '-module-name', 'PopPangDesign', '-emit-module-path', path.join(dir, 'PopPangDesign.swiftmodule'), r('dist/ios/PPTokens.swift')]);
   const registry = readdirSync(r('docs/registry/ios')).filter((f) => f.endsWith('.swift')).map((f) => r(`docs/registry/ios/${f}`));
+  if (!failed) {
+    run('PopPangDesignComponents 모듈', [
+      '-emit-module', '-module-name', 'PopPangDesignComponents', '-emit-module-path', path.join(dir, 'PopPangDesignComponents.swiftmodule'),
+      '-I', dir, ...registry,
+    ]);
+  }
   for (const component of readdirSync(r('docs/examples/ios')).sort()) {
     const examples = readdirSync(r(`docs/examples/ios/${component}`)).filter((f) => f.endsWith('.swift')).map((f) => r(`docs/examples/ios/${component}/${f}`));
-    if (!failed) run(`swift ${component}`, ['-typecheck', '-I', dir, ...registry, ...examples]);
+    if (!failed) run(`swift ${component}`, ['-typecheck', '-I', dir, ...examples]);
   }
   process.exit(failed ? 1 : 0);
 }
