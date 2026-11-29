@@ -27,7 +27,6 @@ android {
 
     sourceSets {
         getByName("main") {
-            java.srcDir("../../docs/registry/android")
             java.srcDir("../../docs/examples/android")
         }
     }
@@ -40,6 +39,8 @@ kotlin {
 }
 
 dependencies {
+    // 예제가 패키지처럼 컴포넌트를 불러와요. registry는 :components가 컴파일해요(D-113).
+    implementation(project(":components"))
     implementation(project(":tokens"))
     implementation(platform("androidx.compose:compose-bom:2025.12.01"))
     implementation("androidx.compose.foundation:foundation")
