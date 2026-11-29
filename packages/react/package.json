@@ -1,6 +1,6 @@
 {
   "name": "@team-poppang/poppang-design-react",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Poppang Design 웹 React 컴포넌트(Button · Chip). 스타일은 @team-poppang/poppang-design-web의 CSS를 써요",
   "type": "module",
   "main": "lib/index.js",
@@ -21,7 +21,7 @@
     "lib"
   ],
   "peerDependencies": {
-    "@team-poppang/poppang-design-web": "^0.5.0",
+    "@team-poppang/poppang-design-web": "^0.6.0",
     "react": "^19"
   },
   "publishConfig": {

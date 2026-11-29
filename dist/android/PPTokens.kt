@@ -1,5 +1,5 @@
 // 생성 파일. 직접 고치지 않는다. PopPang-DesignSystem의 tokens/app/에서 만든다.
-// 원천 버전 0.5.0
+// 원천 버전 0.6.0
 
 package com.poppang.design.tokens
 
@@ -8,7 +8,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /** 원천 버전 */
-const val PP_TOKENS_SOURCE_VERSION = "0.5.0"
+const val PP_TOKENS_SOURCE_VERSION = "0.6.0"
 
 /** 팔레트: 역할 색이 가리키는 원래 색 */
 object PPPalette {

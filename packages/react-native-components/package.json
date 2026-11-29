@@ -1,6 +1,6 @@
 {
   "name": "@team-poppang/poppang-design-react-native-components",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Poppang Design React Native 컴포넌트(PopPangButton · PopPangChip). 소스는 문서의 직접 코딩 원문과 같아요",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -13,7 +13,7 @@
     "lib"
   ],
   "peerDependencies": {
-    "@team-poppang/poppang-design-react-native": "^0.5.0",
+    "@team-poppang/poppang-design-react-native": "^0.6.0",
     "react": "^19",
     "react-native": ">=0.86.0"
   },
