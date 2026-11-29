@@ -1,0 +1,29 @@
+{
+  "name": "@team-poppang/poppang-design-tailwind4-theme",
+  "version": "0.3.0",
+  "description": "Poppang Design 웹 토큰을 Tailwind CSS 4에서 쓰는 테마(@theme)",
+  "main": "index.css",
+  "exports": {
+    ".": "./index.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/team-PopPang/PopPang-DesignSystem.git",
+    "directory": "packages/tailwind4-theme"
+  },
+  "files": [
+    "index.css"
+  ],
+  "peerDependencies": {
+    "@team-poppang/poppang-design-web": "^0.3.0",
+    "tailwindcss": "4"
+  },
+  "peerDependenciesMeta": {
+    "@team-poppang/poppang-design-web": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

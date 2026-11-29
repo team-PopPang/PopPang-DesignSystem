@@ -1,0 +1,21 @@
+{
+  "name": "@team-poppang/poppang-design-react-native",
+  "version": "0.3.0",
+  "description": "Poppang Design 앱 세트 토큰(ppTokens) for React Native",
+  "main": "lib/tokens.js",
+  "types": "lib/tokens.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/team-PopPang/PopPang-DesignSystem.git",
+    "directory": "packages/react-native"
+  },
+  "files": [
+    "lib"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
