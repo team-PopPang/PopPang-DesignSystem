@@ -5,10 +5,11 @@ import { spawnSync } from 'node:child_process';
 
 const root = new URL('../../', import.meta.url).pathname;
 
-// 원천과 package.json만 임시 폴더에 복사한다.
+// 원천(tokens · components)과 package.json만 임시 폴더에 복사한다.
 export function tempRoot() {
   const dir = mkdtempSync(path.join(os.tmpdir(), 'pp-ds-'));
   cpSync(`${root}tokens`, `${dir}/tokens`, { recursive: true });
+  cpSync(`${root}components`, `${dir}/components`, { recursive: true });
   writeFileSync(`${dir}/package.json`, readFileSync(`${root}package.json`));
   return dir;
 }

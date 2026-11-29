@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { build, rootFromArgs } from './generate.mjs';
 
-// dist 파일 6개가 원천에서 다시 만든 결과와 같은지 본다. 머리 주석 · $generated의 원천 버전도 비교한다.
+// dist 파일(토큰 6개 + 컴포넌트 2개)이 원천에서 다시 만든 결과와 같은지 본다. 머리 주석 · $generated의 원천 버전도 비교한다.
 const root = rootFromArgs();
 const { errors, files } = build(root);
 if (errors.length) {

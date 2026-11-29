@@ -1,0 +1,729 @@
+{
+  "$generated": {
+    "note": "생성 파일. 직접 고치지 않는다. PopPang-DesignSystem의 components/app/ · components/web/에서 만든다.",
+    "sourceVersion": "0.4.0"
+  },
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "description": "화면의 주요 동작을 실행하는 버튼이에요.",
+      "sets": {
+        "app": {
+          "platforms": [
+            "ios",
+            "android",
+            "react-native"
+          ],
+          "schema": {
+            "slots": {
+              "root": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "strokeColor": {
+                    "type": "color"
+                  },
+                  "strokeWidth": {
+                    "type": "dimension"
+                  },
+                  "minHeight": {
+                    "type": "dimension"
+                  },
+                  "paddingX": {
+                    "type": "dimension"
+                  },
+                  "cornerRadius": {
+                    "type": "dimension"
+                  },
+                  "opacity": {
+                    "type": "number"
+                  },
+                  "scale": {
+                    "type": "number"
+                  },
+                  "duration": {
+                    "type": "duration"
+                  }
+                }
+              },
+              "label": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "variants": {
+              "variant": {
+                "values": {
+                  "primary": {
+                    "description": "브랜드 배경. 화면에서 가장 중요한 동작"
+                  },
+                  "outline": {
+                    "description": "흰 배경과 브랜드 테두리"
+                  },
+                  "text": {
+                    "description": "배경 없이 글자만"
+                  }
+                }
+              },
+              "size": {
+                "values": {
+                  "large": {
+                    "description": "높이 56. 화면 아래 주요 버튼"
+                  },
+                  "medium": {
+                    "description": "높이 44"
+                  },
+                  "small": {
+                    "description": "높이 32"
+                  }
+                }
+              }
+            }
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "root": {
+                  "paddingX": {
+                    "ref": "$dimension.s20",
+                    "value": "20px"
+                  },
+                  "cornerRadius": {
+                    "ref": "$radius.small",
+                    "value": "5px"
+                  }
+                },
+                "label": {
+                  "fontWeight": {
+                    "ref": "$font-weight.bold",
+                    "value": 6
+                  }
+                }
+              },
+              "pressed": {
+                "root": {
+                  "scale": {
+                    "value": 0.95
+                  },
+                  "opacity": {
+                    "value": 0.85
+                  },
+                  "duration": {
+                    "value": "100ms"
+                  }
+                }
+              },
+              "disabled": {
+                "root": {
+                  "opacity": {
+                    "value": 0.4
+                  }
+                }
+              }
+            },
+            "variant=primary": {
+              "enabled": {
+                "root": {
+                  "color": {
+                    "ref": "$color.role.brand",
+                    "value": "#FF7A00"
+                  }
+                },
+                "label": {
+                  "color": {
+                    "ref": "$color.role.text-on-brand",
+                    "value": "#F1F1F1"
+                  }
+                }
+              }
+            },
+            "variant=outline": {
+              "enabled": {
+                "root": {
+                  "color": {
+                    "ref": "$color.role.background",
+                    "value": "#FFFFFF"
+                  },
+                  "strokeColor": {
+                    "ref": "$color.role.brand",
+                    "value": "#FF7A00"
+                  },
+                  "strokeWidth": {
+                    "value": "1px"
+                  }
+                },
+                "label": {
+                  "color": {
+                    "ref": "$color.role.brand",
+                    "value": "#FF7A00"
+                  }
+                }
+              }
+            },
+            "variant=text": {
+              "enabled": {
+                "root": {
+                  "paddingX": {
+                    "value": "0px"
+                  }
+                },
+                "label": {
+                  "color": {
+                    "ref": "$color.role.brand",
+                    "value": "#FF7A00"
+                  }
+                }
+              }
+            },
+            "size=large": {
+              "enabled": {
+                "root": {
+                  "minHeight": {
+                    "value": "56px"
+                  }
+                },
+                "label": {
+                  "fontSize": {
+                    "ref": "$font-size.body2",
+                    "value": "14px"
+                  }
+                }
+              }
+            },
+            "size=medium": {
+              "enabled": {
+                "root": {
+                  "minHeight": {
+                    "value": "44px"
+                  }
+                },
+                "label": {
+                  "fontSize": {
+                    "ref": "$font-size.body2",
+                    "value": "14px"
+                  }
+                }
+              }
+            },
+            "size=small": {
+              "enabled": {
+                "root": {
+                  "minHeight": {
+                    "value": "32px"
+                  }
+                },
+                "label": {
+                  "fontSize": {
+                    "ref": "$font-size.body4",
+                    "value": "12px"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "web": {
+          "platforms": [
+            "web"
+          ],
+          "schema": {
+            "slots": {
+              "root": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "strokeColor": {
+                    "type": "color"
+                  },
+                  "strokeWidth": {
+                    "type": "dimension"
+                  },
+                  "focusColor": {
+                    "type": "color"
+                  },
+                  "minHeight": {
+                    "type": "dimension"
+                  },
+                  "paddingX": {
+                    "type": "dimension"
+                  },
+                  "cornerRadius": {
+                    "type": "dimension"
+                  },
+                  "opacity": {
+                    "type": "number"
+                  }
+                }
+              },
+              "label": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "variants": {
+              "variant": {
+                "values": {
+                  "primary": {
+                    "description": "브랜드 배경. 화면에서 가장 중요한 동작"
+                  },
+                  "outline": {
+                    "description": "흰 배경과 브랜드 테두리"
+                  },
+                  "text": {
+                    "description": "배경 없이 글자만"
+                  }
+                }
+              },
+              "size": {
+                "values": {
+                  "large": {
+                    "description": "높이 52"
+                  },
+                  "medium": {
+                    "description": "높이 44"
+                  },
+                  "small": {
+                    "description": "높이 32"
+                  }
+                }
+              }
+            }
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "root": {
+                  "paddingX": {
+                    "value": "20px"
+                  },
+                  "cornerRadius": {
+                    "value": "9999px"
+                  },
+                  "focusColor": {
+                    "ref": "$color.role.focus",
+                    "value": "#2F6FED"
+                  }
+                },
+                "label": {
+                  "fontWeight": {
+                    "value": 700
+                  }
+                }
+              },
+              "disabled": {
+                "root": {
+                  "opacity": {
+                    "value": 0.3
+                  }
+                }
+              }
+            },
+            "variant=primary": {
+              "enabled": {
+                "root": {
+                  "color": {
+                    "ref": "$color.role.brand-strong",
+                    "value": "#BC3A28"
+                  }
+                },
+                "label": {
+                  "color": {
+                    "ref": "$color.role.surface",
+                    "value": "#FFFFFF"
+                  }
+                }
+              },
+              "pressed": {
+                "root": {
+                  "color": {
+                    "ref": "$color.role.brand-deep",
+                    "value": "#9E2F1F"
+                  }
+                }
+              }
+            },
+            "variant=outline": {
+              "enabled": {
+                "root": {
+                  "color": {
+                    "ref": "$color.role.surface",
+                    "value": "#FFFFFF"
+                  },
+                  "strokeColor": {
+                    "ref": "$color.role.brand-strong",
+                    "value": "#BC3A28"
+                  },
+                  "strokeWidth": {
+                    "value": "1px"
+                  }
+                },
+                "label": {
+                  "color": {
+                    "ref": "$color.role.brand-strong",
+                    "value": "#BC3A28"
+                  }
+                }
+              },
+              "pressed": {
+                "root": {
+                  "color": {
+                    "ref": "$color.role.surface-muted",
+                    "value": "#F6EFE8"
+                  }
+                }
+              }
+            },
+            "variant=text": {
+              "enabled": {
+                "root": {
+                  "paddingX": {
+                    "value": "0px"
+                  }
+                },
+                "label": {
+                  "color": {
+                    "ref": "$color.role.brand-strong",
+                    "value": "#BC3A28"
+                  }
+                }
+              },
+              "pressed": {
+                "label": {
+                  "color": {
+                    "ref": "$color.role.brand-deep",
+                    "value": "#9E2F1F"
+                  }
+                }
+              }
+            },
+            "size=large": {
+              "enabled": {
+                "root": {
+                  "minHeight": {
+                    "value": "52px"
+                  }
+                },
+                "label": {
+                  "fontSize": {
+                    "value": "16px"
+                  }
+                }
+              }
+            },
+            "size=medium": {
+              "enabled": {
+                "root": {
+                  "minHeight": {
+                    "value": "44px"
+                  }
+                },
+                "label": {
+                  "fontSize": {
+                    "value": "14px"
+                  }
+                }
+              }
+            },
+            "size=small": {
+              "enabled": {
+                "root": {
+                  "minHeight": {
+                    "value": "32px"
+                  }
+                },
+                "label": {
+                  "fontSize": {
+                    "value": "12px"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "chip",
+      "name": "Chip",
+      "description": "눌러서 선택을 켜고 끄는 칩이에요.",
+      "sets": {
+        "app": {
+          "platforms": [
+            "ios",
+            "android",
+            "react-native"
+          ],
+          "schema": {
+            "slots": {
+              "root": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "strokeColor": {
+                    "type": "color"
+                  },
+                  "strokeWidth": {
+                    "type": "dimension"
+                  },
+                  "minHeight": {
+                    "type": "dimension"
+                  },
+                  "paddingX": {
+                    "type": "dimension"
+                  },
+                  "cornerRadius": {
+                    "type": "dimension"
+                  },
+                  "opacity": {
+                    "type": "number"
+                  },
+                  "scale": {
+                    "type": "number"
+                  },
+                  "duration": {
+                    "type": "duration"
+                  }
+                }
+              },
+              "label": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "variants": {}
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "root": {
+                  "color": {
+                    "ref": "$color.role.background",
+                    "value": "#FFFFFF"
+                  },
+                  "strokeColor": {
+                    "ref": "$color.role.divider",
+                    "value": "#EEEEEE"
+                  },
+                  "strokeWidth": {
+                    "value": "1px"
+                  },
+                  "minHeight": {
+                    "value": "39px"
+                  },
+                  "paddingX": {
+                    "ref": "$dimension.s15",
+                    "value": "15px"
+                  },
+                  "cornerRadius": {
+                    "value": "9999px"
+                  }
+                },
+                "label": {
+                  "color": {
+                    "ref": "$color.role.text-primary",
+                    "value": "#333333"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.body2",
+                    "value": "14px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.light",
+                    "value": 3
+                  }
+                }
+              },
+              "pressed": {
+                "root": {
+                  "scale": {
+                    "value": 0.95
+                  },
+                  "opacity": {
+                    "value": 0.85
+                  },
+                  "duration": {
+                    "value": "100ms"
+                  }
+                }
+              },
+              "selected": {
+                "root": {
+                  "color": {
+                    "ref": "$color.role.brand-subtle",
+                    "value": "#FFF6ED"
+                  },
+                  "strokeColor": {
+                    "ref": "$color.role.brand",
+                    "value": "#FF7A00"
+                  }
+                },
+                "label": {
+                  "color": {
+                    "ref": "$color.role.brand",
+                    "value": "#FF7A00"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.extra-bold",
+                    "value": 7
+                  }
+                }
+              }
+            }
+          }
+        },
+        "web": {
+          "platforms": [
+            "web"
+          ],
+          "schema": {
+            "slots": {
+              "root": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "strokeColor": {
+                    "type": "color"
+                  },
+                  "strokeWidth": {
+                    "type": "dimension"
+                  },
+                  "focusColor": {
+                    "type": "color"
+                  },
+                  "minHeight": {
+                    "type": "dimension"
+                  },
+                  "paddingX": {
+                    "type": "dimension"
+                  },
+                  "cornerRadius": {
+                    "type": "dimension"
+                  }
+                }
+              },
+              "label": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "variants": {}
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "root": {
+                  "color": {
+                    "ref": "$color.role.surface",
+                    "value": "#FFFFFF"
+                  },
+                  "strokeColor": {
+                    "ref": "$color.role.border-soft",
+                    "value": "#EEE0D5"
+                  },
+                  "strokeWidth": {
+                    "value": "1px"
+                  },
+                  "focusColor": {
+                    "ref": "$color.role.focus",
+                    "value": "#2F6FED"
+                  },
+                  "minHeight": {
+                    "value": "36px"
+                  },
+                  "paddingX": {
+                    "value": "14px"
+                  },
+                  "cornerRadius": {
+                    "value": "9999px"
+                  }
+                },
+                "label": {
+                  "color": {
+                    "ref": "$color.role.text-muted",
+                    "value": "#6E5C50"
+                  },
+                  "fontSize": {
+                    "value": "14px"
+                  },
+                  "fontWeight": {
+                    "value": 600
+                  }
+                }
+              },
+              "pressed": {
+                "root": {
+                  "color": {
+                    "ref": "$color.role.surface-muted",
+                    "value": "#F6EFE8"
+                  }
+                }
+              },
+              "selected": {
+                "root": {
+                  "color": {
+                    "ref": "$color.role.surface-muted",
+                    "value": "#F6EFE8"
+                  },
+                  "strokeColor": {
+                    "ref": "$color.role.brand-strong",
+                    "value": "#BC3A28"
+                  }
+                },
+                "label": {
+                  "color": {
+                    "ref": "$color.role.brand-strong",
+                    "value": "#BC3A28"
+                  },
+                  "fontWeight": {
+                    "value": 700
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
