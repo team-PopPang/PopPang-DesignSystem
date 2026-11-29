@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { exampleNames, exampleSources, hasWebExample, PLATFORMS } from '../lib/examples';
+import { exampleNames, exampleSources, hasWebExample, PLATFORMS, registrySources } from '../lib/examples';
 
 // 예제 파일 docs/examples/<플랫폼>/<컴포넌트>/<이름>.<확장자>를 이름으로 찾아 코드 탭 원문을 내요(R11 · R12, D-89).
 describe('examples-lib', () => {
@@ -36,5 +36,15 @@ describe('examples-lib', () => {
       expect(code, name).toContain("from '@team-poppang/poppang-design-react'");
       expect(code, name).not.toMatch(/#[0-9a-f]{3,8}\b|\d+px/i);
     }
+  });
+
+  it('설치 절 구현 코드는 앱 3개 플랫폼의 registry 파일이에요', () => {
+    expect(registrySources('button').map((s) => s.file)).toEqual([
+      'registry/ios/PopPangButtonStyle.swift',
+      'registry/android/PopPangButton.kt',
+      'registry/react-native/PopPangButton.tsx',
+    ]);
+    expect(registrySources('chip').map((s) => s.platform)).toEqual(['ios', 'android', 'react-native']);
+    expect(registrySources('nothing')).toEqual([]);
   });
 });

@@ -4,7 +4,7 @@
 // React를 그리는 .astro라서 frontmatter에서 await하지 않아요. 코드 하이라이트는 PlatformCode가 따로 해요.
 // 없는 예제 이름이면 빌드가 실패해요.
 import '../../../../dist/web/poppang-components.css';
-import { hasWebExample } from '../../../lib/examples';
+import { exampleSources, hasWebExample } from '../../../lib/examples';
 import DemoCard from './DemoCard.astro';
 import { ExamplePreview } from './ExamplePreview';
 import PlatformCode from './PlatformCode.astro';
@@ -23,5 +23,5 @@ const tabsId = `ex-${name.replace(/[^a-z0-9]+/gi, '-')}`;
   <div slot="preview" inert data-example-gate>
     <ExamplePreview client:visible name={name} />
   </div>
-  <PlatformCode name={name} tabsId={tabsId} />
+  <PlatformCode sources={exampleSources(name)} tabsId={tabsId} />
 </DemoCard>

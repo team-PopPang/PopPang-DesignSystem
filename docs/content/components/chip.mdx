@@ -6,6 +6,7 @@ description: 눌러서 선택을 켜고 끄는 칩이에요.
 import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
 import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
 import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
 
 <ComponentPlatforms id="chip" />
 
@@ -15,7 +16,9 @@ import ComponentExample from '../../src/components/example/ComponentExample.astr
 
 웹은 React 패키지 `@team-poppang/poppang-design-react`를 설치하고, 웹 패키지의 `poppang-tokens.css`와 `poppang-components.css`를 함께 불러와요. 패키지 레지스트리 설정은 [설치 안내](../../get-started/installation/)를 봐요.
 
-앱(iOS · Android · React Native)은 패키지에 컴포넌트를 넣지 않아요. 예제의 코드 탭에서 플랫폼 코드를 복사해 앱에 둬요.
+앱(iOS · Android · React Native)은 패키지에 컴포넌트를 넣지 않아요. 아래 구현 코드를 앱에 복사해 두고, 토큰은 각 플랫폼 패키지(`PopPangDesign` · `poppang-design-android` · `poppang-design-react-native`)에서 가져와요.
+
+<ComponentInstall id="chip" />
 
 ## 예제
 

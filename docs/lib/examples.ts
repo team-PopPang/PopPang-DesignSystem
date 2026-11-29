@@ -18,6 +18,8 @@ export interface ExampleSource {
 }
 
 const RAW = import.meta.glob<string>('../examples/*/*/*.{tsx,swift,kt}', { query: '?raw', import: 'default', eager: true });
+// 앱이 복사해 두는 구현 코드(D-85). 설치 절의 플랫폼 탭에 보여요(D-106).
+const REGISTRY = import.meta.glob<string>('../registry/*/*.{tsx,swift,kt}', { query: '?raw', import: 'default', eager: true });
 
 // '../examples/web/button/preview.tsx' → { platform: 'web', name: 'button/preview' }
 const FILES = Object.entries(RAW).map(([path, code]) => {
@@ -34,6 +36,16 @@ export function exampleNames(component: string): string[] {
   return FILES.filter((f) => f.platform === 'web' && f.name.startsWith(`${component}/`))
     .map((f) => f.name)
     .sort();
+}
+
+/** 설치 절의 구현 코드. `PopPang<컴포넌트>`로 시작하는 registry 파일을 앱 플랫폼 순서로. */
+export function registrySources(component: string): ExampleSource[] {
+  const prefix = `PopPang${component.charAt(0).toUpperCase()}${component.slice(1)}`;
+  return PLATFORMS.flatMap((p) =>
+    Object.entries(REGISTRY)
+      .filter(([path]) => path.startsWith(`../registry/${p.id}/${prefix}`) && path.endsWith(`.${p.ext}`))
+      .map(([path, code]) => ({ platform: p.id, label: p.label, lang: p.lang, file: path.slice('../'.length), code: code.replace(/\n+$/, '') })),
+  );
 }
 
 /** 코드 탭 원문. 그 예제 파일이 있는 플랫폼만 SwiftUI · Compose · React Native · 웹 순서로. */

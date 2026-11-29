@@ -39,9 +39,22 @@ describe.each(['button', 'chip'])('components: %s', (id) => {
 
   it('코드 탭은 예제 파일 수만큼 있고 Shiki로 하이라이트하고 복사 버튼이 있어요', () => {
     const page = html();
-    expect(page.match(/data-platform-tab=/g) ?? []).toHaveLength(exampleFiles(id).length);
+    // 설치 카드의 탭 4개(앱 3 · 웹 1)를 빼면 예제 파일 수와 같아요.
+    expect((page.match(/data-platform-tab=/g) ?? []).length - 4).toBe(exampleFiles(id).length);
     expect(page).toContain('class="shiki');
-    expect((page.match(/<button[^>]*data-widget="copy"/g) ?? []).length).toBe(webExamples(id).length);
+    // 예제 카드마다 하나 + 설치 카드 하나
+    expect((page.match(/<button[^>]*data-widget="copy"/g) ?? []).length).toBe(webExamples(id).length + 1);
+  });
+
+  it('설치 절에 앱 3개 구현 코드와 웹 설치 탭이 있어요', () => {
+    const page = html();
+    const start = page.indexOf('data-install-card');
+    expect(start, 'data-install-card').toBeGreaterThan(-1);
+    const card = page.slice(start, page.indexOf('<h2', start));
+    const tabs = [...card.matchAll(/data-platform-tab="([a-z-]+)"/g)].map((m) => m[1]);
+    expect(tabs).toEqual(['ios', 'android', 'react-native', 'web']);
+    expect(card).toContain(id === 'button' ? 'PopPangButtonStyle' : 'PopPangChip');
+    expect(card).toContain('poppang-components.css');
   });
 
   it('사양 표 행 수가 components.json 정의 값 수와 같아요', () => {

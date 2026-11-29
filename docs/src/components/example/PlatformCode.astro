@@ -1,18 +1,21 @@
 ---
-// 예제 하나의 코드 카드(R12). 그 예제 파일이 있는 플랫폼만 탭을 그리고, 빌드 때 Shiki로 하이라이트해요(D-100).
+// 코드 카드(R12). 받은 원문의 플랫폼만 탭을 그리고, 빌드 때 Shiki로 하이라이트해요(D-100).
+// 예제 카드(ComponentExample)와 설치 절의 구현 코드(ComponentInstall)가 함께 써요.
 // React를 그리지 않는 .astro라서 frontmatter에서 await해요(seed 규칙).
 import { codeToHtml } from 'shiki';
-import { exampleSources } from '../../../lib/examples';
+import type { ExampleSource } from '../../../lib/examples';
 import CopyButton from './CopyButton.astro';
 
 interface Props {
-  name: string;
+  sources: ExampleSource[];
   tabsId: string;
+  /** 탭 아래에 파일 이름을 보여요(구현 코드). */
+  showFile?: boolean;
 }
 
-const { name, tabsId } = Astro.props;
+const { sources: raw, tabsId, showFile = false } = Astro.props;
 const sources = await Promise.all(
-  exampleSources(name).map(async (s) => ({ ...s, html: await codeToHtml(s.code, { lang: s.lang, theme: 'github-light' }) })),
+  raw.map(async (s) => ({ ...s, html: await codeToHtml(s.code, { lang: s.lang, theme: 'github-light' }) })),
 );
 const last = sources.length - 1;
 ---
@@ -42,6 +45,7 @@ const last = sources.length - 1;
   {
     sources.map((s, i) => (
       <div role="tabpanel" id={`${tabsId}-${s.platform}`} aria-labelledby={`${tabsId}-${s.platform}-tab`} hidden={i !== last} class="pp-code-panel">
+        {showFile && <p class="pp-code-file">{s.file.split('/').pop()}</p>}
         <Fragment set:html={s.html} />
       </div>
     ))
@@ -90,6 +94,12 @@ const last = sources.length - 1;
     border-radius: 0;
     background: none;
     font-size: inherit;
+  }
+  .pp-code-file {
+    margin: 0;
+    padding: 0.5rem 1rem 0;
+    color: var(--pp-color-role-text-muted);
+    font-size: 0.8125rem;
   }
   .pp-code-panel[hidden] {
     display: none;
