@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { sourceVersion } from './helpers/app-model.mjs';
 import { run, tempRoot } from './helpers/temp-root.mjs';
 
-const FILES = ['dist/ios/PPTokens.swift', 'dist/android/PPTokens.kt', 'dist/react-native/tokens.ts', 'dist/web/poppang-tokens.css', 'dist/json/tokens.json'];
+const FILES = ['dist/ios/PPTokens.swift', 'dist/android/PPTokens.kt', 'dist/react-native/tokens.ts', 'dist/web/poppang-tokens.css', 'dist/web/poppang-tailwind4-theme.css', 'dist/json/tokens.json'];
 
 describe('generate', () => {
-  it('원천에서 dist 파일 5개를 만든다', () => {
+  it('원천에서 dist 파일 6개를 만든다', () => {
     const dir = tempRoot();
     const r = run('generate', dir);
     expect(r.status, r.stderr).toBe(0);

@@ -1,0 +1,20 @@
+/* 생성 파일. 직접 고치지 않는다. PopPang-DesignSystem의 tokens/web/에서 만든다. */
+/* 원천 버전 0.3.0 */
+/* Tailwind CSS v4 테마. poppang-tokens.css(--pp-*)를 먼저 불러와야 해요. */
+
+@theme {
+  --color-role-page-background: var(--pp-color-role-page-background);
+  --color-role-surface: var(--pp-color-role-surface);
+  --color-role-surface-muted: var(--pp-color-role-surface-muted);
+  --color-role-text-strong: var(--pp-color-role-text-strong);
+  --color-role-text-muted: var(--pp-color-role-text-muted);
+  --color-role-brand: var(--pp-color-role-brand);
+  --color-role-brand-strong: var(--pp-color-role-brand-strong);
+  --color-role-brand-deep: var(--pp-color-role-brand-deep);
+  --color-role-border-soft: var(--pp-color-role-border-soft);
+  --color-role-focus: var(--pp-color-role-focus);
+  --color-role-state-open: var(--pp-color-role-state-open);
+  --color-role-state-upcoming: var(--pp-color-role-state-upcoming);
+  --font-family-base: var(--pp-font-family-base);
+  --radius-card: var(--pp-radius-card);
+}

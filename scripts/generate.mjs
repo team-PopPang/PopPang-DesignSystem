@@ -6,10 +6,11 @@ import { generateJson } from '../src/generators/json.mjs';
 import { generateKotlin } from '../src/generators/kotlin.mjs';
 import { generateReactNative } from '../src/generators/react-native.mjs';
 import { generateSwift } from '../src/generators/swift.mjs';
+import { generateTailwindTheme } from '../src/generators/tailwind.mjs';
 import { loadSet } from '../src/model/load.mjs';
 import { validateSet } from '../src/model/validate.mjs';
 
-// 원천(tokens/app · tokens/web)과 package.json version으로 dist 파일 5개의 내용을 만든다.
+// 원천(tokens/app · tokens/web)과 package.json version으로 dist 파일 6개의 내용을 만든다.
 // 검사 오류가 있으면 files 없이 errors만 돌려준다.
 export function build(root) {
   const version = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')).version;
@@ -24,6 +25,7 @@ export function build(root) {
       'dist/android/PPTokens.kt': generateKotlin(app, { version }),
       'dist/react-native/tokens.ts': generateReactNative(app, { version }),
       'dist/web/poppang-tokens.css': generateCss(web, { version }),
+      'dist/web/poppang-tailwind4-theme.css': generateTailwindTheme(web, { version }),
       'dist/json/tokens.json': generateJson({ app, web }, { version }),
     },
   };
