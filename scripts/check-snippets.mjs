@@ -15,7 +15,6 @@ import { fileURLToPath } from 'node:url';
 //   registry + 그 컴포넌트 예제를 typecheck해요. 예제 파일 이름(preview.swift)이 컴포넌트끼리 같아서 한 번에 넣지 않아요(D-104).
 // Kotlin은 Gradle :snippets 모듈이에요.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const tsc = createRequire(path.join(root, 'packages/react/package.json')).resolve('typescript/bin/tsc');
 const r = (p) => path.join(root, p);
 
 const common = {
@@ -77,6 +76,9 @@ if (process.argv.includes('--swift')) {
   }
   process.exit(failed ? 1 : 0);
 }
+
+// --swift는 npm 의존성 없이 돌아요(release.yml swift job). tsc는 여기서부터 찾아요.
+const tsc = createRequire(path.join(root, 'packages/react/package.json')).resolve('typescript/bin/tsc');
 
 for (const [name, config] of Object.entries(PROJECTS)) {
   const file = path.join(dir, `tsconfig.${name}.json`);
