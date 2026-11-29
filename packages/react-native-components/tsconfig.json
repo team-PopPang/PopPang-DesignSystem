@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "es2019",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "esModuleInterop": true,
+    "rootDir": "../../docs/registry/react-native",
+    "outDir": "lib"
+  },
+  "files": ["../../docs/registry/react-native/index.ts"]
+}
