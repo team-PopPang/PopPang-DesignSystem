@@ -5,6 +5,8 @@ name: docs
 on:
   push:
   pull_request:
+  # 릴리스 워크플로가 [REL] 커밋 뒤에 불러요(D-74). GITHUB_TOKEN으로 한 push는 이 워크플로를 깨우지 않아요.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -46,7 +48,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency:
       group: docs-deploy

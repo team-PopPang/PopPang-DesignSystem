@@ -11,6 +11,7 @@
     "---규칙과 지원---",
     "foundations/unification",
     "platforms",
-    "get-started/installation"
+    "get-started/installation",
+    "get-started/changelog"
   ]
 }

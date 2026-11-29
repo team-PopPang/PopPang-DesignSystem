@@ -1,0 +1,48 @@
+# Poppang Design: 패키지 검사(D-67 · D-76). push · PR마다 ubuntu에서 돌려요.
+# Swift(SwiftUI)는 Linux에서 빌드할 수 없어서 로컬과 릴리스(release.yml)의 macOS job에서만 확인해요.
+name: packages
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: setup-node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: npm ci
+        run: npm ci
+
+      - name: npm test
+        run: npm test
+
+      - name: npm run check
+        run: npm run check
+
+      - name: packages build
+        run: npm run packages:build
+
+      - name: setup-java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: android local publish
+        run: |
+          echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+          ./android/gradlew -p android :tokens:publishReleasePublicationToLocalRepository --console=plain
+          VERSION=$(node -p "require('./package.json').version")
+          test -f "android/build/local-repo/com/poppang/design/poppang-design-android/$VERSION/poppang-design-android-$VERSION.aar"

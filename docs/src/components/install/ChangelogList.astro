@@ -1,0 +1,53 @@
+---
+// CHANGELOG.md(D-70)를 버전별로 그려요. 지금 원천 버전보다 새 버전은 "다음 릴리스"로 표시해요.
+import { getChangelog } from '../../../lib/changelog';
+import { sourceVersion } from '../../../lib/tokens';
+
+const entries = getChangelog();
+const current = sourceVersion();
+const newer = (a: string, b: string) => {
+  const pa = a.split('.').map(Number);
+  const pb = b.split('.').map(Number);
+  for (let i = 0; i < 3; i++) if (pa[i] !== pb[i]) return pa[i] > pb[i];
+  return false;
+};
+// 항목 안의 `코드` 표시를 code로 나눠요.
+const parts = (text: string) => text.split('`').map((t, i) => ({ t, code: i % 2 === 1 }));
+---
+
+<div class="changelog">
+  {
+    entries.map((e) => (
+      <section data-changelog-version={e.version}>
+        <h2 id={`v${e.version.replace(/\./g, '-')}`}>
+          {e.version}
+          {e.version === current && <span class="tag tag-current">지금 버전</span>}
+          {newer(e.version, current) && <span class="tag">다음 릴리스</span>}
+        </h2>
+        <ul>
+          {e.items.map((item) => (
+            <li>{parts(item).map((p) => (p.code ? <code>{p.t}</code> : p.t))}</li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .tag {
+    margin-left: 0.5rem;
+    padding: 0.0625rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    vertical-align: middle;
+    border: 1px solid var(--pp-color-role-border-soft);
+    color: var(--pp-color-role-text-muted);
+  }
+  .tag-current {
+    background: var(--pp-color-role-state-open);
+    border-color: var(--pp-color-role-state-open);
+    color: var(--pp-color-role-surface);
+  }
+</style>

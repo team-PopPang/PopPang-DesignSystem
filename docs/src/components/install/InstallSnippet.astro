@@ -1,0 +1,85 @@
+---
+// 설치 안내 코드 조각(D-68). 버전은 tokens.json의 sourceVersion에서 넣어서 MDX에 버전을 쓰지 않아요.
+import { sourceVersion } from '../../../lib/tokens';
+
+type Kind = 'ios-tuist' | 'ios-target' | 'ios-use' | 'gradle-repo' | 'gradle-dep' | 'gradle-props' | 'npmrc' | 'npm-auth' | 'web-install' | 'web-use' | 'tailwind-install' | 'tailwind-css' | 'rn-install' | 'rn-use';
+
+interface Props {
+  kind: Kind;
+}
+
+const v = sourceVersion();
+const SNIPPETS: Record<Kind, { title: string; code: string }> = {
+  'ios-tuist': {
+    title: 'Tuist/Package.swift',
+    code: `.package(url: "https://github.com/team-PopPang/PopPang-DesignSystem", exact: "${v}"),`,
+  },
+  'ios-target': { title: 'Project.swift (타깃 dependencies)', code: '.external(name: "PopPangDesign"),' },
+  'ios-use': {
+    title: 'Swift',
+    code: 'import PopPangDesign\nimport SwiftUI\n\nText("팝업")\n    .foregroundStyle(PPTokens.Role.brand)\n    .padding(PPTokens.Spacing.screenHorizontal)',
+  },
+  'gradle-repo': {
+    title: 'settings.gradle.kts (dependencyResolutionManagement.repositories)',
+    code: `maven {
+    name = "PoppangDesign"
+    url = uri("https://maven.pkg.github.com/team-poppang/PopPang-DesignSystem")
+    credentials {
+        username = providers.gradleProperty("gpr.user").orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
+        password = providers.gradleProperty("gpr.key").orElse(providers.environmentVariable("GITHUB_TOKEN")).orNull
+    }
+    content { includeGroup("com.poppang.design") }
+}`,
+  },
+  'gradle-dep': { title: 'build.gradle.kts', code: `implementation("com.poppang.design:poppang-design-android:${v}")` },
+  'gradle-props': { title: '~/.gradle/gradle.properties', code: 'gpr.user=<GitHub 사용자 이름>\ngpr.key=<read:packages 권한이 있는 토큰>' },
+  npmrc: { title: '.npmrc', code: '@team-poppang:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' },
+  'npm-auth': { title: '터미널', code: 'gh auth refresh -h github.com -s read:packages\nexport NODE_AUTH_TOKEN=$(gh auth token)' },
+  'web-install': { title: '터미널', code: `npm install @team-poppang/poppang-design-web@${v}` },
+  'web-use': { title: 'app/layout.tsx 등 진입점', code: "import '@team-poppang/poppang-design-web/poppang-tokens.css';\n\n// CSS에서: color: var(--pp-color-role-brand);" },
+  'tailwind-install': { title: '터미널', code: `npm install @team-poppang/poppang-design-tailwind4-theme@${v} tailwindcss@4` },
+  'tailwind-css': {
+    title: 'globals.css',
+    code: '@import "tailwindcss";\n@import "@team-poppang/poppang-design-tailwind4-theme";\n\n/* <div class="bg-role-brand text-role-surface rounded-card"> */',
+  },
+  'rn-install': { title: '터미널', code: `npm install @team-poppang/poppang-design-react-native@${v}` },
+  'rn-use': {
+    title: 'TypeScript',
+    code: "import { ppTokens } from '@team-poppang/poppang-design-react-native';\n\nconst styles = { title: { color: ppTokens.color.brand, padding: ppTokens.spacing.screenHorizontal } };",
+  },
+};
+const { title, code } = SNIPPETS[Astro.props.kind];
+---
+
+<figure class="snippet" data-snippet={Astro.props.kind}>
+  <figcaption>{title}</figcaption>
+  <pre><code>{code}</code></pre>
+</figure>
+
+<style>
+  .snippet {
+    margin: 0.75rem 0 1.25rem;
+    border: 1px solid var(--pp-color-role-border-soft);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+  figcaption {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    color: var(--pp-color-role-text-muted);
+    background: var(--pp-color-role-surface-muted);
+    border-bottom: 1px solid var(--pp-color-role-border-soft);
+  }
+  pre {
+    margin: 0;
+    padding: 0.75rem;
+    overflow-x: auto;
+    background: var(--pp-color-role-surface);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  pre code {
+    padding: 0;
+    background: none;
+  }
+</style>

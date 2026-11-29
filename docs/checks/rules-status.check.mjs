@@ -46,10 +46,5 @@ describe('rules-status', () => {
     }
   });
 
-  it('설치 안내 쪽에 플랫폼 4개 제목과 3차 안내가 있어요', () => {
-    const html = readOut('get-started/installation/index.html');
-    const headings = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => strip(m[1]));
-    for (const name of ['iOS', 'Android', 'React Native', '웹']) expect(headings).toContain(name);
-    expect(strip(html)).toContain('3차');
-  });
+  // 설치 안내 쪽 검사는 installation.check.mjs로 옮겼어요(3차 7단계).
 });

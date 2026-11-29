@@ -1,22 +1,91 @@
 ---
 title: 설치 안내
-description: 플랫폼별 설치 방법을 둘 자리예요. 패키지는 3차에서 나와요.
+description: 플랫폼별 패키지를 받는 방법이에요. 모든 패키지는 조직 안(GitHub Packages · git 태그)에만 있어요.
 ---
 
-패키지 배포는 3차(라이브러리)에서 해요. 그때까지는 저장소의 생성 파일을 직접 쓰세요. 아래 내용은 3차에서 채워요.
+import InstallSnippet from '../../src/components/install/InstallSnippet.astro';
+
+패키지 5개가 원천 버전 하나를 같이 써요. 아래 코드의 버전은 이 사이트의 원천 버전이에요. 패키지는 모두 비공개라서, team-PopPang 조직 저장소를 읽을 수 있는 GitHub 계정과 `read:packages` 권한이 있는 토큰이 필요해요.
+
+| 플랫폼 | 패키지 | 받는 곳 |
+| --- | --- | --- |
+| iOS | `PopPangDesign`(SPM) | git 태그 |
+| Android | `com.poppang.design:poppang-design-android` | GitHub Packages Maven |
+| 웹 | `@team-poppang/poppang-design-web`, `@team-poppang/poppang-design-tailwind4-theme` | GitHub Packages npm |
+| React Native | `@team-poppang/poppang-design-react-native` | GitHub Packages npm |
+
+글꼴 파일(S-CoreDream · Pretendard)은 패키지에 들어 있지 않아요. 지금처럼 앱이 글꼴을 가지고 등록해요.
 
 ## iOS
 
-3차에서 Swift Package Manager 안내를 채워요.
+### 1. 인증
+
+Xcode Settings › Accounts에 team-PopPang 저장소를 읽을 수 있는 GitHub 계정을 더해요. SPM은 이 계정으로 비공개 저장소를 받아요.
+
+### 2. 패키지 더하기
+
+Tuist를 쓰면 `Tuist/Package.swift`에 패키지를 더하고 `tuist install`을 돌려요. Xcode에서는 File › Add Package Dependencies에 같은 주소를 넣고 Exact Version을 골라요.
+
+<InstallSnippet kind="ios-tuist" />
+
+<InstallSnippet kind="ios-target" />
+
+### 3. 쓰기
+
+<InstallSnippet kind="ios-use" />
 
 ## Android
 
-3차에서 GitHub Packages(Maven) 안내를 채워요.
+### 1. 인증
 
-## React Native
+`read:packages` 권한이 있는 토큰을 사용자 홈의 Gradle 설정에 넣어요. CI에서는 환경 변수 `GITHUB_ACTOR` · `GITHUB_TOKEN`을 써도 돼요.
 
-3차에서 GitHub Packages(npm) 안내를 채워요.
+<InstallSnippet kind="gradle-props" />
+
+### 2. 저장소와 의존성 더하기
+
+<InstallSnippet kind="gradle-repo" />
+
+<InstallSnippet kind="gradle-dep" />
+
+### 3. 쓰기
+
+`com.poppang.design.tokens` 패키지의 `PPPalette` · `PPColor` · `PPSpacing` · `PPRadius` · `PPFontSize`를 Compose에서 바로 써요. 굵기(`PPFontWeight`)는 글꼴 파일 이름(`scdreamN`)을 담고 있어서, 앱의 `R.font`에 잇는 코드는 앱이 가져요.
 
 ## 웹
 
-3차에서 GitHub Packages(npm) 안내를 채워요.
+### 1. 인증
+
+npm은 `.npmrc`로 `@team-poppang` 패키지를 GitHub Packages에서 받아요. 토큰은 파일에 쓰지 않고 환경 변수로 넘겨요.
+
+<InstallSnippet kind="npmrc" />
+
+<InstallSnippet kind="npm-auth" />
+
+### 2. CSS 변수
+
+<InstallSnippet kind="web-install" />
+
+<InstallSnippet kind="web-use" />
+
+### 3. Tailwind CSS 4
+
+Tailwind 테마는 CSS 변수를 가리키므로 2단계의 `poppang-tokens.css`를 먼저 불러와야 해요. 이름은 토큰 경로 그대로예요(`$color.role.brand` → `bg-role-brand`).
+
+<InstallSnippet kind="tailwind-install" />
+
+<InstallSnippet kind="tailwind-css" />
+
+## React Native
+
+### 1. 인증
+
+웹과 같은 `.npmrc`와 `NODE_AUTH_TOKEN`을 써요.
+
+### 2. 설치
+
+<InstallSnippet kind="rn-install" />
+
+### 3. 쓰기
+
+<InstallSnippet kind="rn-use" />
