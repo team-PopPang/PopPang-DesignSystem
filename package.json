@@ -18,9 +18,12 @@
     "docs:dev": "npm run dev -w docs",
     "docs:build": "npm run build -w docs",
     "docs:check": "vitest run -c docs/vitest.out.config.mjs",
-    "packages:build": "node scripts/prepare-packages.mjs"
+    "packages:build": "node scripts/prepare-packages.mjs",
+    "snippets:check": "node scripts/check-snippets.mjs"
   },
   "devDependencies": {
+    "@types/react": "^19.2.0",
+    "react-native": "0.86.0",
     "vitest": "^3.2.4"
   },
   "dependencies": {
