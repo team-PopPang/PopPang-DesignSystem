@@ -1,0 +1,92 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: button
+  name: Button
+  set: app
+  platforms: [ios, android, react-native]
+  description: 화면의 주요 동작을 실행하는 버튼이에요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          color: { type: color }
+          strokeColor: { type: color }
+          strokeWidth: { type: dimension }
+          minHeight: { type: dimension }
+          paddingX: { type: dimension }
+          cornerRadius: { type: dimension }
+          opacity: { type: number }
+          scale: { type: number }
+          duration: { type: duration }
+      label:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+    variants:
+      variant:
+        values:
+          primary: { description: 브랜드 배경. 화면에서 가장 중요한 동작 }
+          outline: { description: 흰 배경과 브랜드 테두리 }
+          text: { description: 배경 없이 글자만 }
+      size:
+        values:
+          large: { description: 높이 56. 화면 아래 주요 버튼 }
+          medium: { description: 높이 44 }
+          small: { description: 높이 32 }
+  definitions:
+    base:
+      enabled:
+        root:
+          paddingX: $dimension.s20
+          cornerRadius: $radius.small
+        label:
+          fontWeight: $font-weight.bold
+      pressed:
+        root:
+          scale: 0.95
+          opacity: 0.85
+          duration: 100ms
+      disabled:
+        root:
+          opacity: 0.4
+    variant=primary:
+      enabled:
+        root:
+          color: $color.role.brand
+        label:
+          color: $color.role.text-on-brand
+    variant=outline:
+      enabled:
+        root:
+          color: $color.role.background
+          strokeColor: $color.role.brand
+          strokeWidth: 1px
+        label:
+          color: $color.role.brand
+    variant=text:
+      enabled:
+        root:
+          paddingX: 0px
+        label:
+          color: $color.role.brand
+    size=large:
+      enabled:
+        root:
+          minHeight: 56px
+        label:
+          fontSize: $font-size.body2
+    size=medium:
+      enabled:
+        root:
+          minHeight: 44px
+        label:
+          fontSize: $font-size.body2
+    size=small:
+      enabled:
+        root:
+          minHeight: 32px
+        label:
+          fontSize: $font-size.body4

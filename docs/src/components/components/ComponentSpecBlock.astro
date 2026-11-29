@@ -1,0 +1,59 @@
+---
+// 세트 하나의 사양 표(R13). components.json의 정의 · 상태 · 슬롯.속성 · 토큰 · 푼 값을 행으로 그려요.
+import { specRows, type ComponentSet } from '../../../lib/components';
+
+interface Props {
+  id: string;
+  set: ComponentSet;
+}
+
+const { id, set } = Astro.props;
+const rows = specRows(id, set);
+if (!rows.length) throw new Error(`ComponentSpecBlock: ${id}의 ${set} 세트 정의가 없어요.`);
+const isColor = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
+---
+
+<div class="pp-spec-wrap">
+  <table class="pp-spec" data-spec-set={set}>
+    <thead>
+      <tr>
+        <th>정의</th>
+        <th>상태</th>
+        <th>속성</th>
+        <th>토큰</th>
+        <th>값</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr data-spec-row={set}>
+            <td><code>{r.definition}</code></td>
+            <td>{r.state}</td>
+            <td><code>{r.property}</code></td>
+            <td>{r.ref ? <code>{r.ref}</code> : '—'}</td>
+            <td>
+              {isColor(r.value) && <span class="pp-swatch" style={`background:${r.value}`} aria-hidden="true" />}
+              {r.value}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .pp-spec-wrap {
+    overflow-x: auto;
+  }
+  .pp-swatch {
+    display: inline-block;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-right: 0.375rem;
+    vertical-align: -0.125rem;
+    border: 1px solid var(--pp-color-role-border-soft);
+    border-radius: 0.25rem;
+  }
+</style>

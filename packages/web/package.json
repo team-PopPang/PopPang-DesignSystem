@@ -1,13 +1,14 @@
 {
   "name": "@team-poppang/poppang-design-web",
   "version": "0.4.0",
-  "description": "Poppang Design 웹 토큰: CSS 변수(--pp-*)와 tokens.json",
+  "description": "Poppang Design 웹 토큰: CSS 변수(--pp-*) · tokens.json, 컴포넌트 CSS(.pp-button · .pp-chip)",
   "repository": {
     "type": "git",
     "url": "https://github.com/team-PopPang/PopPang-DesignSystem.git",
     "directory": "packages/web"
   },
   "files": [
+    "poppang-components.css",
     "poppang-tokens.css",
     "tokens.json"
   ],

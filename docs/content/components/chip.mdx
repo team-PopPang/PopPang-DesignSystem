@@ -1,0 +1,51 @@
+---
+title: Chip
+description: 눌러서 선택을 켜고 끄는 칩이에요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="chip" />
+
+<ComponentExample name="chip/preview" />
+
+## 설치
+
+웹은 React 패키지 `@team-poppang/poppang-design-react`를 설치하고, 웹 패키지의 `poppang-tokens.css`와 `poppang-components.css`를 함께 불러와요. 패키지 레지스트리 설정은 [설치 안내](../../get-started/installation/)를 봐요.
+
+앱(iOS · Android · React Native)은 패키지에 컴포넌트를 넣지 않아요. 아래 구현 코드를 앱에 복사해 두고, 토큰은 각 플랫폼 패키지(`PopPangDesign` · `poppang-design-android` · `poppang-design-react-native`)에서 가져와요.
+
+<ComponentInstall id="chip" />
+
+## 예제
+
+### 여러 개 고르기
+
+선택 상태는 부르는 쪽이 가져요. 칩은 `selected`를 `aria-pressed`로 그려요.
+
+<ComponentExample name="chip/group" />
+
+## 사양
+
+미리보기는 웹 세트 값으로 그려요. 앱 화면의 값은 앱 세트 표를 봐요. 칩에는 비활성 상태가 없어요.
+
+### 앱 세트
+
+<ComponentSpecBlock id="chip" set="app" />
+
+### 웹 세트
+
+<ComponentSpecBlock id="chip" set="web" />
+
+## Props
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `selected` | `boolean` | `false` | 선택했는지. `aria-pressed`가 돼요 |
+| `onClick` | `(event) => void` | | 누를 때. 선택 상태를 바꿔요 |
+| `children` | `ReactNode` | | 칩 글자 |
+
+그 밖의 `<button>` 속성(`aria-label` 등)은 그대로 넘어가요. `disabled`는 받지 않아요.

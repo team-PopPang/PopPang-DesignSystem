@@ -1,0 +1,107 @@
+---
+// 코드 카드(R12). 받은 원문의 플랫폼만 탭을 그리고, 빌드 때 Shiki로 하이라이트해요(D-100).
+// 예제 카드(ComponentExample)와 설치 절의 구현 코드(ComponentInstall)가 함께 써요.
+// React를 그리지 않는 .astro라서 frontmatter에서 await해요(seed 규칙).
+import { codeToHtml } from 'shiki';
+import type { ExampleSource } from '../../../lib/examples';
+import CopyButton from './CopyButton.astro';
+
+interface Props {
+  sources: ExampleSource[];
+  tabsId: string;
+  /** 탭 아래에 파일 이름을 보여요(구현 코드). */
+  showFile?: boolean;
+}
+
+const { sources: raw, tabsId, showFile = false } = Astro.props;
+const sources = await Promise.all(
+  raw.map(async (s) => ({ ...s, html: await codeToHtml(s.code, { lang: s.lang, theme: 'github-light' }) })),
+);
+const last = sources.length - 1;
+---
+
+<div class="pp-code-card" data-code-card data-widget="tabs" data-tab-group="platform">
+  <div class="pp-code-head">
+    <div role="tablist" aria-label="플랫폼" class="pp-code-tabs">
+      {
+        sources.map((s, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`${tabsId}-${s.platform}-tab`}
+            aria-controls={`${tabsId}-${s.platform}`}
+            aria-selected={String(i === last)}
+            tabindex={i === last ? 0 : -1}
+            data-value={s.platform}
+            data-platform-tab={s.platform}
+          >
+            {s.label}
+          </button>
+        ))
+      }
+    </div>
+    <CopyButton />
+  </div>
+  {
+    sources.map((s, i) => (
+      <div role="tabpanel" id={`${tabsId}-${s.platform}`} aria-labelledby={`${tabsId}-${s.platform}-tab`} hidden={i !== last} class="pp-code-panel">
+        {showFile && <p class="pp-code-file">{s.file.split('/').pop()}</p>}
+        <Fragment set:html={s.html} />
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .pp-code-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--pp-color-role-border-soft);
+  }
+  .pp-code-tabs {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+  }
+  .pp-code-tabs [role='tab'] {
+    padding: 0.25rem 0.625rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--pp-color-role-text-muted);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+  .pp-code-tabs [role='tab'][aria-selected='true'] {
+    background: var(--pp-color-role-surface-muted);
+    color: var(--pp-color-role-text-strong);
+    font-weight: 600;
+  }
+  .pp-code-panel :global(pre.shiki) {
+    margin: 0;
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    background: var(--pp-color-role-surface) !important;
+  }
+  /* 셸의 인라인 code 모양(.docs-article code)이 코드 줄마다 칠해지지 않게 해요. */
+  .pp-code-panel :global(pre.shiki code) {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    font-size: inherit;
+  }
+  .pp-code-file {
+    margin: 0;
+    padding: 0.5rem 1rem 0;
+    color: var(--pp-color-role-text-muted);
+    font-size: 0.8125rem;
+  }
+  .pp-code-panel[hidden] {
+    display: none;
+  }
+</style>

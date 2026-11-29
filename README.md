@@ -1,6 +1,6 @@
 # PopPang-DesignSystem
 
-Poppang Design의 토큰 원천 · 생성기 · 문서 사이트 · 패키지예요. 당근 SEED Design처럼 토큰 원천 하나에서 iOS · Android · React Native · 웹 코드를 만들고, 문서 사이트에서 렌더링해 보여 주고, 패키지 5개로 조직 안에 배포해요. 다음 단계에서 MCP로 키워요.
+Poppang Design의 토큰 원천 · 생성기 · 문서 사이트 · 패키지예요. 당근 SEED Design처럼 토큰 원천 하나에서 iOS · Android · React Native · 웹 코드를 만들고, 문서 사이트에서 렌더링해 보여 주고, 패키지 6개로 조직 안에 배포해요. 기본 컴포넌트(Button · Chip)는 문서에서 웹 라이브 미리보기와 플랫폼별 코드로 보여 줘요. 다음 단계에서 MCP로 키워요.
 
 문서 사이트: https://team-poppang.github.io/poppang-design/ · 설치 안내: https://team-poppang.github.io/poppang-design/get-started/installation/ · 변경 기록: [CHANGELOG.md](CHANGELOG.md)
 
@@ -8,13 +8,14 @@ Poppang Design의 토큰 원천 · 생성기 · 문서 사이트 · 패키지예
 | --- | --- | --- |
 | iOS | `PopPangDesign`(SPM, 이 저장소 루트 `Package.swift`) | git 태그 `vX.Y.Z` |
 | Android | `com.poppang.design:poppang-design-android` | GitHub Packages Maven |
-| 웹 | `@team-poppang/poppang-design-web`, `@team-poppang/poppang-design-tailwind4-theme` | GitHub Packages npm |
+| 웹 | `@team-poppang/poppang-design-web`, `@team-poppang/poppang-design-tailwind4-theme`, `@team-poppang/poppang-design-react`(Button · Chip) | GitHub Packages npm |
 | React Native | `@team-poppang/poppang-design-react-native` | GitHub Packages npm |
 
 - 앱 세트(`tokens/app/`): iOS · Android · React Native가 같이 쓰는 값이에요. iOS 기준으로 색 · 크기 · 글꼴을 통일해요. React Native 화면은 iOS · Android 앱 안에 들어가서 같은 값을 써요.
 - 웹 세트(`tokens/web/`): 웹만 쓰는 값이에요. 앱 세트와 이름이 같아도 값은 독립이에요.
-- 값은 앱 코드에서 스크립트로 가져오지 않아요. AI가 코드를 분석해 만든 후보 표(`analysis/candidates.md`)에서 사람이 채택 · 수정한 것만 원천에 들어가요.
-- 기획과 결정: second-brain `work/poppang/projects/design-system/`의 `design-system/01_design-system-tokens`(1차 토큰) · `design-system/02_design-docs-site`(2차 문서 사이트) · `design-system/03_design-libraries`(3차 라이브러리) 기능 폴더의 `tech-spec.md`
+- 값은 앱 코드에서 스크립트로 가져오지 않아요. AI가 코드를 분석해 만든 후보 표(토큰 `analysis/candidates.md`, 컴포넌트 `analysis/component-candidates.md`)에서 사람이 채택 · 수정한 것만 원천에 들어가요.
+- 컴포넌트(`components/app/` · `components/web/`): seed 형식 스펙이에요. 웹은 React 패키지로 배포하고, 앱(iOS · Android · React Native)은 문서의 구현 코드(`docs/registry/`)를 복사해 써요.
+- 기획과 결정: second-brain `work/poppang/projects/design-system/`의 `design-system/01_design-system-tokens`(1차 토큰) · `design-system/02_design-docs-site`(2차 문서 사이트) · `design-system/03_design-libraries`(3차 라이브러리) · `design-system/04_design-components`(4차 컴포넌트) 기능 폴더의 `tech-spec.md`
 
 ## 명령
 
@@ -24,11 +25,14 @@ Node 24 이상이 필요해요(`.nvmrc`).
 | --- | --- |
 | `npm install` | 의존성 설치 |
 | `npm test` | 전체 테스트(원천 검사, 후보 표 일치, 생성기, 통일 검사, generate · check, 이 문서의 표) |
-| `npm run generate` | 원천을 검사하고 `dist/` 파일 6개를 다시 만들어요. 검사가 실패하면 쓰지 않아요 |
+| `npm run generate` | 원천(토큰 · 컴포넌트 스펙)을 검사하고 `dist/` 파일 8개를 다시 만들어요. 검사가 실패하면 쓰지 않아요 |
 | `npm run check` | `dist/`가 원천에서 다시 만든 결과와 같은지 봐요. 다르면 종료 코드 1 |
 | `npm run docs:dev` | 문서 사이트 개발 서버(http://localhost:4321/poppang-design/) |
 | `npm run docs:build` | 문서 사이트를 `docs/out/`에 빌드해요 |
-| `npm run packages:build` | npm 패키지 3개(`packages/*`)를 dist에서 채워요(복사 · RN은 tsc) |
+| `npm run packages:build` | npm 패키지 4개(`packages/*`)를 dist에서 채워요(복사 · RN · React는 tsc) |
+| `npm run snippets:check` | 문서 코드 탭의 웹 · React Native 코드를 tsc로 검사해요 |
+| `node scripts/check-snippets.mjs --swift` | 문서 SwiftUI 코드를 typecheck해요(macOS · Xcode) |
+| `./android/gradlew -p android :snippets:compileReleaseKotlin` | 문서 Compose 코드를 컴파일해요(배포하지 않는 모듈) |
 | `./android/gradlew -p android :tokens:publishReleasePublicationToLocalRepository` | Android AAR을 `android/build/local-repo`에 만들어요(로컬은 `ANDROID_HOME` 필요) |
 | `xcodebuild -scheme PopPangDesign -destination 'generic/platform=iOS Simulator' build` | SPM 패키지를 빌드해요 |
 | `node scripts/bump-version.mjs <patch\|minor\|major\|X.Y.Z>` | 버전 · lock · dist · 테스트 기대 파일 버전 줄을 함께 올려요. 보통은 릴리스 워크플로가 불러요 |
@@ -38,28 +42,34 @@ Node 24 이상이 필요해요(`.nvmrc`).
 
 ```text
 analysis/candidates.md   AI 코드 분석 후보 표(판정: 채택 · 수정 · 제외)
+analysis/component-candidates.md 컴포넌트 후보 표(같은 판정)
+components/app/ · components/web/ 컴포넌트 스펙(seed ComponentSpec 형식, Button · Chip)
 tokens/app/              앱 세트 원천(Rootage 형식 YAML 7개)
 tokens/web/              웹 세트 원천(YAML 4개)
 src/model/               원천 읽기 · 검사(alias · 모드 · 이름 · 지원 플랫폼)
-src/generators/          Swift · Kotlin · React Native · CSS · Tailwind 테마 · JSON 생성기
-scripts/                 generate · check · prepare-packages · bump-version
+src/generators/          Swift · Kotlin · React Native · CSS · Tailwind 테마 · JSON · 컴포넌트(JSON · CSS) 생성기
+scripts/                 generate · check · prepare-packages · bump-version · check-snippets
 dist/ios/PPTokens.swift  앱 세트 → SwiftUI (앱 코드 의존 없음)
 dist/android/PPTokens.kt 앱 세트 → Compose (com.poppang.design.tokens)
 dist/react-native/tokens.ts 앱 세트 → React Native (ppTokens, as const)
 dist/web/poppang-tokens.css 웹 세트 → :root --pp-* (rem)
 dist/web/poppang-tailwind4-theme.css 웹 세트 → Tailwind v4 @theme (seed tailwind4-theme 형식)
 dist/json/tokens.json    두 세트 · 값 · alias 체인 · 지원 플랫폼 · 세 플랫폼 이름
+dist/json/components.json 컴포넌트 · 세트별 platforms · schema · 정의(토큰 참조 + 값)
+dist/web/poppang-components.css 웹 컴포넌트 CSS(.pp-button · .pp-chip)
 docs/                    문서 사이트(npm workspace, Astro + Fumadocs)
-docs/content/            쪽 MDX 9개와 meta.json(사이드바 순서)
-docs/src/components/     토큰 표 · 스와치 · 타이포 견본 · 플랫폼 지원 표
-docs/lib/                tokens.json · STATUS.md를 읽는 함수
+docs/content/            쪽 MDX와 meta.json(사이드바 순서)
+docs/src/components/     토큰 표 · 스와치 · 타이포 견본 · 플랫폼 지원 표 · 컴포넌트 예제 카드
+docs/examples/           컴포넌트 예제(web · ios · android · react-native)
+docs/registry/           앱이 복사해 쓰는 컴포넌트 구현(ios · android · react-native)
+docs/lib/                tokens.json · components.json · STATUS.md · 예제를 읽는 함수
 docs/checks/             빌드 결과 검사(npm run docs:check)
 Package.swift            SPM 패키지 PopPangDesign(타깃 소스 dist/ios)
-android/                 Android 라이브러리(Gradle wrapper, tokens 모듈이 dist/android를 컴파일)
-packages/                npm 패키지 web · tailwind4-theme · react-native(복사본 · lib/은 git에 넣지 않음)
+android/                 Android 라이브러리(Gradle wrapper, tokens 모듈이 dist/android를 컴파일, snippets는 문서 Compose 코드 컴파일 확인용)
+packages/                npm 패키지 web · tailwind4-theme · react-native · react(복사본 · lib/은 git에 넣지 않음)
 CHANGELOG.md             버전별 변경. 릴리스는 이 파일에 ## X.Y.Z 절이 있어야 나가요
 .github/workflows/docs.yml  검사 · 빌드 · main push 때 공개 저장소 Pages 배포
-.github/workflows/packages.yml  push · PR 때 패키지 검사(테스트 · check · packages:build · Android 빌드)
+.github/workflows/packages.yml  push · PR 때 패키지 검사(테스트 · check · packages:build · snippets:check · Android 빌드 · snippets 컴파일)
 .github/workflows/release.yml  Run workflow 릴리스(버전 올리기 → 검사 → 태그 → Maven → npm → 문서 재배포)
 ```
 
@@ -71,7 +81,7 @@ CHANGELOG.md             버전별 변경. 릴리스는 이 파일에 ## X.Y.Z �
 - 다크 모드는 아직 값이 없어요. `color` 컬렉션 모드는 `theme-light` 하나예요.
 - 문서 쪽 MDX에는 토큰 값(hex · px)을 직접 쓰지 않아요. 컴포넌트가 `dist/json/tokens.json`에서 꺼내요(`npm test -- content-literals`).
 - 문서 사이트는 main push 때 CI가 `docs/out`을 공개 저장소 `team-PopPang/poppang-design`에 올려 GitHub Pages로 게시해요. 이 저장소와 후보 표는 비공개 그대로예요. 인증은 그 저장소의 deploy key와 이 저장소 secret `PAGES_DEPLOY_KEY`예요.
-- 릴리스는 Actions의 Run workflow(`release.yml`)로 해요. 먼저 `CHANGELOG.md`에 `## X.Y.Z` 절을 적고, `dry_run`으로 확인한 뒤 실제로 돌려요. 패키지 5개가 같은 버전으로 나가고, 같은 버전은 다시 배포할 수 없어서 실패하면 다음 patch로 가요.
+- 릴리스는 Actions의 Run workflow(`release.yml`)로 해요. 먼저 `CHANGELOG.md`에 `## X.Y.Z` 절을 적고, `dry_run`으로 확인한 뒤 실제로 돌려요. 패키지 6개가 같은 버전으로 나가고, 같은 버전은 다시 배포할 수 없어서 실패하면 다음 patch로 가요.
 
 ## 통일 표
 
@@ -191,7 +201,8 @@ PopPang-AOS `26831e2` 기준이에요. 앱 UI는 사람이 이 저장소와 앱 
 | 1차 | 토큰 원천 · 통일 규칙 · 생성기(React Native 포함) | 이 저장소 `v0.2.0` |
 | 2차 | 문서 사이트(Astro + Fumadocs)에서 토큰을 렌더링해 보여 주기 | 이 저장소 `v0.3.0`, https://team-poppang.github.io/poppang-design/ |
 | 3차 | 라이브러리: iOS SPM · Android Maven · React Native npm · 웹 npm · Tailwind 테마 (조직 안 배포) | 이 저장소 `v0.4.0`부터, 설치 안내 쪽 |
-| 4차 | llms.txt · 문서 MCP · Skill | 다음 |
-| 5차 이후 | 컴포넌트(플랫폼마다 지원을 따로 가짐) | 다음 |
+| 4차 | 컴포넌트: Button · Chip 스펙, 웹 React 패키지, 문서 라이브 미리보기 · 플랫폼 코드 탭, 앱 구현 코드 | 이 저장소 `v0.5.0`부터 |
+| 5차 | llms.txt · 문서 MCP · Skill | 다음 |
+| 6차 이후 | 컴포넌트 더하기(토스트 · 시트 · 다이얼로그 등) | 다음 |
 
 플랫폼별 지원 상태는 [STATUS.md](STATUS.md)에 있어요.

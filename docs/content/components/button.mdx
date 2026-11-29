@@ -1,0 +1,64 @@
+---
+title: Button
+description: 화면의 주요 동작을 실행하는 버튼이에요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="button" />
+
+<ComponentExample name="button/preview" />
+
+## 설치
+
+웹은 React 패키지 `@team-poppang/poppang-design-react`를 설치하고, 웹 패키지의 `poppang-tokens.css`와 `poppang-components.css`를 함께 불러와요. 패키지 레지스트리 설정은 [설치 안내](../../get-started/installation/)를 봐요.
+
+앱(iOS · Android · React Native)은 패키지에 컴포넌트를 넣지 않아요. 아래 구현 코드를 앱에 복사해 두고, 토큰은 각 플랫폼 패키지(`PopPangDesign` · `poppang-design-android` · `poppang-design-react-native`)에서 가져와요.
+
+<ComponentInstall id="button" />
+
+## 예제
+
+### 변형
+
+`primary`는 화면에서 가장 중요한 동작, `outline`은 함께 놓는 보조 동작, `text`는 글자만 있는 가벼운 동작에 써요.
+
+<ComponentExample name="button/variants" />
+
+### 크기
+
+<ComponentExample name="button/sizes" />
+
+### 비활성
+
+누를 수 없는 버튼은 흐리게 보여요.
+
+<ComponentExample name="button/disabled" />
+
+## 사양
+
+미리보기는 웹 세트 값으로 그려요. 앱 화면의 값은 앱 세트 표를 봐요. 값은 컴포넌트 후보 표에서 사람이 고른 것이에요.
+
+### 앱 세트
+
+<ComponentSpecBlock id="button" set="app" />
+
+### 웹 세트
+
+<ComponentSpecBlock id="button" set="web" />
+
+## Props
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `variant` | `'primary' \| 'outline' \| 'text'` | `'primary'` | 모양 |
+| `size` | `'large' \| 'medium' \| 'small'` | `'large'` | 크기 |
+| `fullWidth` | `boolean` | `false` | 가로를 꽉 채워요 |
+| `disabled` | `boolean` | `false` | 누를 수 없게 해요 |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | 폼 안에서 제출 버튼으로 쓸 때 `submit` |
+| `children` | `ReactNode` | | 버튼 글자 |
+
+그 밖의 `<button>` 속성(`onClick`, `aria-*` 등)은 그대로 넘어가요.

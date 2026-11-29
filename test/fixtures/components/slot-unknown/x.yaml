@@ -1,0 +1,10 @@
+kind: ComponentSpec
+metadata: { id: x, name: X, set: app, platforms: [ios] }
+data:
+  schema:
+    slots:
+      root: { properties: { color: { type: color }, minHeight: { type: dimension } } }
+    variants:
+      size: { values: { large: { description: 큰 } } }
+  definitions:
+    base: { enabled: { icon: { color: $color.role.brand }, root: { shadow: 2px } } }

@@ -1,3 +1,4 @@
 # scripts/prepare-packages.mjs가 dist에서 복사해요(D-63).
+poppang-components.css
 poppang-tokens.css
 tokens.json

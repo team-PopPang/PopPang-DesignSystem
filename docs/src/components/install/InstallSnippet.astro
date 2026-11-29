@@ -2,7 +2,7 @@
 // 설치 안내 코드 조각(D-68). 버전은 tokens.json의 sourceVersion에서 넣어서 MDX에 버전을 쓰지 않아요.
 import { sourceVersion } from '../../../lib/tokens';
 
-type Kind = 'ios-tuist' | 'ios-target' | 'ios-use' | 'gradle-repo' | 'gradle-dep' | 'gradle-props' | 'npmrc' | 'npm-auth' | 'web-install' | 'web-use' | 'tailwind-install' | 'tailwind-css' | 'rn-install' | 'rn-use';
+type Kind = 'ios-tuist' | 'ios-target' | 'ios-use' | 'gradle-repo' | 'gradle-dep' | 'gradle-props' | 'npmrc' | 'npm-auth' | 'web-install' | 'web-use' | 'tailwind-install' | 'tailwind-css' | 'react-install' | 'react-use' | 'rn-install' | 'rn-use';
 
 interface Props {
   kind: Kind;
@@ -41,6 +41,11 @@ const SNIPPETS: Record<Kind, { title: string; code: string }> = {
   'tailwind-css': {
     title: 'globals.css',
     code: '@import "tailwindcss";\n@import "@team-poppang/poppang-design-tailwind4-theme";\n\n/* <div class="bg-role-brand text-role-surface rounded-card"> */',
+  },
+  'react-install': { title: '터미널', code: `npm install @team-poppang/poppang-design-react@${v} @team-poppang/poppang-design-web@${v}` },
+  'react-use': {
+    title: 'app/layout.tsx 등 진입점 · 화면',
+    code: "import '@team-poppang/poppang-design-web/poppang-tokens.css';\nimport '@team-poppang/poppang-design-web/poppang-components.css';\n\nimport { Button } from '@team-poppang/poppang-design-react';\n\n<Button variant=\"primary\" size=\"large\">저장</Button>",
   },
   'rn-install': { title: '터미널', code: `npm install @team-poppang/poppang-design-react-native@${v}` },
   'rn-use': {

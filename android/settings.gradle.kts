@@ -17,3 +17,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "poppang-design-android"
 include(":tokens")
+// 문서 앱 코드 컴파일 확인용. 배포하지 않아요(D-94).
+include(":snippets")

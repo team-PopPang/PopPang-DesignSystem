@@ -1,0 +1,155 @@
+/* 생성 파일. 직접 고치지 않는다. PopPang-DesignSystem의 components/web/에서 만든다. */
+/* 원천 버전 0.4.0 */
+/* poppang-tokens.css를 먼저 불러와요. 값은 --pp-* 변수를 가리켜요. */
+
+.pp-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 0 solid transparent;
+  background-color: transparent;
+  font-family: var(--pp-font-family-base);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pp-button__label {
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pp-button {
+  padding-inline: 1.25rem;
+  border-radius: 9999px;
+}
+
+.pp-button:focus-visible {
+  outline: 2px solid var(--pp-color-role-focus);
+  outline-offset: 2px;
+}
+
+.pp-button .pp-button__label {
+  font-weight: 700;
+}
+
+.pp-button--variant_primary {
+  background-color: var(--pp-color-role-brand-strong);
+}
+
+.pp-button--variant_primary .pp-button__label {
+  color: var(--pp-color-role-surface);
+}
+
+.pp-button--variant_outline {
+  background-color: var(--pp-color-role-surface);
+  border-color: var(--pp-color-role-brand-strong);
+  border-width: 0.0625rem;
+}
+
+.pp-button--variant_outline .pp-button__label {
+  color: var(--pp-color-role-brand-strong);
+}
+
+.pp-button--variant_text {
+  padding-inline: 0;
+}
+
+.pp-button--variant_text .pp-button__label {
+  color: var(--pp-color-role-brand-strong);
+}
+
+.pp-button--size_large {
+  min-height: 3.25rem;
+}
+
+.pp-button--size_large .pp-button__label {
+  font-size: 1rem;
+}
+
+.pp-button--size_medium {
+  min-height: 2.75rem;
+}
+
+.pp-button--size_medium .pp-button__label {
+  font-size: 0.875rem;
+}
+
+.pp-button--size_small {
+  min-height: 2rem;
+}
+
+.pp-button--size_small .pp-button__label {
+  font-size: 0.75rem;
+}
+
+.pp-button--variant_primary:is(:active,[data-active]) {
+  background-color: var(--pp-color-role-brand-deep);
+}
+
+.pp-button--variant_outline:is(:active,[data-active]) {
+  background-color: var(--pp-color-role-surface-muted);
+}
+
+.pp-button--variant_text:is(:active,[data-active]) .pp-button__label {
+  color: var(--pp-color-role-brand-deep);
+}
+
+.pp-button:is(:disabled,[disabled]) {
+  opacity: 0.3;
+}
+
+.pp-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 0 solid transparent;
+  background-color: transparent;
+  font-family: var(--pp-font-family-base);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pp-chip__label {
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pp-chip {
+  background-color: var(--pp-color-role-surface);
+  border-color: var(--pp-color-role-border-soft);
+  border-width: 0.0625rem;
+  min-height: 2.25rem;
+  padding-inline: 0.875rem;
+  border-radius: 9999px;
+}
+
+.pp-chip:focus-visible {
+  outline: 2px solid var(--pp-color-role-focus);
+  outline-offset: 2px;
+}
+
+.pp-chip .pp-chip__label {
+  color: var(--pp-color-role-text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.pp-chip:is(:active,[data-active]) {
+  background-color: var(--pp-color-role-surface-muted);
+}
+
+.pp-chip[aria-pressed=true] {
+  background-color: var(--pp-color-role-surface-muted);
+  border-color: var(--pp-color-role-brand-strong);
+}
+
+.pp-chip[aria-pressed=true] .pp-chip__label {
+  color: var(--pp-color-role-brand-strong);
+  font-weight: 700;
+}

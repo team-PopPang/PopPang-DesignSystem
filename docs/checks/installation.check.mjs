@@ -13,7 +13,7 @@ const strip = (html) =>
     .replace(/\s+/g, ' ');
 
 describe('installation', () => {
-  it('설치 안내 쪽에 플랫폼 4절과 패키지 5개 좌표가 지금 원천 버전으로 있어요', () => {
+  it('설치 안내 쪽에 플랫폼 4절과 패키지 6개 좌표가 지금 원천 버전으로 있어요', () => {
     const html = readOut('get-started/installation/index.html');
     const headings = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => strip(m[1]).trim());
     for (const name of ['iOS', 'Android', 'React Native', '웹']) expect(headings).toContain(name);
@@ -27,13 +27,23 @@ describe('installation', () => {
     expect(text).toContain(`@team-poppang/poppang-design-tailwind4-theme@${v}`);
     expect(text).toContain('@import "@team-poppang/poppang-design-tailwind4-theme"');
     expect(text).toContain(`@team-poppang/poppang-design-react-native@${v}`);
+    expect(text).toContain(`@team-poppang/poppang-design-react@${v}`);
+    expect(text).toContain("@team-poppang/poppang-design-web/poppang-components.css");
+    expect(text).toContain("import { Button } from '@team-poppang/poppang-design-react'");
     expect(text).toContain('read:packages');
     expect(text).not.toContain('3차에서 채워요');
+  });
+
+  it('React 컴포넌트는 웹 절 아래 h3이에요(D-102)', () => {
+    const html = readOut('get-started/installation/index.html');
+    const web = html.slice(html.search(/<h2[^>]*>\s*웹\s*<\/h2>/), html.search(/<h2[^>]*>\s*React Native\s*<\/h2>/));
+    const h3 = [...web.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => strip(m[1]).trim());
+    expect(h3.some((t) => t.includes('React 컴포넌트')), h3.join(' / ')).toBe(true);
   });
 
   it('변경 기록 쪽에 CHANGELOG.md의 버전이 새것부터 모두 있어요', () => {
     const html = readOut('get-started/changelog/index.html');
     const versions = [...html.matchAll(/data-changelog-version="([^"]+)"/g)].map((m) => m[1]);
-    expect(versions).toEqual(['0.4.0', '0.3.0', '0.2.0', '0.1.0']);
+    expect(versions).toEqual(['0.5.0', '0.4.0', '0.3.0', '0.2.0', '0.1.0']);
   });
 });

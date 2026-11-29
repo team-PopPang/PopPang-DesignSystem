@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 // 원천 버전을 올려요(R19, D-64 · D-66). 릴리스 워크플로(release.yml)가 부르고, 손으로도 쓸 수 있어요.
 //   node scripts/bump-version.mjs <patch|minor|major|X.Y.Z> [--root <저장소>]
-// 바꾸는 것: 루트 · packages/* package.json version, Tailwind 테마의 웹 peer 범위, package-lock.json,
-// dist 6파일(npm run generate), test/expected/ 버전 줄. docs/package.json은 건드리지 않아요.
+// 바꾸는 것: 루트 · packages/* package.json version, Tailwind 테마 · React 패키지의 웹 peer 범위, package-lock.json,
+// dist 8파일(npm run generate), test/expected/ 버전 줄. docs/package.json은 건드리지 않아요.
 // CHANGELOG.md에 "## X.Y.Z" 절이 없으면 아무것도 바꾸지 않고 종료 코드 1이에요.
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -15,7 +15,7 @@ const root = rootIndex === -1 ? path.resolve(here, '..') : path.resolve(args[roo
 // --root 값 자리는 빼고, 처음 나오는 -- 없는 인자가 버전이에요.
 const arg = args.find((a, i) => !a.startsWith('--') && !(rootIndex !== -1 && i === rootIndex + 1));
 
-const PACKAGES = ['web', 'tailwind4-theme', 'react-native'];
+const PACKAGES = ['web', 'tailwind4-theme', 'react-native', 'react'];
 const WEB = '@team-poppang/poppang-design-web';
 const fail = (message) => {
   console.error(message);
@@ -67,7 +67,7 @@ for (const name of PACKAGES) {
 }
 writeJson('package-lock.json', lock);
 
-// dist 6파일
+// dist 8파일(토큰 6 + 컴포넌트 2)
 const gen = spawnSync(process.execPath, [path.join(here, 'generate.mjs'), root], { encoding: 'utf8' });
 if (gen.status !== 0) fail(`npm run generate 실패\n${gen.stdout}${gen.stderr}`);
 

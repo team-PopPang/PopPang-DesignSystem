@@ -1,0 +1,11 @@
+kind: ComponentSpec
+metadata: { id: x, name: X, set: app, platforms: [ios] }
+data:
+  schema:
+    slots:
+      root: { properties: { color: { type: color }, minHeight: { type: dimension } } }
+    variants:
+      size: { values: { large: { description: 큰 } } }
+  definitions:
+    size=huge: { enabled: { root: { minHeight: 80px } } }
+    base: { hovered: { root: { minHeight: 40px } } }

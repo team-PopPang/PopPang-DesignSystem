@@ -1,0 +1,54 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: chip
+  name: Chip
+  set: app
+  platforms: [ios, android, react-native]
+  description: 눌러서 선택을 켜고 끄는 칩이에요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          color: { type: color }
+          strokeColor: { type: color }
+          strokeWidth: { type: dimension }
+          minHeight: { type: dimension }
+          paddingX: { type: dimension }
+          cornerRadius: { type: dimension }
+          opacity: { type: number }
+          scale: { type: number }
+          duration: { type: duration }
+      label:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          color: $color.role.background
+          strokeColor: $color.role.divider
+          strokeWidth: 1px
+          minHeight: 39px
+          paddingX: $dimension.s15
+          cornerRadius: 9999px
+        label:
+          color: $color.role.text-primary
+          fontSize: $font-size.body2
+          fontWeight: $font-weight.light
+      pressed:
+        root:
+          scale: 0.95
+          opacity: 0.85
+          duration: 100ms
+      selected:
+        root:
+          color: $color.role.brand-subtle
+          strokeColor: $color.role.brand
+        label:
+          color: $color.role.brand
+          fontWeight: $font-weight.extra-bold

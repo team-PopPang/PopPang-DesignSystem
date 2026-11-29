@@ -1,0 +1,47 @@
+---
+// 설치 절의 코드 카드(D-106). 앱 탭은 복사해 두는 구현 코드(docs/registry), 웹 탭은 패키지 설치와 CSS 불러오기예요.
+// seed 컴포넌트 쪽의 "Manual installation"(소스 펼쳐 보기)과 같은 역할이에요. 플랫폼 탭은 예제 카드와 같은 group이라 함께 바뀌어요.
+import { registrySources } from '../../../lib/examples';
+import { sourceVersion } from '../../../lib/tokens';
+import PlatformCode from './PlatformCode.astro';
+
+interface Props {
+  /** 컴포넌트 id(button · chip). */
+  id: string;
+}
+
+const { id } = Astro.props;
+const app = registrySources(id);
+if (!app.length) throw new Error(`ComponentInstall: docs/registry에 PopPang${id} 구현 코드가 없어요.`);
+const v = sourceVersion();
+const pascal = `${id.charAt(0).toUpperCase()}${id.slice(1)}`;
+const web = {
+  platform: 'web' as const,
+  label: '웹',
+  lang: 'tsx',
+  file: 'web/install.tsx',
+  code: `// 터미널: npm install @team-poppang/poppang-design-react@${v} @team-poppang/poppang-design-web@${v}
+import '@team-poppang/poppang-design-web/poppang-tokens.css';
+import '@team-poppang/poppang-design-web/poppang-components.css';
+import { ${pascal} } from '@team-poppang/poppang-design-react';`,
+};
+---
+
+<div class="pp-install" data-install-card>
+  <PlatformCode sources={[...app, web]} tabsId={`install-${id}`} showFile />
+</div>
+
+<style>
+  .pp-install {
+    margin: 1rem 0 1.5rem;
+    border: 1px solid var(--pp-color-role-border-soft);
+    border-radius: var(--pp-radius-card);
+    background: var(--pp-color-role-surface);
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  import { initWidgets } from './widgets';
+  initWidgets();
+</script>

@@ -1,0 +1,51 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: chip
+  name: Chip
+  set: web
+  platforms: [web]
+  description: 눌러서 선택을 켜고 끄는 칩이에요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          color: { type: color }
+          strokeColor: { type: color }
+          strokeWidth: { type: dimension }
+          focusColor: { type: color }
+          minHeight: { type: dimension }
+          paddingX: { type: dimension }
+          cornerRadius: { type: dimension }
+      label:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          color: $color.role.surface
+          strokeColor: $color.role.border-soft
+          strokeWidth: 1px
+          focusColor: $color.role.focus
+          minHeight: 36px
+          paddingX: 14px
+          cornerRadius: 9999px
+        label:
+          color: $color.role.text-muted
+          fontSize: 14px
+          fontWeight: 600
+      pressed:
+        root:
+          color: $color.role.surface-muted
+      selected:
+        root:
+          color: $color.role.surface-muted
+          strokeColor: $color.role.brand-strong
+        label:
+          color: $color.role.brand-strong
+          fontWeight: 700

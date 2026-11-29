@@ -1,0 +1,25 @@
+---
+// 코드 카드의 복사 버튼(copy widget). 보이는 탭의 <pre>를 복사해요.
+---
+
+<button type="button" class="pp-copy" data-widget="copy" aria-label="코드 복사">복사</button>
+
+<style>
+  .pp-copy {
+    margin-left: auto;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--pp-color-role-border-soft);
+    border-radius: 999px;
+    background: var(--pp-color-role-surface);
+    color: var(--pp-color-role-text-muted);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+  .pp-copy:hover {
+    color: var(--pp-color-role-brand-strong);
+  }
+  .pp-copy[data-copied] {
+    color: var(--pp-color-role-state-open);
+  }
+</style>

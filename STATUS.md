@@ -10,6 +10,7 @@
 | iOS 패키지 | ready | not-planned | not-planned | not-planned | SPM `PopPangDesign`(git 태그 `vX.Y.Z`) |
 | Android 패키지 | not-planned | ready | not-planned | not-planned | `com.poppang.design:poppang-design-android`(GitHub Packages Maven) |
 | React Native 패키지 | not-planned | not-planned | ready | not-planned | `@team-poppang/poppang-design-react-native`(GitHub Packages npm) |
-| npm 패키지 | not-planned | not-planned | not-planned | ready | `@team-poppang/poppang-design-web` · `@team-poppang/poppang-design-tailwind4-theme`(GitHub Packages npm) |
+| npm 패키지 | not-planned | not-planned | not-planned | ready | `@team-poppang/poppang-design-web` · `@team-poppang/poppang-design-tailwind4-theme` · `@team-poppang/poppang-design-react`(GitHub Packages npm) |
 | 문서 사이트 | ready | ready | ready | ready | 2차: https://team-poppang.github.io/poppang-design/ |
-| MCP | not-ready | not-ready | not-ready | not-ready | 4차 |
+| 컴포넌트 | ready | ready | ready | ready | Button · Chip(4차). 웹은 `@team-poppang/poppang-design-react`, 앱은 문서의 구현 코드를 복사해 써요 |
+| MCP | not-ready | not-ready | not-ready | not-ready | 5차 |

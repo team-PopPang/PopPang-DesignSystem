@@ -7,7 +7,7 @@ const strip = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(
 const PLATFORMS = ['ios', 'android', 'reactNative', 'web'];
 
 describe('rules-status', () => {
-  it('플랫폼 지원 표 36칸이 STATUS.md와 같아요', () => {
+  it('플랫폼 지원 표 40칸이 STATUS.md와 같아요', () => {
     const html = readOut('platforms/index.html');
     const rows = [...html.matchAll(/<tr[^>]*data-status-row="([^"]+)"[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => ({
       item: m[1],
@@ -28,7 +28,7 @@ describe('rules-status', () => {
         count++;
       }
     });
-    expect(count).toBe(36);
+    expect(count).toBe(40);
   });
 
   it('통일 규칙 쪽에 같은 이름 3쌍의 앱 · 웹 값이 나란히 있어요', () => {

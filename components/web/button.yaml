@@ -1,0 +1,96 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: button
+  name: Button
+  set: web
+  platforms: [web]
+  description: 화면의 주요 동작을 실행하는 버튼이에요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          color: { type: color }
+          strokeColor: { type: color }
+          strokeWidth: { type: dimension }
+          focusColor: { type: color }
+          minHeight: { type: dimension }
+          paddingX: { type: dimension }
+          cornerRadius: { type: dimension }
+          opacity: { type: number }
+      label:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+    variants:
+      variant:
+        values:
+          primary: { description: 브랜드 배경. 화면에서 가장 중요한 동작 }
+          outline: { description: 흰 배경과 브랜드 테두리 }
+          text: { description: 배경 없이 글자만 }
+      size:
+        values:
+          large: { description: 높이 52 }
+          medium: { description: 높이 44 }
+          small: { description: 높이 32 }
+  definitions:
+    base:
+      enabled:
+        root:
+          paddingX: 20px
+          cornerRadius: 9999px
+          focusColor: $color.role.focus
+        label:
+          fontWeight: 700
+      disabled:
+        root:
+          opacity: 0.3
+    variant=primary:
+      enabled:
+        root:
+          color: $color.role.brand-strong
+        label:
+          color: $color.role.surface
+      pressed:
+        root:
+          color: $color.role.brand-deep
+    variant=outline:
+      enabled:
+        root:
+          color: $color.role.surface
+          strokeColor: $color.role.brand-strong
+          strokeWidth: 1px
+        label:
+          color: $color.role.brand-strong
+      pressed:
+        root:
+          color: $color.role.surface-muted
+    variant=text:
+      enabled:
+        root:
+          paddingX: 0px
+        label:
+          color: $color.role.brand-strong
+      pressed:
+        label:
+          color: $color.role.brand-deep
+    size=large:
+      enabled:
+        root:
+          minHeight: 52px
+        label:
+          fontSize: 16px
+    size=medium:
+      enabled:
+        root:
+          minHeight: 44px
+        label:
+          fontSize: 14px
+    size=small:
+      enabled:
+        root:
+          minHeight: 32px
+        label:
+          fontSize: 12px

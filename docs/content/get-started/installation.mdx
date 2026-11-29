@@ -5,13 +5,13 @@ description: 플랫폼별 패키지를 받는 방법이에요. 모든 패키지�
 
 import InstallSnippet from '../../src/components/install/InstallSnippet.astro';
 
-패키지 5개가 원천 버전 하나를 같이 써요. 아래 코드의 버전은 이 사이트의 원천 버전이에요. 패키지는 모두 비공개라서, team-PopPang 조직 저장소를 읽을 수 있는 GitHub 계정과 `read:packages` 권한이 있는 토큰이 필요해요.
+패키지 6개가 원천 버전 하나를 같이 써요. 아래 코드의 버전은 이 사이트의 원천 버전이에요. 패키지는 모두 비공개라서, team-PopPang 조직 저장소를 읽을 수 있는 GitHub 계정과 `read:packages` 권한이 있는 토큰이 필요해요.
 
 | 플랫폼 | 패키지 | 받는 곳 |
 | --- | --- | --- |
 | iOS | `PopPangDesign`(SPM) | git 태그 |
 | Android | `com.poppang.design:poppang-design-android` | GitHub Packages Maven |
-| 웹 | `@team-poppang/poppang-design-web`, `@team-poppang/poppang-design-tailwind4-theme` | GitHub Packages npm |
+| 웹 | `@team-poppang/poppang-design-web`, `@team-poppang/poppang-design-tailwind4-theme`, `@team-poppang/poppang-design-react` | GitHub Packages npm |
 | React Native | `@team-poppang/poppang-design-react-native` | GitHub Packages npm |
 
 글꼴 파일(S-CoreDream · Pretendard)은 패키지에 들어 있지 않아요. 지금처럼 앱이 글꼴을 가지고 등록해요.
@@ -75,6 +75,14 @@ Tailwind 테마는 CSS 변수를 가리키므로 2단계의 `poppang-tokens.css`
 <InstallSnippet kind="tailwind-install" />
 
 <InstallSnippet kind="tailwind-css" />
+
+### 4. React 컴포넌트
+
+Button · Chip 같은 컴포넌트는 React 패키지로 받아요. 스타일은 웹 패키지의 CSS 두 개(`poppang-tokens.css` · `poppang-components.css`)를 진입점에서 함께 불러와야 보여요. 컴포넌트마다 쓰는 법은 [Button](../../components/button/) 쪽을 봐요. 앱(iOS · Android · React Native)은 패키지 대신 컴포넌트 쪽의 구현 코드를 복사해 써요.
+
+<InstallSnippet kind="react-install" />
+
+<InstallSnippet kind="react-use" />
 
 ## React Native
 

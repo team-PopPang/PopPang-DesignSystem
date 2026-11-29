@@ -1,6 +1,14 @@
 # 변경 기록
 
-Poppang Design의 버전별 변경이에요. 패키지 5개(iOS · Android · 웹 · Tailwind 테마 · React Native)가 원천 버전 하나를 같이 써요. 릴리스 워크플로는 이 파일에 `## X.Y.Z` 절이 있어야 그 버전을 내요.
+Poppang Design의 버전별 변경이에요. 패키지 6개(iOS · Android · 웹 · Tailwind 테마 · React Native · React 컴포넌트)가 원천 버전 하나를 같이 써요. 릴리스 워크플로는 이 파일에 `## X.Y.Z` 절이 있어야 그 버전을 내요.
+
+## 0.5.0
+
+- 컴포넌트: Button · Chip. 값은 컴포넌트 후보 표(`analysis/component-candidates.md`)에서 사람이 고르고, seed 형식 스펙 `components/{app,web}/*.yaml`에 둬요.
+- 생성 파일 2개를 더했어요: `dist/json/components.json`(사양 데이터), `dist/web/poppang-components.css`(`.pp-button` · `.pp-chip`).
+- npm `@team-poppang/poppang-design-react`(Button · Chip)를 더했어요. 웹 패키지에 `poppang-components.css`가 들어가요.
+- 문서 사이트에 컴포넌트 쪽을 더했어요: 웹 라이브 미리보기와 SwiftUI · Compose · React Native · 웹 코드 탭, 복사 버튼, 앱 세트 · 웹 세트 사양 표.
+- 앱(iOS · Android · React Native)은 패키지 대신 문서의 구현 코드를 복사해 써요. 이 코드는 CI에서 컴파일로 확인해요. 토큰 값은 0.4.0과 같아요.
 
 ## 0.4.0
 

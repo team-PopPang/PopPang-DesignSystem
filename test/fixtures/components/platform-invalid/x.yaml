@@ -1,0 +1,10 @@
+kind: ComponentSpec
+metadata: { id: x, name: X, set: web, platforms: [ios, web] }
+data:
+  schema:
+    slots:
+      root: { properties: { color: { type: color }, minHeight: { type: dimension } } }
+    variants:
+      size: { values: { large: { description: 큰 } } }
+  definitions:
+    base: { enabled: { root: { minHeight: 40px } } }
