@@ -1,0 +1,72 @@
+---
+// 예제 카드(seed DemoCard와 같은 구조, D-87). "미리보기 / 코드" 탭은 정적 마크업 + tabs widget이에요.
+// slot preview: 미리보기(island). 기본 slot: 코드 카드.
+interface Props {
+  tabsId: string;
+}
+
+const { tabsId } = Astro.props;
+---
+
+<div class="pp-demo" data-widget="tabs">
+  <div role="tablist" aria-label="예제" class="pp-demo-tabs">
+    <button type="button" role="tab" id={`${tabsId}-preview-tab`} aria-controls={`${tabsId}-preview`} aria-selected="true" data-value="preview">미리보기</button>
+    <button type="button" role="tab" id={`${tabsId}-code-tab`} aria-controls={`${tabsId}-code`} aria-selected="false" tabindex="-1" data-value="code">코드</button>
+  </div>
+  <div role="tabpanel" id={`${tabsId}-preview`} aria-labelledby={`${tabsId}-preview-tab`} class="pp-demo-preview">
+    <slot name="preview" />
+  </div>
+  <div role="tabpanel" id={`${tabsId}-code`} aria-labelledby={`${tabsId}-code-tab`} hidden>
+    <slot />
+  </div>
+</div>
+
+<script>
+  import { initWidgets } from './widgets';
+  initWidgets();
+</script>
+
+<style>
+  .pp-demo {
+    margin: 1rem 0 1.5rem;
+    border: 1px solid var(--pp-color-role-border-soft);
+    border-radius: var(--pp-radius-card);
+    background: var(--pp-color-role-surface);
+    overflow: hidden;
+  }
+  .pp-demo-tabs {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid var(--pp-color-role-border-soft);
+  }
+  .pp-demo-tabs [role='tab'] {
+    padding: 0.3125rem 0.875rem;
+    border: 1px solid var(--pp-color-role-border-soft);
+    border-radius: 999px;
+    background: var(--pp-color-role-surface);
+    color: var(--pp-color-role-text-muted);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .pp-demo-tabs [role='tab'][aria-selected='true'] {
+    border-color: var(--pp-color-role-text-strong);
+    color: var(--pp-color-role-text-strong);
+    font-weight: 600;
+  }
+  .pp-demo-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 10rem;
+    padding: 2rem 1.25rem;
+    overflow-x: auto;
+  }
+  .pp-demo [role='tabpanel'][hidden] {
+    display: none;
+  }
+  .pp-demo-preview :global([data-example-gate]) {
+    display: contents;
+  }
+</style>

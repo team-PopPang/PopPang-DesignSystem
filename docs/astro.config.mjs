@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import fumadocs from '@fumadocs/astro';
+import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   // 공개 저장소 team-PopPang/poppang-design의 GitHub Pages 주소예요(D-36). 저장소 이름이 바뀌면 base도 바꿔요.
@@ -15,5 +16,11 @@ export default defineConfig({
   vite: {
     // 셸 테마와 토큰 데이터를 저장소 루트 dist/에서 읽어요.
     server: { fs: { allow: ['..'] } },
+    // 웹 예제는 React 패키지를 빌드본(lib/) 대신 원본(src/)으로 읽어요(D-86). packages:build 없이도 문서가 빌드돼요.
+    resolve: {
+      alias: {
+        '@team-poppang/poppang-design-react': fileURLToPath(new URL('../packages/react/src/index.ts', import.meta.url)),
+      },
+    },
   },
 });
