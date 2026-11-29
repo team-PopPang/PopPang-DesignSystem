@@ -12,7 +12,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const rootIndex = args.indexOf('--root');
 const root = rootIndex === -1 ? path.resolve(here, '..') : path.resolve(args[rootIndex + 1]);
-const arg = args.find((a, i) => !a.startsWith('--') && i !== rootIndex + 1);
+// --root 값 자리는 빼고, 처음 나오는 -- 없는 인자가 버전이에요.
+const arg = args.find((a, i) => !a.startsWith('--') && !(rootIndex !== -1 && i === rootIndex + 1));
 
 const PACKAGES = ['web', 'tailwind4-theme', 'react-native'];
 const WEB = '@team-poppang/poppang-design-web';
