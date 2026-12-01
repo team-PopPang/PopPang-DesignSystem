@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="arch-svg" viewBox="0 0 980 1261" role="img" aria-label="홈 화면 컴포넌트 · 컴포넌트 개요 쪽 아키텍처 (구현)" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-svg" viewBox="0 0 980 1278" role="img" aria-label="홈 화면 컴포넌트 · 컴포넌트 개요 쪽 아키텍처 (구현)" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
 <style>
 svg.arch-svg{--a-bg:#ffffff;--a-band:#f1f4f7;--a-fg:#1b2430;--a-muted:#5d6b78;--a-add:#1f9d55;--a-add-bg:#e8f6ee;--a-mod:#d9730d;--a-mod-bg:#fdf0e3;--a-del:#d93636;--a-del-bg:#fdecec;--a-same:#8a96a3;--a-box:#ffffff}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) svg.arch-svg,svg.arch-svg:root{--a-bg:#12171d;--a-band:#1b232c;--a-fg:#e4e9ee;--a-muted:#98a6b3;--a-add:#4cc38a;--a-add-bg:#15302a;--a-mod:#f0a050;--a-mod-bg:#33261a;--a-del:#f07070;--a-del-bg:#3a1d1f;--a-same:#7d8995;--a-box:#151c23}}
@@ -10,128 +10,129 @@ svg.arch-svg .del{fill:var(--a-del-bg);stroke:var(--a-del);stroke-width:1.8;stro
 svg.arch-svg .s-add{fill:var(--a-add)}svg.arch-svg .s-mod{fill:var(--a-mod)}svg.arch-svg .s-del{fill:var(--a-del)}svg.arch-svg .ar{fill:none;stroke:var(--a-muted);stroke-width:1.4}svg.arch-svg .ah{fill:var(--a-muted)}svg.arch-svg .al{font-size:10.5px;fill:var(--a-muted)}svg.arch-svg .alb{fill:var(--a-band);opacity:.92}
 </style>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
-<rect class="bg" x="0" y="0" width="980" height="1261"/>
-<rect class="band" x="6" y="10" width="968" height="439" rx="8"/>
+<rect class="bg" x="0" y="0" width="980" height="1278"/>
+<rect class="band" x="6" y="10" width="968" height="456" rx="8"/>
 <text class="lay" x="18" y="34">문서 사이트</text>
 <text class="sub" x="18" y="50">docs/</text>
-<rect class="band" x="6" y="457" width="968" height="81" rx="8"/>
-<text class="lay" x="18" y="481">웹 React 소스</text>
-<text class="sub" x="18" y="497">packages/react/src</text>
-<rect class="band" x="6" y="546" width="968" height="81" rx="8"/>
-<text class="lay" x="18" y="570">생성물</text>
-<text class="sub" x="18" y="586">dist/</text>
-<rect class="band" x="6" y="635" width="968" height="98" rx="8"/>
-<text class="lay" x="18" y="659">생성기·검사</text>
-<text class="sub" x="18" y="675">src/ · test/</text>
-<rect class="band" x="6" y="741" width="968" height="81" rx="8"/>
-<text class="lay" x="18" y="765">컴포넌트 스펙</text>
-<text class="sub" x="18" y="781">components/app</text>
-<rect class="band" x="6" y="830" width="968" height="81" rx="8"/>
-<text class="lay" x="18" y="854">토큰 원천</text>
-<text class="sub" x="18" y="870">tokens/app</text>
-<rect class="band" x="6" y="919" width="968" height="81" rx="8"/>
-<text class="lay" x="18" y="943">후보 표</text>
-<text class="sub" x="18" y="959">analysis/</text>
-<rect class="band" x="6" y="1008" width="968" height="81" rx="8"/>
-<text class="lay" x="18" y="1032">저장소 문서</text>
-<rect class="band" x="6" y="1097" width="968" height="56" rx="8"/>
-<text class="lay" x="18" y="1121">앱 구현 원문</text>
-<text class="sub" x="18" y="1137">docs/registry</text>
-<text class="l" x="165.60000000000002" y="1123">바뀌지 않음</text>
-<rect class="band" x="6" y="1161" width="968" height="56" rx="8"/>
-<text class="lay" x="18" y="1185">iOS·Android 패키지</text>
-<text class="l" x="165.60000000000002" y="1187">바뀌지 않음</text>
-<path class="ar" d="M632.5400000000001,77 L310.6,105" marker-end="url(#ah)"/>
-<path class="ar" d="M549.6,77 V86 H155.60000000000002 V229.5 H615.6" marker-end="url(#ah)"/>
-<path class="ar" d="M455.6,131.5 L483.6,140" marker-end="url(#ah)"/>
-<path class="ar" d="M335.6,77 L609.6,105" marker-end="url(#ah)"/>
-<path class="ar" d="M165.60000000000002,50.5 H143.60000000000002 V497.5 H165.60000000000002" marker-end="url(#ah)"/>
-<path class="ar" d="M165.60000000000002,50.5 H131.60000000000002 V229.5 H420.6" marker-end="url(#ah)"/>
-<path class="ar" d="M609.6,175 L279.1,203" marker-end="url(#ah)"/>
-<path class="ar" d="M165.60000000000002,229.5 H119.60000000000002 V586.5 H165.60000000000002" marker-end="url(#ah)"/>
-<path class="ar" d="M436.6,256 V273 H107.60000000000002 V586.5 H165.60000000000002" marker-end="url(#ah)"/>
-<path class="ar" d="M703.1800000000001,702 L264.54,755" marker-end="url(#ah)"/>
-<path class="ar" d="M703.1800000000001,649 L241.86,613" marker-end="url(#ah)"/>
-<path class="ar" d="M264.54,808 L297.6,844" marker-end="url(#ah)"/>
-<path class="ar" d="M165.60000000000002,781.5 H95.60000000000002 V959.5 H165.60000000000002" marker-end="url(#ah)"/>
-<rect class="add" x="165.60000000000002" y="24" width="340" height="53" rx="6"/>
-<text class="t" x="177.60000000000002" y="44"><tspan class="s-add">+ </tspan>ComponentOverview · OverviewGrid</text>
-<text class="l" x="177.60000000000002" y="62">overview.mdx · 카드 12장 · overview-thumbnails</text>
-<rect class="add" x="533.6" y="24" width="197.88000000000002" height="53" rx="6"/>
-<text class="t" x="545.6" y="44"><tspan class="s-add">+ </tspan>components/home/*.mdx</text>
-<text class="l" x="545.6" y="62">홈 컴포넌트 쪽 10개</text>
-<rect class="add" x="165.60000000000002" y="105" width="290" height="53" rx="6"/>
-<text class="t" x="177.60000000000002" y="125"><tspan class="s-add">+ </tspan>AppComponentPreview · AppExamples</text>
-<text class="l" x="177.60000000000002" y="143">examples.tsx · 정적 React · 코드 탭 없음</text>
-<rect class="add" x="483.6" y="105" width="252" height="70" rx="6"/>
-<text class="t" x="495.6" y="125"><tspan class="s-add">+ </tspan>app-preview/*</text>
-<text class="l" x="495.6" y="143">미리보기 10개 · format.ts · shared</text>
-<text class="l" x="495.6" y="160">아이콘 PNG 7개(CSS url · mask)</text>
-<rect class="add" x="165.60000000000002" y="203" width="227" height="53" rx="6"/>
-<text class="t" x="177.60000000000002" y="223"><tspan class="s-add">+ </tspan>app-preview.ts</text>
-<text class="l" x="177.60000000000002" y="241">appVars() · appComponentIds()</text>
-<rect class="mod" x="420.6" y="203" width="167" height="53" rx="6"/>
-<text class="t" x="432.6" y="223"><tspan class="s-mod">~ </tspan>components.ts</text>
-<text class="l" x="432.6" y="241">listComponents() 추가</text>
-<rect class="same" x="615.6" y="203" width="318.84000000000003" height="53" rx="6"/>
-<text class="t" x="627.6" y="223">ComponentSpecBlock · ComponentPlatforms</text>
-<text class="l" x="627.6" y="241">set="app" 사양 표 · iOS 지원</text>
-<rect class="mod" x="165.60000000000002" y="284" width="270" height="53" rx="6"/>
-<text class="t" x="177.60000000000002" y="304"><tspan class="s-mod">~ </tspan>meta.json · index.mdx</text>
-<text class="l" x="177.60000000000002" y="322">개요 · 홈 화면 (iOS) 10개 · 첫 쪽 링크</text>
-<rect class="add" x="463.6" y="284" width="386.88" height="53" rx="6"/>
-<text class="t" x="475.6" y="304"><tspan class="s-add">+ </tspan>app-components · overview · sidebar-home.check</text>
-<text class="l" x="475.6" y="322">빌드 결과 검사</text>
-<rect class="add" x="165.60000000000002" y="365" width="367" height="70" rx="6"/>
-<text class="t" x="177.60000000000002" y="385"><tspan class="s-add">+ </tspan>app-preview-lib · controls · cards.test</text>
-<text class="l" x="177.60000000000002" y="403">helpers/literals.ts</text>
-<text class="l" x="177.60000000000002" y="420">~ content-literals · changelog-lib · installation</text>
-<rect class="same" x="165.60000000000002" y="471" width="150" height="53" rx="6"/>
-<text class="t" x="177.60000000000002" y="491">Button · Chip</text>
-<text class="l" x="177.60000000000002" y="509">개요 썸네일</text>
-<rect class="mod" x="165.60000000000002" y="560" width="152.52" height="53" rx="6"/>
-<text class="t" x="177.60000000000002" y="580"><tspan class="s-mod">~ </tspan>components.json</text>
-<text class="l" x="177.60000000000002" y="598">컴포넌트 2 → 12</text>
-<rect class="mod" x="165.60000000000002" y="649" width="365.28000000000003" height="70" rx="6"/>
-<text class="t" x="177.60000000000002" y="669"><tspan class="s-mod">~ </tspan>generator-components · component-spec 테스트</text>
-<text class="l" x="177.60000000000002" y="687">홈은 app 세트 · ios만 · 기대 파일</text>
-<text class="l" x="177.60000000000002" y="704">+ helpers/home-components.mjs</text>
-<rect class="same" x="558.8800000000001" y="649" width="288.6" height="53" rx="6"/>
-<text class="t" x="570.8800000000001" y="669">component.mjs · components-json.mjs</text>
-<text class="l" x="570.8800000000001" y="687">코드 변경 없음</text>
-<rect class="add" x="165.60000000000002" y="755" width="197.88000000000002" height="53" rx="6"/>
-<text class="t" x="177.60000000000002" y="775"><tspan class="s-add">+ </tspan>components/app/*.yaml</text>
-<text class="l" x="177.60000000000002" y="793">홈 10개 · platforms [ios]</text>
-<rect class="same" x="165.60000000000002" y="844" width="264" height="53" rx="6"/>
-<text class="t" x="177.60000000000002" y="864">tokens/app/</text>
-<text class="l" x="177.60000000000002" y="882">팔레트 · 글자 · 간격 참조, 83개 그대로</text>
-<rect class="mod" x="165.60000000000002" y="933" width="213" height="53" rx="6"/>
-<text class="t" x="177.60000000000002" y="953"><tspan class="s-mod">~ </tspan>component-candidates.md</text>
-<text class="l" x="177.60000000000002" y="971">홈 10개 앱 세트 절 163행</text>
-<rect class="mod" x="165.60000000000002" y="1022" width="345" height="53" rx="6"/>
-<text class="t" x="177.60000000000002" y="1042"><tspan class="s-mod">~ </tspan>README · STATUS · CHANGELOG · .gitignore</text>
-<text class="l" x="177.60000000000002" y="1060">planning/ · 로드맵 6 · 7차 · 0.7.0 · .obsidian/</text>
-<rect class="alb" x="473.57000000000005" y="84" width="51.2" height="15" rx="3"/><text class="al" x="477.57000000000005" y="95">미리보기</text>
-<rect class="alb" x="102.90000000000002" y="133" width="46.7" height="15" rx="3"/><text class="al" x="106.90000000000002" y="144">사양 표</text>
-<rect class="alb" x="454.8" y="92" width="29.6" height="13" rx="3"/><text class="al" x="458.8" y="103">그림</text>
-<rect class="alb" x="474.6" y="84" width="40.4" height="15" rx="3"/><text class="al" x="478.6" y="95">썸네일</text>
-<rect class="alb" x="97.20000000000002" y="267" width="40.4" height="15" rx="3"/><text class="al" x="101.20000000000002" y="278">썸네일</text>
-<rect class="alb" x="29.40000000000002" y="133" width="96.2" height="15" rx="3"/><text class="al" x="33.40000000000002" y="144">listComponents</text>
-<rect class="alb" x="446.35" y="182" width="52.1" height="15" rx="3"/><text class="al" x="450.35" y="193">appVars</text>
-<rect class="alb" x="73.20000000000002" y="401" width="40.4" height="15" rx="3"/><text class="al" x="77.20000000000002" y="412">해석값</text>
-<rect class="alb" x="72.00000000000003" y="401" width="29.6" height="15" rx="3"/><text class="al" x="76.00000000000003" y="412">읽기</text>
-<rect class="alb" x="485.86" y="721.5" width="70.1" height="15" rx="3"/><text class="al" x="489.86" y="732.5">읽기 · 검사</text>
-<rect class="alb" x="474.52000000000004" y="624" width="108.8" height="15" rx="3"/><text class="al" x="478.52000000000004" y="635">npm run generate</text>
-<rect class="alb" x="283.07000000000005" y="819" width="42.2" height="15" rx="3"/><text class="al" x="287.07000000000005" y="830">$ 참조</text>
-<rect class="alb" x="-12.899999999999977" y="863.5" width="102.5" height="15" rx="3"/><text class="al" x="-8.899999999999977" y="874.5">candidates-sync</text>
-<text class="lay" x="18" y="1247">범례</text>
-<rect class="add" x="82" y="1235" width="18" height="14" rx="3"/>
-<text class="l" x="106" y="1247">+ 추가</text>
-<rect class="mod" x="166" y="1235" width="18" height="14" rx="3"/>
-<text class="l" x="190" y="1247">~ 변경</text>
-<rect class="del" x="250" y="1235" width="18" height="14" rx="3"/>
-<text class="l" x="274" y="1247">- 삭제</text>
-<rect class="same" x="334" y="1235" width="18" height="14" rx="3"/>
-<text class="l" x="358" y="1247">그대로 씀</text>
-<text class="l" x="435" y="1247">화살표: 부르는 방향 · 채택 · 주입</text>
+<rect class="band" x="6" y="474" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="498">웹 React 소스</text>
+<text class="sub" x="18" y="514">packages/react/src</text>
+<rect class="band" x="6" y="563" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="587">생성물</text>
+<text class="sub" x="18" y="603">dist/</text>
+<rect class="band" x="6" y="652" width="968" height="98" rx="8"/>
+<text class="lay" x="18" y="676">생성기·검사</text>
+<text class="sub" x="18" y="692">src/ · test/</text>
+<rect class="band" x="6" y="758" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="782">컴포넌트 스펙</text>
+<text class="sub" x="18" y="798">components/app</text>
+<rect class="band" x="6" y="847" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="871">토큰 원천</text>
+<text class="sub" x="18" y="887">tokens/app</text>
+<rect class="band" x="6" y="936" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="960">후보 표</text>
+<text class="sub" x="18" y="976">analysis/</text>
+<rect class="band" x="6" y="1025" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="1049">저장소 문서</text>
+<rect class="band" x="6" y="1114" width="968" height="56" rx="8"/>
+<text class="lay" x="18" y="1138">앱 구현 원문</text>
+<text class="sub" x="18" y="1154">docs/registry</text>
+<text class="l" x="165.60000000000002" y="1140">바뀌지 않음</text>
+<rect class="band" x="6" y="1178" width="968" height="56" rx="8"/>
+<text class="lay" x="18" y="1202">iOS·Android 패키지</text>
+<text class="l" x="165.60000000000002" y="1204">바뀌지 않음</text>
+<path class="ar" d="M567.98,77 L310.6,122" marker-end="url(#ah)"/>
+<path class="ar" d="M492.6,77 V86 H155.60000000000002 V246.5 H615.6" marker-end="url(#ah)"/>
+<path class="ar" d="M455.6,148.5 L483.6,157" marker-end="url(#ah)"/>
+<path class="ar" d="M307.1,94 L609.6,122" marker-end="url(#ah)"/>
+<path class="ar" d="M165.60000000000002,59 H143.60000000000002 V514.5 H165.60000000000002" marker-end="url(#ah)"/>
+<path class="ar" d="M165.60000000000002,59 H131.60000000000002 V246.5 H420.6" marker-end="url(#ah)"/>
+<path class="ar" d="M609.6,192 L279.1,220" marker-end="url(#ah)"/>
+<path class="ar" d="M165.60000000000002,246.5 H119.60000000000002 V603.5 H165.60000000000002" marker-end="url(#ah)"/>
+<path class="ar" d="M436.6,273 V290 H107.60000000000002 V603.5 H165.60000000000002" marker-end="url(#ah)"/>
+<path class="ar" d="M703.1800000000001,719 L264.54,772" marker-end="url(#ah)"/>
+<path class="ar" d="M703.1800000000001,666 L241.86,630" marker-end="url(#ah)"/>
+<path class="ar" d="M264.54,825 L297.6,861" marker-end="url(#ah)"/>
+<path class="ar" d="M165.60000000000002,798.5 H95.60000000000002 V976.5 H165.60000000000002" marker-end="url(#ah)"/>
+<rect class="add" x="165.60000000000002" y="24" width="283" height="70" rx="6"/>
+<text class="t" x="177.60000000000002" y="44"><tspan class="s-add">+ </tspan>ComponentOverview · GalleryView</text>
+<text class="l" x="177.60000000000002" y="62">전체 보기 · 종류별 절 · 실제 크기 · 변형</text>
+<text class="l" x="177.60000000000002" y="79">gallery-examples · component-kinds.ts</text>
+<rect class="add" x="476.6" y="24" width="182.76000000000002" height="53" rx="6"/>
+<text class="t" x="488.6" y="44"><tspan class="s-add">+ </tspan>components/&lt;id&gt;.mdx</text>
+<text class="l" x="488.6" y="62">앱 세트 컴포넌트 쪽 10개</text>
+<rect class="add" x="165.60000000000002" y="122" width="290" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="142"><tspan class="s-add">+ </tspan>AppComponentPreview · AppExamples</text>
+<text class="l" x="177.60000000000002" y="160">examples.tsx · 정적 React · 코드 탭 없음</text>
+<rect class="add" x="483.6" y="122" width="252" height="70" rx="6"/>
+<text class="t" x="495.6" y="142"><tspan class="s-add">+ </tspan>app-preview/*</text>
+<text class="l" x="495.6" y="160">미리보기 10개 · format.ts · shared</text>
+<text class="l" x="495.6" y="177">아이콘 PNG 7개(CSS url · mask)</text>
+<rect class="add" x="165.60000000000002" y="220" width="227" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="240"><tspan class="s-add">+ </tspan>app-preview.ts</text>
+<text class="l" x="177.60000000000002" y="258">appVars() · appComponentIds()</text>
+<rect class="mod" x="420.6" y="220" width="167" height="53" rx="6"/>
+<text class="t" x="432.6" y="240"><tspan class="s-mod">~ </tspan>components.ts</text>
+<text class="l" x="432.6" y="258">listComponents() 추가</text>
+<rect class="same" x="615.6" y="220" width="318.84000000000003" height="53" rx="6"/>
+<text class="t" x="627.6" y="240">ComponentSpecBlock · ComponentPlatforms</text>
+<text class="l" x="627.6" y="258">set="app" 사양 표 · iOS 지원</text>
+<rect class="mod" x="165.60000000000002" y="301" width="276" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="321"><tspan class="s-mod">~ </tspan>meta.json · index.mdx</text>
+<text class="l" x="177.60000000000002" y="339">전체 보기 · 종류별 묶음 4개 · 첫 쪽 링크</text>
+<rect class="add" x="469.6" y="301" width="432.24" height="53" rx="6"/>
+<text class="t" x="481.6" y="321"><tspan class="s-add">+ </tspan>app-components · overview · sidebar-components.check</text>
+<text class="l" x="481.6" y="339">빌드 결과 검사</text>
+<rect class="add" x="165.60000000000002" y="382" width="367" height="70" rx="6"/>
+<text class="t" x="177.60000000000002" y="402"><tspan class="s-add">+ </tspan>app-preview-lib · controls · cards.test</text>
+<text class="l" x="177.60000000000002" y="420">+ component-kinds.test · helpers/literals.ts</text>
+<text class="l" x="177.60000000000002" y="437">~ content-literals · changelog-lib · installation</text>
+<rect class="same" x="165.60000000000002" y="488" width="150" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="508">Button · Chip</text>
+<text class="l" x="177.60000000000002" y="526">개요 썸네일</text>
+<rect class="mod" x="165.60000000000002" y="577" width="152.52" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="597"><tspan class="s-mod">~ </tspan>components.json</text>
+<text class="l" x="177.60000000000002" y="615">컴포넌트 2 → 12</text>
+<rect class="mod" x="165.60000000000002" y="666" width="365.28000000000003" height="70" rx="6"/>
+<text class="t" x="177.60000000000002" y="686"><tspan class="s-mod">~ </tspan>generator-components · component-spec 테스트</text>
+<text class="l" x="177.60000000000002" y="704">홈은 app 세트 · ios만 · 기대 파일</text>
+<text class="l" x="177.60000000000002" y="721">+ helpers/home-components.mjs</text>
+<rect class="same" x="558.8800000000001" y="666" width="288.6" height="53" rx="6"/>
+<text class="t" x="570.8800000000001" y="686">component.mjs · components-json.mjs</text>
+<text class="l" x="570.8800000000001" y="704">코드 변경 없음</text>
+<rect class="add" x="165.60000000000002" y="772" width="197.88000000000002" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="792"><tspan class="s-add">+ </tspan>components/app/*.yaml</text>
+<text class="l" x="177.60000000000002" y="810">홈 10개 · platforms [ios]</text>
+<rect class="same" x="165.60000000000002" y="861" width="264" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="881">tokens/app/</text>
+<text class="l" x="177.60000000000002" y="899">팔레트 · 글자 · 간격 참조, 83개 그대로</text>
+<rect class="mod" x="165.60000000000002" y="950" width="213" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="970"><tspan class="s-mod">~ </tspan>component-candidates.md</text>
+<text class="l" x="177.60000000000002" y="988">홈 10개 앱 세트 절 163행</text>
+<rect class="mod" x="165.60000000000002" y="1039" width="345" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="1059"><tspan class="s-mod">~ </tspan>README · STATUS · CHANGELOG · .gitignore</text>
+<text class="l" x="177.60000000000002" y="1077">planning/ · 로드맵 6 · 7차 · 0.7.0 · .obsidian/</text>
+<rect class="alb" x="441.29" y="92.5" width="51.2" height="15" rx="3"/><text class="al" x="445.29" y="103.5">미리보기</text>
+<rect class="alb" x="102.90000000000002" y="141.5" width="46.7" height="15" rx="3"/><text class="al" x="106.90000000000002" y="152.5">사양 표</text>
+<rect class="alb" x="454.8" y="109" width="29.6" height="13" rx="3"/><text class="al" x="458.8" y="120">그림</text>
+<rect class="alb" x="460.35" y="101" width="40.4" height="15" rx="3"/><text class="al" x="464.35" y="112">썸네일</text>
+<rect class="alb" x="97.20000000000002" y="279.75" width="40.4" height="15" rx="3"/><text class="al" x="101.20000000000002" y="290.75">썸네일</text>
+<rect class="alb" x="29.40000000000002" y="145.75" width="96.2" height="15" rx="3"/><text class="al" x="33.40000000000002" y="156.75">listComponents</text>
+<rect class="alb" x="446.35" y="199" width="52.1" height="15" rx="3"/><text class="al" x="450.35" y="210">appVars</text>
+<rect class="alb" x="73.20000000000002" y="418" width="40.4" height="15" rx="3"/><text class="al" x="77.20000000000002" y="429">해석값</text>
+<rect class="alb" x="72.00000000000003" y="418" width="29.6" height="15" rx="3"/><text class="al" x="76.00000000000003" y="429">읽기</text>
+<rect class="alb" x="485.86" y="738.5" width="70.1" height="15" rx="3"/><text class="al" x="489.86" y="749.5">읽기 · 검사</text>
+<rect class="alb" x="474.52000000000004" y="641" width="108.8" height="15" rx="3"/><text class="al" x="478.52000000000004" y="652">npm run generate</text>
+<rect class="alb" x="283.07000000000005" y="836" width="42.2" height="15" rx="3"/><text class="al" x="287.07000000000005" y="847">$ 참조</text>
+<rect class="alb" x="-12.899999999999977" y="880.5" width="102.5" height="15" rx="3"/><text class="al" x="-8.899999999999977" y="891.5">candidates-sync</text>
+<text class="lay" x="18" y="1264">범례</text>
+<rect class="add" x="82" y="1252" width="18" height="14" rx="3"/>
+<text class="l" x="106" y="1264">+ 추가</text>
+<rect class="mod" x="166" y="1252" width="18" height="14" rx="3"/>
+<text class="l" x="190" y="1264">~ 변경</text>
+<rect class="del" x="250" y="1252" width="18" height="14" rx="3"/>
+<text class="l" x="274" y="1264">- 삭제</text>
+<rect class="same" x="334" y="1252" width="18" height="14" rx="3"/>
+<text class="l" x="358" y="1264">그대로 씀</text>
+<text class="l" x="435" y="1264">화살표: 부르는 방향 · 채택 · 주입</text>
 </svg>
