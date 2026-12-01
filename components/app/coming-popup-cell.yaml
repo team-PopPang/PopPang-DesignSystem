@@ -1,0 +1,93 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: coming-popup-cell
+  name: ComingPopupCell
+  set: app
+  platforms: [ios]
+  description: 오픈 예정 팝업 카드예요. 왼쪽 이미지와 오른쪽 D-day · 팝업 이름 · 짧은 주소로 이루어져요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          width: { type: dimension }
+          height: { type: dimension }
+          color: { type: color }
+          cornerRadius: { type: dimension }
+          strokeColor: { type: color }
+          strokeWidth: { type: dimension }
+          shadowColor: { type: color }
+          shadowOpacity: { type: number }
+          shadowX: { type: dimension }
+          shadowY: { type: dimension }
+          shadowBlur: { type: dimension }
+      image:
+        properties:
+          width: { type: dimension }
+          height: { type: dimension }
+          cornerRadius: { type: dimension }
+          margin: { type: dimension }
+          placeholderColor: { type: color }
+      content:
+        properties:
+          gap: { type: dimension }
+          paddingY: { type: dimension }
+      dday:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+      name:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+      address:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          width: 283px
+          height: 138px
+          color: $color.palette.sub-white
+          cornerRadius: $radius.small
+          strokeColor: $color.palette.main-gray3
+          strokeWidth: 0.05px
+          shadowColor: $color.palette.main-gray3
+          shadowOpacity: 0.2
+          shadowX: 0px
+          shadowY: 0px
+          shadowBlur: 13px
+        image:
+          width: 94.4px
+          height: 118px
+          cornerRadius: $radius.small
+          margin: $dimension.s10
+          placeholderColor: $color.palette.main-gray4
+        content:
+          gap: $dimension.s5
+          paddingY: $dimension.s15
+        dday:
+          color: $color.palette.main-orange
+          fontSize: $font-size.caption1
+          fontWeight: $font-weight.bold
+          lineHeight: 1.151
+        name:
+          color: $color.palette.main-black
+          fontSize: $font-size.body3
+          fontWeight: $font-weight.medium
+          lineHeight: 1.151
+        address:
+          color: $color.palette.main-gray
+          fontSize: $font-size.caption1
+          fontWeight: $font-weight.regular
+          lineHeight: 1.151

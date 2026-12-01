@@ -3,9 +3,11 @@ import { generateComponentCss } from '../src/generators/component-css.mjs';
 import { generateComponentsJson } from '../src/generators/components-json.mjs';
 import { loadComponents } from '../src/model/component.mjs';
 import { expected, sourceVersion } from './helpers/app-model.mjs';
+import { HOME } from './helpers/home-components.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const model = () => loadComponents(root);
+const BASE = ['button', 'chip'];
 
 describe('generator-components · components.json', () => {
   const out = generateComponentsJson(model(), { version: sourceVersion() });
@@ -17,11 +19,19 @@ describe('generator-components · components.json', () => {
 
   it('머리에 원천 버전이 있고 컴포넌트마다 세트별 platforms · schema · definitions가 있다', () => {
     expect(JSON.parse(generateComponentsJson(model(), { version: '9.9.9' })).$generated.sourceVersion).toBe('9.9.9');
-    expect(json.components.map((c) => c.id)).toEqual(['button', 'chip']);
+    expect(json.components.map((c) => c.id)).toEqual([...BASE, ...HOME].sort());
     for (const c of json.components) {
-      expect(Object.keys(c.sets)).toEqual(['app', 'web']);
-      expect(c.sets.app.platforms).toEqual(['ios', 'android', 'react-native']);
-      expect(c.sets.web.platforms).toEqual(['web']);
+      if (HOME.includes(c.id)) {
+        // 홈 화면 컴포넌트는 iOS 값만 있는 앱 세트 스펙이에요(6차 D-7).
+        expect(Object.keys(c.sets)).toEqual(['app']);
+        expect(c.sets.app.platforms).toEqual(['ios']);
+        expect(Object.keys(c.sets.app.schema.slots).length).toBeGreaterThan(0);
+        continue;
+      } else {
+        expect(Object.keys(c.sets)).toEqual(['app', 'web']);
+        expect(c.sets.app.platforms).toEqual(['ios', 'android', 'react-native']);
+        expect(c.sets.web.platforms).toEqual(['web']);
+      }
       expect(c.sets.app.schema.slots.root).toBeDefined();
     }
   });

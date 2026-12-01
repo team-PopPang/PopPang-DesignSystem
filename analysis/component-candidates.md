@@ -115,3 +115,242 @@ FE에는 선택형 칩이 없어요(Q4). 표시용 지역 태그(`popup-detail.t
 | `chip` | web | `base:selected` | `root.strokeColor` | — | — | — | 없음 | `$color.role.brand-strong` | 채택 | 제안. 앱 선택 테두리(brand)와 같은 역할 |
 | `chip` | web | `base:selected` | `label.color` | — | — | — | 없음 | `$color.role.brand-strong` | 채택 | 제안 |
 | `chip` | web | `base:selected` | `label.fontWeight` | — | — | — | 없음 | `700` | 채택 | 제안 |
+
+## 홈 화면 컴포넌트 · 앱 세트 (iOS, 6차)
+
+PopPang-iOS `origin/main` `36c5d09`의 홈 화면(`Projects/Features/HomeFeatureV2/Sources/Presentation/Home/UI/`)과 DSKit(`Projects/Shared/DSKit/Sources/`)을 읽었어요. 홈 화면 코드는 원색 이름(`Color.mainOrange` 등)을 직접 써서 색은 팔레트 토큰을 가리켜요(6차 D-8). 스펙은 iOS 값만 있어 `platforms: [ios]`이고, AOS · RN · FE 열은 비워요. 판정은 사용자 승인(2026-12-01, 6차 Q3)이에요.
+
+줄 높이는 SwiftUI가 실제로 그리는 값이에요. `ppStyleFont` 계열은 1.551배, 줄 높이를 지정하지 않은 `.font(.scdream)`는 글꼴 기본 1.151배예요(6차 D-9). 그래서 판정이 `수정`이에요.
+
+### HomeNavigationBar (`home-navigation-bar`)
+
+iOS `HomeNavigationBar`(`HomeFeatureV2/.../UI/NavigationBar/HomeNavigationBar.swift`)와 `CustomNavigationBar`(`DSKit/Component/Navigation/CustomNavigationBar.swift`), 버튼은 `IconButton`(`DSKit/Component/Button/IconButton.swift`)이에요. 관리자면 제보 관리(`tray.full`) 버튼이 하나 더 있어요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `home-navigation-bar` | app | `base:enabled` | `root.height` | 55 (`CustomNavigationBar.swift:18`) | — | — | — | `55px` | 채택 |  |
+| `home-navigation-bar` | app | `base:enabled` | `root.paddingTop` | 10 (`CustomNavigationBar.swift:17`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `home-navigation-bar` | app | `base:enabled` | `root.paddingX` | `contentPadding` 15 (`CustomNavigationBar.swift:16, UIConstants.swift:4`) | — | — | — | `$dimension.s15` | 채택 |  |
+| `home-navigation-bar` | app | `base:enabled` | `title.color` | `mainOrange` #FF7A00 (`HomeNavigationBar.swift:24`) | — | — | — | `$color.palette.main-orange` | 채택 | 팔레트 참조(D-8) |
+| `home-navigation-bar` | app | `base:enabled` | `title.fontSize` | 20 (`HomeNavigationBar.swift:23`) | — | — | — | `$font-size.title1` | 채택 |  |
+| `home-navigation-bar` | app | `base:enabled` | `title.fontWeight` | `.black`(SCDream9) (`HomeNavigationBar.swift:23`) | — | — | — | `9` | 채택 | 굵기 토큰은 3~7이라 숫자 9(D-15) |
+| `home-navigation-bar` | app | `base:enabled` | `title.lineHeight` | ppStyleFont 기본 1.4 (`HomeNavigationBar.swift:23`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(Spec `tokens/README.md:67`) |
+| `home-navigation-bar` | app | `base:enabled` | `title.letterSpacing` | ppStyleFont 기본 0.02em (`HomeNavigationBar.swift:23`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `home-navigation-bar` | app | `base:enabled` | `button.padding` | 10 (`IconButton.swift:36, HomeNavigationBar.swift:61`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `home-navigation-bar` | app | `base:enabled` | `button.cornerRadius` | 6 (`IconButton.swift:37, HomeNavigationBar.swift:62`) | — | — | — | `6px` | 채택 | 반경 토큰에 6이 없어요 |
+| `home-navigation-bar` | app | `base:enabled` | `searchIcon.size` | `SearchDark` 25 (`HomeNavigationBar.swift:28`) | — | — | — | `25px` | 채택 |  |
+| `home-navigation-bar` | app | `base:enabled` | `alertIcon.size` | `Bell` 기본 20 (`IconButton.swift:12, HomeNavigationBar.swift:33`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `home-navigation-bar` | app | `base:enabled` | `reportIcon.size` | SF `square.and.pencil` 21×21 (`HomeNavigationBar.swift:60`) | — | — | — | `21px` | 채택 | SF Symbol은 문서에서 자리표시(Q4) |
+| `home-navigation-bar` | app | `base:enabled` | `reportIcon.color` | `subBlack` #000000 (`HomeNavigationBar.swift:59`) | — | — | — | `$color.palette.sub-black` | 채택 |  |
+| `home-navigation-bar` | app | `base:enabled` | `reportIcon.offsetY` | −1.5 (`HomeNavigationBar.swift:65`) | — | — | — | `-1.5px` | 채택 |  |
+| `home-navigation-bar` | app | `base:pressed` | `button.scale` | 0.95 (`PressableButtonStyle.swift:16`) | — | — | — | `0.95` | 채택 | Button과 같은 눌림 |
+| `home-navigation-bar` | app | `base:pressed` | `button.opacity` | 0.85 (`PressableButtonStyle.swift:17`) | — | — | — | `0.85` | 채택 |  |
+| `home-navigation-bar` | app | `base:pressed` | `button.duration` | easeInOut 0.1초 (`PressableButtonStyle.swift:18`) | — | — | — | `100ms` | 채택 |  |
+
+### HomeBestHeader (`home-best-header`)
+
+iOS `HomeBestHeader`(`HomeFeatureV2/.../UI/Header/HomeBestHeader.swift`)예요. 코드 이름은 best, 서버 API는 random이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `home-best-header` | app | `base:enabled` | `nickname.color` | `mainOrange` #FF7A00 (`HomeBestHeader.swift:16`) | — | — | — | `$color.palette.main-orange` | 채택 |  |
+| `home-best-header` | app | `base:enabled` | `nickname.fontSize` | 15 (`HomeBestHeader.swift:17`) | — | — | — | `$font-size.body1` | 채택 |  |
+| `home-best-header` | app | `base:enabled` | `nickname.fontWeight` | `.bold` (`HomeBestHeader.swift:17`) | — | — | — | `$font-weight.bold` | 채택 |  |
+| `home-best-header` | app | `base:enabled` | `nickname.lineHeight` | 지정 없음 (`HomeBestHeader.swift:17`) | — | — | — | `1.151` | 수정 | `.font(.scdream)` 줄 높이 지정 없음 → 글꼴 기본 1.151배(Spec `tokens/README.md:67`) |
+| `home-best-header` | app | `base:enabled` | `title.color` | `mainBlack` #333333 (`HomeBestHeader.swift:21`) | — | — | — | `$color.palette.main-black` | 채택 |  |
+| `home-best-header` | app | `base:enabled` | `title.fontSize` | 15 (`HomeBestHeader.swift:20`) | — | — | — | `$font-size.body1` | 채택 |  |
+| `home-best-header` | app | `base:enabled` | `title.fontWeight` | `.bold` (`HomeBestHeader.swift:20`) | — | — | — | `$font-weight.bold` | 채택 |  |
+| `home-best-header` | app | `base:enabled` | `title.lineHeight` | 지정 없음 (`HomeBestHeader.swift:20`) | — | — | — | `1.151` | 수정 | `.font(.scdream)` 줄 높이 지정 없음 → 글꼴 기본 1.151배(Spec `tokens/README.md:67`) |
+
+### HomeComingHeader (`home-coming-header`)
+
+iOS `HomeComingHeader`(`HomeFeatureV2/.../UI/Header/HomeComingHeader.swift`)예요. 섹션 id는 `comming`(철자 그대로), 서버 API는 upcoming이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `home-coming-header` | app | `base:enabled` | `root.gap` | VStack spacing 3 (`HomeComingHeader.swift:19`) | — | — | — | `3px` | 채택 | 간격 토큰에 3이 없어요 |
+| `home-coming-header` | app | `base:enabled` | `eyebrow.color` | `mainOrange` #FF7A00 (`HomeComingHeader.swift:22`) | — | — | — | `$color.palette.main-orange` | 채택 |  |
+| `home-coming-header` | app | `base:enabled` | `eyebrow.fontSize` | 11 (`HomeComingHeader.swift:21`) | — | — | — | `$font-size.caption1` | 채택 |  |
+| `home-coming-header` | app | `base:enabled` | `eyebrow.fontWeight` | `.medium` (`HomeComingHeader.swift:21`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `home-coming-header` | app | `base:enabled` | `eyebrow.lineHeight` | 지정 없음 (`HomeComingHeader.swift:21`) | — | — | — | `1.151` | 수정 | `.font(.scdream)` 줄 높이 지정 없음 → 글꼴 기본 1.151배(Spec `tokens/README.md:67`) |
+| `home-coming-header` | app | `base:enabled` | `title.color` | `mainBlack` #333333 (`HomeComingHeader.swift:26`) | — | — | — | `$color.palette.main-black` | 채택 |  |
+| `home-coming-header` | app | `base:enabled` | `title.fontSize` | 15 (`HomeComingHeader.swift:25`) | — | — | — | `$font-size.body1` | 채택 |  |
+| `home-coming-header` | app | `base:enabled` | `title.fontWeight` | `.bold` (`HomeComingHeader.swift:25`) | — | — | — | `$font-weight.bold` | 채택 |  |
+| `home-coming-header` | app | `base:enabled` | `title.lineHeight` | 지정 없음 (`HomeComingHeader.swift:25`) | — | — | — | `1.151` | 수정 | `.font(.scdream)` 줄 높이 지정 없음 → 글꼴 기본 1.151배(Spec `tokens/README.md:67`) |
+| `home-coming-header` | app | `base:enabled` | `arrow.size` | `navigationButton` 16×16 (`HomeComingHeader.swift:37`) | — | — | — | `16px` | 채택 | SDUI v0는 `chevron.right` 14(근거 5) |
+
+### HomeFilterHeader (`home-filter-header`)
+
+iOS `HomeFilterHeader`(`HomeFeatureV2/.../UI/Header/HomeFilterHeader.swift`)예요. 지역이 없으면 "전체", 구는 "전체"가 아닐 때만 보여요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `home-filter-header` | app | `base:enabled` | `region.color` | `mainBlack` #333333 (`HomeFilterHeader.swift:20`) | — | — | — | `$color.palette.main-black` | 채택 | 구 글자도 같은 값(:25-26) |
+| `home-filter-header` | app | `base:enabled` | `region.fontSize` | 17 (`HomeFilterHeader.swift:21`) | — | — | — | `$font-size.title3` | 채택 |  |
+| `home-filter-header` | app | `base:enabled` | `region.fontWeight` | `.medium` (`HomeFilterHeader.swift:21`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `home-filter-header` | app | `base:enabled` | `region.lineHeight` | ppStyleFont 기본 1.4 (`HomeFilterHeader.swift:21`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(Spec `tokens/README.md:67`) |
+| `home-filter-header` | app | `base:enabled` | `region.letterSpacing` | ppStyleFont 기본 0.02em (`HomeFilterHeader.swift:21`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `home-filter-header` | app | `base:enabled` | `regionButton.marginStart` | leading −10 (`HomeFilterHeader.swift:32`) | — | — | — | `-10px` | 채택 | 지역 버튼을 왼쪽으로 10 당겨요 |
+
+### RegionButton (`region-button`)
+
+iOS `RegionButton`(`DSKit/Component/Button/RegionButton.swift`)이에요. 글자 예는 "지역"이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `region-button` | app | `base:enabled` | `root.color` | `subWhite` #FFFFFF (`RegionButton.swift:28`) | — | — | — | `$color.palette.sub-white` | 채택 |  |
+| `region-button` | app | `base:enabled` | `root.strokeColor` | `mainGray5` #EEEEEE (`RegionButton.swift:33`) | — | — | — | `$color.palette.main-gray5` | 채택 |  |
+| `region-button` | app | `base:enabled` | `root.strokeWidth` | 1 (`RegionButton.swift:32`) | — | — | — | `1px` | 채택 |  |
+| `region-button` | app | `base:enabled` | `root.cornerRadius` | 17 (`RegionButton.swift:29`) | — | — | — | `17px` | 채택 | 반경 토큰에 17이 없어요 |
+| `region-button` | app | `base:enabled` | `root.paddingY` | 8 (`RegionButton.swift:25`) | — | — | — | `$dimension.s8` | 채택 |  |
+| `region-button` | app | `base:enabled` | `root.paddingX` | 10 (`RegionButton.swift:26`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `region-button` | app | `base:enabled` | `root.minWidth` | 60 (`RegionButton.swift:27`) | — | — | — | `60px` | 채택 |  |
+| `region-button` | app | `base:enabled` | `label.color` | `mainGray` #777777 (`RegionButton.swift:17`) | — | — | — | `$color.palette.main-gray` | 채택 |  |
+| `region-button` | app | `base:enabled` | `label.fontSize` | 10 (`RegionButton.swift:16`) | — | — | — | `$font-size.caption2` | 채택 |  |
+| `region-button` | app | `base:enabled` | `label.fontWeight` | `.light` (`RegionButton.swift:16`) | — | — | — | `$font-weight.light` | 채택 |  |
+| `region-button` | app | `base:enabled` | `label.lineHeight` | ppStyleFont 기본 1.4 (`RegionButton.swift:16`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(Spec `tokens/README.md:67`) |
+| `region-button` | app | `base:enabled` | `label.letterSpacing` | ppStyleFont 기본 0.02em (`RegionButton.swift:16`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `region-button` | app | `base:enabled` | `icon.size` | SF `chevron.down` 10×10 (`RegionButton.swift:22`) | — | — | — | `10px` | 채택 | SF Symbol은 문서에서 자리표시(Q4) |
+| `region-button` | app | `base:enabled` | `icon.color` | `mainGray` #777777 (`RegionButton.swift:23`) | — | — | — | `$color.palette.main-gray` | 채택 |  |
+
+### SortButton (`sort-button`)
+
+iOS `SortButton`(`DSKit/Component/Button/SortButton.swift`)이에요. 기본 정렬은 최신순이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `sort-button` | app | `base:enabled` | `root.color` | `subWhite` #FFFFFF (`SortButton.swift:6, :35`) | — | — | — | `$color.palette.sub-white` | 채택 |  |
+| `sort-button` | app | `base:enabled` | `root.strokeColor` | `mainGray5` #EEEEEE (`SortButton.swift:5, :40`) | — | — | — | `$color.palette.main-gray5` | 채택 |  |
+| `sort-button` | app | `base:enabled` | `root.strokeWidth` | 1 (`SortButton.swift:39`) | — | — | — | `1px` | 채택 |  |
+| `sort-button` | app | `base:enabled` | `root.cornerRadius` | 17 (`SortButton.swift:36`) | — | — | — | `17px` | 채택 | 반경 토큰에 17이 없어요 |
+| `sort-button` | app | `base:enabled` | `root.paddingY` | 8 (`SortButton.swift:32`) | — | — | — | `$dimension.s8` | 채택 |  |
+| `sort-button` | app | `base:enabled` | `root.paddingX` | 10 (`SortButton.swift:33`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `sort-button` | app | `base:enabled` | `root.minWidth` | 80 (`SortButton.swift:34`) | — | — | — | `80px` | 채택 |  |
+| `sort-button` | app | `base:enabled` | `label.color` | `mainGray` #777777 (`SortButton.swift:24`) | — | — | — | `$color.palette.main-gray` | 채택 |  |
+| `sort-button` | app | `base:enabled` | `label.fontSize` | 10 (`SortButton.swift:23`) | — | — | — | `$font-size.caption2` | 채택 |  |
+| `sort-button` | app | `base:enabled` | `label.fontWeight` | `.light` (`SortButton.swift:23`) | — | — | — | `$font-weight.light` | 채택 |  |
+| `sort-button` | app | `base:enabled` | `label.lineHeight` | ppStyleFont 기본 1.4 (`SortButton.swift:23`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(Spec `tokens/README.md:67`) |
+| `sort-button` | app | `base:enabled` | `label.letterSpacing` | ppStyleFont 기본 0.02em (`SortButton.swift:23`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `sort-button` | app | `base:enabled` | `icon.size` | SF `chevron.down` 10×10 (`SortButton.swift:29`) | — | — | — | `10px` | 채택 | SF Symbol은 문서에서 자리표시(Q4) |
+| `sort-button` | app | `base:enabled` | `icon.color` | `mainGray` #777777 (`SortButton.swift:30`) | — | — | — | `$color.palette.main-gray` | 채택 |  |
+
+### HomeTopAnchorButton (`home-top-anchor-button`)
+
+iOS `HomeTopAnchorButton`(`HomeFeatureV2/.../UI/Button/HomeTopAnchorButton.swift`)이에요. 누르면 필터 결과 섹션 시작으로 가요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `home-top-anchor-button` | app | `base:enabled` | `root.size` | 52×52 (`HomeTopAnchorButton.swift:22`) | — | — | — | `52px` | 채택 |  |
+| `home-top-anchor-button` | app | `base:enabled` | `root.color` | `subWhite` #FFFFFF (`HomeTopAnchorButton.swift:25`) | — | — | — | `$color.palette.sub-white` | 채택 |  |
+| `home-top-anchor-button` | app | `base:enabled` | `root.shadowColor` | `subBlack` #000000 (`HomeTopAnchorButton.swift:27`) | — | — | — | `$color.palette.sub-black` | 채택 |  |
+| `home-top-anchor-button` | app | `base:enabled` | `root.shadowOpacity` | 0.05 (`HomeTopAnchorButton.swift:28`) | — | — | — | `0.05` | 채택 |  |
+| `home-top-anchor-button` | app | `base:enabled` | `root.shadowX` | 0 (`HomeTopAnchorButton.swift:29`) | — | — | — | `0px` | 채택 |  |
+| `home-top-anchor-button` | app | `base:enabled` | `root.shadowY` | 4 (`HomeTopAnchorButton.swift:30`) | — | — | — | `4px` | 채택 |  |
+| `home-top-anchor-button` | app | `base:enabled` | `root.shadowBlur` | blur 4(SwiftUI radius 2) (`HomeTopAnchorButton.swift:31, View+DSKit.swift:34-39`) | — | — | — | `4px` | 채택 | CSS blur는 `applyShadow` blur 그대로(D-10) |
+| `home-top-anchor-button` | app | `base:enabled` | `root.marginEnd` | trailing 20 (`HomeTopAnchorButton.swift:35`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `home-top-anchor-button` | app | `base:enabled` | `root.marginBottom` | bottom 20 (`HomeTopAnchorButton.swift:36`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `home-top-anchor-button` | app | `base:enabled` | `icon.size` | `TopAnchor` 20×20 (`HomeTopAnchorButton.swift:20`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `home-top-anchor-button` | app | `base:enabled` | `icon.color` | `mainBlack` #333333 (`HomeTopAnchorButton.swift:21`) | — | — | — | `$color.palette.main-black` | 채택 |  |
+
+### BestPopupCell (`best-popup-cell`)
+
+iOS `BestPopupCell`(`HomeFeatureV2/.../UI/Cell/BestPopupCell.swift`)이에요. 모서리가 직각이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `best-popup-cell` | app | `base:enabled` | `root.width` | 194 (`BestPopupCell.swift:14`) | — | — | — | `194px` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `root.height` | 271 (`BestPopupCell.swift:14`) | — | — | — | `271px` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `image.placeholderColor` | 없음(KFImage 로딩 전 빈칸) (`BestPopupCell.swift:19`) | — | — | — | `$color.palette.main-gray4` | 수정 | 문서 미리보기 자리표시(Q5) |
+| `best-popup-cell` | app | `base:enabled` | `overlay.height` | 100 (`BestPopupCell.swift:37`) | — | — | — | `100px` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `overlay.color` | `mainBlack` #333333 (`BestPopupCell.swift:30-32`) | — | — | — | `$color.palette.main-black` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `overlay.startOpacity` | 0.0 (위치 0.00) (`BestPopupCell.swift:30`) | — | — | — | `0` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `overlay.midPosition` | 0.52 (`BestPopupCell.swift:31`) | — | — | — | `0.52` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `overlay.midOpacity` | 0.50 (`BestPopupCell.swift:31`) | — | — | — | `0.5` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `overlay.endPosition` | 0.83 (`BestPopupCell.swift:32`) | — | — | — | `0.83` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `overlay.endOpacity` | 1.00 (`BestPopupCell.swift:32`) | — | — | — | `1` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `content.padding` | 11 (`BestPopupCell.swift:60`) | — | — | — | `11px` | 채택 | 간격 토큰에 11이 없어요 |
+| `best-popup-cell` | app | `base:enabled` | `title.color` | `bestPostTitle` = `subWhite` #FFFFFF (`BestPopupCell.swift:43, UIConstants.swift:28`) | — | — | — | `$color.palette.sub-white` | 채택 | 역할 `text-on-brand`는 #F1F1F1이라 팔레트(D-8) |
+| `best-popup-cell` | app | `base:enabled` | `title.fontSize` | 15 (`BestPopupCell.swift:42`) | — | — | — | `$font-size.body1` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `title.fontWeight` | `.bold` (`BestPopupCell.swift:42`) | — | — | — | `$font-weight.bold` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `title.lineHeight` | 지정 없음 (`BestPopupCell.swift:42`) | — | — | — | `1.151` | 수정 | `.font(.scdream)` 줄 높이 지정 없음 → 글꼴 기본 1.151배(Spec `tokens/README.md:67`) |
+| `best-popup-cell` | app | `base:enabled` | `title.maxLines` | `lineLimit(1)` · 끝 말줄임 (`BestPopupCell.swift:44-45`) | — | — | — | `1` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `address.gap` | HStack spacing 2 (`BestPopupCell.swift:47`) | — | — | — | `2px` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `address.color` | `bestPostAddress` = `mainGray5` #EEEEEE (`BestPopupCell.swift:57, UIConstants.swift:30`) | — | — | — | `$color.palette.main-gray5` | 채택 | SDUI v0는 #FFFFFF(근거 5) |
+| `best-popup-cell` | app | `base:enabled` | `address.fontSize` | 12 (`BestPopupCell.swift:56`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `address.fontWeight` | `.medium` (`BestPopupCell.swift:56`) | — | — | — | `$font-weight.medium` | 채택 | SDUI v0는 Regular(근거 5) |
+| `best-popup-cell` | app | `base:enabled` | `address.lineHeight` | 지정 없음 (`BestPopupCell.swift:56`) | — | — | — | `1.151` | 수정 | `.font(.scdream)` 줄 높이 지정 없음 → 글꼴 기본 1.151배(Spec `tokens/README.md:67`) |
+| `best-popup-cell` | app | `base:enabled` | `addressIcon.size` | `Address` 15×15 (`BestPopupCell.swift:53`) | — | — | — | `15px` | 채택 |  |
+| `best-popup-cell` | app | `base:enabled` | `addressIcon.color` | `bestPostAddress` #EEEEEE(template) (`BestPopupCell.swift:50-52`) | — | — | — | `$color.palette.main-gray5` | 채택 |  |
+
+### ComingPopupCell (`coming-popup-cell`)
+
+iOS `ComingPopupCell`(`HomeFeatureV2/.../UI/Cell/ComingPopupCell.swift`)이에요. D-day는 남은 일수가 1 이상이면 "오픈 D-N", 아니면 "오늘 오픈"이에요(`:68-81`).
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `coming-popup-cell` | app | `base:enabled` | `root.width` | 283 (`ComingPopupCell.swift:15`) | — | — | — | `283px` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `root.height` | 138 (`ComingPopupCell.swift:15`) | — | — | — | `138px` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `root.color` | `subWhite` #FFFFFF (`ComingPopupCell.swift:21`) | — | — | — | `$color.palette.sub-white` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `root.cornerRadius` | 5 (`ComingPopupCell.swift:20`) | — | — | — | `$radius.small` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `root.strokeColor` | `mainGray3` #CCCCCC (`ComingPopupCell.swift:28`) | — | — | — | `$color.palette.main-gray3` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `root.strokeWidth` | 0.05 (`ComingPopupCell.swift:28`) | — | — | — | `0.05px` | 채택 | 브라우저에서 보이는지 확인 필요 |
+| `coming-popup-cell` | app | `base:enabled` | `root.shadowColor` | `subWhite2` = `mainGray3` #CCCCCC (`ComingPopupCell.swift:30, UIConstants.swift:21`) | — | — | — | `$color.palette.main-gray3` | 채택 | SDUI v0는 검정 0.08(근거 5) |
+| `coming-popup-cell` | app | `base:enabled` | `root.shadowOpacity` | 0.2 (`ComingPopupCell.swift:30`) | — | — | — | `0.2` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `root.shadowX` | 0 (`ComingPopupCell.swift:30`) | — | — | — | `0px` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `root.shadowY` | 0 (`ComingPopupCell.swift:30`) | — | — | — | `0px` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `root.shadowBlur` | blur 13(SwiftUI radius 6.5) (`ComingPopupCell.swift:30, View+DSKit.swift:34-39`) | — | — | — | `13px` | 채택 | CSS blur는 `applyShadow` blur 그대로(D-10) |
+| `coming-popup-cell` | app | `base:enabled` | `image.width` | 94.4 (`ComingPopupCell.swift:36`) | — | — | — | `94.4px` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `image.height` | 118 (`ComingPopupCell.swift:36`) | — | — | — | `118px` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `image.cornerRadius` | 5 (`ComingPopupCell.swift:37`) | — | — | — | `$radius.small` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `image.margin` | 10 (`ComingPopupCell.swift:39`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `image.placeholderColor` | 없음(KFImage 로딩 전 빈칸) (`ComingPopupCell.swift:33`) | — | — | — | `$color.palette.main-gray4` | 수정 | 문서 미리보기 자리표시(Q5) |
+| `coming-popup-cell` | app | `base:enabled` | `content.gap` | VStack spacing 5 (`ComingPopupCell.swift:41`) | — | — | — | `$dimension.s5` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `content.paddingY` | vertical 15 (`ComingPopupCell.swift:56`) | — | — | — | `$dimension.s15` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `dday.color` | `mainOrange` #FF7A00 (`ComingPopupCell.swift:44`) | — | — | — | `$color.palette.main-orange` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `dday.fontSize` | 11 (`ComingPopupCell.swift:43`) | — | — | — | `$font-size.caption1` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `dday.fontWeight` | `.bold` (`ComingPopupCell.swift:43`) | — | — | — | `$font-weight.bold` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `dday.lineHeight` | 지정 없음 (`ComingPopupCell.swift:43`) | — | — | — | `1.151` | 수정 | `.font(.scdream)` 줄 높이 지정 없음 → 글꼴 기본 1.151배(Spec `tokens/README.md:67`) |
+| `coming-popup-cell` | app | `base:enabled` | `name.color` | `mainBlack` #333333 (`ComingPopupCell.swift:48`) | — | — | — | `$color.palette.main-black` | 채택 | 줄 수 제한 없음(SDUI v0는 2줄) |
+| `coming-popup-cell` | app | `base:enabled` | `name.fontSize` | 13 (`ComingPopupCell.swift:47`) | — | — | — | `$font-size.body3` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `name.fontWeight` | `.medium` (`ComingPopupCell.swift:47`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `name.lineHeight` | 지정 없음 (`ComingPopupCell.swift:47`) | — | — | — | `1.151` | 수정 | `.font(.scdream)` 줄 높이 지정 없음 → 글꼴 기본 1.151배(Spec `tokens/README.md:67`) |
+| `coming-popup-cell` | app | `base:enabled` | `address.color` | `mainGray` #777777 (`ComingPopupCell.swift:54`) | — | — | — | `$color.palette.main-gray` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `address.fontSize` | 11 (`ComingPopupCell.swift:53`) | — | — | — | `$font-size.caption1` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `address.fontWeight` | `.regular` (`ComingPopupCell.swift:53`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `coming-popup-cell` | app | `base:enabled` | `address.lineHeight` | 지정 없음 (`ComingPopupCell.swift:53`) | — | — | — | `1.151` | 수정 | `.font(.scdream)` 줄 높이 지정 없음 → 글꼴 기본 1.151배(Spec `tokens/README.md:67`) |
+
+### GridPopupCell (`grid-popup-cell`)
+
+iOS `GridPopupCell`(`HomeFeatureV2/.../UI/Cell/GridPopupCell.swift`)이에요. 폭은 (화면 폭 − 15×2 − 15) ÷ 2이고, 문서는 화면 폭 390으로 그려요(Q8).
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `grid-popup-cell` | app | `base:enabled` | `root.width` | (화면 폭 − 15×2 − 15) / 2 (`GridPopupCell.swift:74-76`) | — | — | — | `172.5px` | 수정 | 화면 폭 390 기준(Q8) |
+| `grid-popup-cell` | app | `base:enabled` | `image.height` | 217 (`GridPopupCell.swift:93`) | — | — | — | `217px` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `image.placeholderColor` | `subWhite` #FFFFFF (`GridPopupCell.swift:85-89`) | — | — | — | `$color.palette.main-gray4` | 수정 | 흰 배경에서 이미지 자리가 안 보여 문서는 main-gray4(Q5) |
+| `grid-popup-cell` | app | `base:enabled` | `favorite.size` | 25×25 (`GridPopupCell.swift:103`) | — | — | — | `25px` | 채택 | SDUI v0는 20(근거 5) |
+| `grid-popup-cell` | app | `base:enabled` | `favorite.margin` | 10 (`GridPopupCell.swift:106`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `favorite.color` | 끔 `subWhite` #FFFFFF(`favorite`) (`GridPopupCell.swift:99-104`) | — | — | — | `$color.palette.sub-white` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `favorite.shadowColor` | `mainBlack` #333333 (`GridPopupCell.swift:107`) | — | — | — | `$color.palette.main-black` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `favorite.shadowOpacity` | 0.25 (`GridPopupCell.swift:107`) | — | — | — | `0.25` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `favorite.shadowX` | 0 (`GridPopupCell.swift:107`) | — | — | — | `0px` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `favorite.shadowY` | 1 (`GridPopupCell.swift:107`) | — | — | — | `1px` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `favorite.shadowBlur` | blur 3 (`GridPopupCell.swift:107, View+DSKit.swift:34-39`) | — | — | — | `3px` | 채택 | CSS blur는 `applyShadow` blur 그대로(D-10) |
+| `grid-popup-cell` | app | `base:selected` | `favorite.color` | 켬 `mainOrange` #FF7A00(`favorite_fill`) (`GridPopupCell.swift:99-104`) | — | — | — | `$color.palette.main-orange` | 채택 | 찜 켬이 selected예요 |
+| `grid-popup-cell` | app | `base:enabled` | `address.color` | `mainBlack` #333333 (`GridPopupCell.swift:113`) | — | — | — | `$color.palette.main-black` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `address.fontSize` | 12 (`GridPopupCell.swift:112`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `address.fontWeight` | `.regular` (`GridPopupCell.swift:112`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `address.lineHeight` | 지정 없음 (`GridPopupCell.swift:112`) | — | — | — | `1.151` | 수정 | `.font(.scdream)` 줄 높이 지정 없음 → 글꼴 기본 1.151배(Spec `tokens/README.md:67`) |
+| `grid-popup-cell` | app | `base:enabled` | `address.marginTop` | top 10 (`GridPopupCell.swift:114`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `name.color` | `mainBlack` #333333 (`GridPopupCell.swift:118`) | — | — | — | `$color.palette.main-black` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `name.fontSize` | 14 (`GridPopupCell.swift:117`) | — | — | — | `$font-size.body2` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `name.fontWeight` | `.medium` (`GridPopupCell.swift:117`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `name.lineHeight` | 지정 없음 (`GridPopupCell.swift:117`) | — | — | — | `1.151` | 수정 | `.font(.scdream)` 줄 높이 지정 없음 → 글꼴 기본 1.151배(Spec `tokens/README.md:67`) |
+| `grid-popup-cell` | app | `base:enabled` | `name.maxLines` | `lineLimit(1)` · 끝 말줄임 (`GridPopupCell.swift:119-120`) | — | — | — | `1` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `name.marginTop` | top 5 (`GridPopupCell.swift:121`) | — | — | — | `$dimension.s5` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `period.color` | `mainGray` #777777 (`GridPopupCell.swift:125`) | — | — | — | `$color.palette.main-gray` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `period.fontSize` | 12 (`GridPopupCell.swift:124`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `period.fontWeight` | `.regular` (`GridPopupCell.swift:124`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `grid-popup-cell` | app | `base:enabled` | `period.lineHeight` | ppStyleFontFixedSpacing 1.4 (`GridPopupCell.swift:124`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(Spec `tokens/README.md:67`) |
+| `grid-popup-cell` | app | `base:enabled` | `period.letterSpacing` | −1pt 고정 (`GridPopupCell.swift:124`) | — | — | — | `-1px` | 채택 | SDUI v0는 자간 없음(근거 5) |
+| `grid-popup-cell` | app | `base:enabled` | `period.marginTop` | top 5 (`GridPopupCell.swift:126`) | — | — | — | `$dimension.s5` | 채택 |  |
