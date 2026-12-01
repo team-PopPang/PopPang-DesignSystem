@@ -1,0 +1,264 @@
+{
+  "title": "Poppang Design 5차 앱 컴포넌트 패키지 아키텍처 (안)",
+  "plan": true,
+  "layers": [
+    {
+      "name": "CI · 배포 대상",
+      "boxes": [
+        {
+          "id": "release",
+          "kind": "mod",
+          "name": ".github/workflows/release.yml",
+          "lines": [
+            "npm 5 · Maven :components · 스킴 PopPangDesignComponents (7단계)"
+          ]
+        },
+        {
+          "id": "pkgyml",
+          "kind": "mod",
+          "name": ".github/workflows/packages.yml",
+          "lines": [
+            ":components 로컬 publish · aar · POM 확인 (1단계)"
+          ]
+        },
+        {
+          "id": "gpr",
+          "kind": "add",
+          "name": "GitHub Packages Maven · npm",
+          "lines": [
+            "+ poppang-design-android-components · react-native-components 0.6.0 (8단계)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "문서 사이트",
+      "boxes": [
+        {
+          "id": "install",
+          "kind": "mod",
+          "name": "ComponentInstall.astro · {button,chip}.mdx",
+          "lines": [
+            "패키지로 쓰기 4탭 + 직접 코딩 앱 3탭, 카드마다 tabsId (5단계)"
+          ]
+        },
+        {
+          "id": "code",
+          "kind": "same",
+          "name": "PlatformCode.astro · widgets.ts",
+          "lines": [
+            "같은 platform group 탭 맞춤"
+          ]
+        },
+        {
+          "id": "registry",
+          "kind": "mod",
+          "name": "docs/registry/{ios,android,react-native}",
+          "lines": [
+            "패키지 소스 = 직접 코딩 원문 · 머리 주석",
+            "+ react-native/index.ts (3 · 4단계)"
+          ]
+        },
+        {
+          "id": "examples",
+          "kind": "mod",
+          "name": "docs/examples/{ios,react-native}",
+          "lines": [
+            "패키지 이름으로 import (4단계)"
+          ]
+        },
+        {
+          "id": "guide",
+          "kind": "mod",
+          "name": "installation.mdx · InstallSnippet.astro",
+          "lines": [
+            "앱 3절에 4. 컴포넌트 (6단계)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "npm 패키지",
+      "boxes": [
+        {
+          "id": "rnc",
+          "kind": "add",
+          "name": "packages/react-native-components",
+          "lines": [
+            "tsc CJS lib · d.ts · peer 토큰 (3단계)"
+          ]
+        },
+        {
+          "id": "prep",
+          "kind": "mod",
+          "name": "scripts/prepare-packages.mjs",
+          "lines": [
+            "패키지 5개 · tokens 다음 components"
+          ]
+        },
+        {
+          "id": "rntok",
+          "kind": "same",
+          "name": "packages/react-native",
+          "lines": [
+            "ppTokens (peer 대상)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Android 프로젝트",
+      "boxes": [
+        {
+          "id": "comp",
+          "kind": "add",
+          "name": "android/components",
+          "lines": [
+            "poppang-design-android-components · api(:tokens) (1단계)"
+          ]
+        },
+        {
+          "id": "snip",
+          "kind": "mod",
+          "name": "android/snippets · settings.gradle.kts",
+          "lines": [
+            ":components에 기댐 · srcDir 예제만"
+          ]
+        },
+        {
+          "id": "tokmod",
+          "kind": "same",
+          "name": "android/tokens",
+          "lines": [
+            "poppang-design-android 그대로"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Swift 패키지",
+      "boxes": [
+        {
+          "id": "spm",
+          "kind": "mod",
+          "name": "Package.swift",
+          "lines": [
+            "+ product · target PopPangDesignComponents (2단계)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "저장소 루트 · 스크립트",
+      "boxes": [
+        {
+          "id": "chk",
+          "kind": "mod",
+          "name": "scripts/check-snippets.mjs",
+          "lines": [
+            "RN paths → index.ts · Swift 모듈 둘 (4단계)"
+          ]
+        },
+        {
+          "id": "bump",
+          "kind": "mod",
+          "name": "scripts/bump-version.mjs",
+          "lines": [
+            "PACKAGES 5 · 웹 · RN 토큰 peer (7단계)"
+          ]
+        },
+        {
+          "id": "rootdocs",
+          "kind": "mod",
+          "name": "CHANGELOG · STATUS · README",
+          "lines": [
+            "0.6.0 · 패키지 메모 · MCP 6차 (6단계)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "테스트",
+      "boxes": [
+        {
+          "id": "tpkg",
+          "kind": "mod",
+          "name": "packages · snippets · bump-version",
+          "lines": [
+            "pack 목록 · 예제 import · 9.9.9 peer (3 · 4 · 7단계)"
+          ]
+        },
+        {
+          "id": "tdocs",
+          "kind": "mod",
+          "name": "components.check · installation.check · changelog-lib",
+          "lines": [
+            "설치 카드 둘(탭 −7 · 복사 +2) · 좌표 · 0.6.0 (5 · 6단계)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "생성기",
+      "boxes": []
+    },
+    {
+      "name": "dist",
+      "boxes": [
+        {
+          "id": "ptok",
+          "kind": "same",
+          "name": "dist/ios · dist/android · dist/react-native",
+          "lines": [
+            "토큰 모듈 소스 그대로"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "원천",
+      "boxes": []
+    },
+    {
+      "name": "분석",
+      "boxes": []
+    }
+  ],
+  "arrows": [
+    {
+      "from": "install",
+      "to": "registry",
+      "label": "?raw 직접 코딩"
+    },
+    {
+      "from": "rnc",
+      "to": "rntok",
+      "label": "peer"
+    },
+    {
+      "from": "prep",
+      "to": "rnc",
+      "label": "tsc"
+    },
+    {
+      "from": "comp",
+      "to": "tokmod",
+      "label": "api"
+    },
+    {
+      "from": "snip",
+      "to": "comp",
+      "label": "implementation"
+    },
+    {
+      "from": "spm",
+      "to": "registry",
+      "label": "path"
+    },
+    {
+      "from": "comp",
+      "to": "registry",
+      "label": "srcDir"
+    }
+  ]
+}

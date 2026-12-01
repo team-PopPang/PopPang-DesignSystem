@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-svg" viewBox="0 0 980 1534" role="img" aria-label="Poppang Design 5차 앱 컴포넌트 패키지 아키텍처 (안)" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<style>
+svg.arch-svg{--a-bg:#ffffff;--a-band:#f1f4f7;--a-fg:#1b2430;--a-muted:#5d6b78;--a-add:#1f9d55;--a-add-bg:#e8f6ee;--a-mod:#d9730d;--a-mod-bg:#fdf0e3;--a-del:#d93636;--a-del-bg:#fdecec;--a-same:#8a96a3;--a-box:#ffffff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) svg.arch-svg,svg.arch-svg:root{--a-bg:#12171d;--a-band:#1b232c;--a-fg:#e4e9ee;--a-muted:#98a6b3;--a-add:#4cc38a;--a-add-bg:#15302a;--a-mod:#f0a050;--a-mod-bg:#33261a;--a-del:#f07070;--a-del-bg:#3a1d1f;--a-same:#7d8995;--a-box:#151c23}}
+:root[data-theme="dark"] svg.arch-svg{--a-bg:#12171d;--a-band:#1b232c;--a-fg:#e4e9ee;--a-muted:#98a6b3;--a-add:#4cc38a;--a-add-bg:#15302a;--a-mod:#f0a050;--a-mod-bg:#33261a;--a-del:#f07070;--a-del-bg:#3a1d1f;--a-same:#7d8995;--a-box:#151c23}
+svg.arch-svg .bg{fill:var(--a-bg)}svg.arch-svg .band{fill:var(--a-band)}svg.arch-svg .lay{font-size:12px;font-weight:700;fill:var(--a-fg)}svg.arch-svg .sub{font-size:11px;fill:var(--a-muted)}
+svg.arch-svg .t{font-size:12.5px;font-weight:700;fill:var(--a-fg)}svg.arch-svg .l{font-size:11.5px;fill:var(--a-muted)}svg.arch-svg .ld{font-size:11.5px;fill:var(--a-del);text-decoration:line-through}
+svg.arch-svg .add{fill:var(--a-add-bg);stroke:var(--a-add);stroke-width:1.8}svg.arch-svg .mod{fill:var(--a-mod-bg);stroke:var(--a-mod);stroke-width:1.8}
+svg.arch-svg .del{fill:var(--a-del-bg);stroke:var(--a-del);stroke-width:1.8;stroke-dasharray:6 4}svg.arch-svg .same{fill:var(--a-box);stroke:var(--a-same);stroke-width:1.2;stroke-dasharray:5 4}
+svg.arch-svg .s-add{fill:var(--a-add)}svg.arch-svg .s-mod{fill:var(--a-mod)}svg.arch-svg .s-del{fill:var(--a-del)}svg.arch-svg .ar{fill:none;stroke:var(--a-muted);stroke-width:1.4}svg.arch-svg .ah{fill:var(--a-muted)}svg.arch-svg .al{font-size:10.5px;fill:var(--a-muted)}svg.arch-svg .alb{fill:var(--a-band);opacity:.92}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+<rect class="bg" x="0" y="0" width="980" height="1534"/>
+<rect class="band" x="6" y="10" width="968" height="243" rx="8"/>
+<text class="lay" x="18" y="34">CI · 배포 대상</text>
+<rect class="band" x="6" y="261" width="968" height="260" rx="8"/>
+<text class="lay" x="18" y="285">문서 사이트</text>
+<rect class="band" x="6" y="529" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="553">npm 패키지</text>
+<rect class="band" x="6" y="618" width="968" height="162" rx="8"/>
+<text class="lay" x="18" y="642">Android 프로젝트</text>
+<rect class="band" x="6" y="788" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="812">Swift 패키지</text>
+<rect class="band" x="6" y="877" width="968" height="162" rx="8"/>
+<text class="lay" x="18" y="901">저장소 루트 · 스크립트</text>
+<rect class="band" x="6" y="1047" width="968" height="162" rx="8"/>
+<text class="lay" x="18" y="1071">테스트</text>
+<rect class="band" x="6" y="1217" width="968" height="56" rx="8"/>
+<text class="lay" x="18" y="1241">생성기</text>
+<text class="l" x="182.88" y="1243">바뀌지 않음</text>
+<rect class="band" x="6" y="1281" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="1305">dist</text>
+<rect class="band" x="6" y="1370" width="968" height="56" rx="8"/>
+<text class="lay" x="18" y="1394">원천</text>
+<text class="l" x="182.88" y="1396">바뀌지 않음</text>
+<rect class="band" x="6" y="1434" width="968" height="56" rx="8"/>
+<text class="lay" x="18" y="1458">분석</text>
+<text class="l" x="182.88" y="1460">바뀌지 않음</text>
+<path class="ar" d="M389.38,328 L353.64,356" marker-end="url(#ah)"/>
+<path class="ar" d="M464.88,569.5 L777.88,569.5" marker-end="url(#ah)"/>
+<path class="ar" d="M492.88,569.5 L464.88,569.5" marker-end="url(#ah)"/>
+<path class="ar" d="M388.88,685 L293.38,713" marker-end="url(#ah)"/>
+<path class="ar" d="M622.88,658.5 L594.88,658.5" marker-end="url(#ah)"/>
+<path class="ar" d="M182.88,828.5 H172.88 V391 H182.88" marker-end="url(#ah)"/>
+<path class="ar" d="M182.88,658.5 H160.88 V391 H182.88" marker-end="url(#ah)"/>
+<rect class="mod" x="182.88" y="24" width="464" height="53" rx="6"/>
+<text class="t" x="194.88" y="44"><tspan class="s-mod">~ </tspan>.github/workflows/release.yml</text>
+<text class="l" x="194.88" y="62">npm 5 · Maven :components · 스킴 PopPangDesignComponents (7단계)</text>
+<rect class="mod" x="182.88" y="105" width="355" height="53" rx="6"/>
+<text class="t" x="194.88" y="125"><tspan class="s-mod">~ </tspan>.github/workflows/packages.yml</text>
+<text class="l" x="194.88" y="143">:components 로컬 publish · aar · POM 확인 (1단계)</text>
+<rect class="add" x="182.88" y="186" width="545" height="53" rx="6"/>
+<text class="t" x="194.88" y="206"><tspan class="s-add">+ </tspan>GitHub Packages Maven · npm</text>
+<text class="l" x="194.88" y="224">+ poppang-design-android-components · react-native-components 0.6.0 (8단계)</text>
+<rect class="mod" x="182.88" y="275" width="413" height="53" rx="6"/>
+<text class="t" x="194.88" y="295"><tspan class="s-mod">~ </tspan>ComponentInstall.astro · {button,chip}.mdx</text>
+<text class="l" x="194.88" y="313">패키지로 쓰기 4탭 + 직접 코딩 앱 3탭, 카드마다 tabsId (5단계)</text>
+<rect class="same" x="623.88" y="275" width="258.36" height="53" rx="6"/>
+<text class="t" x="635.88" y="295">PlatformCode.astro · widgets.ts</text>
+<text class="l" x="635.88" y="313">같은 platform group 탭 맞춤</text>
+<rect class="mod" x="182.88" y="356" width="341.52000000000004" height="70" rx="6"/>
+<text class="t" x="194.88" y="376"><tspan class="s-mod">~ </tspan>docs/registry/{ios,android,react-native}</text>
+<text class="l" x="194.88" y="394">패키지 소스 = 직접 코딩 원문 · 머리 주석</text>
+<text class="l" x="194.88" y="411">+ react-native/index.ts (3 · 4단계)</text>
+<rect class="mod" x="552.4000000000001" y="356" width="281.04" height="53" rx="6"/>
+<text class="t" x="564.4000000000001" y="376"><tspan class="s-mod">~ </tspan>docs/examples/{ios,react-native}</text>
+<text class="l" x="564.4000000000001" y="394">패키지 이름으로 import (4단계)</text>
+<rect class="mod" x="182.88" y="454" width="333.96000000000004" height="53" rx="6"/>
+<text class="t" x="194.88" y="474"><tspan class="s-mod">~ </tspan>installation.mdx · InstallSnippet.astro</text>
+<text class="l" x="194.88" y="492">앱 3절에 4. 컴포넌트 (6단계)</text>
+<rect class="add" x="182.88" y="543" width="282" height="53" rx="6"/>
+<text class="t" x="194.88" y="563"><tspan class="s-add">+ </tspan>packages/react-native-components</text>
+<text class="l" x="194.88" y="581">tsc CJS lib · d.ts · peer 토큰 (3단계)</text>
+<rect class="mod" x="492.88" y="543" width="257" height="53" rx="6"/>
+<text class="t" x="504.88" y="563"><tspan class="s-mod">~ </tspan>scripts/prepare-packages.mjs</text>
+<text class="l" x="504.88" y="581">패키지 5개 · tokens 다음 components</text>
+<rect class="same" x="777.88" y="543" width="182.76000000000002" height="53" rx="6"/>
+<text class="t" x="789.88" y="563">packages/react-native</text>
+<text class="l" x="789.88" y="581">ppTokens (peer 대상)</text>
+<rect class="add" x="182.88" y="632" width="412" height="53" rx="6"/>
+<text class="t" x="194.88" y="652"><tspan class="s-add">+ </tspan>android/components</text>
+<text class="l" x="194.88" y="670">poppang-design-android-components · api(:tokens) (1단계)</text>
+<rect class="mod" x="622.88" y="632" width="326.40000000000003" height="53" rx="6"/>
+<text class="t" x="634.88" y="652"><tspan class="s-mod">~ </tspan>android/snippets · settings.gradle.kts</text>
+<text class="l" x="634.88" y="670">:components에 기댐 · srcDir 예제만</text>
+<rect class="same" x="182.88" y="713" width="221" height="53" rx="6"/>
+<text class="t" x="194.88" y="733">android/tokens</text>
+<text class="l" x="194.88" y="751">poppang-design-android 그대로</text>
+<rect class="mod" x="182.88" y="802" width="370" height="53" rx="6"/>
+<text class="t" x="194.88" y="822"><tspan class="s-mod">~ </tspan>Package.swift</text>
+<text class="l" x="194.88" y="840">+ product · target PopPangDesignComponents (2단계)</text>
+<rect class="mod" x="182.88" y="891" width="315" height="53" rx="6"/>
+<text class="t" x="194.88" y="911"><tspan class="s-mod">~ </tspan>scripts/check-snippets.mjs</text>
+<text class="l" x="194.88" y="929">RN paths → index.ts · Swift 모듈 둘 (4단계)</text>
+<rect class="mod" x="525.88" y="891" width="280" height="53" rx="6"/>
+<text class="t" x="537.88" y="911"><tspan class="s-mod">~ </tspan>scripts/bump-version.mjs</text>
+<text class="l" x="537.88" y="929">PACKAGES 5 · 웹 · RN 토큰 peer (7단계)</text>
+<rect class="mod" x="182.88" y="972" width="267" height="53" rx="6"/>
+<text class="t" x="194.88" y="992"><tspan class="s-mod">~ </tspan>CHANGELOG · STATUS · README</text>
+<text class="l" x="194.88" y="1010">0.6.0 · 패키지 메모 · MCP 6차 (6단계)</text>
+<rect class="mod" x="182.88" y="1061" width="376" height="53" rx="6"/>
+<text class="t" x="194.88" y="1081"><tspan class="s-mod">~ </tspan>packages · snippets · bump-version</text>
+<text class="l" x="194.88" y="1099">pack 목록 · 예제 import · 9.9.9 peer (3 · 4 · 7단계)</text>
+<rect class="mod" x="182.88" y="1142" width="439.8" height="53" rx="6"/>
+<text class="t" x="194.88" y="1162"><tspan class="s-mod">~ </tspan>components.check · installation.check · changelog-lib</text>
+<text class="l" x="194.88" y="1180">설치 카드 둘(탭 −7 · 복사 +2) · 좌표 · 0.6.0 (5 · 6단계)</text>
+<rect class="same" x="182.88" y="1295" width="349.08000000000004" height="53" rx="6"/>
+<text class="t" x="194.88" y="1315">dist/ios · dist/android · dist/react-native</text>
+<text class="l" x="194.88" y="1333">토큰 모듈 소스 그대로</text>
+<rect class="alb" x="373.51" y="335" width="89" height="15" rx="3"/><text class="al" x="377.51" y="346">?raw 직접 코딩</text>
+<rect class="alb" x="604.78" y="530" width="33.2" height="13" rx="3"/><text class="al" x="608.78" y="541">peer</text>
+<rect class="alb" x="465.43" y="530" width="26.900000000000002" height="13" rx="3"/><text class="al" x="469.43" y="541">tsc</text>
+<rect class="alb" x="343.13" y="692" width="26.900000000000002" height="15" rx="3"/><text class="al" x="347.13" y="703">api</text>
+<rect class="alb" x="560.78" y="619" width="96.2" height="13" rx="3"/><text class="al" x="564.78" y="630">implementation</text>
+<rect class="alb" x="133.68" y="602.75" width="33.2" height="15" rx="3"/><text class="al" x="137.68" y="613.75">path</text>
+<rect class="alb" x="109.07999999999998" y="517.75" width="45.800000000000004" height="15" rx="3"/><text class="al" x="113.07999999999998" y="528.75">srcDir</text>
+<text class="lay" x="18" y="1520">범례 (안)</text>
+<rect class="add" x="82" y="1508" width="18" height="14" rx="3"/>
+<text class="l" x="106" y="1520">+ 추가</text>
+<rect class="mod" x="166" y="1508" width="18" height="14" rx="3"/>
+<text class="l" x="190" y="1520">~ 변경</text>
+<rect class="del" x="250" y="1508" width="18" height="14" rx="3"/>
+<text class="l" x="274" y="1520">- 삭제</text>
+<rect class="same" x="334" y="1508" width="18" height="14" rx="3"/>
+<text class="l" x="358" y="1520">그대로 씀</text>
+<text class="l" x="435" y="1520">화살표: 부르는 방향 · 채택 · 주입</text>
+</svg>

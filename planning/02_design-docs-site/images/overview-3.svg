@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="③ 구조: 생성기 옆에 docs 워크스페이스를 둬요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">생성기 옆에 docs 워크스페이스를 둬요</text>
+<rect x="20" y="48" width="230" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="69.5">npm workspaces [&quot;docs&quot;]</text>
+<text class="t" x="20" y="105">astro 7.4.13 · @fumadocs/astro 0.3.0 · fumadocs-core 정확 고정</text>
+<text class="t" x="20" y="130">정적 .astro 토큰 컴포넌트 6개</text>
+<text class="t" x="20" y="155">검색 island 1개 (client:idle)</text>
+<text class="t" x="20" y="180">셸 테마 --pp-* (poppang-tokens.css)</text>
+<rect x="20" y="200" width="230" height="34" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="221.5">site · base /poppang-design</text>
+<text class="m" x="20" y="318">기준: D-33 · D-34 · D-35 · D-38</text>
+</svg>

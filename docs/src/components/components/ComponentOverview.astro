@@ -1,0 +1,25 @@
+---
+// 컴포넌트 개요(6차 R14, D-13). components.json의 모든 컴포넌트를 그룹별 카드로 그려요.
+// 웹 세트가 있으면 기본 컴포넌트(/components/<id>/), 앱 세트만 있으면 홈 화면 컴포넌트(/components/home/<id>/)예요.
+import { componentPlatforms, listComponents } from '../../../lib/components';
+import { withBase } from '../../url';
+import { OverviewGrid, type OverviewGroup } from './OverviewGrid';
+
+const items = listComponents().map((c) => {
+  const home = !c.sets.web;
+  return {
+    id: c.id,
+    name: c.name,
+    description: c.description,
+    home,
+    href: withBase(home ? `/components/home/${c.id}/` : `/components/${c.id}/`),
+    platforms: componentPlatforms(c.id).map((p) => p.label),
+  };
+});
+const groups: OverviewGroup[] = [
+  { key: 'base', title: '기본 컴포넌트', note: '앱(iOS · Android · React Native)과 웹이 함께 쓰는 컴포넌트예요. 썸네일은 웹 세트 값이에요.', items: items.filter((i) => !i.home) },
+  { key: 'home', title: '홈 화면 (iOS)', note: 'PopPang-iOS 홈 화면에서 가져온 앱 세트 컴포넌트예요. 썸네일은 iOS 값 그대로예요.', items: items.filter((i) => i.home) },
+];
+---
+
+<OverviewGrid groups={groups} />

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="① 목표: iOS 홈 컴포넌트 10개를 문서 사이트에서 iOS 값 그대로 그려요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">PopPang-iOS 36c5d09 홈 → 문서 사이트 미리보기</text>
+<rect x="20" y="48" width="110" height="46" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="36" y="76">+ 카드 3</text>
+<rect x="142" y="48" width="110" height="46" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="158" y="76">+ 헤더 3</text>
+<rect x="264" y="48" width="110" height="46" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="274" y="76">+ 내비게이션 바 1</text>
+<rect x="386" y="48" width="114" height="46" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="402" y="76">+ 버튼 3</text>
+<text class="t" x="20" y="124">Best 194×271 · Coming 283×138 · Grid 172.5 (이미지 217)</text>
+<text class="t" x="20" y="146">버튼 = 지역 · 정렬 · 위로 가기</text>
+<rect x="20" y="170" width="200" height="50" rx="8" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="36" y="200">컴포넌트 2 (Button · Chip)</text>
+<line class="ln" x1="220" y1="195" x2="290" y2="195" marker-end="url(#ov-arrow)"/>
+<rect x="295" y="170" width="205" height="50" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="311" y="200">컴포넌트 12</text>
+<text class="t" x="20" y="256">미리보기 폭 390 · iOS 1pt = CSS 1px · 값이 다르면 iOS를 따라요</text>
+<text class="m" x="20" y="318">기준: R5~R12 · D-2 · PopPang-DesignSystem e46c970</text>
+</svg>

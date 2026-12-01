@@ -1,0 +1,54 @@
+{
+  "title": "홈 화면 컴포넌트 · 컴포넌트 개요 쪽 아키텍처 (안)",
+  "plan": true,
+  "layers": [
+    { "name": "문서 사이트", "sub": "docs/", "boxes": [
+      { "id": "overview", "kind": "add", "name": "ComponentOverview", "lines": ["components/overview.mdx · 카드 12장", "목록은 components.json에서"] },
+      { "id": "homepages", "kind": "add", "name": "components/home/*.mdx", "lines": ["홈 컴포넌트 쪽 10개"] },
+      { "id": "appcp", "kind": "add", "name": "AppComponentPreview.astro", "lines": ["DemoCard 재사용", "코드 탭 없음 · island 없음"] },
+      { "id": "preview", "kind": "add", "name": "app-preview/*", "lines": ["미리보기 React 10개 · CSS는 var()만", "아이콘 PNG 7개"] },
+      { "id": "lib", "kind": "add", "name": "app-preview.ts", "lines": ["해석값 → --pp-app-* 변수"] },
+      { "id": "specblock", "kind": "same", "name": "ComponentSpecBlock", "lines": ["set=\"app\" 사양 표"] },
+      { "id": "complib", "kind": "same", "name": "components.ts", "lines": ["getComponent · componentPlatforms"] },
+      { "id": "meta", "kind": "mod", "name": "meta.json · index.mdx", "lines": ["사이드바 개요 · 홈 화면 (iOS) 10개", "첫 쪽 개요 링크"] },
+      { "id": "checks", "kind": "add", "name": "app-components · overview · sidebar-home.check.mjs", "lines": ["빌드 결과 검사"] }
+    ] },
+    { "name": "웹 React 소스", "sub": "packages/react/src", "boxes": [
+      { "id": "react", "kind": "same", "name": "Button · Chip", "lines": ["개요 썸네일로 그대로 씀"] }
+    ] },
+    { "name": "생성물", "sub": "dist/", "boxes": [
+      { "id": "json", "kind": "mod", "name": "components.json", "lines": ["컴포넌트 2 → 12", "poppang-components.css 그대로"] }
+    ] },
+    { "name": "생성기·검사", "sub": "src/ · test/", "boxes": [
+      { "id": "gentest", "kind": "mod", "name": "generator-components · component-spec 테스트", "lines": ["id 12개 · 홈은 app 세트 · ios만"] },
+      { "id": "gen", "kind": "same", "name": "component.mjs · components-json.mjs", "lines": ["코드 변경 없음"] }
+    ] },
+    { "name": "컴포넌트 스펙", "sub": "components/app", "boxes": [
+      { "id": "spec", "kind": "add", "name": "components/app/*.yaml", "lines": ["홈 10개 · platforms [ios]"] }
+    ] },
+    { "name": "토큰 원천", "sub": "tokens/app", "boxes": [
+      { "id": "tokens", "kind": "same", "name": "tokens/app/", "lines": ["팔레트 · 글자 크기 · 간격 참조", "토큰 83개 그대로"] }
+    ] },
+    { "name": "후보 표", "sub": "analysis/", "boxes": [
+      { "id": "cand", "kind": "mod", "name": "component-candidates.md", "lines": ["홈 10개 앱 세트 행"] }
+    ] },
+    { "name": "앱 구현 원문", "sub": "docs/registry", "boxes": [] },
+    { "name": "iOS·Android 패키지", "boxes": [] }
+  ],
+  "arrows": [
+    { "from": "homepages", "to": "appcp", "label": "미리보기" },
+    { "from": "homepages", "to": "specblock", "label": "사양 표" },
+    { "from": "appcp", "to": "preview", "label": "그림" },
+    { "from": "overview", "to": "preview", "label": "썸네일" },
+    { "from": "overview", "to": "react", "label": "썸네일" },
+    { "from": "overview", "to": "complib", "label": "목록 · 플랫폼" },
+    { "from": "preview", "to": "lib", "label": "CSS 변수" },
+    { "from": "lib", "to": "json", "label": "해석값 읽기" },
+    { "from": "specblock", "to": "complib", "label": "specRows" },
+    { "from": "complib", "to": "json", "label": "읽기" },
+    { "from": "gen", "to": "spec", "label": "읽기 · 검사" },
+    { "from": "gen", "to": "json", "label": "npm run generate" },
+    { "from": "spec", "to": "tokens", "label": "$ 참조" },
+    { "from": "spec", "to": "cand", "label": "candidates-sync" }
+  ]
+}

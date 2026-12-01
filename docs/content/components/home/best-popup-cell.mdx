@@ -1,0 +1,28 @@
+---
+title: BestPopupCell
+description: 추천 팝업 카드예요. 포스터 이미지 아래쪽 그라데이션 위에 팝업 이름과 짧은 주소를 얹어요.
+---
+
+import ComponentPlatforms from '../../../src/components/components/ComponentPlatforms.astro';
+import AppComponentPreview from '../../../src/components/components/AppComponentPreview.astro';
+import ComponentSpecBlock from '../../../src/components/components/ComponentSpecBlock.astro';
+
+<ComponentPlatforms id="best-popup-cell" />
+
+<AppComponentPreview id="best-popup-cell" />
+
+## 원본
+
+iOS `BestPopupCell`(`HomeFeatureV2/.../UI/Cell/BestPopupCell.swift`)이에요. 모서리가 직각이에요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+## 사양
+
+홈 화면 컴포넌트는 iOS 앱 값만 담은 앱 세트 스펙이에요. 웹 세트 값과 패키지는 없고, 미리보기는 문서에서만 그려요.
+
+- 글꼴은 S-Core Dream 약관을 확인하기 전까지 시스템 글꼴로 그려요.
+- 팝업 이미지는 자리표시 색으로, SF Symbol은 이름을 적은 빈 상자로 그려요.
+- 로딩 · 빈 · 오류 상태는 iOS 홈 화면에 없어서 그리지 않아요.
+
+### 앱 세트
+
+<ComponentSpecBlock id="best-popup-cell" set="app" />

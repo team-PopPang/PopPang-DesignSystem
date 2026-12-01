@@ -1,0 +1,401 @@
+{
+  "title": "Poppang Design 3차 구현 (PopPang-DesignSystem 7b783d2, v0.4.0)",
+  "plan": false,
+  "layers": [
+    {
+      "name": "CI · 배포 대상",
+      "boxes": [
+        {
+          "id": "relyml",
+          "kind": "add",
+          "name": ".github/workflows/release.yml",
+          "lines": [
+            "Run workflow: macOS xcodebuild → 버전 올리기 → 검사 → 미리 배포 → 커밋 · 태그 → Maven → npm 3"
+          ]
+        },
+        {
+          "id": "pkgyml",
+          "kind": "add",
+          "name": ".github/workflows/packages.yml",
+          "lines": [
+            "push · PR: test · check · packages:build · Android 로컬 publish"
+          ]
+        },
+        {
+          "id": "docsyml",
+          "kind": "mod",
+          "name": ".github/workflows/docs.yml",
+          "lines": [
+            "workflow_dispatch · 배포 job이 dispatch에서도"
+          ]
+        },
+        {
+          "id": "ghp",
+          "kind": "add",
+          "name": "GitHub Packages (Maven 1 · npm 3) · 태그 v0.4.0",
+          "lines": [
+            "첫 배포 0.4.0 · run 46227276481"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "문서 사이트",
+      "boxes": [
+        {
+          "id": "install",
+          "kind": "mod",
+          "name": "installation.mdx · meta.json",
+          "lines": [
+            "플랫폼 4절 · 인증 → 설치 → 쓰기 · changelog 한 줄"
+          ]
+        },
+        {
+          "id": "snippet",
+          "kind": "add",
+          "name": "InstallSnippet.astro",
+          "lines": [
+            "코드 조각 14개 · sourceVersion()으로 버전"
+          ]
+        },
+        {
+          "id": "changelog",
+          "kind": "add",
+          "name": "changelog.mdx · ChangelogList.astro · docs/lib/changelog.ts",
+          "lines": [
+            "CHANGELOG.md 파싱 · 지금 버전 · 다음 릴리스"
+          ]
+        },
+        {
+          "id": "tokenslib",
+          "kind": "same",
+          "name": "docs/lib/tokens.ts",
+          "lines": [
+            "sourceVersion() 그대로 씀"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Swift 패키지",
+      "boxes": [
+        {
+          "id": "pkgswift",
+          "kind": "add",
+          "name": "Package.swift",
+          "lines": [
+            "PopPangDesign · path dist/ios · iOS 17 · Swift 5 모드"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Android 프로젝트",
+      "boxes": [
+        {
+          "id": "android",
+          "kind": "add",
+          "name": "android/ (Gradle 8.13 wrapper)",
+          "lines": [
+            "tokens 모듈 · srcDir dist/android · compose ui-graphics · ui-unit",
+            "com.poppang.design:poppang-design-android · Local · GitHubPackages"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "npm 패키지",
+      "boxes": [
+        {
+          "id": "pweb",
+          "kind": "add",
+          "name": "packages/web",
+          "lines": [
+            "@team-poppang/poppang-design-web · poppang-tokens.css · tokens.json"
+          ]
+        },
+        {
+          "id": "ptw",
+          "kind": "add",
+          "name": "packages/tailwind4-theme",
+          "lines": [
+            "@team-poppang/poppang-design-tailwind4-theme · index.css · peer web(선택) · tailwindcss 4"
+          ]
+        },
+        {
+          "id": "prn",
+          "kind": "add",
+          "name": "packages/react-native",
+          "lines": [
+            "@team-poppang/poppang-design-react-native · tsc 5.9 → lib/tokens.js · d.ts"
+          ]
+        },
+        {
+          "id": "prep",
+          "kind": "add",
+          "name": "scripts/prepare-packages.mjs",
+          "lines": [
+            "dist 복사 · tsc · --out 임시 폴더"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "저장소 루트 · 스크립트",
+      "boxes": [
+        {
+          "id": "bump",
+          "kind": "add",
+          "name": "scripts/bump-version.mjs",
+          "lines": [
+            "버전 5곳 · peer · lock · generate · expected 버전 줄 · CHANGELOG 확인"
+          ]
+        },
+        {
+          "id": "rootpkg",
+          "kind": "mod",
+          "name": "package.json · package-lock.json",
+          "lines": [
+            "workspaces packages/* · packages:build"
+          ]
+        },
+        {
+          "id": "gi",
+          "kind": "mod",
+          "name": ".gitignore",
+          "lines": [
+            ".build/ · .swiftpm/"
+          ]
+        },
+        {
+          "id": "chlog",
+          "kind": "add",
+          "name": "CHANGELOG.md",
+          "lines": [
+            "0.4.0 ~ 0.1.0"
+          ]
+        },
+        {
+          "id": "readme2",
+          "kind": "mod",
+          "name": "README.md · STATUS.md",
+          "lines": [
+            "패키지 표 · 명령 · 릴리스 규칙 · 패키지 4행 ready"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "테스트",
+      "boxes": [
+        {
+          "id": "ttest",
+          "kind": "add",
+          "name": "test/generator-tailwind.test.mjs · expected/poppang-tailwind4-theme.css",
+          "lines": [
+            "기대 파일 대조 · 14개 이름 → var(--pp-*)"
+          ]
+        },
+        {
+          "id": "gtest",
+          "kind": "mod",
+          "name": "test/generate.test.mjs",
+          "lines": [
+            "dist 파일 6개"
+          ]
+        },
+        {
+          "id": "ptest",
+          "kind": "add",
+          "name": "test/packages.test.mjs",
+          "lines": [
+            "이름 · 버전 · peer · npm pack 목록 · RN ppTokens"
+          ]
+        },
+        {
+          "id": "btest",
+          "kind": "add",
+          "name": "test/bump-version.test.mjs",
+          "lines": [
+            "사본에서 9.9.9 · minor · CHANGELOG 없음 · 같은 버전"
+          ]
+        },
+        {
+          "id": "dchecks",
+          "kind": "mod",
+          "name": "docs/checks/installation · rules-status.check · docs/test/changelog-lib",
+          "lines": [
+            "좌표 5개 · 버전 · 변경 기록 순서 · 설치 쪽 검사 옮김"
+          ]
+        },
+        {
+          "id": "expected",
+          "kind": "mod",
+          "name": "test/expected/ 5파일",
+          "lines": [
+            "버전 줄 0.4.0([REL] 커밋)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "생성기",
+      "boxes": [
+        {
+          "id": "generate",
+          "kind": "mod",
+          "name": "scripts/generate.mjs · check.mjs",
+          "lines": [
+            "파일 6개 · 주석"
+          ]
+        },
+        {
+          "id": "gtail",
+          "kind": "add",
+          "name": "src/generators/tailwind.mjs",
+          "lines": [
+            "generateTailwindTheme() · @theme · 토큰 경로 이름"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dist",
+      "boxes": [
+        {
+          "id": "dtheme",
+          "kind": "add",
+          "name": "dist/web/poppang-tailwind4-theme.css",
+          "lines": [
+            "--color-role-* → var(--pp-color-role-*) 14줄"
+          ]
+        },
+        {
+          "id": "dios",
+          "kind": "mod",
+          "name": "dist/ios/PPTokens.swift",
+          "lines": [
+            "SPM 타깃 소스 · 그대로 · 버전 줄 0.4.0([REL])"
+          ]
+        },
+        {
+          "id": "dkt",
+          "kind": "mod",
+          "name": "dist/android/PPTokens.kt",
+          "lines": [
+            "srcDir로 컴파일 · 그대로 · 버전 줄 0.4.0([REL])"
+          ]
+        },
+        {
+          "id": "dweb",
+          "kind": "mod",
+          "name": "dist/web/poppang-tokens.css · json · react-native",
+          "lines": [
+            "복사 · tsc 입력 · 버전 줄 0.4.0([REL])"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "원천",
+      "boxes": []
+    }
+  ],
+  "arrows": [
+    {
+      "from": "pkgswift",
+      "to": "dios",
+      "label": "path"
+    },
+    {
+      "from": "android",
+      "to": "dkt",
+      "label": "srcDir"
+    },
+    {
+      "from": "generate",
+      "to": "gtail",
+      "label": "호출"
+    },
+    {
+      "from": "gtail",
+      "to": "dtheme",
+      "label": "씀"
+    },
+    {
+      "from": "ttest",
+      "to": "gtail",
+      "label": "대조"
+    },
+    {
+      "from": "prep",
+      "to": "pweb",
+      "label": "채움"
+    },
+    {
+      "from": "prep",
+      "to": "ptw",
+      "label": "채움"
+    },
+    {
+      "from": "prep",
+      "to": "prn",
+      "label": "tsc"
+    },
+    {
+      "from": "prep",
+      "to": "dweb",
+      "label": "읽음"
+    },
+    {
+      "from": "ptest",
+      "to": "prep",
+      "label": "--out"
+    },
+    {
+      "from": "pkgyml",
+      "to": "prep",
+      "label": "packages:build"
+    },
+    {
+      "from": "relyml",
+      "to": "bump",
+      "label": "버전 올리기"
+    },
+    {
+      "from": "relyml",
+      "to": "docsyml",
+      "label": "gh workflow run"
+    },
+    {
+      "from": "bump",
+      "to": "generate",
+      "label": "generate"
+    },
+    {
+      "from": "btest",
+      "to": "bump",
+      "label": "--root 사본"
+    },
+    {
+      "from": "install",
+      "to": "snippet",
+      "label": "import"
+    },
+    {
+      "from": "snippet",
+      "to": "tokenslib",
+      "label": "sourceVersion()"
+    },
+    {
+      "from": "changelog",
+      "to": "chlog",
+      "label": "?raw"
+    },
+    {
+      "from": "relyml",
+      "to": "ghp",
+      "label": "gradle · npm publish"
+    }
+  ]
+}

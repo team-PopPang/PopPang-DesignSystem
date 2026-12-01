@@ -57,6 +57,6 @@ describe('installation', () => {
   it('변경 기록 쪽에 CHANGELOG.md의 버전이 새것부터 모두 있어요', () => {
     const html = readOut('get-started/changelog/index.html');
     const versions = [...html.matchAll(/data-changelog-version="([^"]+)"/g)].map((m) => m[1]);
-    expect(versions).toEqual(['0.6.0', '0.5.0', '0.4.0', '0.3.0', '0.2.0', '0.1.0']);
+    expect(versions).toEqual(['0.7.0', '0.6.0', '0.5.0', '0.4.0', '0.3.0', '0.2.0', '0.1.0']);
   });
 });

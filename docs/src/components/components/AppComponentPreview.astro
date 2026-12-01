@@ -1,0 +1,13 @@
+---
+// 앱 컴포넌트 미리보기(6차 R13, D-12 · D-16). 예를 정적으로 나란히 그려요(client 지시어 없음, island 없음).
+// DemoCard는 코드 탭이 늘 있어서, 같은 모양의 카드를 AppExamples가 그려요(D-19).
+import { AppExamples } from '../app-preview/AppExamples';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<AppExamples id={id} />

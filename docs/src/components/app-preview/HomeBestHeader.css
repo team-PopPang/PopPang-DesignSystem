@@ -1,0 +1,17 @@
+.pp-app-home-best-header {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+}
+.pp-app-home-best-header__nickname {
+  color: var(--pp-app-nickname-color);
+  font-size: var(--pp-app-nickname-font-size);
+  font-weight: var(--pp-app-nickname-font-weight);
+  line-height: var(--pp-app-nickname-line-height);
+}
+.pp-app-home-best-header__title {
+  color: var(--pp-app-title-color);
+  font-size: var(--pp-app-title-font-size);
+  font-weight: var(--pp-app-title-font-weight);
+  line-height: var(--pp-app-title-line-height);
+}

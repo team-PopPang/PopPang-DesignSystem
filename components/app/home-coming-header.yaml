@@ -1,0 +1,47 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: home-coming-header
+  name: HomeComingHeader
+  set: app
+  platforms: [ios]
+  description: 오픈 예정 팝업 섹션 머리예요. "COMING SOON"과 "오픈 예정 팝업" 두 줄과 오른쪽 더보기 화살표가 있어요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          gap: { type: dimension }
+      eyebrow:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+      title:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+      arrow:
+        properties:
+          size: { type: dimension }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          gap: 3px
+        eyebrow:
+          color: $color.palette.main-orange
+          fontSize: $font-size.caption1
+          fontWeight: $font-weight.medium
+          lineHeight: 1.151
+        title:
+          color: $color.palette.main-black
+          fontSize: $font-size.body1
+          fontWeight: $font-weight.bold
+          lineHeight: 1.151
+        arrow:
+          size: 16px

@@ -3,15 +3,10 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findLiterals } from './helpers/literals';
 
 const CONTENT = fileURLToPath(new URL('../content/', import.meta.url));
 
-const HEX = /(?<![\w&])#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})(?![\w-])/gi;
-const PX = /(?<![\w.])\d+(?:\.\d+)?px(?![\w-])/gi;
-
-export function findLiterals(text: string): string[] {
-  return [...text.matchAll(HEX), ...text.matchAll(PX)].map((m) => m[0]);
-}
 
 function mdxFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

@@ -1,0 +1,36 @@
+/* 미리보기 카드. 문서 셸 색(웹 세트)을 쓰고, 화면 폭은 390(Q8) = 24.375rem, iOS 좌우 여백 15 = 0.9375rem이에요. */
+.pp-app-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1rem 0 1.5rem;
+  padding: 2rem 1.25rem;
+  border: thin solid var(--pp-color-role-border-soft);
+  border-radius: var(--pp-radius-card);
+  background: var(--pp-color-role-surface);
+  overflow-x: auto;
+}
+.pp-app-demo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+}
+.pp-app-demo-stage {
+  display: flex;
+  align-items: flex-start;
+}
+.pp-app-demo-screen {
+  box-sizing: border-box;
+  width: 24.375rem;
+  padding-block: 0.5rem;
+  outline: thin dashed var(--pp-color-role-border-soft);
+  background: var(--pp-color-role-surface);
+}
+.pp-app-demo-inset {
+  padding-inline: 0.9375rem;
+}
+.pp-app-demo-item figcaption {
+  color: var(--pp-color-role-text-muted);
+  font-size: 0.8125rem;
+}

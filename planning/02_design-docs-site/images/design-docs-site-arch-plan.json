@@ -1,0 +1,409 @@
+{
+  "title": "Poppang Design 2차 문서 사이트 아키텍처 (안)",
+  "plan": true,
+  "layers": [
+    {
+      "name": "CI",
+      "sub": "7단계",
+      "boxes": [
+        {
+          "id": "ci",
+          "kind": "add",
+          "name": ".github/workflows/docs.yml",
+          "lines": [
+            "test · check → docs:build · docs:check",
+            "main이면 docs/out을 공개 저장소에 올림"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "배포 대상",
+      "sub": "7단계 · 공개",
+      "boxes": [
+        {
+          "id": "pub",
+          "kind": "add",
+          "name": "team-PopPang/poppang-design",
+          "lines": [
+            "공개 저장소 · GitHub Pages (Q15)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "저장소 루트",
+      "boxes": [
+        {
+          "id": "pkg",
+          "kind": "mod",
+          "name": "package.json · package-lock.json",
+          "lines": [
+            "workspaces [docs] · docs:dev · docs:build · docs:check (2단계)"
+          ]
+        },
+        {
+          "id": "gi",
+          "kind": "mod",
+          "name": ".gitignore",
+          "lines": [
+            "docs/out · docs/.astro (2단계)"
+          ]
+        },
+        {
+          "id": "readme",
+          "kind": "mod",
+          "name": "README.md · STATUS.md",
+          "lines": [
+            "docs 명령 · 기획 링크 · 문서 사이트 행 (8단계)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "테스트",
+      "boxes": [
+        {
+          "id": "t-lib",
+          "kind": "add",
+          "name": "docs/test/tokens-lib · status-lib",
+          "lines": [
+            "1단계 · 루트 npm test가 실행"
+          ]
+        },
+        {
+          "id": "t-lit",
+          "kind": "add",
+          "name": "docs/test/content-literals",
+          "lines": [
+            "3단계 · MDX에 hex · px 금지"
+          ]
+        },
+        {
+          "id": "t-readme",
+          "kind": "add",
+          "name": "docs/test/readme-docs",
+          "lines": [
+            "8단계"
+          ]
+        },
+        {
+          "id": "checks",
+          "kind": "add",
+          "name": "docs/checks/*.check.mjs · vitest.out.config.mjs",
+          "lines": [
+            "npm run docs:check · docs/out 대조 (2~6단계)"
+          ]
+        },
+        {
+          "id": "oldtest",
+          "kind": "same",
+          "name": "test/ 11파일",
+          "lines": [
+            "1차 테스트 42개 그대로"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "문서 사이트 · 설정",
+      "sub": "2단계",
+      "boxes": [
+        {
+          "id": "cfg",
+          "kind": "add",
+          "name": "docs/package.json · astro.config.mjs",
+          "lines": [
+            "astro 7.4.13 · @fumadocs/astro 0.3.0 고정",
+            "site · base(/poppang-design) · outDir ./out"
+          ]
+        },
+        {
+          "id": "cfg2",
+          "kind": "add",
+          "name": "docs/tsconfig.json · docs/src/content.config.ts",
+          "lines": [
+            "docs · docs-meta 컬렉션"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "문서 사이트 · pages",
+      "boxes": [
+        {
+          "id": "slug",
+          "kind": "add",
+          "name": "docs/src/pages/[...slug].astro",
+          "lines": [
+            "2단계 · getStaticPaths · MDX 렌더"
+          ]
+        },
+        {
+          "id": "searchroute",
+          "kind": "add",
+          "name": "docs/src/pages/api/search.json.ts",
+          "lines": [
+            "2단계 · 쪽 + 토큰 83 색인"
+          ]
+        },
+        {
+          "id": "jsonroute",
+          "kind": "add",
+          "name": "docs/src/pages/tokens/tokens.json.ts",
+          "lines": [
+            "3단계 · /tokens/tokens.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "문서 사이트 · layouts · shell",
+      "sub": "2단계",
+      "boxes": [
+        {
+          "id": "layout",
+          "kind": "add",
+          "name": "DocsLayout.astro · global.css",
+          "lines": [
+            "머리 · 사이드바 · 본문 · 목차",
+            "--pp-* 셸 테마"
+          ]
+        },
+        {
+          "id": "shell",
+          "kind": "add",
+          "name": "SiteHeader · Sidebar · Toc (.astro)",
+          "lines": [
+            "정적 · JS 없음"
+          ]
+        },
+        {
+          "id": "search",
+          "kind": "add",
+          "name": "SearchDialog.tsx",
+          "lines": [
+            "유일한 island · client:idle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "문서 사이트 · content",
+      "boxes": [
+        {
+          "id": "c2",
+          "kind": "add",
+          "name": "meta.json · index.mdx",
+          "lines": [
+            "2단계 · 쪽 순서 한 번에"
+          ]
+        },
+        {
+          "id": "c3",
+          "kind": "add",
+          "name": "foundations/tokens.mdx",
+          "lines": [
+            "3단계"
+          ]
+        },
+        {
+          "id": "c4",
+          "kind": "add",
+          "name": "foundations/color.mdx",
+          "lines": [
+            "4단계"
+          ]
+        },
+        {
+          "id": "c5",
+          "kind": "add",
+          "name": "typography · spacing · radius.mdx",
+          "lines": [
+            "5단계"
+          ]
+        },
+        {
+          "id": "c6",
+          "kind": "add",
+          "name": "unification · platforms · installation.mdx",
+          "lines": [
+            "6단계"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "문서 사이트 · components",
+      "sub": "tokens",
+      "boxes": [
+        {
+          "id": "k3",
+          "kind": "add",
+          "name": "TokenTable · TokenPreview",
+          "lines": [
+            "3단계 · 세트별 열"
+          ]
+        },
+        {
+          "id": "k4",
+          "kind": "add",
+          "name": "ColorSwatchGrid",
+          "lines": [
+            "4단계 · 스와치 세 줄"
+          ]
+        },
+        {
+          "id": "k5",
+          "kind": "add",
+          "name": "TypeSpecimen",
+          "lines": [
+            "5단계 · 11 스타일 견본"
+          ]
+        },
+        {
+          "id": "k6",
+          "kind": "add",
+          "name": "SameNameCompare · PlatformStatusTable",
+          "lines": [
+            "6단계 · 같은 이름 3 · STATUS 9×4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "문서 사이트 · lib",
+      "boxes": [
+        {
+          "id": "tokenslib",
+          "kind": "add",
+          "name": "docs/lib/tokens.ts",
+          "lines": [
+            "1단계 · getTokens · sameNameTokens · typographyStyles"
+          ]
+        },
+        {
+          "id": "statuslib",
+          "kind": "add",
+          "name": "docs/lib/status.ts",
+          "lines": [
+            "1단계 · parseStatus"
+          ]
+        },
+        {
+          "id": "source",
+          "kind": "add",
+          "name": "docs/src/content/source.ts",
+          "lines": [
+            "2단계 · fumadocs-core loader · page tree"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dist",
+      "boxes": [
+        {
+          "id": "json",
+          "kind": "same",
+          "name": "dist/json/tokens.json",
+          "lines": [
+            "83개 · 읽기만"
+          ]
+        },
+        {
+          "id": "css",
+          "kind": "same",
+          "name": "dist/web/poppang-tokens.css",
+          "lines": [
+            "웹 세트 --pp-*"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "생성기",
+      "boxes": [
+        {
+          "id": "checkmjs",
+          "kind": "same",
+          "name": "scripts/check.mjs",
+          "lines": [
+            "dist가 원천과 같은지"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "원천",
+      "boxes": []
+    }
+  ],
+  "arrows": [
+    {
+      "from": "ci",
+      "to": "pub",
+      "label": "docs/out 푸시(main)"
+    },
+    {
+      "from": "slug",
+      "to": "layout",
+      "label": "감쌈"
+    },
+    {
+      "from": "layout",
+      "to": "shell",
+      "label": "배치"
+    },
+    {
+      "from": "layout",
+      "to": "css",
+      "label": "--pp-* import"
+    },
+    {
+      "from": "shell",
+      "to": "search",
+      "label": "island"
+    },
+    {
+      "from": "search",
+      "to": "searchroute",
+      "label": "/api/search.json"
+    },
+    {
+      "from": "c3",
+      "to": "k3",
+      "label": "import"
+    },
+    {
+      "from": "c4",
+      "to": "k4",
+      "label": "import"
+    },
+    {
+      "from": "c5",
+      "to": "k5",
+      "label": "import"
+    },
+    {
+      "from": "c6",
+      "to": "k6",
+      "label": "import"
+    },
+    {
+      "from": "k3",
+      "to": "tokenslib",
+      "label": "getTokens()"
+    },
+    {
+      "from": "k6",
+      "to": "statuslib",
+      "label": "parseStatus()"
+    },
+    {
+      "from": "tokenslib",
+      "to": "json",
+      "label": "빌드 때 import"
+    }
+  ]
+}

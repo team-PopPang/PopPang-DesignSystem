@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="③ 구조: 웹만 패키지로 나가고, 앱 탭은 복사해 쓰는 코드를 컴파일로 확인해요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="28">패키지로 나감</text>
+<rect x="20" y="40" width="480" height="30" rx="7" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="60">@team-poppang/poppang-design-react</text>
+<text class="h" x="20" y="98">복사해 쓰는 코드</text>
+<rect x="20" y="110" width="480" height="30" rx="7" fill="var(--ov-purple, #7c4dd8)"/><text class="w" x="32" y="130">docs/registry/{ios,android,react-native}</text>
+<line class="ln" x1="40" y1="140" x2="40" y2="152" marker-end="url(#ov-arrow)"/>
+<rect x="20" y="154" width="480" height="30" rx="7" fill="var(--ov-teal, #0e7490)"/><text class="w" x="32" y="174">swiftc -typecheck (로컬 · 릴리스 macOS)</text>
+<rect x="20" y="192" width="480" height="30" rx="7" fill="var(--ov-teal, #0e7490)"/><text class="w" x="32" y="212">:snippets:compileReleaseKotlin</text>
+<rect x="20" y="230" width="480" height="30" rx="7" fill="var(--ov-teal, #0e7490)"/><text class="w" x="32" y="250">npm run snippets:check (tsc)</text>
+<text class="t" x="20" y="288">앱 패키지(SPM · Maven · RN npm)에는 넣지 않아요</text>
+<text class="m" x="20" y="318">기준: R7 · R9 · R14 · R16 · D-85 · D-86 · D-94</text>
+</svg>

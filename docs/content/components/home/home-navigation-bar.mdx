@@ -1,0 +1,28 @@
+---
+title: HomeNavigationBar
+description: 홈 화면 맨 위 내비게이션 바예요. 왼쪽 "POP PANG" 글자와 오른쪽 검색 · 알림 · 제보 버튼이 있어요.
+---
+
+import ComponentPlatforms from '../../../src/components/components/ComponentPlatforms.astro';
+import AppComponentPreview from '../../../src/components/components/AppComponentPreview.astro';
+import ComponentSpecBlock from '../../../src/components/components/ComponentSpecBlock.astro';
+
+<ComponentPlatforms id="home-navigation-bar" />
+
+<AppComponentPreview id="home-navigation-bar" />
+
+## 원본
+
+iOS `HomeNavigationBar`(`HomeFeatureV2/.../UI/NavigationBar/HomeNavigationBar.swift`)와 `CustomNavigationBar`(`DSKit/Component/Navigation/CustomNavigationBar.swift`), 버튼은 `IconButton`(`DSKit/Component/Button/IconButton.swift`)이에요. 관리자면 제보 관리(`tray.full`) 버튼이 하나 더 있어요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+## 사양
+
+홈 화면 컴포넌트는 iOS 앱 값만 담은 앱 세트 스펙이에요. 웹 세트 값과 패키지는 없고, 미리보기는 문서에서만 그려요.
+
+- 글꼴은 S-Core Dream 약관을 확인하기 전까지 시스템 글꼴로 그려요.
+- 팝업 이미지는 자리표시 색으로, SF Symbol은 이름을 적은 빈 상자로 그려요.
+- 로딩 · 빈 · 오류 상태는 iOS 홈 화면에 없어서 그리지 않아요.
+
+### 앱 세트
+
+<ComponentSpecBlock id="home-navigation-bar" set="app" />

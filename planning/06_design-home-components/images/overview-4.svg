@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="④ 경계: 패키지는 그대로이고, 시트·광고·상태 화면은 그리지 않아요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">그리지 않는 것</text>
+<rect x="20" y="45" width="230" height="170" rx="8" fill="none" stroke="var(--ov-red, #c8372b)" stroke-width="2" stroke-dasharray="6 4"/>
+<text class="t" x="34" y="72">- 지역 · 정렬 시트 2개</text>
+<text class="t" x="34" y="96">- HomeNativeAdGridCell(광고)</text>
+<text class="t" x="34" y="120">- 홈 전체 스크롤 · 헤더 고정</text>
+<text class="t" x="34" y="144">- 찜 · 지역 · 정렬 API</text>
+<text class="t" x="34" y="168">- 로딩 · 빈 · 오류 · 다크</text>
+<text class="t" x="34" y="192">- packages/ 변경 · 새 토큰</text>
+<text class="h" x="270" y="30">대신 그리는 것</text>
+<rect x="270" y="45" width="230" height="50" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="282" y="75">S-Core Dream → system-ui</text>
+<text class="m" x="270" y="110">약관에서 웹 임베드 확인 전까지</text>
+<rect x="270" y="122" width="230" height="40" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="282" y="147">SF Symbol 3 → 자리표시</text>
+<rect x="270" y="175" width="230" height="40" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="282" y="200">팝업 이미지 → 자리표시</text>
+<text class="t" x="20" y="250">iOS PNG 7개는 복사해 mask로 색을 입혀요 (Q4)</text>
+<text class="m" x="20" y="318">기준: R16 · D-3 · D-5 · Q4 · Q5</text>
+</svg>

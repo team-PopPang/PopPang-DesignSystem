@@ -1,0 +1,33 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: home-filter-header
+  name: HomeFilterHeader
+  set: app
+  platforms: [ios]
+  description: 필터 결과 섹션 머리예요. 선택한 지역 · 구 이름과 오른쪽 지역 · 정렬 버튼이 있어요.
+data:
+  schema:
+    slots:
+      region:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: number }
+      regionButton:
+        properties:
+          marginStart: { type: dimension }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        region:
+          color: $color.palette.main-black
+          fontSize: $font-size.title3
+          fontWeight: $font-weight.medium
+          lineHeight: 1.551
+          letterSpacing: $letter-spacing.ratio
+        regionButton:
+          marginStart: -10px

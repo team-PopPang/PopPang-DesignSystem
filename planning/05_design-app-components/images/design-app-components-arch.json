@@ -1,0 +1,287 @@
+{
+  "title": "Poppang Design 5차 구현 (PopPang-DesignSystem e46c970, v0.6.0)",
+  "plan": false,
+  "layers": [
+    {
+      "name": "CI · 배포 대상",
+      "boxes": [
+        {
+          "id": "release",
+          "kind": "mod",
+          "name": ".github/workflows/release.yml",
+          "lines": [
+            "스킴 PopPangDesignComponents · npm 5 · Maven :components"
+          ]
+        },
+        {
+          "id": "pkgyml",
+          "kind": "mod",
+          "name": ".github/workflows/packages.yml",
+          "lines": [
+            ":components 로컬 publish · aar · POM · .module 확인"
+          ]
+        },
+        {
+          "id": "gpr",
+          "kind": "add",
+          "name": "GitHub Packages · 태그 v0.6.0",
+          "lines": [
+            "+ android-components · react-native-components 0.6.0, Maven 2 · npm 5 · SPM"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "문서 사이트",
+      "boxes": [
+        {
+          "id": "install",
+          "kind": "mod",
+          "name": "ComponentInstall.astro · {button,chip}.mdx",
+          "lines": [
+            "패키지로 쓰기 4탭 + 직접 코딩 앱 3탭 · 카드마다 tabsId"
+          ]
+        },
+        {
+          "id": "registry",
+          "kind": "mod",
+          "name": "docs/registry/{ios,android,react-native}",
+          "lines": [
+            "직접 코딩 원문 = 컴포넌트 소스 · 머리 주석 두 방법"
+          ]
+        },
+        {
+          "id": "examples",
+          "kind": "mod",
+          "name": "docs/examples/{ios,react-native}",
+          "lines": [
+            "패키지 이름으로 import (Android는 그대로)"
+          ]
+        },
+        {
+          "id": "rnindex",
+          "kind": "add",
+          "name": "docs/registry/react-native/index.ts",
+          "lines": [
+            "RN 패키지 진입점"
+          ]
+        },
+        {
+          "id": "guide",
+          "kind": "mod",
+          "name": "installation.mdx · InstallSnippet · changelog.mdx",
+          "lines": [
+            "앱 3절 4. 컴포넌트 · 패키지 8개"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "npm 패키지",
+      "boxes": [
+        {
+          "id": "rnc",
+          "kind": "add",
+          "name": "packages/react-native-components",
+          "lines": [
+            "tsc CJS lib · d.ts · peer 토큰 · react · react-native"
+          ]
+        },
+        {
+          "id": "prep",
+          "kind": "mod",
+          "name": "scripts/prepare-packages.mjs",
+          "lines": [
+            "패키지 5개 · 토큰 lib 타입으로 paths"
+          ]
+        },
+        {
+          "id": "rntok",
+          "kind": "mod",
+          "name": "packages/{web,tailwind4-theme,react-native,react}",
+          "lines": [
+            "[REL] 버전 0.6.0 · peer ^0.6.0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Android 프로젝트",
+      "boxes": [
+        {
+          "id": "comp",
+          "kind": "add",
+          "name": "android/components",
+          "lines": [
+            "poppang-design-android-components · api(:tokens · ui · runtime)"
+          ]
+        },
+        {
+          "id": "snip",
+          "kind": "mod",
+          "name": "android/snippets · settings.gradle.kts",
+          "lines": [
+            ":components에 기댐 · srcDir 예제만 · include(:components)"
+          ]
+        },
+        {
+          "id": "tokmod",
+          "kind": "same",
+          "name": "android/tokens",
+          "lines": [
+            "poppang-design-android · 그대로"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Swift 패키지",
+      "boxes": [
+        {
+          "id": "spm",
+          "kind": "mod",
+          "name": "Package.swift",
+          "lines": [
+            "+ product · target PopPangDesignComponents (path docs/registry/ios)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "저장소 루트 · 스크립트",
+      "boxes": [
+        {
+          "id": "lock",
+          "kind": "mod",
+          "name": "package-lock.json",
+          "lines": [
+            "workspace packages/react-native-components"
+          ]
+        },
+        {
+          "id": "chk",
+          "kind": "mod",
+          "name": "scripts/check-snippets.mjs",
+          "lines": [
+            "RN paths → index.ts · Swift 모듈 둘"
+          ]
+        },
+        {
+          "id": "rootdocs",
+          "kind": "mod",
+          "name": "CHANGELOG.md · STATUS.md · README.md",
+          "lines": [
+            "0.6.0 · 패키지 메모 · MCP 6차 · 로드맵"
+          ]
+        },
+        {
+          "id": "bump",
+          "kind": "mod",
+          "name": "scripts/bump-version.mjs",
+          "lines": [
+            "PACKAGES 5 · 웹 · RN 토큰 peer"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "테스트",
+      "boxes": [
+        {
+          "id": "tpkg",
+          "kind": "mod",
+          "name": "test/packages.test.mjs · bump-version.test.mjs",
+          "lines": [
+            "5개 · peer · lib require · pack 목록 · 9.9.9 RN 토큰 peer"
+          ]
+        },
+        {
+          "id": "tsnip",
+          "kind": "mod",
+          "name": "test/snippets.test.mjs",
+          "lines": [
+            "예제 import · 머리 주석"
+          ]
+        },
+        {
+          "id": "tcomp",
+          "kind": "mod",
+          "name": "docs/checks/components.check.mjs",
+          "lines": [
+            "설치 카드 둘 · 탭 −7 · 복사 +2 · 탭 id 고유"
+          ]
+        },
+        {
+          "id": "tinst",
+          "kind": "mod",
+          "name": "installation.check · changelog-lib",
+          "lines": [
+            "좌표 3개 · 앱 3절 h3 · 0.6.0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "생성기",
+      "boxes": []
+    },
+    {
+      "name": "dist",
+      "boxes": [
+        {
+          "id": "dver",
+          "kind": "mod",
+          "name": "dist 8파일 · test/expected 8파일",
+          "lines": [
+            "[REL] 0.6.0 버전 줄"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "원천",
+      "boxes": []
+    },
+    {
+      "name": "분석",
+      "boxes": []
+    }
+  ],
+  "arrows": [
+    {
+      "from": "install",
+      "to": "registry",
+      "label": "?raw 직접 코딩"
+    },
+    {
+      "from": "comp",
+      "to": "registry",
+      "label": "srcDir"
+    },
+    {
+      "from": "comp",
+      "to": "tokmod",
+      "label": "api"
+    },
+    {
+      "from": "snip",
+      "to": "comp",
+      "label": "implementation"
+    },
+    {
+      "from": "spm",
+      "to": "registry",
+      "label": "path"
+    },
+    {
+      "from": "prep",
+      "to": "rnc",
+      "label": "tsc"
+    },
+    {
+      "from": "rnc",
+      "to": "rntok",
+      "label": "peer"
+    }
+  ]
+}

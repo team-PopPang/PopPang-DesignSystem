@@ -2,6 +2,12 @@
 
 Poppang Design의 버전별 변경이에요. 패키지 8개(iOS SPM · Android 토큰 · Android 컴포넌트 · 웹 · Tailwind 테마 · React · React Native 토큰 · React Native 컴포넌트)가 원천 버전 하나를 같이 써요. iOS SPM은 product 두 개(`PopPangDesign` · `PopPangDesignComponents`)를 내요. 릴리스 워크플로는 이 파일에 `## X.Y.Z` 절이 있어야 그 버전을 내요.
 
+## 0.7.0
+
+- 홈 화면 컴포넌트 10개(HomeNavigationBar · HomeBestHeader · HomeComingHeader · HomeFilterHeader · RegionButton · SortButton · HomeTopAnchorButton · BestPopupCell · ComingPopupCell · GridPopupCell)를 앱 세트 스펙(`platforms: [ios]`)으로 더했어요. 값은 PopPang-iOS 홈 화면 그대로이고 후보 표에서 골랐어요.
+- `dist/json/components.json`에 컴포넌트가 12개예요. 웹 CSS와 패키지 8개의 내용은 0.6.0과 같아요.
+- 문서 사이트에 홈 화면 컴포넌트 쪽 10개(정적 미리보기 · 앱 세트 사양)와 컴포넌트 개요 쪽(카드로 한눈에)을 더했어요.
+
 ## 0.6.0
 
 - 앱 컴포넌트 패키지: iOS SPM product `PopPangDesignComponents`, Android `com.poppang.design:poppang-design-android-components`, npm `@team-poppang/poppang-design-react-native-components`로 Button · Chip을 받아요. 소스는 문서의 직접 코딩 원문(`docs/registry`)과 같아요.

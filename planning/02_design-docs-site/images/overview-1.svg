@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="① 목표: 토큰 · 셸 테마 · 지원 상태를 읽어 9쪽을 그려요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">입력 3개 → 정적 사이트 9쪽</text>
+<rect x="20" y="48" width="170" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="69.5">tokens.json 83개</text>
+<line class="ln" x1="190" y1="65" x2="245" y2="120" marker-end="url(#ov-arrow)"/>
+<rect x="20" y="94" width="170" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="115.5">poppang-tokens.css</text>
+<line class="ln" x1="190" y1="111" x2="245" y2="120" marker-end="url(#ov-arrow)"/>
+<rect x="20" y="140" width="170" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="161.5">STATUS.md 9×4</text>
+<line class="ln" x1="190" y1="157" x2="245" y2="120" marker-end="url(#ov-arrow)"/>
+<rect x="250" y="100" width="120" height="40" rx="8" fill="var(--ov-purple, #7c4dd8)"/><text class="w" x="262" y="124.5">docs:build</text>
+<line class="ln" x1="370" y1="120" x2="395" y2="120" marker-end="url(#ov-arrow)"/>
+<rect x="400" y="100" width="100" height="40" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="412" y="124.5">docs/out</text>
+<text class="t" x="20" y="215">쪽 9개: 홈 · 색 · 타이포 · 간격 · 반경 · 토큰 레퍼런스</text>
+<text class="t" x="20" y="237">· 통일 규칙 · 플랫폼 지원 · 설치 안내 자리</text>
+<text class="t" x="20" y="262">/tokens/tokens.json · /api/search.json</text>
+<text class="m" x="20" y="318">기준: R4 · R8 · R12 · 구현 설계</text>
+</svg>

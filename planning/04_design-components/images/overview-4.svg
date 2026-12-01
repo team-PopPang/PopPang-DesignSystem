@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="④ 경계: 앱에는 넣지 않고, 미리보기는 웹 세트 색이에요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="28">이번에 안 하는 것</text>
+<rect x="20" y="40" width="480" height="30" rx="7" fill="var(--ov-orange, #d9631c)"/><text class="w" x="32" y="60">앱 4개 적용 × (D-15 · D-20)</text>
+<rect x="20" y="78" width="480" height="30" rx="7" fill="var(--ov-orange, #d9631c)"/><text class="w" x="32" y="98">토스트 · 시트 · 다이얼로그는 다음</text>
+<rect x="20" y="116" width="480" height="30" rx="7" fill="var(--ov-orange, #d9631c)"/><text class="w" x="32" y="136">MCP는 5차</text>
+<text class="h" x="20" y="178">세트 경계</text>
+<rect x="20" y="190" width="234" height="30" rx="7" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="210">미리보기 = 웹 세트</text>
+<rect x="266" y="190" width="234" height="30" rx="7" fill="var(--ov-teal, #0e7490)"/><text class="w" x="278" y="210">앱 값 = 사양 표</text>
+<text class="t" x="20" y="252">토스트는 앱 4개 어디에도 자체 구현이 없어요</text>
+<text class="m" x="20" y="318">기준: R13 · R21 · D-15 · D-20 · D-79 · D-90</text>
+</svg>

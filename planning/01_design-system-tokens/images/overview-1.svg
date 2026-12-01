@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="① 로드맵: 원천 하나에서 문서 사이트 · 라이브러리 · MCP로 키워요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">차수별 산출물</text>
+<rect x="20" y="48" width="64" height="34" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="69.5">1차</text>
+<text class="t" x="98" y="70">토큰 원천 · 생성기 5 (Swift · Kotlin · RN · CSS · JSON) · 8단계</text>
+<rect x="20" y="96" width="64" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="117.5">2차</text>
+<text class="t" x="98" y="118">문서 사이트 (Astro + Fumadocs)</text>
+<rect x="20" y="144" width="64" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="165.5">3차</text>
+<text class="t" x="98" y="166">라이브러리 SPM · Maven · npm (조직 안 배포)</text>
+<rect x="20" y="192" width="64" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="213.5">4차</text>
+<text class="t" x="98" y="214">llms.txt · MCP tool 5개 · Skill</text>
+<rect x="20" y="240" width="64" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="261.5">5차~</text>
+<text class="t" x="98" y="262">컴포넌트</text>
+<text class="m" x="98" y="300">← 1차가 이 스펙, 2차 이후는 다음 테크 스펙</text>
+<text class="m" x="20" y="322">기준: 로드맵 표 · D-21</text>
+</svg>

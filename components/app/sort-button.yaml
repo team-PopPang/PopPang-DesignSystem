@@ -1,0 +1,52 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: sort-button
+  name: SortButton
+  set: app
+  platforms: [ios]
+  description: 홈 필터 머리의 정렬 버튼이에요. 고른 정렬(최신순 · 마감순 · 찜순 · 조회순)을 보여 주고, 누르면 정렬 시트를 열어요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          color: { type: color }
+          strokeColor: { type: color }
+          strokeWidth: { type: dimension }
+          cornerRadius: { type: dimension }
+          paddingY: { type: dimension }
+          paddingX: { type: dimension }
+          minWidth: { type: dimension }
+      label:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: number }
+      icon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          color: $color.palette.sub-white
+          strokeColor: $color.palette.main-gray5
+          strokeWidth: 1px
+          cornerRadius: 17px
+          paddingY: $dimension.s8
+          paddingX: $dimension.s10
+          minWidth: 80px
+        label:
+          color: $color.palette.main-gray
+          fontSize: $font-size.caption2
+          fontWeight: $font-weight.light
+          lineHeight: 1.551
+          letterSpacing: $letter-spacing.ratio
+        icon:
+          size: 10px
+          color: $color.palette.main-gray

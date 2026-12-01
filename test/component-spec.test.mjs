@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadComponents, resolveComponent } from '../src/model/component.mjs';
+import { HOME } from './helpers/home-components.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const fixture = (name) => new URL(`./fixtures/components/${name}/`, import.meta.url).pathname;
@@ -9,19 +10,28 @@ describe('component-spec', () => {
   it('원천 컴포넌트 스펙은 오류가 없다', () => {
     const { errors, components } = loadComponents(root);
     expect(errors).toEqual([]);
-    expect(components.map((c) => `${c.set}/${c.id}`).sort()).toEqual(['app/button', 'app/chip', 'web/button', 'web/chip']);
+    expect(components.map((c) => `${c.set}/${c.id}`).sort()).toEqual(['app/button', 'app/chip', ...HOME.map((id) => `app/${id}`), 'web/button', 'web/chip'].sort());
   });
 
-  it('앱 세트는 ios · android · react-native, 웹 세트는 web을 지원한다', () => {
+  it('앱 세트는 ios · android · react-native, 웹 세트는 web을 지원한다. 홈 화면 컴포넌트는 ios만이다', () => {
     for (const c of loadComponents(root).components) {
-      expect(c.platforms).toEqual(c.set === 'app' ? ['ios', 'android', 'react-native'] : ['web']);
+      if (HOME.includes(c.id)) expect(c.platforms).toEqual(['ios']);
+      else expect(c.platforms).toEqual(c.set === 'app' ? ['ios', 'android', 'react-native'] : ['web']);
     }
   });
 
   it('Button 상태는 enabled · pressed · disabled, Chip 상태는 enabled · pressed · selected다', () => {
     const states = (c) => [...new Set(Object.values(c.definitions).flatMap((d) => Object.keys(d)))].sort();
-    for (const c of loadComponents(root).components) {
+    for (const c of loadComponents(root).components.filter((x) => !HOME.includes(x.id))) {
       expect(states(c)).toEqual(c.id === 'button' ? ['disabled', 'enabled', 'pressed'] : ['enabled', 'pressed', 'selected']);
+    }
+  });
+
+  it('홈 화면 컴포넌트 상태는 enabled를 가지고, pressed · selected는 iOS에 있는 것만 둔다', () => {
+    const states = (c) => [...new Set(Object.values(c.definitions).flatMap((d) => Object.keys(d)))].sort();
+    const want = { 'grid-popup-cell': ['enabled', 'selected'], 'home-navigation-bar': ['enabled', 'pressed'] };
+    for (const c of loadComponents(root).components.filter((x) => HOME.includes(x.id))) {
+      expect(states(c), c.id).toEqual(want[c.id] ?? ['enabled']);
     }
   });
 

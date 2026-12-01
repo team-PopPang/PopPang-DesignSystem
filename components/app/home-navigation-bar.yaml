@@ -1,0 +1,71 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: home-navigation-bar
+  name: HomeNavigationBar
+  set: app
+  platforms: [ios]
+  description: 홈 화면 맨 위 내비게이션 바예요. 왼쪽 "POP PANG" 글자와 오른쪽 검색 · 알림 · 제보 버튼이 있어요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          height: { type: dimension }
+          paddingTop: { type: dimension }
+          paddingX: { type: dimension }
+      title:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: number }
+      button:
+        properties:
+          padding: { type: dimension }
+          cornerRadius: { type: dimension }
+          scale: { type: number }
+          opacity: { type: number }
+          duration: { type: duration }
+      searchIcon:
+        properties:
+          size: { type: dimension }
+      alertIcon:
+        properties:
+          size: { type: dimension }
+      reportIcon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+          offsetY: { type: dimension }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          height: 55px
+          paddingTop: $dimension.s10
+          paddingX: $dimension.s15
+        title:
+          color: $color.palette.main-orange
+          fontSize: $font-size.title1
+          fontWeight: 9
+          lineHeight: 1.551
+          letterSpacing: $letter-spacing.ratio
+        button:
+          padding: $dimension.s10
+          cornerRadius: 6px
+        searchIcon:
+          size: 25px
+        alertIcon:
+          size: $dimension.s20
+        reportIcon:
+          size: 21px
+          color: $color.palette.sub-black
+          offsetY: -1.5px
+      pressed:
+        button:
+          scale: 0.95
+          opacity: 0.85
+          duration: 100ms
