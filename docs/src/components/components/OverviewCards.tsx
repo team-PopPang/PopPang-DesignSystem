@@ -19,12 +19,11 @@ export function OverviewCards({ cards }: { cards: OverviewCard[] }) {
         return (
           <a key={card.id} className="pp-overview-card" href={card.href} data-overview-card={card.id}>
             <div className="pp-overview-tile" data-overview-tile inert aria-hidden="true">
-              {/* 받침 · 그림자 없이 컴포넌트만(D-31). 화면 폭 컴포넌트는 iOS 홈 배경(subWhite) 흰 띠 위에 그려요. */}
               <div
-                className={tile.screen ? 'pp-overview-band' : 'pp-overview-plain'}
+                className={`pp-overview-tile-inner${tile.screen ? ' pp-overview-tile-screen' : ''}`}
                 style={{ '--pp-overview-scale': String(tile.scale ?? 1) } as CSSProperties}
               >
-                <div className="pp-overview-tile-inner">{tile.node}</div>
+                {tile.node}
               </div>
             </div>
             <span className="pp-overview-name">{card.name}</span>

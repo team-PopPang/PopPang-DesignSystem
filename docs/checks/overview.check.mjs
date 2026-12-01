@@ -24,12 +24,11 @@ describe('overview(카드 격자)', () => {
     }
   });
 
-  it('받침 · 그림자 없이 컴포넌트만 올리고, 화면 폭 컴포넌트만 앱 배경 흰 띠를 깔아요(D-31)', () => {
+  it('화면 폭 컴포넌트(헤더 · 내비게이션 바)만 흰 판 · 그림자 위에, 나머지는 칸 위에 컴포넌트만 있어요(D-32)', () => {
     const SCREEN = ['home-best-header', 'home-coming-header', 'home-filter-header', 'home-navigation-bar'];
     expect(html()).not.toContain('pp-overview-panel');
     for (const [, id, body] of cards()) {
-      const bands = (body.match(/class="pp-overview-band/g) ?? []).length;
-      expect(bands, id).toBe(SCREEN.includes(id) ? 1 : 0);
+      expect((body.match(/class="pp-overview-tile-inner pp-overview-tile-screen"/g) ?? []).length, id).toBe(SCREEN.includes(id) ? 1 : 0);
     }
   });
 

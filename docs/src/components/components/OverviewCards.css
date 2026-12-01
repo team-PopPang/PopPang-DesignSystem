@@ -52,28 +52,14 @@
 .pp-overview-tile-inner {
   zoom: var(--pp-overview-scale);
 }
-/* 받침 · 그림자 없이 컴포넌트만 올려요(D-31). */
-.pp-overview-plain {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-/* 화면 폭 컴포넌트(헤더 · 내비게이션 바)는 iOS 홈 배경(subWhite)인 흰 띠 위에, 화면 폭 390 = 24.375rem,
-   iOS 좌우 여백 15 = 0.9375rem으로 그려요. 그림자 · 둥근 모서리는 없어요. */
-.pp-overview-band {
-  align-self: stretch;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-block: auto;
-  height: fit-content;
-  padding-block: 0.75rem;
-  background: var(--pp-color-role-surface);
-}
-.pp-overview-band .pp-overview-tile-inner {
+/* 화면 폭 390 = 24.375rem, iOS 좌우 여백 15 = 0.9375rem. 앱 화면 조각처럼 흰 판에 놓아요. */
+.pp-overview-tile-screen {
   box-sizing: border-box;
   width: 24.375rem;
-  padding-inline: 0.9375rem;
+  padding: 0.75rem 0.9375rem;
+  border-radius: 1rem;
+  background: var(--pp-color-role-surface);
+  box-shadow: 0 0.25rem 1.25rem color-mix(in srgb, var(--pp-color-role-text-strong) 8%, transparent);
 }
 .pp-overview-stack {
   display: flex;
