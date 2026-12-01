@@ -1,32 +1,12 @@
 ---
-// 컴포넌트 전체 보기(갤러리, 6차 R14 · D-23 · D-24). components.json의 모든 컴포넌트를 종류별 절로 그려요.
-// 종류 순서는 lib/component-kinds.ts(사이드바와 같음)이고, 묶음에 없는 컴포넌트가 있으면 빌드가 멈춰요.
-import { COMPONENT_KINDS } from '../../../lib/component-kinds';
-import { componentPlatforms, listComponents } from '../../../lib/components';
+// 컴포넌트 전체 보기(6차 R14 · D-25). Seed Design 목록처럼 components.json의 모든 컴포넌트를 이름순 카드 격자로 그려요.
+import { listComponents } from '../../../lib/components';
 import { withBase } from '../../url';
-import { GalleryView, type GallerySection } from './GalleryView';
+import { OverviewCards, type OverviewCard } from './OverviewCards';
 
-const all = listComponents();
-const listed = new Set(COMPONENT_KINDS.flatMap((k) => k.ids));
-const missing = all.filter((c) => !listed.has(c.id)).map((c) => c.id);
-if (missing.length) throw new Error(`ComponentOverview: 종류 묶음에 없는 컴포넌트예요: ${missing.join(', ')} (lib/component-kinds.ts)`);
-
-const sections: GallerySection[] = COMPONENT_KINDS.map((k) => ({
-  key: k.key,
-  title: k.title,
-  items: k.ids.map((id) => {
-    const c = all.find((x) => x.id === id);
-    if (!c) throw new Error(`ComponentOverview: components.json에 ${id}가 없어요.`);
-    return {
-      id,
-      name: c.name,
-      description: c.description,
-      href: withBase(`/components/${id}/`),
-      platforms: componentPlatforms(id).map((p) => p.label).join(' · '),
-      set: c.sets.web ? '앱 · 웹 세트, 예는 웹 세트 값' : '앱 세트(iOS 값)',
-    };
-  }),
-}));
+const cards: OverviewCard[] = [...listComponents()]
+  .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
+  .map((c) => ({ id: c.id, name: c.name, href: withBase(`/components/${c.id}/`) }));
 ---
 
-<GalleryView sections={sections} />
+<OverviewCards cards={cards} />

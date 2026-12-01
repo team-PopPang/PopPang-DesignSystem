@@ -3,32 +3,38 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { readOut, OUT, BASE } from './out.mjs';
 
-// 컴포넌트 전체 보기(갤러리, 6차 R14 · D-24): 한 쪽에 모든 컴포넌트를 종류별 절로 실제 크기 · 변형까지 그려요.
+// 컴포넌트 전체 보기(6차 R14 · D-25): Seed Design 컴포넌트 목록처럼 카드 격자예요.
+// 카드는 미리보기 칸(정적 · 누를 수 없음)과 이름이고, 이름순으로 평평하게 놓여요. 카드를 누르면 상세 쪽이에요.
 const components = JSON.parse(readFileSync(new URL('../../dist/json/components.json', import.meta.url), 'utf8')).components;
 const html = () => readOut('components/overview/index.html');
-const items = () => [...html().matchAll(/<section [^>]*data-gallery-item="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
+const cards = () => [...html().matchAll(/<a [^>]*data-overview-card="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+const byName = [...components].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })).map((c) => c.id);
 
-describe('overview(갤러리)', () => {
-  it('종류별 절이 버튼 · 칩, 카드, 헤더, 내비게이션 순이에요', () => {
-    const kinds = [...html().matchAll(/data-gallery-kind="([^"]+)"/g)].map((m) => m[1]);
-    expect(kinds).toEqual(['button', 'card', 'header', 'navigation']);
+describe('overview(카드 격자)', () => {
+  it('카드가 모든 컴포넌트를 이름순으로 한 번씩 그려요', () => {
+    expect(cards().map((m) => m[1])).toEqual(byName);
   });
 
-  it('모든 컴포넌트가 한 번씩 있어요', () => {
-    expect(items().map((m) => m[1]).sort()).toEqual(components.map((c) => c.id).sort());
+  it('카드마다 미리보기 칸(inert · aria-hidden)과 이름이 있어요', () => {
+    for (const [, id, body] of cards()) {
+      expect(body, id).toMatch(/<div [^>]*data-overview-tile[^>]*\binert\b[^>]*>|<div [^>]*\binert\b[^>]*data-overview-tile[^>]*>/);
+      expect(body, id).toMatch(/data-overview-tile[^>]*aria-hidden="true"|aria-hidden="true"[^>]*data-overview-tile/);
+      const name = components.find((c) => c.id === id).name;
+      expect(body, id).toContain(`>${name}<`);
+    }
   });
 
-  it('컴포넌트마다 실제 크기 예가 하나 이상이고, 상세 쪽 링크가 빌드된 쪽을 가리켜요', () => {
-    for (const [, id, body] of items()) {
-      expect((body.match(/data-gallery-example/g) ?? []).length, id).toBeGreaterThan(0);
-      const href = new RegExp(`href="(${BASE}/components/${id}/)"`).exec(body)?.[1];
-      expect(href, id).toBeDefined();
+  it('카드 링크가 빌드된 상세 쪽을 가리켜요', () => {
+    for (const [tag, id] of cards()) {
+      const href = /href="([^"]+)"/.exec(tag)?.[1] ?? '';
+      expect(href, id).toBe(`${BASE}/components/${id}/`);
       expect(existsSync(path.join(OUT, href.slice(BASE.length), 'index.html')), href).toBe(true);
     }
   });
 
-  it('출처(홈 화면)로 묶지 않아요', () => {
+  it('카드 격자 하나만 있고 종류별 절 · 출처 묶음이 없어요', () => {
+    expect((html().match(/data-overview-grid/g) ?? []).length).toBe(1);
+    expect(html()).not.toContain('data-gallery-kind');
     expect(html()).not.toContain('/components/home/');
-    expect(html()).not.toMatch(/data-gallery-kind="home"/);
   });
 });
