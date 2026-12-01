@@ -24,8 +24,13 @@ describe('overview(카드 격자)', () => {
     }
   });
 
-  it('모든 칸은 같은 흰 받침(pp-overview-panel) 위에 컴포넌트를 올려요(D-30)', () => {
-    for (const [, id, body] of cards()) expect((body.match(/class="pp-overview-panel/g) ?? []).length, id).toBe(1);
+  it('받침 · 그림자 없이 컴포넌트만 올리고, 화면 폭 컴포넌트만 앱 배경 흰 띠를 깔아요(D-31)', () => {
+    const SCREEN = ['home-best-header', 'home-coming-header', 'home-filter-header', 'home-navigation-bar'];
+    expect(html()).not.toContain('pp-overview-panel');
+    for (const [, id, body] of cards()) {
+      const bands = (body.match(/class="pp-overview-band/g) ?? []).length;
+      expect(bands, id).toBe(SCREEN.includes(id) ? 1 : 0);
+    }
   });
 
   it('카드 링크가 빌드된 상세 쪽을 가리켜요', () => {
