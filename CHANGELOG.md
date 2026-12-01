@@ -6,7 +6,7 @@ Poppang Design의 버전별 변경이에요. 패키지 8개(iOS SPM · Android �
 
 - 홈 화면 컴포넌트 10개(HomeNavigationBar · HomeBestHeader · HomeComingHeader · HomeFilterHeader · RegionButton · SortButton · HomeTopAnchorButton · BestPopupCell · ComingPopupCell · GridPopupCell)를 앱 세트 스펙(`platforms: [ios]`)으로 더했어요. 값은 PopPang-iOS 홈 화면 그대로이고 후보 표에서 골랐어요.
 - `dist/json/components.json`에 컴포넌트가 12개예요. 웹 CSS와 패키지 8개의 내용은 0.6.0과 같아요.
-- 문서 사이트에 홈 화면 컴포넌트 쪽 10개(정적 미리보기 · 앱 세트 사양)와 컴포넌트 개요 쪽(카드로 한눈에)을 더했어요.
+- 문서 사이트에 컴포넌트 쪽 10개(정적 미리보기 · 앱 세트 사양)와 전체 보기 쪽(모든 컴포넌트와 변형을 종류별로 한 쪽에)을 더했어요. 사이드바 컴포넌트는 종류별(버튼 · 칩, 카드, 헤더, 내비게이션)로 묶어요.
 
 ## 0.6.0
 

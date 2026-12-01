@@ -3,37 +3,32 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { readOut, OUT, BASE } from './out.mjs';
 
-// 컴포넌트 개요 쪽(6차 R14, D-13 · D-17): components.json의 모든 컴포넌트를 카드로 한눈에 봐요.
+// 컴포넌트 전체 보기(갤러리, 6차 R14 · D-24): 한 쪽에 모든 컴포넌트를 종류별 절로 실제 크기 · 변형까지 그려요.
 const components = JSON.parse(readFileSync(new URL('../../dist/json/components.json', import.meta.url), 'utf8')).components;
 const html = () => readOut('components/overview/index.html');
-const cards = () => [...html().matchAll(/<a [^>]*data-overview-card="([^"]+)"[^>]*>/g)];
+const items = () => [...html().matchAll(/<section [^>]*data-gallery-item="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
 
-describe('overview', () => {
-  it('카드 수가 components.json 컴포넌트 수와 같고 id가 하나씩이에요', () => {
-    const ids = cards().map((m) => m[1]).sort();
-    expect(ids).toEqual(components.map((c) => c.id).sort());
+describe('overview(갤러리)', () => {
+  it('종류별 절이 버튼 · 칩, 카드, 헤더, 내비게이션 순이에요', () => {
+    const kinds = [...html().matchAll(/data-gallery-kind="([^"]+)"/g)].map((m) => m[1]);
+    expect(kinds).toEqual(['button', 'card', 'header', 'navigation']);
   });
 
-  it('그룹은 기본 컴포넌트와 홈 화면 (iOS) 두 개예요', () => {
-    const groups = [...html().matchAll(/data-overview-group="([^"]+)"/g)].map((m) => m[1]);
-    expect(groups).toEqual(['base', 'home']);
+  it('모든 컴포넌트가 한 번씩 있어요', () => {
+    expect(items().map((m) => m[1]).sort()).toEqual(components.map((c) => c.id).sort());
   });
 
-  it('카드 링크마다 빌드된 쪽이 있어요', () => {
-    for (const m of cards()) {
-      const href = /href="([^"]+)"/.exec(m[0])?.[1] ?? '';
-      expect(href.startsWith(`${BASE}/`), href).toBe(true);
-      const file = path.join(OUT, href.slice(BASE.length), 'index.html');
-      expect(existsSync(file), href).toBe(true);
+  it('컴포넌트마다 실제 크기 예가 하나 이상이고, 상세 쪽 링크가 빌드된 쪽을 가리켜요', () => {
+    for (const [, id, body] of items()) {
+      expect((body.match(/data-gallery-example/g) ?? []).length, id).toBeGreaterThan(0);
+      const href = new RegExp(`href="(${BASE}/components/${id}/)"`).exec(body)?.[1];
+      expect(href, id).toBeDefined();
+      expect(existsSync(path.join(OUT, href.slice(BASE.length), 'index.html')), href).toBe(true);
     }
   });
 
-  it('썸네일은 누를 수 없고 화면 읽기에서 빠져요', () => {
-    const thumbs = html().match(/<div [^>]*data-overview-thumb[^>]*>/g) ?? [];
-    expect(thumbs.length).toBe(components.length);
-    for (const t of thumbs) {
-      expect(t).toMatch(/\binert\b/);
-      expect(t).toContain('aria-hidden="true"');
-    }
+  it('출처(홈 화면)로 묶지 않아요', () => {
+    expect(html()).not.toContain('/components/home/');
+    expect(html()).not.toMatch(/data-gallery-kind="home"/);
   });
 });
