@@ -2,7 +2,7 @@
 
 - 프로젝트: design-system (PopPang-DesignSystem)
 - 브랜치: PopPang-DesignSystem `feature/design-home-components` (main `e46c970`에서 땀)
-- 상태: 구현 중 (단계 0/8, `e46c970`) 2026-12-01
+- 상태: 구현 중 (단계 7/8, `25735cd`, 8단계 iOS 시뮬레이터 눈 확인만 남음, PR 전) 2026-12-01
 - 작성일: 2026-12-01
 - 출처: 사용자 요청(2026-12-01) "현재 ios기준 팝팡 홈화면에서 사용하는 컴포넌트들 웹에추가하고싶고, seed design처럼 여러 컴포넌트 한눈에 보고싶어", "popoang designsystem이야 착각이야", "응 디자인시스템에서 다시 기획해", "승인 진행해", "second brain이 아니라 poppang-designsystem에서 폴더만들어서 추가해 기획 거기에 모을거야", "기획대로 진행해 한브랜치에서"
 - 같은 내용: `tech-spec.html`
@@ -125,11 +125,8 @@ iOS 홈 컴포넌트 10개를 앱 세트 스펙으로 넣고, 문서 사이트�
 | PopPangListKit 스크롤 · 헤더 고정 · 페이징 | 외부 패키지라 소스가 `Projects` 아래에 없어요 | 범위 밖(전체 화면 조립) | 패키지 소스 |
 | 홈의 로딩 · 빈 · 오류 표시 | iOS 홈 화면 코드에 그리는 곳이 없어요(`isLoading`, `errorMessage`는 상태에만 있음) | R16 | 디자이너 확인 |
 | 문서 사이트 다크 모드 | `global.css` · `shell/`을 grep만 했어요 | R16 | `global.css` 전체 읽기 |
-| `meta.json`에 없는 MDX도 쪽이 만들어지는지 | fumadocs `listPages`를 실행해 보지 않았어요 | 5 · 6단계 완료 조건 | 5단계 `docs:build` 뒤 `out/components/home/` 확인. 안 되면 `meta.json` 변경을 5단계로 옮겨요 |
-| `docs/checks`의 고정 수 39 · 11 · 9 · 40 · 3이 무엇을 세는지 | 검토에서 숫자만 찾았어요(83은 토큰 수) | 5~7단계 | `docs/checks/*.check.mjs`를 열어 새 쪽 · 링크 수에 묶이는지 확인 |
-| 루트 vitest가 `.tsx` 렌더 테스트를 돌리는지 | 설정 파일이 없고 실행해 보지 않았어요 | 3 · 4단계 검사 | 안 되면 `.ts` + `createElement`나 빌드 HTML 검사로 옮겨요 |
-| TSX에서 PNG import가 base `/poppang-design`을 붙인 URL을 주는지 | Astro 이미지 import 형태를 확인하지 않았어요 | 3 · 4단계 | 빌드 뒤 `out/`의 이미지 경로 |
-| Coming 테두리 0.05가 브라우저에서 보이는지 | 렌더해 보지 않았어요 | R10 | 5단계 눈 확인 |
+| SwiftUI `HStack` 기본 간격 | iOS 코드에 값이 없어요 | D-21, R6, R7 | 시뮬레이터 캡처에서 간격을 재요 |
+| 미리보기가 iOS 홈 화면과 같은지(나란히 비교) | 이번에는 문서 쪽 브라우저 캡처만 봤어요 | 8단계 눈 확인 | iOS 시뮬레이터 390 캡처와 대조 |
 | 줄 높이 1.551 · 1.151이 실제 iOS 화면과 같은지 | Spec 문서 값만 봤어요 | D-9 | 8단계 시뮬레이터 캡처 비교 |
 | Android 홈 값 | 조사 범위 밖이에요 | D-7(`platforms: [ios]`) | PopPang-AOS 홈 조사 |
 | Seed Design 개요 쪽 모양 | `/react/components`가 404였어요. 저장소 `docs`(Gatsby · Storybook)와 지금 사이트 구성이 다를 수 있어요 | R14(모양은 이 기획이 정해요) | 브라우저로 seed-design.io 확인 |
@@ -249,12 +246,16 @@ iOS·Android 패키지                바뀌지 않음
 | D-9 | 줄 높이는 `ppStyleFont` 계열 1.551, 방식 없는 글자 1.151이에요. 자간은 `ppStyleFont` 0.02em, Grid 기간 −1이에요 | iOS DSKit은 글꼴 기본 줄 높이 1.151 위에 크기 × 0.4를 더해요(Spec `tokens/README.md:67`) | 계획 추천 | R4~R6 |
 | D-10 | 그림자 CSS blur는 iOS `applyShadow`의 blur 값을 그대로 써요 | `applyShadow`가 blur를 SwiftUI radius(blur ÷ 2)로 바꿔요(`View+DSKit.swift:27-40`) | 계획 추천 | R8, R10, R11 |
 | D-11 | 출처가 다르면 iOS를 따라요: Coming 그림자 `main-gray3` 0.2 blur 13, 찜 25, 지난 날짜 "오늘 오픈", Coming 이름 줄 제한 없음, 주소 아이콘 `Address`, Coming 화살표 `navigationButton` 16 | D-2를 값마다 적용했어요. SDUI v0 값은 근거 2 · 5에 남겨요 | 계획 추천(D-2에서 나옴) | R6, R9~R11 |
-| D-12 | 홈 컴포넌트 쪽은 새 `AppComponentPreview.astro`(DemoCard 재사용, 코드 탭 · island 없음)로 그려요 | `ComponentExample`은 웹 예제와 "웹" 코드 탭이 있어야 해요(`ComponentExample.astro:17-27`) | 계획 추천 | R13 |
+| D-12 | 대체됨: D-19. 홈 컴포넌트 쪽은 새 `AppComponentPreview.astro`(DemoCard 재사용, 코드 탭 · island 없음)로 그려요 | `ComponentExample`은 웹 예제와 "웹" 코드 탭이 있어야 해요(`ComponentExample.astro:17-27`) | 계획 추천 | R13 |
 | D-13 | 개요 목록은 `components.json`에서 읽고, 썸네일 대응표에 빠진 id가 있으면 오류를 내요 | 손으로 고칠 목록(`['button','chip']` 같은)을 늘리지 않아요 | 계획 추천 | R14 |
 | D-14 | 새 검사는 대상 id를 `components.json`에서 골라요. 기존 하드코딩 검사는 그대로 두고, `generator-components.test.mjs:20-26`과 `component-spec.test.mjs:12,15-19,21-26`만 고쳐요 | 기존 검사는 설치 카드 7탭처럼 웹+앱 컴포넌트 쪽 구조를 봐요(`components.check.mjs:25,43,76`). 홈 쪽은 구조가 달라요 | 계획 추천(검토 반영) | R14, R16 |
 | D-15 | 토큰을 더하지 않아요. Black은 숫자 `9`, 11 · 2 · 3 · 17 · 6 · 94.4 같은 값은 `Npx`로 써요 | 글자 크기 · 굵기 3~6 · 간격 · 반경 5는 앱 세트에 있고, 83 고정값(`tokens.check.mjs:32`, `tokens-lib.test.ts:17,54`)도 그대로예요 | 계획 추천 | R2, R16 |
 | D-16 | 미리보기는 정적으로 그리고, 상태는 나란히, 눌림만 CSS `:active`로 그려요 | 찜 API · 시트 · 스크롤 동작은 범위 밖이고, island가 없으면 hydrate 검사도 필요 없어요 | 계획 추천 | R7 |
 | D-17 | 개요 쪽 경로는 `docs/content/components/overview.mdx`(`/poppang-design/components/overview/`)예요 | `meta.json`이 쪽을 명시 slug로 등록해요(`meta.json:3-19`) | 계획 추천 | R14 |
+| D-19 | 홈 컴포넌트 쪽 미리보기는 `AppComponentPreview.astro`가 정적 React 컴포넌트 `AppExamples`(예 목록 `examples.tsx`)를 그려요. DemoCard는 쓰지 않고 같은 모양의 카드를 둬요 | DemoCard는 코드 탭 슬롯이 늘 있어요. `.astro` 식 안에 React 요소를 바로 넣으면 그려지지 않아서(5단계 첫 빌드에서 확인) 목록 전체를 React 컴포넌트 하나로 그려요 | 메인 · 2026-12-01 | R13, `3841df3` |
+| D-20 | 홈 컴포넌트는 `root` 슬롯을 요구하지 않아요. `generator-components` 테스트는 Button · Chip만 `root`를 보고, 홈은 슬롯이 하나 이상인지 봐요 | `home-best-header` · `home-filter-header`는 iOS 코드에 root에 해당하는 고정 값이 없어요. 값을 지어내지 않으려고 검사를 나눴어요 | 메인 · 2026-12-01 | R2, `dda86dd` |
+| D-21 | SwiftUI `HStack` 기본 간격(지역 · 정렬 버튼 글자와 화살표 사이, 필터 머리 요소 사이)은 `0.5em`으로 비슷하게 그려요 | iOS 코드에 값이 없어 스펙에 넣지 않았어요. 확인 못 한 것에 남겨요 | 메인 · 2026-12-01 | R6, R7, `db46d6e` |
+| D-22 | 버전 목록이 고정된 검사 두 곳(`changelog-lib.test.ts`, `installation.check.mjs`)에 0.7.0을 더하고, 첫 쪽 개요 링크는 다른 안내 링크처럼 상대 경로(`components/overview/`)로 검사해요 | CHANGELOG에 `## 0.7.0`을 쓰면 두 검사가 실패해요(5차도 같은 테스트를 같이 고쳤어요). 첫 쪽 MDX 링크는 상대 경로로 그려져요 | 메인 · 2026-12-01 | R15, `25735cd` |
 | D-18 | 기획 문서는 PopPang-DesignSystem 저장소 `planning/` 폴더에 모아요. 이 기능은 `planning/06_design-home-components/`예요 | 사용자가 기획을 저장소 안에 모으기로 했어요. `docs/`는 Astro 사이트 루트라 쓰지 않아요. 번호 06은 1~5차 다음 차수예요 | 사용자 · 2026-12-01 | 이 폴더, `CLAUDE.md` `## global-planning` |
 
 ### 질문
@@ -287,10 +288,10 @@ iOS·Android 패키지                바뀌지 않음
 
 완료 조건: `npm test` 종료 코드 0, `npm run check` 종료 코드 0
 
-- [ ] 검사 먼저: `generator-components.test.mjs:20-26`(id 12개, Button · Chip은 `['app','web']`, 홈 10개는 `['app']`와 `platforms ['ios']`, 웹 세트 없는 컴포넌트 분기)과 `component-spec.test.mjs:12,15-19,21-26`(목록 · 플랫폼 · 상태 기대)을 바꿔요. 지금 코드에서 `npm test -- generator-components component-spec` 종료 코드 1이 나와야 해요
-- [ ] 후보 표에 홈 10개 `· 앱 세트` 절을 더해요. 행은 iOS 값과 `파일:줄`(`36c5d09`), 제안 값(팔레트 참조, `Npx`, 숫자 `9`), 판정(Q3), SDUI v0 차이 메모예요
-- [ ] YAML 10개를 써요. 슬롯 속성 이름은 camelCase예요(`width`, `height`, `gap`, `paddingTop`, `lineHeight`, `letterSpacing`, `shadowColor`, `shadowOpacity`, `shadowX`, `shadowY`, `shadowBlur` 등)
-- [ ] `npm run generate`를 돌리고 기대 파일을 갱신해요. `npm test -- component-candidates-sync` 종료 코드 0을 확인해요
+- [x] 검사 먼저: `generator-components.test.mjs:20-26`(id 12개, Button · Chip은 `['app','web']`, 홈 10개는 `['app']`와 `platforms ['ios']`, 웹 세트 없는 컴포넌트 분기)과 `component-spec.test.mjs:12,15-19,21-26`(목록 · 플랫폼 · 상태 기대)을 바꿔요. 지금 코드에서 `npm test -- generator-components component-spec` 종료 코드 1이 나와야 해요 — 확인: 실패 `npx vitest run test/generator-components.test.mjs test/component-spec.test.mjs` 종료 코드 1 → 통과 종료 코드 0 (`dda86dd`)
+- [x] 후보 표에 홈 10개 `· 앱 세트` 절을 더해요. 행은 iOS 값과 `파일:줄`(PopPang-iOS 기준 커밋), 제안 값(팔레트 참조, `Npx`, 숫자 `9`), 판정(Q3), SDUI v0 차이 메모예요 — 확인: `npx vitest run test/component-candidates-sync.test.mjs` 종료 코드 0 (`dda86dd`)
+- [x] YAML 10개를 써요. 슬롯 속성 이름은 camelCase예요(`width`, `height`, `gap`, `paddingTop`, `lineHeight`, `letterSpacing`, `shadowColor`, `shadowOpacity`, `shadowX`, `shadowY`, `shadowBlur` 등) — 확인: `npm test` 종료 코드 0 (`dda86dd`)
+- [x] `npm run generate`를 돌리고 기대 파일을 갱신해요. `npm test -- component-candidates-sync` 종료 코드 0을 확인해요 — 확인: `npm run check` 종료 코드 0, `npm test` 종료 코드 0 (`dda86dd`)
 
 ### 2. 해석값 → CSS 변수 함수 (R4)
 
@@ -300,8 +301,8 @@ iOS·Android 패키지                바뀌지 않음
 
 완료 조건: `npm test -- app-preview-lib` 종료 코드 0
 
-- [ ] 검사 먼저: `appVars('grid-popup-cell')`에 찜 크기 25, `home-navigation-bar` 제목 굵기 900, 그림자 합성 문자열(`main-black` 0.25 · 0/1 · blur 3), 줄 높이 1.551 · 1.151이 나오는지 보는 테스트를 써요. 모듈이 없어 종료 코드 1이 나와야 해요
-- [ ] `appVars(id, { definition, state })`를 구현해요. 굵기 ×100, 그림자 합성, `--pp-app-<슬롯>-<속성>` 이름을 만들어요
+- [x] 검사 먼저: `appVars('grid-popup-cell')`에 찜 크기 25, `home-navigation-bar` 제목 굵기 900, 그림자 합성 문자열(`main-black` 0.25 · 0/1 · blur 3), 줄 높이 1.551 · 1.151이 나오는지 보는 테스트를 써요. 모듈이 없어 종료 코드 1이 나와야 해요 — 확인: 실패 `npx vitest run docs/test/app-preview-lib.test.ts` 종료 코드 1 → 통과 종료 코드 0 (`c306025`, 슬롯 이름 kebab-case 수정 `263b5d8`)
+- [x] `appVars(id, { definition, state })`를 구현해요. 굵기 ×100, 그림자 합성, `--pp-app-<슬롯>-<속성>` 이름을 만들어요 — 확인: `npx vitest run docs/test/app-preview-lib.test.ts` 종료 코드 0 (`263b5d8`)
 
 ### 3. 내비게이션 바 · 헤더 · 버튼 미리보기 7개 (R5, R6, R7, R8)
 
@@ -313,10 +314,10 @@ iOS·Android 패키지                바뀌지 않음
 
 눈 확인: 5단계 쪽에서 390 프레임으로 iOS 홈 위쪽과 비교해요
 
-- [ ] 검사 먼저: 7개의 정적 렌더에 `pp-app-<id>` 클래스가 있는지, 7개 CSS 파일에 `findLiterals` 결과가 0인지 보는 테스트를 써요. 파일이 없어 종료 코드 1이 나와야 해요
-- [ ] `findLiterals`를 `docs/test/helpers/literals.ts`로 옮기고 `content-literals.test.ts`가 가져다 쓰게 해요(테스트 파일 import로 `describe`가 두 번 돌지 않게)
-- [ ] 7개 컴포넌트와 CSS를 써요(`var(--pp-app-*)`만, 글꼴 `system-ui, sans-serif`, 눌림 `:active` 0.95배 · 0.85 · 100ms)
-- [ ] PNG 4개를 복사하고 mask로 색을 입혀요. SF Symbol 3개는 같은 크기 자리표시예요(Q4)
+- [x] 검사 먼저: 7개의 정적 렌더에 `pp-app-<id>` 클래스가 있는지, 7개 CSS 파일에 `findLiterals` 결과가 0인지 보는 테스트를 써요. 파일이 없어 종료 코드 1이 나와야 해요 — 확인: 실패 `npx vitest run docs/test/app-preview-controls.test.ts docs/test/content-literals.test.ts` 종료 코드 1 → 통과 종료 코드 0 (`db46d6e`)
+- [x] `findLiterals`를 `docs/test/helpers/literals.ts`로 옮기고 `content-literals.test.ts`가 가져다 쓰게 해요(테스트 파일 import로 `describe`가 두 번 돌지 않게) — 확인: `npx vitest run docs/test/content-literals.test.ts` 종료 코드 0 (`db46d6e`)
+- [x] 7개 컴포넌트와 CSS를 써요(`var(--pp-app-*)`만, 글꼴 `system-ui, sans-serif`, 눌림 `:active` 0.95배 · 0.85 · 100ms) — 확인: `npx vitest run docs/test/app-preview-controls.test.ts` 종료 코드 0 (`db46d6e`)
+- [x] PNG 4개를 복사하고 mask로 색을 입혀요. SF Symbol 3개는 같은 크기 자리표시예요(Q4) — 확인: 눈 확인 `/poppang-design/components/home/home-navigation-bar/`에서 검색 · 알림 아이콘과 SF 자리표시가 보여요 (`263b5d8` 뒤 빌드)
 
 ### 4. 카드 미리보기 3개 (R9, R10, R11, R12)
 
@@ -326,12 +327,12 @@ iOS·Android 패키지                바뀌지 않음
 
 완료 조건: `npm test -- app-preview-cards` 종료 코드 0
 
-- [ ] 검사 먼저: 테스트를 써요. 지금은 파일이 없어 종료 코드 1이 나와야 해요. 확인할 것은 다음과 같아요
+- [x] 검사 먼저: 테스트를 써요. 지금은 파일이 없어 종료 코드 1이 나와야 해요. 확인할 것은 다음과 같아요 — 확인: 실패 `npx vitest run docs/test/app-preview-cards.test.ts` 종료 코드 1 → 통과 종료 코드 0 (`722045a`)
   - `format.ts`: "서울 성동구 성수동" → "서울 성동구", 남은 3일 → "오픈 D-3", 0일과 −2일 → "오늘 오픈", 기간 "25.12.01 - 25.12.31" 형식. 기준일은 인자로 받아 빌드 결과가 늘 같아요
   - 카드 3개의 렌더 클래스
   - CSS 리터럴 0
-- [ ] 카드 3개를 구현해요. Best 그라데이션, Coming 그림자와 0.05 테두리, Grid 폭 172.5와 찜 켬 · 끔(`aria-pressed`)이에요
-- [ ] 팝업 이미지 자리표시는 `main-gray4`예요(Q5)
+- [x] 카드 3개를 구현해요. Best 그라데이션, Coming 그림자와 0.05 테두리, Grid 폭 172.5와 찜 켬 · 끔(`aria-pressed`)이에요 — 확인: `npx vitest run docs/test/app-preview-cards.test.ts` 종료 코드 0 (`722045a`)
+- [x] 팝업 이미지 자리표시는 `main-gray4`예요(Q5) — 확인: 눈 확인 `/poppang-design/components/home/grid-popup-cell/`에서 회색 자리표시와 찜 끔 · 켬이 보여요 (`722045a`)
 
 ### 5. 홈 컴포넌트 쪽 10개 (R13)
 
@@ -343,14 +344,14 @@ iOS·Android 패키지                바뀌지 않음
 
 눈 확인: `npm run docs:dev` → `/poppang-design/components/home/grid-popup-cell/`에서 찜 끔 · 켬 카드 두 장과 앱 세트 사양 표가 보여요. `/poppang-design/components/home/home-navigation-bar/`에서 일반 · 관리자 두 예가 보여요
 
-- [ ] 검사 먼저: `app-components.check.mjs`를 써요. 쪽이 없어 실패해야 해요. 확인할 것은 다음과 같아요
+- [x] 검사 먼저: `app-components.check.mjs`를 써요. 쪽이 없어 실패해야 해요. 확인할 것은 다음과 같아요 — 확인: 실패 `npm run docs:build && npm run docs:check -- app-components` 종료 코드 1 → 통과 종료 코드 0 (`3841df3`)
   - `components.json`에서 `sets`가 `app`뿐인 id마다 쪽이 있어요
   - `pp-app-<id>` 클래스가 있어요
   - `data-spec-row="app"` 수가 정의 값 수와 같아요
   - `data-install-card`와 `ExamplePreview` island가 없어요
   - `data-support-platform="ios"`만 있어요
-- [ ] `AppComponentPreview.astro`를 써요. DemoCard 미리보기 칸만 쓰고 390 프레임이에요
-- [ ] MDX 10개를 써요. 미리보기 예, 사양 표, iOS 원본 위치, "로딩 · 빈 · 오류 상태는 iOS 홈에 없음"을 넣고 hex · px는 쓰지 않아요
+- [x] `AppComponentPreview.astro`를 써요. DemoCard 미리보기 칸만 쓰고 390 프레임이에요 — 확인: `npm run docs:check -- app-components` 종료 코드 0 (`3841df3`, D-19)
+- [x] MDX 10개를 써요. 미리보기 예, 사양 표, iOS 원본 위치, "로딩 · 빈 · 오류 상태는 iOS 홈에 없음"을 넣고 hex · px는 쓰지 않아요 — 확인: `npx vitest run docs/test/content-literals.test.ts` 종료 코드 0 (`3841df3`)
 
 ### 6. 컴포넌트 개요 쪽 (R14)
 
@@ -362,9 +363,9 @@ iOS·Android 패키지                바뀌지 않음
 
 눈 확인: `/poppang-design/components/overview/`에서 "기본 컴포넌트" 2장과 "홈 화면 (iOS)" 10장 카드가 썸네일과 함께 보이고, 카드를 누르면 각 쪽으로 가요
 
-- [ ] 검사 먼저: `overview.check.mjs`를 써요. 쪽이 없어 실패해야 해요. 카드 수가 `components.json` 컴포넌트 수(12)와 같은지, 링크마다 `out/`에 쪽이 있는지, 썸네일이 `inert` · `aria-hidden`인지 봐요
-- [ ] 썸네일 대응표를 만들어요. 빠진 id가 있으면 빌드 오류예요(D-13). Button · Chip은 React 패키지 컴포넌트를 정적으로 그려요
-- [ ] `ComponentOverview.astro`와 `overview.mdx`를 써요
+- [x] 검사 먼저: `overview.check.mjs`를 써요. 쪽이 없어 실패해야 해요. 카드 수가 `components.json` 컴포넌트 수(12)와 같은지, 링크마다 `out/`에 쪽이 있는지, 썸네일이 `inert` · `aria-hidden`인지 봐요 — 확인: 실패 `npm run docs:check -- overview` 종료 코드 1 → 통과 `npm run docs:build && npm run docs:check -- overview` 종료 코드 0 (`1100137`)
+- [x] 썸네일 대응표를 만들어요. 빠진 id가 있으면 빌드 오류예요(D-13). Button · Chip은 React 패키지 컴포넌트를 정적으로 그려요 — 확인: `npm run docs:check -- overview` 종료 코드 0 (`1100137`)
+- [x] `ComponentOverview.astro`와 `overview.mdx`를 써요 — 확인: 눈 확인 `/poppang-design/components/overview/`에서 기본 컴포넌트 2장 · 홈 화면 (iOS) 10장 카드가 보여요 (`1100137`)
 
 ### 7. 사이드바 · 안내 연결 (R15)
 
@@ -374,9 +375,9 @@ iOS·Android 패키지                바뀌지 않음
 
 완료 조건: `npm test` 종료 코드 0, `npm run docs:build && npm run docs:check` 종료 코드 0
 
-- [ ] 검사 먼저: `sidebar-home.check.mjs`를 써요. 사이드바에 개요와 홈 10개 링크가 있는지, 첫 쪽에 개요 링크가 있는지 봐요. 지금은 실패해야 해요
-- [ ] `meta.json`에 `components/overview`와 `---홈 화면 (iOS)---` 10개를 넣고, `index.mdx`에 개요 안내를 더해요
-- [ ] README 폴더 줄(`:46`), 로드맵 6 · 7차(`:206-207`, Q1), `:18` 6차 위치(Q11)를 고쳐요. STATUS `컴포넌트` 행 메모(`:15`, Q13)와 MCP 차수(`:16`)를 고치고, CHANGELOG에 `## 0.7.0` 절을 써요(Q12). second-brain `design-system/README.md:7`의 차수도 고쳐요
+- [x] 검사 먼저: `sidebar-home.check.mjs`를 써요. 사이드바에 개요와 홈 10개 링크가 있는지, 첫 쪽에 개요 링크가 있는지 봐요. 지금은 실패해야 해요 — 확인: 실패 `npm run docs:check -- sidebar-home` 종료 코드 1 → 통과 `npm run docs:check` 종료 코드 0 (`25735cd`)
+- [x] `meta.json`에 `components/overview`와 `---홈 화면 (iOS)---` 10개를 넣고, `index.mdx`에 개요 안내를 더해요 — 확인: `npm run docs:build && npm run docs:check` 종료 코드 0 (`25735cd`)
+- [x] README 폴더 줄(`:46`), 로드맵 6 · 7차(`:206-207`, Q1), `:18` 6차 위치(Q11)를 고쳐요. STATUS `컴포넌트` 행 메모(`:15`, Q13)와 MCP 차수(`:16`)를 고치고, CHANGELOG에 `## 0.7.0` 절을 써요(Q12). second-brain `design-system/README.md:7`의 차수도 고쳐요 — 확인: `npm test` 종료 코드 0 (`25735cd`, second-brain README는 커밋 전)
 
 ### 8. 통합 확인 (R16)
 
@@ -388,10 +389,10 @@ iOS·Android 패키지                바뀌지 않음
 
 눈 확인: 개요 쪽과 카드 3쪽을 iOS 시뮬레이터 홈 화면 캡처(390)와 나란히 놓고 크기 · 색 · 간격을 비교해요
 
-- [ ] 검사 먼저: 위 명령을 1~7단계 전에 한 번 돌려 지금 모두 종료 코드 0인지 기록해요(통합 단계라 실패 대상은 없어요)
-- [ ] 위 명령을 모두 돌려요
-- [ ] 토큰 83개를 확인해요(`npm run docs:check -- tokens`)
-- [ ] 눈 확인 결과를 진행 기록에 남겨요
+- [x] 검사 먼저: 위 명령을 1~7단계 전에 한 번 돌려 지금 모두 종료 코드 0인지 기록해요(통합 단계라 실패 대상은 없어요) — 확인: 실패 먼저 확인 안 함(통합 단계라 실패 대상이 없어요. 1단계 전 `npm test` · `npm run check`는 종료 코드 0이었어요)
+- [x] 위 명령을 모두 돌려요 — 확인: `npm test` 종료 코드 0, `npm run check` 종료 코드 0, `npm run docs:build` 종료 코드 0, `npm run docs:check` 종료 코드 0, `npm run packages:build` 종료 코드 0, `npm run snippets:check` 종료 코드 0, `git diff --stat e46c970 -- packages/ dist/web/ tokens/ docs/registry/ docs/examples/` 빈 출력 (`25735cd`)
+- [x] 토큰 83개를 확인해요(`npm run docs:check -- tokens`) — 확인: `npm run docs:check -- tokens` 종료 코드 0 (`25735cd`)
+- [ ] 눈 확인 결과를 진행 기록에 남겨요 — iOS 시뮬레이터 홈 화면 캡처와 나란히 비교하지 못했어요. 문서 쪽 브라우저 캡처만 봤어요(진행 기록). 재개: 시뮬레이터 390 캡처와 대조
 
 ## 근거 1. PopPang-DesignSystem (origin/main `e46c970`, 2026-12-01)
 
@@ -469,6 +470,68 @@ iOS·Android 패키지                바뀌지 않음
 
 ## 진행과 이력
 
+### 구현 기록 (`25735cd`, 2026-12-01)
+
+기준은 PopPang-DesignSystem `e46c970`이고, 브랜치 `feature/design-home-components`의 커밋 9개예요. 첫 커밋 `3f54d57`은 1~6차 기획을 `planning/`으로 옮긴 문서 커밋이라, 파일 표 검사(`check-spec --base`)는 그 뒤(`3f54d57`)를 기준으로 해요. 구현 커밋은 `dda86dd` · `c306025` · `db46d6e` · `722045a` · `263b5d8` · `3841df3` · `1100137` · `25735cd`예요. 기획 폴더와 `CLAUDE.md` 변경은 빼고 적어요.
+
+![홈 화면 컴포넌트 · 컴포넌트 개요 쪽 아키텍처 (구현)](images/design-home-components-arch.svg)
+
+```text
+범례: + 추가   ~ 변경   - 삭제   (그대로) 바꾸지 않고 씀   지운 멤버는 [-…-]
+
+문서 사이트 docs/                 + ComponentOverview · OverviewGrid  overview.mdx · 카드 12장 · overview-thumbnails
+                                  + components/home/*.mdx  홈 컴포넌트 쪽 10개
+                                  + AppComponentPreview · AppExamples  examples.tsx · 정적 React · 코드 탭 없음
+                                  + app-preview/*  미리보기 10개 · format.ts · shared · 아이콘 PNG 7개(CSS url · mask)
+                                  + app-preview.ts  appVars() · appComponentIds()
+                                  ~ components.ts  listComponents() 추가
+                                  (그대로) ComponentSpecBlock · ComponentPlatforms  set="app" 사양 표 · iOS 지원
+                                  ~ meta.json · index.mdx  개요 · 홈 화면 (iOS) 10개 · 첫 쪽 링크
+                                  + app-components · overview · sidebar-home.check  빌드 결과 검사
+                                  + app-preview-lib · controls · cards.test  helpers/literals.ts · ~ content-literals · changelog-lib · installation
+웹 React 소스 packages/react/src  (그대로) Button · Chip  개요 썸네일
+생성물 dist/                      ~ components.json  컴포넌트 2 → 12
+생성기·검사 src/ · test/          ~ generator-components · component-spec 테스트  홈은 app 세트 · ios만 · 기대 파일 · + helpers/home-components.mjs
+                                  (그대로) component.mjs · components-json.mjs  코드 변경 없음
+컴포넌트 스펙 components/app      + components/app/*.yaml  홈 10개 · platforms [ios]
+토큰 원천 tokens/app              (그대로) tokens/app/  팔레트 · 글자 · 간격 참조, 83개 그대로
+후보 표 analysis/                 ~ component-candidates.md  홈 10개 앱 세트 절 163행
+저장소 문서                       ~ README · STATUS · CHANGELOG · .gitignore  planning/ · 로드맵 6 · 7차 · 0.7.0 · .obsidian/
+앱 구현 원문 docs/registry        바뀌지 않음
+iOS·Android 패키지                바뀌지 않음
+
+흐름: components/home/*.mdx → AppComponentPreview · AppExamples(미리보기), components/home/*.mdx → ComponentSpecBlock · ComponentPlatforms(사양 표), AppComponentPreview · AppExamples → app-preview/*(그림), ComponentOverview · OverviewGrid → app-preview/*(썸네일), ComponentOverview · OverviewGrid → Button · Chip(썸네일), ComponentOverview · OverviewGrid → components.ts(listComponents), app-preview/* → app-preview.ts(appVars), app-preview.ts → components.json(해석값), components.ts → components.json(읽기), component.mjs · components-json.mjs → components/app/*.yaml(읽기 · 검사), component.mjs · components-json.mjs → components.json(npm run generate), components/app/*.yaml → tokens/app/($ 참조), components/app/*.yaml → component-candidates.md(candidates-sync)
+```
+
+| 레이어 | 추가 | 변경 | 삭제 |
+| --- | --- | --- | --- |
+| 후보 표 | — | `analysis/component-candidates.md` | — |
+| 컴포넌트 스펙 | `components/app/best-popup-cell.yaml`, `components/app/coming-popup-cell.yaml`, `components/app/grid-popup-cell.yaml`, `components/app/home-best-header.yaml`, `components/app/home-coming-header.yaml`, `components/app/home-filter-header.yaml`, `components/app/home-navigation-bar.yaml`, `components/app/home-top-anchor-button.yaml`, `components/app/region-button.yaml`, `components/app/sort-button.yaml` | — | — |
+| 생성물 | — | `dist/json/components.json` | — |
+| 생성기 · 검사 | `test/helpers/home-components.mjs` | `test/component-spec.test.mjs`, `test/generator-components.test.mjs`, `test/expected/components.json` | — |
+| 문서 사이트 | `docs/lib/app-preview.ts`, `docs/src/components/app-preview/AppExamples.css`, `docs/src/components/app-preview/AppExamples.tsx`, `docs/src/components/app-preview/BestPopupCell.css`, `docs/src/components/app-preview/BestPopupCell.tsx`, `docs/src/components/app-preview/ComingPopupCell.css`, `docs/src/components/app-preview/ComingPopupCell.tsx`, `docs/src/components/app-preview/examples.tsx`, `docs/src/components/app-preview/format.ts`, `docs/src/components/app-preview/GridPopupCell.css`, `docs/src/components/app-preview/GridPopupCell.tsx`, `docs/src/components/app-preview/HomeBestHeader.css`, `docs/src/components/app-preview/HomeBestHeader.tsx`, `docs/src/components/app-preview/HomeComingHeader.css`, `docs/src/components/app-preview/HomeComingHeader.tsx`, `docs/src/components/app-preview/HomeFilterHeader.css`, `docs/src/components/app-preview/HomeFilterHeader.tsx`, `docs/src/components/app-preview/HomeNavigationBar.css`, `docs/src/components/app-preview/HomeNavigationBar.tsx`, `docs/src/components/app-preview/HomeTopAnchorButton.css`, `docs/src/components/app-preview/HomeTopAnchorButton.tsx`, `docs/src/components/app-preview/RegionButton.css`, `docs/src/components/app-preview/RegionButton.tsx`, `docs/src/components/app-preview/shared.css`, `docs/src/components/app-preview/shared.tsx`, `docs/src/components/app-preview/SortButton.css`, `docs/src/components/app-preview/SortButton.tsx`, `docs/src/components/app-preview/icons/Address.png`, `docs/src/components/app-preview/icons/Bell.png`, `docs/src/components/app-preview/icons/favorite_fill.png`, `docs/src/components/app-preview/icons/favorite.png`, `docs/src/components/app-preview/icons/navigationButton.png`, `docs/src/components/app-preview/icons/SearchDark.png`, `docs/src/components/app-preview/icons/TopAnchor.png`, `docs/src/components/components/AppComponentPreview.astro`, `docs/src/components/components/ComponentOverview.astro`, `docs/src/components/components/overview-thumbnails.tsx`, `docs/src/components/components/OverviewGrid.css`, `docs/src/components/components/OverviewGrid.tsx`, `docs/content/components/overview.mdx`, `docs/content/components/home/best-popup-cell.mdx`, `docs/content/components/home/coming-popup-cell.mdx`, `docs/content/components/home/grid-popup-cell.mdx`, `docs/content/components/home/home-best-header.mdx`, `docs/content/components/home/home-coming-header.mdx`, `docs/content/components/home/home-filter-header.mdx`, `docs/content/components/home/home-navigation-bar.mdx`, `docs/content/components/home/home-top-anchor-button.mdx`, `docs/content/components/home/region-button.mdx`, `docs/content/components/home/sort-button.mdx`, `docs/checks/app-components.check.mjs`, `docs/checks/overview.check.mjs`, `docs/checks/sidebar-home.check.mjs`, `docs/test/app-preview-cards.test.ts`, `docs/test/app-preview-controls.test.ts`, `docs/test/app-preview-lib.test.ts`, `docs/test/helpers/literals.ts` | `docs/lib/components.ts`, `docs/content/index.mdx`, `docs/content/meta.json`, `docs/checks/installation.check.mjs`, `docs/test/changelog-lib.test.ts`, `docs/test/content-literals.test.ts`, `docs/test/readme-docs.test.ts` | — |
+| 저장소 문서 | — | `README.md`, `STATUS.md`, `CHANGELOG.md`, `.gitignore` | — |
+| 토큰 원천 · 웹 React 소스 · 앱 구현 원문 · iOS · Android 패키지 | 바뀌지 않음 | | |
+
+계획 밖 변경:
+
+| 파일 | 이유 | 결정 번호 |
+| --- | --- | --- |
+| `test/helpers/home-components.mjs` | 테스트 파일끼리 import하면 테스트가 두 번 돌아서 홈 컴포넌트 목록을 헬퍼로 뺐어요 | D-14 |
+| `docs/src/components/app-preview/AppExamples.tsx` · `AppExamples.css` · `examples.tsx` | `.astro` 식 안의 React 요소가 그려지지 않아 미리보기 목록을 React 컴포넌트로 옮겼어요 | D-19 |
+| `docs/src/components/app-preview/shared.tsx` · `shared.css` | 공통 변수 · SF Symbol 자리표시 · 버튼 초기화를 한 곳에 뒀어요 | D-6, Q4 |
+| `docs/src/components/components/OverviewGrid.tsx` · `OverviewGrid.css` | 썸네일이 React라 개요 격자도 React로 그렸어요 | D-19 |
+| `docs/lib/components.ts` | 개요가 모든 컴포넌트를 읽도록 `listComponents()`를 더했어요 | D-13 |
+| `docs/checks/installation.check.mjs`, `docs/test/changelog-lib.test.ts` | CHANGELOG 0.7.0 절 때문에 고정 버전 목록을 고쳤어요 | D-22 |
+| `docs/test/readme-docs.test.ts`, `.gitignore` | 기획 위치를 `planning/`으로 옮기며 고쳤어요(`3f54d57`) | D-18 |
+| `docs/src/components/app-preview/icons/Address.png` · `favorite.png` · `favorite_fill.png` | 4단계 대상이지만 3단계 커밋(`db46d6e`)에 같이 들어갔어요 | — |
+
+- 바꾸지 않고 쓴 것: `component.mjs` · `components-json.mjs`(생성기), `ComponentSpecBlock` · `ComponentPlatforms`, React `Button` · `Chip`, 앱 세트 토큰 83개.
+- 연동한 것: PopPang-iOS `origin/main` `36c5d09`의 값과 DSKit 아이콘 PNG 7개(@2x · @3x 파일)를 복사했어요. 서버 · API 연동은 없어요.
+- 검증: `npm test` 종료 코드 0(테스트 161개), `npm run check` 0, `npm run docs:build` 0, `npm run docs:check` 0(81개), `npm run packages:build` 0, `npm run snippets:check` 0, `git diff --stat e46c970 -- packages/ dist/web/ tokens/ docs/registry/ docs/examples/` 빈 출력.
+- 범위에서 뺀 것: 지역 · 정렬 시트, 광고 셀, 홈 전체 화면 조립, API, 로딩 · 빈 · 오류 · 다크(기획 그대로).
+- 안과 달라진 점: 미리보기 카드는 DemoCard 대신 `AppExamples`(D-19), 홈 `root` 슬롯 검사 나눔(D-20), HStack 기본 간격 근사(D-21), 버전 목록 검사 두 곳 수정(D-22).
+
 ### 진행 기록
 
 - 2026-12-01: agent-skillbook에서 global-planning 스킬을 다시 받았어요(원본과 차이 없음).
@@ -477,6 +540,8 @@ iOS·Android 패키지                바뀌지 않음
 - 2026-12-01: 사용자 답은 값 기준 iOS 앱 실제 값, 글꼴은 약관 확인 뒤 넣기예요. 이후 "승인 진행해"라고 해서 남은 질문은 추천을 임시로 적용했어요.
 - 2026-12-01: 계획(gp-plan)을 세웠어요. 검토: 어긋남 6건 중 6건 반영(`component-spec.test.mjs` 추가, `generator-components.test.mjs:20-26`, STATUS 행은 Q13, `package.json` 줄 번호, `README.md:16`, `color.yaml:25-27`), 애매 7건 중 7건 반영(상자 문구, Q5 이유, Q1 second-brain README, `findLiterals` 헬퍼, 확인된 3건 정리, base 경로, 이름 대응 개념).
 - 2026-12-01: 기획 폴더를 저장소 관례대로 second-brain `01_brief/06_design-home-components/`에 만들었어요.
+- 2026-12-01: 구현 1~8단계를 `feature/design-home-components`에 커밋했어요(`dda86dd` ~ `25735cd`). 5단계 화면 확인에서 내비게이션 바 아이콘이 0 크기로 그려지는 버그(슬롯 이름 kebab-case)를 찾아 `263b5d8`로 고쳤어요.
+- 2026-12-01: 눈 확인은 로컬 서버로 빌드 결과를 열어 Chrome 헤드리스 캡처로 했어요(홈 컴포넌트 쪽 6개 · 개요 쪽). iOS 시뮬레이터와 나란히 비교하지는 못했어요.
 - 2026-12-01: 1~5차 기획도 second-brain에서 `planning/`으로 옮겼어요. README:18과 `docs/test/readme-docs.test.ts`를 `planning/` 경로로 고쳤어요.
 - 2026-12-01: 사용자가 기획을 저장소 안에 모으기로 해서 폴더째 PopPang-DesignSystem `planning/06_design-home-components/`로 옮기고(D-18), `CLAUDE.md`에 저장 경로 `planning`을 적었어요. second-brain에는 남기지 않았어요.
 
@@ -487,3 +552,4 @@ iOS·Android 패키지                바뀌지 않음
 | 2026-12-01 | 첫 작성 (조사 · 계획 · 검토 반영) |
 | 2026-12-01 | 기획 위치를 저장소 `planning/`으로 옮김(D-18) |
 | 2026-12-01 | 구현 승인, 질문 Q1~Q13 추천 채택, 브랜치 `feature/design-home-components` |
+| 2026-12-01 | 구현 1~8단계 최신화(체크리스트 25/26, 구현 기록, D-19 ~ D-22) |
