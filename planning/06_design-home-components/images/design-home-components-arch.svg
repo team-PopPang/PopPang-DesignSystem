@@ -41,10 +41,10 @@ svg.arch-svg .s-add{fill:var(--a-add)}svg.arch-svg .s-mod{fill:var(--a-mod)}svg.
 <rect class="band" x="6" y="1178" width="968" height="56" rx="8"/>
 <text class="lay" x="18" y="1202">iOS·Android 패키지</text>
 <text class="l" x="165.60000000000002" y="1204">바뀌지 않음</text>
-<path class="ar" d="M567.98,77 L310.6,122" marker-end="url(#ah)"/>
-<path class="ar" d="M492.6,77 V86 H155.60000000000002 V246.5 H615.6" marker-end="url(#ah)"/>
+<path class="ar" d="M602.98,77 L310.6,122" marker-end="url(#ah)"/>
+<path class="ar" d="M527.6,77 V86 H155.60000000000002 V246.5 H615.6" marker-end="url(#ah)"/>
 <path class="ar" d="M455.6,148.5 L483.6,157" marker-end="url(#ah)"/>
-<path class="ar" d="M307.1,94 L609.6,122" marker-end="url(#ah)"/>
+<path class="ar" d="M324.6,94 L609.6,122" marker-end="url(#ah)"/>
 <path class="ar" d="M165.60000000000002,59 H143.60000000000002 V514.5 H165.60000000000002" marker-end="url(#ah)"/>
 <path class="ar" d="M165.60000000000002,59 H131.60000000000002 V246.5 H420.6" marker-end="url(#ah)"/>
 <path class="ar" d="M609.6,192 L279.1,220" marker-end="url(#ah)"/>
@@ -54,13 +54,13 @@ svg.arch-svg .s-add{fill:var(--a-add)}svg.arch-svg .s-mod{fill:var(--a-mod)}svg.
 <path class="ar" d="M703.1800000000001,666 L241.86,630" marker-end="url(#ah)"/>
 <path class="ar" d="M264.54,825 L297.6,861" marker-end="url(#ah)"/>
 <path class="ar" d="M165.60000000000002,798.5 H95.60000000000002 V976.5 H165.60000000000002" marker-end="url(#ah)"/>
-<rect class="add" x="165.60000000000002" y="24" width="283" height="70" rx="6"/>
-<text class="t" x="177.60000000000002" y="44"><tspan class="s-add">+ </tspan>ComponentOverview · GalleryView</text>
-<text class="l" x="177.60000000000002" y="62">전체 보기 · 종류별 절 · 실제 크기 · 변형</text>
-<text class="l" x="177.60000000000002" y="79">gallery-examples · component-kinds.ts</text>
-<rect class="add" x="476.6" y="24" width="182.76000000000002" height="53" rx="6"/>
-<text class="t" x="488.6" y="44"><tspan class="s-add">+ </tspan>components/&lt;id&gt;.mdx</text>
-<text class="l" x="488.6" y="62">앱 세트 컴포넌트 쪽 10개</text>
+<rect class="add" x="165.60000000000002" y="24" width="318" height="70" rx="6"/>
+<text class="t" x="177.60000000000002" y="44"><tspan class="s-add">+ </tspan>ComponentOverview · OverviewCards</text>
+<text class="l" x="177.60000000000002" y="62">전체 보기 · Seed 목록 배치 · 3열 카드 · 이름순</text>
+<text class="l" x="177.60000000000002" y="79">overview-tiles.tsx</text>
+<rect class="add" x="511.6" y="24" width="182.76000000000002" height="53" rx="6"/>
+<text class="t" x="523.6" y="44"><tspan class="s-add">+ </tspan>components/&lt;id&gt;.mdx</text>
+<text class="l" x="523.6" y="62">앱 세트 컴포넌트 쪽 10개</text>
 <rect class="add" x="165.60000000000002" y="122" width="290" height="53" rx="6"/>
 <text class="t" x="177.60000000000002" y="142"><tspan class="s-add">+ </tspan>AppComponentPreview · AppExamples</text>
 <text class="l" x="177.60000000000002" y="160">examples.tsx · 정적 React · 코드 탭 없음</text>
@@ -112,10 +112,10 @@ svg.arch-svg .s-add{fill:var(--a-add)}svg.arch-svg .s-mod{fill:var(--a-mod)}svg.
 <rect class="mod" x="165.60000000000002" y="1039" width="345" height="53" rx="6"/>
 <text class="t" x="177.60000000000002" y="1059"><tspan class="s-mod">~ </tspan>README · STATUS · CHANGELOG · .gitignore</text>
 <text class="l" x="177.60000000000002" y="1077">planning/ · 로드맵 6 · 7차 · 0.7.0 · .obsidian/</text>
-<rect class="alb" x="441.29" y="92.5" width="51.2" height="15" rx="3"/><text class="al" x="445.29" y="103.5">미리보기</text>
+<rect class="alb" x="458.79" y="92.5" width="51.2" height="15" rx="3"/><text class="al" x="462.79" y="103.5">미리보기</text>
 <rect class="alb" x="102.90000000000002" y="141.5" width="46.7" height="15" rx="3"/><text class="al" x="106.90000000000002" y="152.5">사양 표</text>
 <rect class="alb" x="454.8" y="109" width="29.6" height="13" rx="3"/><text class="al" x="458.8" y="120">그림</text>
-<rect class="alb" x="460.35" y="101" width="40.4" height="15" rx="3"/><text class="al" x="464.35" y="112">썸네일</text>
+<rect class="alb" x="469.1" y="101" width="40.4" height="15" rx="3"/><text class="al" x="473.1" y="112">썸네일</text>
 <rect class="alb" x="97.20000000000002" y="279.75" width="40.4" height="15" rx="3"/><text class="al" x="101.20000000000002" y="290.75">썸네일</text>
 <rect class="alb" x="29.40000000000002" y="145.75" width="96.2" height="15" rx="3"/><text class="al" x="33.40000000000002" y="156.75">listComponents</text>
 <rect class="alb" x="446.35" y="199" width="52.1" height="15" rx="3"/><text class="al" x="450.35" y="210">appVars</text>

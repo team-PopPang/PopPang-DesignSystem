@@ -1,13 +1,13 @@
 # Poppang Design 6차: 홈 화면 컴포넌트 · 컴포넌트 개요
 
 - 프로젝트: design-system (PopPang-DesignSystem)
-- 브랜치: PopPang-DesignSystem `feature/design-home-components` (main `e46c970`에서 땀, PR #6 merge `76db438`), 이어서 `feature/design-component-gallery` (main `76db438`에서 땀)
-- 상태: 구현 중 (단계 8/9, `2e62cd3`, 8단계 iOS 시뮬레이터 눈 확인만 남음) 2026-12-01
+- 브랜치: PopPang-DesignSystem `feature/design-home-components` (main `e46c970`에서 땀, PR #6 merge `76db438`), 이어서 `feature/design-component-gallery` (PR #7 merge `a12f390`), `feature/design-overview-grid` (main `a12f390`에서 땀)
+- 상태: 구현 중 (단계 9/10, `fa5bced`, 8단계 iOS 시뮬레이터 눈 확인만 남음) 2026-12-01
 - 작성일: 2026-12-01
-- 출처: 사용자 요청(2026-12-01) "현재 ios기준 팝팡 홈화면에서 사용하는 컴포넌트들 웹에추가하고싶고, seed design처럼 여러 컴포넌트 한눈에 보고싶어", "popoang designsystem이야 착각이야", "응 디자인시스템에서 다시 기획해", "승인 진행해", "second brain이 아니라 poppang-designsystem에서 폴더만들어서 추가해 기획 거기에 모을거야", "기획대로 진행해 한브랜치에서", "이해안가는게 컴포넌트아니니 왜 홈화면이라는섹션으로 들어가니? 그리고 seed design처럼 여러컴포넌트를 한눈에 볼수있는화면도있으면좋겠다고했지만 지금은 각 섹션에서 각 UI만있잖아"
+- 출처: 사용자 요청(2026-12-01) "현재 ios기준 팝팡 홈화면에서 사용하는 컴포넌트들 웹에추가하고싶고, seed design처럼 여러 컴포넌트 한눈에 보고싶어", "popoang designsystem이야 착각이야", "응 디자인시스템에서 다시 기획해", "승인 진행해", "second brain이 아니라 poppang-designsystem에서 폴더만들어서 추가해 기획 거기에 모을거야", "기획대로 진행해 한브랜치에서", "이해안가는게 컴포넌트아니니 왜 홈화면이라는섹션으로 들어가니? 그리고 seed design처럼 여러컴포넌트를 한눈에 볼수있는화면도있으면좋겠다고했지만 지금은 각 섹션에서 각 UI만있잖아", "전체보기부분 seed design처럼 배치하고싶어"
 - 같은 내용: `tech-spec.html`
 
-PopPang-iOS(`origin/main` `36c5d09`) 홈 화면이 쓰는 컴포넌트 10개(내비게이션 바 1, 섹션 헤더 3, 카드 3, 버튼 3)를 PopPang-DesignSystem에 넣는 기능이에요. 값은 앱 세트 후보 표 → `components/app/*.yaml` → `dist/json/components.json` 한 줄기로 들어가요. 문서 사이트는 이 값으로 iOS 모양 그대로 미리보기를 그려요. 사이드바 컴포넌트는 출처가 아니라 종류(버튼 · 칩, 카드, 헤더, 내비게이션)로 묶고, Seed Design처럼 12개(Button · Chip 포함)를 한 쪽에서 실제 크기 · 변형까지 보는 전체 보기 쪽 `components/overview`도 더해요. 웹 React 패키지와 앱 패키지는 바꾸지 않아요.
+PopPang-iOS(`origin/main` `36c5d09`) 홈 화면이 쓰는 컴포넌트 10개(내비게이션 바 1, 섹션 헤더 3, 카드 3, 버튼 3)를 PopPang-DesignSystem에 넣는 기능이에요. 값은 앱 세트 후보 표 → `components/app/*.yaml` → `dist/json/components.json` 한 줄기로 들어가요. 문서 사이트는 이 값으로 iOS 모양 그대로 미리보기를 그려요. 사이드바 컴포넌트는 출처가 아니라 종류(버튼 · 칩, 카드, 헤더, 내비게이션)로 묶고, Seed Design 컴포넌트 목록처럼 12개(Button · Chip 포함)를 미리보기 칸과 이름의 카드 격자로 한눈에 보는 전체 보기 쪽 `components/overview`도 더해요. 웹 React 패키지와 앱 패키지는 바꾸지 않아요.
 
 ## 한눈에 보기: 목표 · 구조 · 개요 · 경계
 
@@ -48,21 +48,21 @@ npm run generate
 - 미리보기 CSS는 hex · px를 쓰지 않고 `var(--pp-app-*)`만 써요. 변수 값은 `components.json` 해석값에서 와요(D-6).
 - 새 토큰은 없어요. 토큰 83개, `dist/web/*`, `packages/`는 그대로예요(D-15).
 
-### ③ 전체 보기: 한 쪽에서 컴포넌트 12개를 종류별로 실제 크기 · 변형까지 봐요
+### ③ 전체 보기: Seed Design 목록처럼 컴포넌트 12개를 카드 격자로 한눈에 봐요
 
-![③ 전체 보기: 한 쪽에서 컴포넌트 12개를 종류별로 실제 크기 · 변형까지 봐요](images/overview-3.svg)
+![③ 전체 보기: Seed Design 목록처럼 컴포넌트 12개를 카드 격자로 한눈에 봐요](images/overview-3.svg)
 
 ```text
-components/overview = 전체 보기 (Seed Design처럼 한 쪽에)
-버튼 · 칩 (5)   Button · Chip · RegionButton · SortButton · HomeTopAnchorButton
-카드 (3)        BestPopupCell · ComingPopupCell · GridPopupCell
-헤더 (3)        HomeBestHeader · HomeComingHeader · HomeFilterHeader
-내비게이션 (1)  HomeNavigationBar
-컴포넌트마다 실제 크기 예 · 변형 · 상세 쪽 링크
+components/overview = 전체 보기 (Seed Design 컴포넌트 목록 배치)
+[미리보기 칸 16:9] [미리보기 칸 16:9] [미리보기 칸 16:9]   3열(좁으면 2 · 1열)
+ BestPopupCell      Button             Chip               이름순
+ ... 카드 12장, 누르면 /components/<id>/
+사이드바는 종류별 묶음(버튼 · 칩, 카드, 헤더, 내비게이션)
 ```
 
 - 전체 보기 쪽은 `docs/content/components/overview.mdx`(`/poppang-design/components/overview/`)이고, 사이드바 컴포넌트 맨 위에 있어요.
-- 종류 묶음은 `docs/lib/component-kinds.ts` 하나를 사이드바와 갤러리가 같이 써요. 묶음에 없는 컴포넌트가 있으면 빌드가 멈춰요(D-23, D-24).
+- 카드는 연한 미리보기 칸(대표 모습 하나, 정적)과 이름뿐이에요. 미리보기는 `overview-tiles.tsx`에 있고, 빠진 id가 있으면 빌드가 멈춰요(D-25).
+- 사이드바 종류 묶음은 `docs/lib/component-kinds.ts`예요(D-23).
 
 ### ④ 경계: 패키지는 그대로이고, 시트·광고·상태 화면은 그리지 않아요
 
@@ -169,7 +169,7 @@ iOS 홈 컴포넌트 10개를 앱 세트 스펙으로 넣고, 문서 사이트�
 | R11 | Grid 카드 미리보기            | 폭 172.5, 이미지 높이 217이에요. 찜 25×25(바깥 10), 켬 `favorite_fill` `main-orange` · 끔 `favorite` `sub-white`, 그림자 `main-black` 0.25 · 0/1 · blur 3. 주소 Regular 12 `main-black`(위 10), 이름 Medium 14 한 줄(위 5), 기간 Regular 12 `main-gray` 자간 −1(위 5)         | 기간은 "yy.MM.dd - yy.MM.dd". 찜 켬은 `base:selected`                        | D-11, Q8          |
 | R12 | 아이콘 · 이미지 · 글꼴          | PNG 7개(Address, favorite, favorite_fill, TopAnchor, navigationButton, SearchDark, Bell)는 복사해 mask로 색을 입혀요. SF Symbol 3개(`square.and.pencil`, `tray.full`, `chevron.down`)는 같은 크기 자리표시, 팝업 이미지는 `main-gray4` 자리표시, 글꼴은 `system-ui, sans-serif`예요 | `circle` · `circle_filled`는 시트를 빼서 쓰지 않아요. 문서가 공개 사이트라 아이콘도 공개돼요       | D-3, Q4, Q5, Q6   |
 | R13 | 홈 컴포넌트 쪽 10개            | `docs/content/components/<id>.mdx`(`/components/<id>/`)가 `ComponentPlatforms`, `AppComponentPreview`(코드 탭 없음), `ComponentSpecBlock set="app"`, iOS 원본 위치 문장으로 이루어져요                                                                                             | MDX에 hex · px 없음. 쪽 머리 플랫폼은 iOS 하나                                     | D-12              |
-| R14 | 전체 보기 쪽 | `components/overview`가 `components.json`의 모든 컴포넌트를 종류별 절(버튼 · 칩, 카드, 헤더, 내비게이션)로 그려요. 컴포넌트마다 이름(상세 쪽 링크), 플랫폼 · 세트, 설명, 실제 크기 예와 변형이 있어요 | 묶음에 없는 컴포넌트가 있으면 빌드가 실패해요. Button · Chip 예는 웹 세트 React 컴포넌트예요 | D-23, D-24, D-17 |
+| R14 | 전체 보기 쪽 | `components/overview`가 Seed Design 컴포넌트 목록처럼 `components.json`의 모든 컴포넌트를 이름순 카드 격자(3열, 좁으면 2 · 1열)로 그려요. 카드는 16:9 미리보기 칸(대표 모습, 정적 · inert)과 이름이고, 누르면 `/components/<id>/`예요 | 미리보기가 없는 id가 있으면 빌드가 실패해요. Button · Chip 미리보기는 웹 세트 React 컴포넌트예요 | D-25, D-17 |
 | R15 | 사이드바와 안내 | `meta.json`의 컴포넌트 아래에 "전체 보기"와 종류별 묶음(`---버튼 · 칩---` · `---카드---` · `---헤더---` · `---내비게이션---`)이 있고, `index.mdx`에 전체 보기 링크가 있어요. README 폴더 줄 · 로드맵 · `:18`, STATUS `컴포넌트` 행 메모, CHANGELOG `## 0.7.0` 절이 이 기능을 적어요 | 출처(홈 화면)로 묶지 않아요. 차수는 Q1, 기획 위치는 Q11, STATUS는 Q13, 릴리스는 Q12 | D-23, Q1, Q11, Q12, Q13 |
 | R16 | 경계                      | 토큰 83개, `packages/`, `dist/web/`, `docs/examples`, `docs/registry`는 바뀌지 않아요. 기존 `['button','chip']` 검사는 그대로 통과해요                                                                                                                                | 로딩 · 빈 · 오류 · 다크는 쪽에 "iOS 홈에 없음"으로 적어요                                 | D-5, D-14, D-15   |
 
@@ -257,7 +257,8 @@ iOS·Android 패키지                바뀌지 않음
 | D-21 | SwiftUI `HStack` 기본 간격(지역 · 정렬 버튼 글자와 화살표 사이, 필터 머리 요소 사이)은 `0.5em`으로 비슷하게 그려요 | iOS 코드에 값이 없어 스펙에 넣지 않았어요. 확인 못 한 것에 남겨요 | 메인 · 2026-12-01 | R6, R7, `db46d6e` |
 | D-22 | 버전 목록이 고정된 검사 두 곳(`changelog-lib.test.ts`, `installation.check.mjs`)에 0.7.0을 더하고, 첫 쪽 개요 링크는 다른 안내 링크처럼 상대 경로(`components/overview/`)로 검사해요 | CHANGELOG에 `## 0.7.0`을 쓰면 두 검사가 실패해요(5차도 같은 테스트를 같이 고쳤어요). 첫 쪽 MDX 링크는 상대 경로로 그려져요 | 메인 · 2026-12-01 | R15, `25735cd` |
 | D-23 | 컴포넌트는 출처가 아니라 종류로 묶어요. 사이드바는 컴포넌트 아래 "전체 보기"와 버튼 · 칩, 카드, 헤더, 내비게이션 묶음이고, 쪽 주소는 모두 `/components/<id>/`예요. 묶음은 `docs/lib/component-kinds.ts` 하나예요 | 사용자 지적 "컴포넌트아니니 왜 홈화면이라는섹션으로 들어가니?". 출처(iOS 홈 화면)는 쪽의 "원본" 절에만 적어요 | 사용자 · 2026-12-01 | R13, R15, `2e62cd3` |
-| D-24 | 전체 보기는 썸네일 카드 격자 대신 갤러리예요. 한 쪽에 모든 컴포넌트를 종류별 절로, 실제 크기와 변형(예 목록)까지 그려요. 예가 없는 id가 있으면 빌드가 멈춰요 | 사용자 지적 "seed design처럼 여러컴포넌트를 한눈에 볼수있는화면". 작은 썸네일 카드는 한눈에 보는 화면으로 읽히지 않았어요 | 사용자 · 2026-12-01 | R14, `2e62cd3` |
+| D-24 | 대체됨: D-25. 전체 보기는 썸네일 카드 격자 대신 갤러리예요. 한 쪽에 모든 컴포넌트를 종류별 절로, 실제 크기와 변형(예 목록)까지 그려요. 예가 없는 id가 있으면 빌드가 멈춰요 | 사용자 지적 "seed design처럼 여러컴포넌트를 한눈에 볼수있는화면". 작은 썸네일 카드는 한눈에 보는 화면으로 읽히지 않았어요 | 사용자 · 2026-12-01 | R14, `2e62cd3` |
+| D-25 | 전체 보기는 Seed Design 컴포넌트 목록(`seed-design.io/docs/components`, 2026-12-01 캡처) 배치를 따라요. 3열 카드 격자, 카드 = 연한 16:9 미리보기 칸 + 이름, 이름순, 종류별 절 없음. 미리보기는 `overview-tiles.tsx`에 id마다 하나예요 | 사용자 요청 "전체보기부분 seed design처럼 배치하고싶어". Seed 목록은 3열 카드에 미리보기와 이름만 있고 이름순이에요 | 사용자 · 2026-12-01 | R14, `fa5bced` |
 | D-18 | 기획 문서는 PopPang-DesignSystem 저장소 `planning/` 폴더에 모아요. 이 기능은 `planning/06_design-home-components/`예요 | 사용자가 기획을 저장소 안에 모으기로 했어요. `docs/`는 Astro 사이트 루트라 쓰지 않아요. 번호 06은 1~5차 다음 차수예요 | 사용자 · 2026-12-01 | 이 폴더, `CLAUDE.md` `## global-planning` |
 
 ### 질문
@@ -411,6 +412,20 @@ iOS·Android 패키지                바뀌지 않음
 - [x] 전체 보기를 갤러리(`GalleryView`, `gallery-examples.tsx`)로 바꾸고 썸네일 격자 파일을 지워요 — 확인: 눈 확인 `/poppang-design/components/overview/`에서 종류별 12개와 변형이 한 쪽에 보여요 (`2e62cd3`)
 - [x] README · CHANGELOG 문구를 종류별 묶음 · 전체 보기로 고쳐요 — 확인: `npm test` 종료 코드 0, `npm run snippets:check` 종료 코드 0 (`2e62cd3`)
 
+### 10. 전체 보기를 Seed Design 목록 배치로 (R14)
+
+대상: 문서 사이트 `docs/src/components/components/{ComponentOverview.astro, OverviewCards.tsx · .css, overview-tiles.tsx}`, `docs/content/components/overview.mdx`, `docs/checks/overview.check.mjs`
+
+건드리지 않을 것: 사이드바(`meta.json`, `component-kinds.ts`), 컴포넌트 쪽 MDX, `app-preview/*`, `components/`, `dist/`, `packages/`
+
+완료 조건: `npm run docs:build && npm run docs:check -- overview` 종료 코드 0, `npm test` 종료 코드 0
+
+눈 확인: `/poppang-design/components/overview/`에서 3열 카드 12장이 이름순으로 보이고, 미리보기가 칸 안에 잘리지 않아요
+
+- [x] 검사 먼저: `overview.check.mjs`를 이름순 카드 · 칸 inert · 상세 링크 · 격자 하나로 바꿔요 — 확인: 실패 `npm run docs:check -- overview` 종료 코드 1 → 통과 `npm run docs:build && npm run docs:check -- overview` 종료 코드 0 (`fa5bced`)
+- [x] `OverviewCards` · `overview-tiles.tsx`로 카드 격자를 그리고 갤러리 파일을 지워요 — 확인: `npm test` 종료 코드 0, `npm run docs:check` 종료 코드 0 (`fa5bced`)
+- [x] 미리보기 비율을 칸(약 237×133)에 맞춰요 — 확인: 눈 확인 `/poppang-design/components/overview/`에서 12장이 잘리지 않고 보여요 (`fa5bced`)
+
 ## 근거 1. PopPang-DesignSystem (origin/main `e46c970`, 2026-12-01)
 
 | 항목 | 내용 | 근거 |
@@ -487,16 +502,16 @@ iOS·Android 패키지                바뀌지 않음
 
 ## 진행과 이력
 
-### 구현 기록 (`2e62cd3`, 2026-12-01)
+### 구현 기록 (`fa5bced`, 2026-12-01)
 
-기준은 PopPang-DesignSystem `e46c970`이고, 브랜치 `feature/design-home-components`의 커밋 10개(PR #6, merge `76db438`)와 이어진 `feature/design-component-gallery`의 9단계 커밋 `2e62cd3`이에요. 첫 커밋 `3f54d57`은 1~6차 기획을 `planning/`으로 옮긴 문서 커밋이라, 파일 표 검사(`check-spec --base`)는 그 뒤(`3f54d57`)를 기준으로 해요. 구현 커밋은 `dda86dd` · `c306025` · `db46d6e` · `722045a` · `263b5d8` · `3841df3` · `1100137` · `25735cd` · `2e62cd3`예요. 기획 폴더와 `CLAUDE.md` 변경은 빼고 적어요.
+기준은 PopPang-DesignSystem `e46c970`이고, 브랜치 `feature/design-home-components`의 커밋 10개(PR #6, merge `76db438`)와 이어진 `feature/design-component-gallery`의 9단계 커밋 `2e62cd3`(PR #7, merge `a12f390`), `feature/design-overview-grid`의 10단계 커밋 `fa5bced`이에요. 첫 커밋 `3f54d57`은 1~6차 기획을 `planning/`으로 옮긴 문서 커밋이라, 파일 표 검사(`check-spec --base`)는 그 뒤(`3f54d57`)를 기준으로 해요. 구현 커밋은 `dda86dd` · `c306025` · `db46d6e` · `722045a` · `263b5d8` · `3841df3` · `1100137` · `25735cd` · `2e62cd3` · `fa5bced`예요. 기획 폴더와 `CLAUDE.md` 변경은 빼고 적어요.
 
 ![홈 화면 컴포넌트 · 컴포넌트 개요 쪽 아키텍처 (구현)](images/design-home-components-arch.svg)
 
 ```text
 범례: + 추가   ~ 변경   - 삭제   (그대로) 바꾸지 않고 씀   지운 멤버는 [-…-]
 
-문서 사이트 docs/                 + ComponentOverview · GalleryView  전체 보기 · 종류별 절 · 실제 크기 · 변형 · gallery-examples · component-kinds.ts
+문서 사이트 docs/                 + ComponentOverview · OverviewCards  전체 보기 · Seed 목록 배치 · 3열 카드 · 이름순 · overview-tiles.tsx
                                   + components/<id>.mdx  앱 세트 컴포넌트 쪽 10개
                                   + AppComponentPreview · AppExamples  examples.tsx · 정적 React · 코드 탭 없음
                                   + app-preview/*  미리보기 10개 · format.ts · shared · 아이콘 PNG 7개(CSS url · mask)
@@ -517,7 +532,7 @@ iOS·Android 패키지                바뀌지 않음
 앱 구현 원문 docs/registry        바뀌지 않음
 iOS·Android 패키지                바뀌지 않음
 
-흐름: components/<id>.mdx → AppComponentPreview · AppExamples(미리보기), components/<id>.mdx → ComponentSpecBlock · ComponentPlatforms(사양 표), AppComponentPreview · AppExamples → app-preview/*(그림), ComponentOverview · GalleryView → app-preview/*(썸네일), ComponentOverview · GalleryView → Button · Chip(썸네일), ComponentOverview · GalleryView → components.ts(listComponents), app-preview/* → app-preview.ts(appVars), app-preview.ts → components.json(해석값), components.ts → components.json(읽기), component.mjs · components-json.mjs → components/app/*.yaml(읽기 · 검사), component.mjs · components-json.mjs → components.json(npm run generate), components/app/*.yaml → tokens/app/($ 참조), components/app/*.yaml → component-candidates.md(candidates-sync)
+흐름: components/<id>.mdx → AppComponentPreview · AppExamples(미리보기), components/<id>.mdx → ComponentSpecBlock · ComponentPlatforms(사양 표), AppComponentPreview · AppExamples → app-preview/*(그림), ComponentOverview · OverviewCards → app-preview/*(썸네일), ComponentOverview · OverviewCards → Button · Chip(썸네일), ComponentOverview · OverviewCards → components.ts(listComponents), app-preview/* → app-preview.ts(appVars), app-preview.ts → components.json(해석값), components.ts → components.json(읽기), component.mjs · components-json.mjs → components/app/*.yaml(읽기 · 검사), component.mjs · components-json.mjs → components.json(npm run generate), components/app/*.yaml → tokens/app/($ 참조), components/app/*.yaml → component-candidates.md(candidates-sync)
 ```
 
 | 레이어 | 추가 | 변경 | 삭제 |
@@ -526,7 +541,7 @@ iOS·Android 패키지                바뀌지 않음
 | 컴포넌트 스펙 | `components/app/best-popup-cell.yaml`, `components/app/coming-popup-cell.yaml`, `components/app/grid-popup-cell.yaml`, `components/app/home-best-header.yaml`, `components/app/home-coming-header.yaml`, `components/app/home-filter-header.yaml`, `components/app/home-navigation-bar.yaml`, `components/app/home-top-anchor-button.yaml`, `components/app/region-button.yaml`, `components/app/sort-button.yaml` | — | — |
 | 생성물 | — | `dist/json/components.json` | — |
 | 생성기 · 검사 | `test/helpers/home-components.mjs` | `test/component-spec.test.mjs`, `test/generator-components.test.mjs`, `test/expected/components.json` | — |
-| 문서 사이트 | `docs/lib/app-preview.ts`, `docs/src/components/app-preview/AppExamples.css`, `docs/src/components/app-preview/AppExamples.tsx`, `docs/src/components/app-preview/BestPopupCell.css`, `docs/src/components/app-preview/BestPopupCell.tsx`, `docs/src/components/app-preview/ComingPopupCell.css`, `docs/src/components/app-preview/ComingPopupCell.tsx`, `docs/src/components/app-preview/examples.tsx`, `docs/src/components/app-preview/format.ts`, `docs/src/components/app-preview/GridPopupCell.css`, `docs/src/components/app-preview/GridPopupCell.tsx`, `docs/src/components/app-preview/HomeBestHeader.css`, `docs/src/components/app-preview/HomeBestHeader.tsx`, `docs/src/components/app-preview/HomeComingHeader.css`, `docs/src/components/app-preview/HomeComingHeader.tsx`, `docs/src/components/app-preview/HomeFilterHeader.css`, `docs/src/components/app-preview/HomeFilterHeader.tsx`, `docs/src/components/app-preview/HomeNavigationBar.css`, `docs/src/components/app-preview/HomeNavigationBar.tsx`, `docs/src/components/app-preview/HomeTopAnchorButton.css`, `docs/src/components/app-preview/HomeTopAnchorButton.tsx`, `docs/src/components/app-preview/RegionButton.css`, `docs/src/components/app-preview/RegionButton.tsx`, `docs/src/components/app-preview/shared.css`, `docs/src/components/app-preview/shared.tsx`, `docs/src/components/app-preview/SortButton.css`, `docs/src/components/app-preview/SortButton.tsx`, `docs/src/components/app-preview/icons/Address.png`, `docs/src/components/app-preview/icons/Bell.png`, `docs/src/components/app-preview/icons/favorite_fill.png`, `docs/src/components/app-preview/icons/favorite.png`, `docs/src/components/app-preview/icons/navigationButton.png`, `docs/src/components/app-preview/icons/SearchDark.png`, `docs/src/components/app-preview/icons/TopAnchor.png`, `docs/src/components/components/AppComponentPreview.astro`, `docs/src/components/components/ComponentOverview.astro`, `docs/src/components/components/GalleryView.css`, `docs/src/components/components/GalleryView.tsx`, `docs/src/components/components/gallery-examples.tsx`, `docs/lib/component-kinds.ts`, `docs/content/components/overview.mdx`, `docs/content/components/best-popup-cell.mdx`, `docs/content/components/coming-popup-cell.mdx`, `docs/content/components/grid-popup-cell.mdx`, `docs/content/components/home-best-header.mdx`, `docs/content/components/home-coming-header.mdx`, `docs/content/components/home-filter-header.mdx`, `docs/content/components/home-navigation-bar.mdx`, `docs/content/components/home-top-anchor-button.mdx`, `docs/content/components/region-button.mdx`, `docs/content/components/sort-button.mdx`, `docs/checks/app-components.check.mjs`, `docs/checks/overview.check.mjs`, `docs/checks/sidebar-components.check.mjs`, `docs/test/app-preview-cards.test.ts`, `docs/test/app-preview-controls.test.ts`, `docs/test/app-preview-lib.test.ts`, `docs/test/component-kinds.test.ts`, `docs/test/helpers/literals.ts` | `docs/lib/components.ts`, `docs/content/index.mdx`, `docs/content/meta.json`, `docs/checks/installation.check.mjs`, `docs/test/changelog-lib.test.ts`, `docs/test/content-literals.test.ts`, `docs/test/readme-docs.test.ts` | — |
+| 문서 사이트 | `docs/lib/app-preview.ts`, `docs/src/components/app-preview/AppExamples.css`, `docs/src/components/app-preview/AppExamples.tsx`, `docs/src/components/app-preview/BestPopupCell.css`, `docs/src/components/app-preview/BestPopupCell.tsx`, `docs/src/components/app-preview/ComingPopupCell.css`, `docs/src/components/app-preview/ComingPopupCell.tsx`, `docs/src/components/app-preview/examples.tsx`, `docs/src/components/app-preview/format.ts`, `docs/src/components/app-preview/GridPopupCell.css`, `docs/src/components/app-preview/GridPopupCell.tsx`, `docs/src/components/app-preview/HomeBestHeader.css`, `docs/src/components/app-preview/HomeBestHeader.tsx`, `docs/src/components/app-preview/HomeComingHeader.css`, `docs/src/components/app-preview/HomeComingHeader.tsx`, `docs/src/components/app-preview/HomeFilterHeader.css`, `docs/src/components/app-preview/HomeFilterHeader.tsx`, `docs/src/components/app-preview/HomeNavigationBar.css`, `docs/src/components/app-preview/HomeNavigationBar.tsx`, `docs/src/components/app-preview/HomeTopAnchorButton.css`, `docs/src/components/app-preview/HomeTopAnchorButton.tsx`, `docs/src/components/app-preview/RegionButton.css`, `docs/src/components/app-preview/RegionButton.tsx`, `docs/src/components/app-preview/shared.css`, `docs/src/components/app-preview/shared.tsx`, `docs/src/components/app-preview/SortButton.css`, `docs/src/components/app-preview/SortButton.tsx`, `docs/src/components/app-preview/icons/Address.png`, `docs/src/components/app-preview/icons/Bell.png`, `docs/src/components/app-preview/icons/favorite_fill.png`, `docs/src/components/app-preview/icons/favorite.png`, `docs/src/components/app-preview/icons/navigationButton.png`, `docs/src/components/app-preview/icons/SearchDark.png`, `docs/src/components/app-preview/icons/TopAnchor.png`, `docs/src/components/components/AppComponentPreview.astro`, `docs/src/components/components/ComponentOverview.astro`, `docs/src/components/components/OverviewCards.css`, `docs/src/components/components/OverviewCards.tsx`, `docs/src/components/components/overview-tiles.tsx`, `docs/lib/component-kinds.ts`, `docs/content/components/overview.mdx`, `docs/content/components/best-popup-cell.mdx`, `docs/content/components/coming-popup-cell.mdx`, `docs/content/components/grid-popup-cell.mdx`, `docs/content/components/home-best-header.mdx`, `docs/content/components/home-coming-header.mdx`, `docs/content/components/home-filter-header.mdx`, `docs/content/components/home-navigation-bar.mdx`, `docs/content/components/home-top-anchor-button.mdx`, `docs/content/components/region-button.mdx`, `docs/content/components/sort-button.mdx`, `docs/checks/app-components.check.mjs`, `docs/checks/overview.check.mjs`, `docs/checks/sidebar-components.check.mjs`, `docs/test/app-preview-cards.test.ts`, `docs/test/app-preview-controls.test.ts`, `docs/test/app-preview-lib.test.ts`, `docs/test/component-kinds.test.ts`, `docs/test/helpers/literals.ts` | `docs/lib/components.ts`, `docs/content/index.mdx`, `docs/content/meta.json`, `docs/checks/installation.check.mjs`, `docs/test/changelog-lib.test.ts`, `docs/test/content-literals.test.ts`, `docs/test/readme-docs.test.ts` | — |
 | 저장소 문서 | — | `README.md`, `STATUS.md`, `CHANGELOG.md`, `.gitignore` | — |
 | 토큰 원천 · 웹 React 소스 · 앱 구현 원문 · iOS · Android 패키지 | 바뀌지 않음 | | |
 
@@ -537,7 +552,8 @@ iOS·Android 패키지                바뀌지 않음
 | `test/helpers/home-components.mjs` | 테스트 파일끼리 import하면 테스트가 두 번 돌아서 홈 컴포넌트 목록을 헬퍼로 뺐어요 | D-14 |
 | `docs/src/components/app-preview/AppExamples.tsx` · `AppExamples.css` · `examples.tsx` | `.astro` 식 안의 React 요소가 그려지지 않아 미리보기 목록을 React 컴포넌트로 옮겼어요 | D-19 |
 | `docs/src/components/app-preview/shared.tsx` · `shared.css` | 공통 변수 · SF Symbol 자리표시 · 버튼 초기화를 한 곳에 뒀어요 | D-6, Q4 |
-| `docs/src/components/components/GalleryView.tsx` · `GalleryView.css` · `gallery-examples.tsx`, `docs/lib/component-kinds.ts`, `docs/test/component-kinds.test.ts` | 9단계(사용자 피드백): 종류별 묶음과 갤러리 전체 보기 | D-23, D-24 |
+| `docs/lib/component-kinds.ts`, `docs/test/component-kinds.test.ts` | 9단계(사용자 피드백): 종류별 사이드바 묶음 | D-23 |
+| `docs/src/components/components/OverviewCards.tsx` · `OverviewCards.css` · `overview-tiles.tsx` | 10단계(사용자 피드백): Seed Design 목록 배치의 카드 격자 | D-25 |
 | `docs/lib/components.ts` | 개요가 모든 컴포넌트를 읽도록 `listComponents()`를 더했어요 | D-13 |
 | `docs/checks/installation.check.mjs`, `docs/test/changelog-lib.test.ts` | CHANGELOG 0.7.0 절 때문에 고정 버전 목록을 고쳤어요 | D-22 |
 | `docs/test/readme-docs.test.ts`, `.gitignore` | 기획 위치를 `planning/`으로 옮기며 고쳤어요(`3f54d57`) | D-18 |
@@ -547,7 +563,7 @@ iOS·Android 패키지                바뀌지 않음
 - 연동한 것: PopPang-iOS `origin/main` `36c5d09`의 값과 DSKit 아이콘 PNG 7개(@2x · @3x 파일)를 복사했어요. 서버 · API 연동은 없어요.
 - 검증: `npm test` 종료 코드 0(테스트 161개), `npm run check` 0, `npm run docs:build` 0, `npm run docs:check` 0(81개), `npm run packages:build` 0, `npm run snippets:check` 0, `git diff --stat e46c970 -- packages/ dist/web/ tokens/ docs/registry/ docs/examples/` 빈 출력.
 - 범위에서 뺀 것: 지역 · 정렬 시트, 광고 셀, 홈 전체 화면 조립, API, 로딩 · 빈 · 오류 · 다크(기획 그대로).
-- 안과 달라진 점: 사이드바는 "홈 화면 (iOS)" 묶음 대신 종류별 묶음이고 쪽 주소는 `/components/<id>/`(D-23), 전체 보기는 썸네일 카드 대신 갤러리(D-24), 미리보기 카드는 DemoCard 대신 `AppExamples`(D-19), 홈 `root` 슬롯 검사 나눔(D-20), HStack 기본 간격 근사(D-21), 버전 목록 검사 두 곳 수정(D-22).
+- 안과 달라진 점: 사이드바는 "홈 화면 (iOS)" 묶음 대신 종류별 묶음이고 쪽 주소는 `/components/<id>/`(D-23), 전체 보기는 Seed Design 목록 배치의 카드 격자(D-25, 중간에 갤러리 D-24를 거침), 미리보기 카드는 DemoCard 대신 `AppExamples`(D-19), 홈 `root` 슬롯 검사 나눔(D-20), HStack 기본 간격 근사(D-21), 버전 목록 검사 두 곳 수정(D-22).
 
 ### 진행 기록
 
@@ -557,6 +573,7 @@ iOS·Android 패키지                바뀌지 않음
 - 2026-12-01: 사용자 답은 값 기준 iOS 앱 실제 값, 글꼴은 약관 확인 뒤 넣기예요. 이후 "승인 진행해"라고 해서 남은 질문은 추천을 임시로 적용했어요.
 - 2026-12-01: 계획(gp-plan)을 세웠어요. 검토: 어긋남 6건 중 6건 반영(`component-spec.test.mjs` 추가, `generator-components.test.mjs:20-26`, STATUS 행은 Q13, `package.json` 줄 번호, `README.md:16`, `color.yaml:25-27`), 애매 7건 중 7건 반영(상자 문구, Q5 이유, Q1 second-brain README, `findLiterals` 헬퍼, 확인된 3건 정리, base 경로, 이름 대응 개념).
 - 2026-12-01: 기획 폴더를 저장소 관례대로 second-brain `01_brief/06_design-home-components/`에 만들었어요.
+- 2026-12-01: PR #7(종류별 묶음 · 갤러리)을 머지했어요(`a12f390`). 사용자가 전체 보기를 Seed Design처럼 배치하길 원해서, Seed 목록 쪽을 캡처해 배치(3열 카드 · 미리보기 칸 + 이름 · 이름순)를 확인하고 10단계로 바꿨어요(`fa5bced`, D-25).
 - 2026-12-01: PR #6을 CI 통과 뒤 머지했어요(`76db438`). 배포된 사이트를 본 사용자가 "홈 화면" 묶음과 한눈에 보는 화면이 없다는 점을 지적해서, 종류별 묶음(D-23) · 갤러리 전체 보기(D-24)를 9단계로 더해 `feature/design-component-gallery`에 커밋했어요(`2e62cd3`).
 - 2026-12-01: 구현 1~8단계를 `feature/design-home-components`에 커밋했어요(`dda86dd` ~ `25735cd`). 5단계 화면 확인에서 내비게이션 바 아이콘이 0 크기로 그려지는 버그(슬롯 이름 kebab-case)를 찾아 `263b5d8`로 고쳤어요.
 - 2026-12-01: 눈 확인은 로컬 서버로 빌드 결과를 열어 Chrome 헤드리스 캡처로 했어요(홈 컴포넌트 쪽 6개 · 개요 쪽). iOS 시뮬레이터와 나란히 비교하지는 못했어요.
@@ -572,3 +589,4 @@ iOS·Android 패키지                바뀌지 않음
 | 2026-12-01 | 구현 승인, 질문 Q1~Q13 추천 채택, 브랜치 `feature/design-home-components` |
 | 2026-12-01 | 구현 1~8단계 최신화(체크리스트 25/26, 구현 기록, D-19 ~ D-22) |
 | 2026-12-01 | 9단계 종류별 묶음 · 전체 보기 갤러리(D-23 · D-24, R13 ~ R15, 카드 ③) |
+| 2026-12-01 | 10단계 전체 보기를 Seed Design 목록 배치로(D-25, R14, 카드 ③) |
