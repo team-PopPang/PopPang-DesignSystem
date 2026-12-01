@@ -1,0 +1,28 @@
+---
+title: ComingPopupCell
+description: 오픈 예정 팝업 카드예요. 왼쪽 이미지와 오른쪽 D-day · 팝업 이름 · 짧은 주소로 이루어져요.
+---
+
+import ComponentPlatforms from '../../../src/components/components/ComponentPlatforms.astro';
+import AppComponentPreview from '../../../src/components/components/AppComponentPreview.astro';
+import ComponentSpecBlock from '../../../src/components/components/ComponentSpecBlock.astro';
+
+<ComponentPlatforms id="coming-popup-cell" />
+
+<AppComponentPreview id="coming-popup-cell" />
+
+## 원본
+
+iOS `ComingPopupCell`(`HomeFeatureV2/.../UI/Cell/ComingPopupCell.swift`)이에요. D-day는 남은 일수가 1 이상이면 "오픈 D-N", 아니면 "오늘 오픈"이에요(`:68-81`). 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+## 사양
+
+홈 화면 컴포넌트는 iOS 앱 값만 담은 앱 세트 스펙이에요. 웹 세트 값과 패키지는 없고, 미리보기는 문서에서만 그려요.
+
+- 글꼴은 S-Core Dream 약관을 확인하기 전까지 시스템 글꼴로 그려요.
+- 팝업 이미지는 자리표시 색으로, SF Symbol은 이름을 적은 빈 상자로 그려요.
+- 로딩 · 빈 · 오류 상태는 iOS 홈 화면에 없어서 그리지 않아요.
+
+### 앱 세트
+
+<ComponentSpecBlock id="coming-popup-cell" set="app" />
