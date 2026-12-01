@@ -1,5 +1,5 @@
 // 전체 보기 카드의 미리보기(6차 R14, D-25). Seed Design 목록처럼 칸 가운데에 대표 모습 하나를 둬요.
-// id마다 하나 있어야 하고, 빠지면 빌드가 멈춰요. scale은 칸(16:9, 넓은 쪽 3열에서 약 315×177)에 들어가게 맞춘 비율이에요.
+// id마다 하나 있어야 하고, 빠지면 빌드가 멈춰요. scale은 칸(16:9, 넓은 쪽 3열에서 약 315×177) 안 흰 받침(여백 1rem)에 들어가게 맞춘 비율이에요.
 // Button · Chip은 웹 세트 React 패키지, 나머지는 앱 세트 미리보기(iOS 값)예요.
 import type { ReactNode } from 'react';
 import { Button, Chip } from '@team-poppang/poppang-design-react';
@@ -24,14 +24,14 @@ export interface OverviewTile {
 const stack = (...nodes: ReactNode[]) => <div className="pp-overview-stack">{nodes}</div>;
 
 export const OVERVIEW_TILES: Record<string, OverviewTile> = {
-  button: { node: stack(<Button key="p">라벨</Button>, <Button key="o" variant="outline">라벨</Button>) },
+  button: { node: stack(<Button key="p">라벨</Button>, <Button key="o" variant="outline">라벨</Button>), scale: 0.9 },
   chip: { node: <div className="pp-overview-row">{[<Chip key="a">라벨</Chip>, <Chip key="b" selected>라벨</Chip>]}</div>, scale: 1.2 },
   'region-button': { node: <RegionButton />, scale: 1.8 },
-  'sort-button': { node: stack(<SortButton key="n" />, <SortButton key="c" label="마감순" />), scale: 1.5 },
+  'sort-button': { node: stack(<SortButton key="n" />, <SortButton key="c" label="마감순" />), scale: 1.35 },
   'home-top-anchor-button': { node: <HomeTopAnchorButton />, scale: 1.5 },
-  'best-popup-cell': { node: <BestPopupCell />, scale: 0.56 },
-  'coming-popup-cell': { node: <ComingPopupCell />, scale: 0.95 },
-  'grid-popup-cell': { node: <div className="pp-overview-row">{[<GridPopupCell key="a" />, <GridPopupCell key="b" favorited />]}</div>, scale: 0.55 },
+  'best-popup-cell': { node: <BestPopupCell />, scale: 0.4 },
+  'coming-popup-cell': { node: <ComingPopupCell />, scale: 0.8 },
+  'grid-popup-cell': { node: <div className="pp-overview-row">{[<GridPopupCell key="a" />, <GridPopupCell key="b" favorited />]}</div>, scale: 0.4 },
   'home-best-header': { node: <HomeBestHeader nickname="홍길동" />, screen: true, scale: 0.72 },
   'home-coming-header': { node: <HomeComingHeader />, screen: true, scale: 0.72 },
   'home-filter-header': { node: <HomeFilterHeader region="서울" district="성동구" />, screen: true, scale: 0.72 },
