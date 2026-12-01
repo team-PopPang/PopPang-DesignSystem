@@ -1,10 +1,10 @@
 # Poppang Design 6차: 홈 화면 컴포넌트 · 컴포넌트 개요
 
 - 프로젝트: design-system (PopPang-DesignSystem)
-- 브랜치: PopPang-DesignSystem `feature/design-home-components` (main `e46c970`에서 땀, PR #6 merge `76db438`), 이어서 `feature/design-component-gallery` (PR #7 merge `a12f390`), `feature/design-overview-grid` (PR #8 merge `34a1d97`), `feature/design-overview-polish` (PR #10 merge `1cc73d9`), `fix/docs-mobile-width` (main `1cc73d9`에서 땀)
-- 상태: 구현 중 (단계 11/12, `0cef36a`, 8단계 iOS 시뮬레이터 눈 확인만 남음, 0.7.0 릴리스 전) 2026-12-02
+- 브랜치: PopPang-DesignSystem `feature/design-home-components` (main `e46c970`에서 땀, PR #6 merge `76db438`), 이어서 `feature/design-component-gallery` (PR #7 merge `a12f390`), `feature/design-overview-grid` (PR #8 merge `34a1d97`), `feature/design-overview-polish` (PR #10 merge `1cc73d9`), `fix/docs-mobile-width` (PR #11 merge `6290c8b`), `fix/overview-tile-panel` (main `6290c8b`에서 땀)
+- 상태: 구현 중 (단계 12/13, `10775ea`, 8단계 iOS 시뮬레이터 눈 확인만 남음, 0.7.0 릴리스 중) 2026-12-02
 - 작성일: 2026-12-01
-- 출처: 사용자 요청(2026-12-01) "현재 ios기준 팝팡 홈화면에서 사용하는 컴포넌트들 웹에추가하고싶고, seed design처럼 여러 컴포넌트 한눈에 보고싶어", "popoang designsystem이야 착각이야", "응 디자인시스템에서 다시 기획해", "승인 진행해", "second brain이 아니라 poppang-designsystem에서 폴더만들어서 추가해 기획 거기에 모을거야", "기획대로 진행해 한브랜치에서", "이해안가는게 컴포넌트아니니 왜 홈화면이라는섹션으로 들어가니? 그리고 seed design처럼 여러컴포넌트를 한눈에 볼수있는화면도있으면좋겠다고했지만 지금은 각 섹션에서 각 UI만있잖아", "전체보기부분 seed design처럼 배치하고싶어", "왜 지역옆에 점선네모박스니", "https://seed-design.io/components 이거처럼 우리도컴포넌트 전체보기 좀 이쁘게보이고싶", "region, sortbutton은 왜 그림자없니 … 모바일로보면 헤더 양옆에 여백이너무없어"
+- 출처: 사용자 요청(2026-12-01) "현재 ios기준 팝팡 홈화면에서 사용하는 컴포넌트들 웹에추가하고싶고, seed design처럼 여러 컴포넌트 한눈에 보고싶어", "popoang designsystem이야 착각이야", "응 디자인시스템에서 다시 기획해", "승인 진행해", "second brain이 아니라 poppang-designsystem에서 폴더만들어서 추가해 기획 거기에 모을거야", "기획대로 진행해 한브랜치에서", "이해안가는게 컴포넌트아니니 왜 홈화면이라는섹션으로 들어가니? 그리고 seed design처럼 여러컴포넌트를 한눈에 볼수있는화면도있으면좋겠다고했지만 지금은 각 섹션에서 각 UI만있잖아", "전체보기부분 seed design처럼 배치하고싶어", "왜 지역옆에 점선네모박스니", "https://seed-design.io/components 이거처럼 우리도컴포넌트 전체보기 좀 이쁘게보이고싶", "region, sortbutton은 왜 그림자없니 … 모바일로보면 헤더 양옆에 여백이너무없어", "탭바는 그림자 넣었으면서버튼은왜어안넣었니", "2로해"
 - 같은 내용: `tech-spec.html`
 
 PopPang-iOS(`origin/main` `36c5d09`) 홈 화면이 쓰는 컴포넌트 10개(내비게이션 바 1, 섹션 헤더 3, 카드 3, 버튼 3)를 PopPang-DesignSystem에 넣는 기능이에요. 값은 앱 세트 후보 표 → `components/app/*.yaml` → `dist/json/components.json` 한 줄기로 들어가요. 문서 사이트는 이 값으로 iOS 모양 그대로 미리보기를 그려요. 사이드바 컴포넌트는 출처가 아니라 종류(버튼 · 칩, 카드, 헤더, 내비게이션)로 묶고, Seed Design 컴포넌트 목록처럼 12개(Button · Chip 포함)를 미리보기 칸과 이름의 카드 격자로 한눈에 보는 전체 보기 쪽 `components/overview`도 더해요. 웹 React 패키지와 앱 패키지는 바꾸지 않아요.
@@ -263,6 +263,7 @@ iOS·Android 패키지                바뀌지 않음
 | D-27 | 목차(h2 · h3)가 없는 쪽은 오른쪽 목차 칸을 빼고 본문을 넓혀요. 전체 보기는 제목을 크게, 미리보기 칸을 중립 회색으로, 미리보기를 칸에 맞춰 키워요 | 사용자 요청 "seed-design.io/components 이거처럼 … 이쁘게". Seed 목록은 넓은 본문 · 큰 제목 · 회색 칸 · 크게 보이는 미리보기예요 | 사용자 · 2026-12-01 | R14, `21405a6` |
 | D-28 | 좁은 화면(40rem 이하)에서 쪽이 화면 밖으로 밀리지 않게 해요. 본문 열 `minmax(0, 1fr)`, `.docs-main` `min-width: 0`, 본문 안 긴 코드 줄바꿈, 사이트 헤더는 원천 버전을 숨기고 검색창을 남은 폭에 맞춰요. 화면 폭 미리보기 틀은 `min(390, 100%)`예요 | 사용자 지적 "모바일로보면 헤더 양옆에 여백이너무없어". 390 폭에서 표 · 390 미리보기 · 긴 경로 때문에 문서 폭이 528 ~ 630으로 늘어 오른쪽 여백이 사라졌어요(DevTools 흉내로 잼) | 사용자 · 2026-12-02 | R13, R14, `0cef36a` |
 | D-29 | RegionButton · SortButton에는 그림자를 넣지 않아요 | iOS 코드에 그림자가 없어요(흰 바탕 · `mainGray5` 1pt 테두리, `RegionButton.swift:28-34`). 문서는 iOS 값 그대로 보여 줘요(D-2) | 메인 · 2026-12-02(사용자 질문에 답함) | R7 |
+| D-30 | 전체 보기의 모든 칸은 같은 흰 받침(둥근 흰 판 + 옅은 그림자) 위에 컴포넌트를 올려요. 받침은 문서의 보여 주는 틀이고 컴포넌트 값이 아니에요 | 사용자 질문 "탭바는 그림자 넣었으면서 버튼은 왜 안 넣었니"에 화면 폭 컴포넌트에만 받침을 깔았던 탓이라 답했고, 사용자가 "모든 칸에 같은 받침"(2번)을 골랐어요 | 사용자 · 2026-12-02 | R14, `10775ea` |
 | D-18 | 기획 문서는 PopPang-DesignSystem 저장소 `planning/` 폴더에 모아요. 이 기능은 `planning/06_design-home-components/`예요 | 사용자가 기획을 저장소 안에 모으기로 했어요. `docs/`는 Astro 사이트 루트라 쓰지 않아요. 번호 06은 1~5차 다음 차수예요 | 사용자 · 2026-12-01 | 이 폴더, `CLAUDE.md` `## global-planning` |
 
 ### 질문
@@ -458,6 +459,19 @@ iOS·Android 패키지                바뀌지 않음
 - [x] `global.css` · `AppExamples.css` 고치기 — 확인: `npm run docs:build && npm run docs:check` 종료 코드 0, `npm test` 종료 코드 0 (`0cef36a`)
 - [x] 모바일 폭 재기 — 확인: 눈 확인 DevTools 모바일 흉내(390)로 컴포넌트 쪽 12 · 전체 보기 · 첫 쪽 · 색 · 토큰 · 플랫폼 · 설치 쪽 18개 모두 `scrollWidth` 390 (`0cef36a`)
 
+### 13. 전체 보기 칸 받침 통일 (R14)
+
+대상: 문서 사이트 `docs/src/components/components/{OverviewCards.tsx, OverviewCards.css, overview-tiles.tsx}`, `docs/checks/overview.check.mjs`
+
+건드리지 않을 것: 컴포넌트 미리보기(`app-preview/*`), 상세 쪽 미리보기(`AppExamples`), `components/`, `dist/`, `packages/`
+
+완료 조건: `npm run docs:build && npm run docs:check` 종료 코드 0, `npm test` 종료 코드 0
+
+눈 확인: `/poppang-design/components/overview/`에서 12칸 모두 같은 흰 받침 위에 컴포넌트가 잘리지 않고 보여요(데스크톱 · 모바일 390)
+
+- [x] 검사 먼저: `overview.check`에 칸마다 받침 하나를 더해요 — 확인: 실패 `npm run docs:check -- overview` 종료 코드 1 → 통과 종료 코드 0 (`10775ea`)
+- [x] 받침(`pp-overview-panel`)과 비율 조정 — 확인: `npm run docs:build && npm run docs:check` 종료 코드 0, `npm test` 종료 코드 0, 눈 확인 데스크톱 · 모바일(390, `scrollWidth` 390)에서 잘림 없음 (`10775ea`)
+
 ## 근거 1. PopPang-DesignSystem (origin/main `e46c970`, 2026-12-01)
 
 | 항목 | 내용 | 근거 |
@@ -534,9 +548,9 @@ iOS·Android 패키지                바뀌지 않음
 
 ## 진행과 이력
 
-### 구현 기록 (`0cef36a`, 2026-12-02)
+### 구현 기록 (`10775ea`, 2026-12-02)
 
-기준은 PopPang-DesignSystem `e46c970`이고, 브랜치 `feature/design-home-components`의 커밋 10개(PR #6, merge `76db438`)와 이어진 `feature/design-component-gallery`의 9단계 커밋 `2e62cd3`(PR #7, merge `a12f390`), `feature/design-overview-grid`의 10단계 커밋 `fa5bced`(PR #8, merge `34a1d97`), `feature/design-overview-polish`의 11단계 커밋 `21405a6`(PR #10, merge `1cc73d9`), `fix/docs-mobile-width`의 12단계 커밋 `0cef36a`이에요. 첫 커밋 `3f54d57`은 1~6차 기획을 `planning/`으로 옮긴 문서 커밋이라, 파일 표 검사(`check-spec --base`)는 그 뒤(`3f54d57`)를 기준으로 해요. 구현 커밋은 `dda86dd` · `c306025` · `db46d6e` · `722045a` · `263b5d8` · `3841df3` · `1100137` · `25735cd` · `2e62cd3` · `fa5bced` · `21405a6` · `0cef36a`예요. 기획 폴더와 `CLAUDE.md` 변경은 빼고 적어요.
+기준은 PopPang-DesignSystem `e46c970`이고, 브랜치 `feature/design-home-components`의 커밋 10개(PR #6, merge `76db438`)와 이어진 `feature/design-component-gallery`의 9단계 커밋 `2e62cd3`(PR #7, merge `a12f390`), `feature/design-overview-grid`의 10단계 커밋 `fa5bced`(PR #8, merge `34a1d97`), `feature/design-overview-polish`의 11단계 커밋 `21405a6`(PR #10, merge `1cc73d9`), `fix/docs-mobile-width`의 12단계 커밋 `0cef36a`(PR #11, merge `6290c8b`), `fix/overview-tile-panel`의 13단계 커밋 `10775ea`이에요. 첫 커밋 `3f54d57`은 1~6차 기획을 `planning/`으로 옮긴 문서 커밋이라, 파일 표 검사(`check-spec --base`)는 그 뒤(`3f54d57`)를 기준으로 해요. 구현 커밋은 `dda86dd` · `c306025` · `db46d6e` · `722045a` · `263b5d8` · `3841df3` · `1100137` · `25735cd` · `2e62cd3` · `fa5bced` · `21405a6` · `0cef36a` · `10775ea`예요. 기획 폴더와 `CLAUDE.md` 변경은 빼고 적어요.
 
 ![홈 화면 컴포넌트 · 컴포넌트 개요 쪽 아키텍처 (구현)](images/design-home-components-arch.svg)
 
@@ -586,7 +600,7 @@ iOS·Android 패키지                바뀌지 않음
 | `docs/src/components/app-preview/AppExamples.tsx` · `AppExamples.css` · `examples.tsx` | `.astro` 식 안의 React 요소가 그려지지 않아 미리보기 목록을 React 컴포넌트로 옮겼어요 | D-19 |
 | `docs/src/components/app-preview/shared.tsx` · `shared.css` | 공통 변수 · SF Symbol 자리표시 · 버튼 초기화를 한 곳에 뒀어요 | D-6, Q4 |
 | `docs/lib/component-kinds.ts`, `docs/test/component-kinds.test.ts` | 9단계(사용자 피드백): 종류별 사이드바 묶음 | D-23 |
-| `docs/src/components/components/OverviewCards.tsx` · `OverviewCards.css` · `overview-tiles.tsx` | 10단계(사용자 피드백): Seed Design 목록 배치의 카드 격자 | D-25 |
+| `docs/src/components/components/OverviewCards.tsx` · `OverviewCards.css` · `overview-tiles.tsx` | 10 · 13단계(사용자 피드백): Seed Design 목록 배치의 카드 격자, 모든 칸에 같은 흰 받침 | D-25, D-30 |
 | `docs/src/layouts/DocsLayout.astro`, `docs/src/styles/global.css`, `docs/src/components/app-preview/sf-icons.tsx` | 11 · 12단계(사용자 피드백): 목차 없는 쪽 넓히기, SF Symbol 선 아이콘, 모바일 폭 | D-26, D-27, D-28 |
 | `docs/lib/components.ts` | 개요가 모든 컴포넌트를 읽도록 `listComponents()`를 더했어요 | D-13 |
 | `docs/checks/installation.check.mjs`, `docs/test/changelog-lib.test.ts` | CHANGELOG 0.7.0 절 때문에 고정 버전 목록을 고쳤어요 | D-22 |
@@ -607,6 +621,7 @@ iOS·Android 패키지                바뀌지 않음
 - 2026-12-01: 사용자 답은 값 기준 iOS 앱 실제 값, 글꼴은 약관 확인 뒤 넣기예요. 이후 "승인 진행해"라고 해서 남은 질문은 추천을 임시로 적용했어요.
 - 2026-12-01: 계획(gp-plan)을 세웠어요. 검토: 어긋남 6건 중 6건 반영(`component-spec.test.mjs` 추가, `generator-components.test.mjs:20-26`, STATUS 행은 Q13, `package.json` 줄 번호, `README.md:16`, `color.yaml:25-27`), 애매 7건 중 7건 반영(상자 문구, Q5 이유, Q1 second-brain README, `findLiterals` 헬퍼, 확인된 3건 정리, base 경로, 이름 대응 개념).
 - 2026-12-01: 기획 폴더를 저장소 관례대로 second-brain `01_brief/06_design-home-components/`에 만들었어요.
+- 2026-12-02: PR #11(모바일 폭)을 머지하고(`6290c8b`) 0.7.0 실제 릴리스를 다시 띄웠어요(run `46681964310`). 그동안 사용자가 고른 대로 전체 보기 모든 칸에 같은 흰 받침을 깔았어요(`10775ea`, D-30). 이 PR은 릴리스가 main에 `[REL]` 커밋을 푸시한 뒤 머지해요.
 - 2026-12-02: 0.7.0 첫 dry run은 macOS 러너가 15분 동안 배정되지 않아 취소됐고, 다시 돌린 dry run은 `1cc73d9`에서 통과했어요. 실제 릴리스는 러너를 기다리는 동안 사용자가 모바일 여백을 지적해서, 시작 전에 취소하고(푸시 · 배포 없음) 12단계(D-28)를 먼저 고쳤어요(`0cef36a`).
 - 2026-12-01: PR #8 · #9(CHANGELOG 문구)를 머지하고 0.7.0 dry run을 띄웠어요. 사용자가 점선 상자와 Seed `/components`처럼 예쁘게 보이길 원해서 11단계(D-26 · D-27)로 다듬었어요(`21405a6`).
 - 2026-12-01: PR #7(종류별 묶음 · 갤러리)을 머지했어요(`a12f390`). 사용자가 전체 보기를 Seed Design처럼 배치하길 원해서, Seed 목록 쪽을 캡처해 배치(3열 카드 · 미리보기 칸 + 이름 · 이름순)를 확인하고 10단계로 바꿨어요(`fa5bced`, D-25).
@@ -628,3 +643,4 @@ iOS·Android 패키지                바뀌지 않음
 | 2026-12-01 | 10단계 전체 보기를 Seed Design 목록 배치로(D-25, R14, 카드 ③) |
 | 2026-12-01 | 11단계 전체 보기 다듬기 · SF Symbol 선 아이콘(D-26 · D-27) |
 | 2026-12-02 | 12단계 모바일 폭(D-28), 그림자 답(D-29) |
+| 2026-12-02 | 13단계 전체 보기 칸 받침 통일(D-30) |
