@@ -122,6 +122,11 @@ input:focus-visible {
   padding: 1.5rem 1.25rem;
 }
 
+/* 목차가 없는 쪽은 오른쪽 칸 없이 본문을 넓혀요(6차 D-27). */
+.docs:where(.docs--no-toc) {
+  grid-template-columns: 14rem minmax(0, 1fr);
+}
+
 .sidebar ul,
 .toc ul {
   margin: 0;
