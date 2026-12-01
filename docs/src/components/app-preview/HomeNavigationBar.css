@@ -1,0 +1,54 @@
+.pp-app-home-navigation-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--pp-app-root-height);
+  padding-top: var(--pp-app-root-padding-top);
+  padding-inline: var(--pp-app-root-padding-x);
+}
+.pp-app-home-navigation-bar__title {
+  color: var(--pp-app-title-color);
+  font-size: var(--pp-app-title-font-size);
+  font-weight: var(--pp-app-title-font-weight);
+  line-height: var(--pp-app-title-line-height);
+  letter-spacing: var(--pp-app-title-letter-spacing);
+  white-space: nowrap;
+}
+.pp-app-home-navigation-bar__spacer {
+  flex: 1;
+}
+.pp-app-home-navigation-bar__button {
+  padding: var(--pp-app-button-padding);
+  border-radius: var(--pp-app-button-corner-radius);
+  transition:
+    transform var(--pp-app-button-duration-pressed) ease-in-out,
+    opacity var(--pp-app-button-duration-pressed) ease-in-out;
+}
+.pp-app-home-navigation-bar__button:active {
+  transform: scale(var(--pp-app-button-scale-pressed));
+  opacity: var(--pp-app-button-opacity-pressed);
+}
+.pp-app-home-navigation-bar__search,
+.pp-app-home-navigation-bar__alert {
+  display: block;
+  background: center / contain no-repeat;
+}
+.pp-app-home-navigation-bar__search {
+  width: var(--pp-app-search-icon-size);
+  height: var(--pp-app-search-icon-size);
+  background-image: url('./icons/SearchDark.png');
+}
+.pp-app-home-navigation-bar__alert {
+  width: var(--pp-app-alert-icon-size);
+  height: var(--pp-app-alert-icon-size);
+  background-image: url('./icons/Bell.png');
+}
+.pp-app-home-navigation-bar__report,
+.pp-app-home-navigation-bar__manage {
+  width: var(--pp-app-report-icon-size);
+  height: var(--pp-app-report-icon-size);
+  color: var(--pp-app-report-icon-color);
+}
+.pp-app-home-navigation-bar__report {
+  transform: translateY(var(--pp-app-report-icon-offset-y));
+}

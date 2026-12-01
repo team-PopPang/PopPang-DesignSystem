@@ -1,0 +1,15 @@
+.pp-app-home-top-anchor-button {
+  width: var(--pp-app-root-size);
+  height: var(--pp-app-root-size);
+  border-radius: 50%;
+  background: var(--pp-app-root-color);
+  box-shadow: var(--pp-app-root-shadow);
+}
+/* iOS는 template 렌더링으로 색을 입혀요. 웹은 PNG를 mask로 쓰고 배경색을 칠해요. */
+.pp-app-home-top-anchor-button__icon {
+  display: block;
+  width: var(--pp-app-icon-size);
+  height: var(--pp-app-icon-size);
+  background: var(--pp-app-icon-color);
+  mask: url('./icons/TopAnchor.png') center / contain no-repeat;
+}

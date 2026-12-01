@@ -1,0 +1,22 @@
+/* 앱 컴포넌트 미리보기 공통(6차). 글꼴은 S-Core Dream 약관 확인 전까지 system-ui(D-3 · Q6). */
+[class^='pp-app-'] {
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+.pp-app-sf {
+  display: inline-block;
+  flex: none;
+  outline: thin dashed currentColor;
+  opacity: 0.5;
+}
+.pp-app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}

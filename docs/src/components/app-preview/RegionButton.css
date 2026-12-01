@@ -1,0 +1,22 @@
+/* SwiftUI HStack 기본 간격은 코드에 값이 없어요. 0.5em으로 비슷하게 둬요(확인 못 한 것). */
+.pp-app-region-button {
+  gap: 0.5em;
+  min-width: var(--pp-app-root-min-width);
+  padding: var(--pp-app-root-padding-y) var(--pp-app-root-padding-x);
+  border: var(--pp-app-root-stroke-width) solid var(--pp-app-root-stroke-color);
+  border-radius: var(--pp-app-root-corner-radius);
+  background: var(--pp-app-root-color);
+}
+.pp-app-region-button__label {
+  color: var(--pp-app-label-color);
+  font-size: var(--pp-app-label-font-size);
+  font-weight: var(--pp-app-label-font-weight);
+  line-height: var(--pp-app-label-line-height);
+  letter-spacing: var(--pp-app-label-letter-spacing);
+  white-space: nowrap;
+}
+.pp-app-region-button__icon {
+  width: var(--pp-app-icon-size);
+  height: var(--pp-app-icon-size);
+  color: var(--pp-app-icon-color);
+}
