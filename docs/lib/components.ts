@@ -37,6 +37,11 @@ const components = (data as { components: Component[] }).components;
 const PLATFORM_LABELS: Record<string, string> = { ios: 'iOS', android: 'Android', 'react-native': 'React Native', web: '웹' };
 const PLATFORM_ORDER = ['ios', 'android', 'react-native', 'web'];
 
+/** components.json의 모든 컴포넌트(id 순). */
+export function listComponents(): Component[] {
+  return components;
+}
+
 export function getComponent(id: string): Component | undefined {
   return components.find((c) => c.id === id);
 }
