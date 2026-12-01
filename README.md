@@ -15,7 +15,7 @@ Poppang Design의 토큰 원천 · 생성기 · 문서 사이트 · 패키지예
 - 웹 세트(`tokens/web/`): 웹만 쓰는 값이에요. 앱 세트와 이름이 같아도 값은 독립이에요.
 - 값은 앱 코드에서 스크립트로 가져오지 않아요. AI가 코드를 분석해 만든 후보 표(토큰 `analysis/candidates.md`, 컴포넌트 `analysis/component-candidates.md`)에서 사람이 채택 · 수정한 것만 원천에 들어가요.
 - 컴포넌트(`components/app/` · `components/web/`): seed 형식 스펙이에요. 웹은 React 패키지로 배포해요. 앱(iOS · Android · React Native)은 플랫폼 컴포넌트 패키지로 받거나, 같은 소스(`docs/registry/`)를 복사해 직접 코딩해요. 패키지 소스가 곧 `docs/registry/`예요.
-- 기획과 결정: second-brain `work/poppang/projects/design-system/`의 `design-system/01_design-system-tokens`(1차 토큰) · `design-system/02_design-docs-site`(2차 문서 사이트) · `design-system/03_design-libraries`(3차 라이브러리) · `design-system/04_design-components`(4차 컴포넌트) · `design-system/05_design-app-components`(5차 앱 컴포넌트 패키지) 기능 폴더의 `tech-spec.md`
+- 기획과 결정: 이 저장소 `planning/`의 `planning/01_design-system-tokens`(1차 토큰) · `planning/02_design-docs-site`(2차 문서 사이트) · `planning/03_design-libraries`(3차 라이브러리) · `planning/04_design-components`(4차 컴포넌트) · `planning/05_design-app-components`(5차 앱 컴포넌트 패키지) · `planning/06_design-home-components`(6차 홈 화면 컴포넌트, 기획 중) 기능 폴더의 `tech-spec.md`(같은 내용 `tech-spec.html`)
 
 ## 명령
 
@@ -57,6 +57,7 @@ dist/web/poppang-tailwind4-theme.css 웹 세트 → Tailwind v4 @theme (seed tai
 dist/json/tokens.json    두 세트 · 값 · alias 체인 · 지원 플랫폼 · 세 플랫폼 이름
 dist/json/components.json 컴포넌트 · 세트별 platforms · schema · 정의(토큰 참조 + 값)
 dist/web/poppang-components.css 웹 컴포넌트 CSS(.pp-button · .pp-chip)
+planning/                기획과 결정(차수별 tech-spec.md · tech-spec.html)
 docs/                    문서 사이트(npm workspace, Astro + Fumadocs)
 docs/content/            쪽 MDX와 meta.json(사이드바 순서)
 docs/src/components/     토큰 표 · 스와치 · 타이포 견본 · 플랫폼 지원 표 · 컴포넌트 예제 카드

@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poppang Design: 로드맵과 1차 토큰 원천</title>
+<style>
+:root{--gp-bg:#ffffff;--gp-surface:#f6f8fa;--gp-fg:#17232b;--gp-muted:#5b6b75;--gp-line:#d8e0e4;--gp-accent:#1f6fb2;--gp-code:#eef2f5;--gp-done:#2f8a12}
+:root[data-theme="dark"]{--gp-bg:#0f161b;--gp-surface:#172229;--gp-fg:#e3eaee;--gp-muted:#93a4ae;--gp-line:#2a3a43;--gp-accent:#5aa9ea;--gp-code:#1d2a32;--gp-done:#5fd13a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gp-bg:#0f161b;--gp-surface:#172229;--gp-fg:#e3eaee;--gp-muted:#93a4ae;--gp-line:#2a3a43;--gp-accent:#5aa9ea;--gp-code:#1d2a32;--gp-done:#5fd13a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gp-bg);color:var(--gp-fg);font:15px/1.7 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main.gp{max-width:1040px;margin:0 auto;padding:32px 16px 80px}
+header{border-bottom:1px solid var(--gp-line);padding-bottom:16px;margin-bottom:8px}
+.eyebrow{color:var(--gp-muted);font-size:13px;letter-spacing:.02em}
+h1{font-size:28px;line-height:1.3;margin:4px 0 12px}
+h2{font-size:21px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--gp-line)}
+h3{font-size:16.5px;margin:24px 0 8px}
+h4{font-size:15px;margin:18px 0 6px}
+.meta{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:2px;color:var(--gp-muted);font-size:13.5px}
+.lede{font-size:17px;margin:12px 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.toc a{font-size:12.5px;padding:3px 10px;border:1px solid var(--gp-line);border-radius:999px;color:var(--gp-muted);text-decoration:none}
+.toc a:hover{color:var(--gp-fg);border-color:var(--gp-accent)}
+a{color:var(--gp-accent)}
+code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--gp-code);padding:1px 5px;border-radius:4px}
+pre{background:var(--gp-code);border-radius:8px;padding:12px 14px;overflow-x:auto}
+pre code{background:none;padding:0;white-space:pre}
+.table-wrap{overflow-x:auto;margin:8px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--gp-line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--gp-surface)}
+@media (max-width:600px){.table-wrap table{min-width:560px}}
+blockquote{margin:8px 0;padding:4px 14px;border-left:3px solid var(--gp-line);color:var(--gp-muted)}
+figure{margin:12px 0 20px}
+.fig{border:1px solid var(--gp-line);border-radius:10px;overflow-x:auto;background:var(--gp-surface)}
+.fig svg{display:block;width:100%;height:auto;min-width:560px}
+.fig img{display:block;max-width:100%;margin:0 auto}
+figcaption{color:var(--gp-muted);font-size:13px;margin-top:4px}
+details.text-fig{margin-top:6px}
+details.text-fig summary{cursor:pointer;color:var(--gp-muted);font-size:13px}
+ul.tasks{list-style:none;padding-left:4px}
+li.task input{margin:0 6px 0 0;vertical-align:middle;accent-color:var(--gp-done)}
+li.task.done{color:var(--gp-muted)}
+.missing{color:#c8372b;font-weight:700}
+.theme-toggle{position:fixed;top:12px;right:12px;z-index:10;border:1px solid var(--gp-line);background:var(--gp-surface);color:var(--gp-fg);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.theme-toggle:focus-visible{outline:2px solid var(--gp-accent);outline-offset:2px}
+#overview{--ov-fg:var(--gp-fg);--ov-muted:var(--gp-muted);--ov-line:var(--gp-line);--ov-surface:var(--gp-bg);--ov-blue:#1f6fb2;--ov-orange:#c2410c;--ov-teal:#0e7490;--ov-purple:#7c4dd8;--ov-red:#c8372b;--ov-green:#2f8a12}
+:root[data-theme="dark"] #overview{--ov-blue:#5aa9ea;--ov-orange:#ff8a3d;--ov-teal:#2fb2c4;--ov-purple:#a98bf5;--ov-red:#ff6b5e;--ov-green:#5fd13a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #overview{--ov-blue:#5aa9ea;--ov-orange:#ff8a3d;--ov-teal:#2fb2c4;--ov-purple:#a98bf5;--ov-red:#ff6b5e;--ov-green:#5fd13a}}
+#overview h2{border-top:none;margin-top:24px}
+#overview .ov-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 16px}
+@media (max-width:760px){#overview .ov-grid{grid-template-columns:1fr}}
+#overview .ov-card{border:1px solid var(--gp-line);border-radius:10px;background:var(--gp-bg);padding:10px 10px 6px}
+#overview .ov-card h3{margin:0 0 6px;font-size:14px}
+#overview .ov-card svg{display:block;width:100%;height:auto}
+#overview .ov-notes h3{margin:14px 0 4px;font-size:15px}
+#overview .ov-notes ul{margin:4px 0}
+</style>
+</head>
+<body>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="화면 테마 바꾸기">라이트</button>
+<main class="gp">
+<header>
+<div class="eyebrow">design-system (PopPang-iOS · PopPang-AOS · PopPang-FE 공통) · 01_design-system-tokens</div>
+<h1>Poppang Design: 로드맵과 1차 토큰 원천</h1>
+<ul class="meta"><li>프로젝트: design-system (PopPang-iOS · PopPang-AOS · PopPang-FE 공통)</li><li>브랜치: 새 저장소 PopPang-DesignSystem <code>main</code> (<a href="https://github.com/team-PopPang/PopPang-DesignSystem">https://github.com/team-PopPang/PopPang-DesignSystem</a>, 비공개, 로컬 <code>~/develop/PopPang/PopPang-DesignSystem</code>)</li><li>상태: 배포 (단계 8/8, <code>d30c4ad</code>, 태그 <code>v0.2.0</code> · 릴리스 노트 <code>v0.2.0.md</code>) 2026-11-29</li><li>작성일: 2026-11-28</li><li>출처: 사용자 요청(2026-11-28) "팝팡용으로 <a href="https://github.com/daangn/seed-design">https://github.com/daangn/seed-design</a> 이런 디자인 시스템만들고싶어 ios, aos, web용으로. 한번 저링크로 내부 파악하고 팝팡용으로 계획해서 secondbrain에 파일 만들어볼래 기획?", "sdui spec랑 별개로 판단할거야", 고쳐 달라는 요청 "디자인도 ios, aos다르더라도 ios기준으로 색상, 크기, 폰트 통일할거고, 웹이랑 ios는 다를 수 있어 … seed design처럼 poppang design을 문서로 만들고 렌더링해서보여주는거, 그리고 이를 라이브러리화하려는거야 … 그리고 mcp화하는거지. seeddesign이 문서사이트, 또 라이브러리랑 mcp 등 어떤거 지원하는지 분석해서 기획에 보강해"</li><li>같은 내용: <code>tech-spec.html</code> · 아티팩트 <a href="https://claude.ai/artifact/LWDfjqaa4efJxuTgfY9kGh">https://claude.ai/artifact/LWDfjqaa4efJxuTgfY9kGh</a></li></ul>
+<p class="lede">Poppang Design을 당근 SEED Design처럼 문서 사이트 · 라이브러리(iOS · Android · 웹) · MCP로 만드는 로드맵이고, 이 테크 스펙은 그중 1차를 다뤄요. 1차는 새 저장소 PopPang-DesignSystem에 앱 토큰 세트(iOS · AOS 공통)와 웹 토큰 세트를 따로 두고, 생성기로 Swift · Kotlin · CSS · JSON 파일 4개를 만들어요. 토큰 값은 지금 앱 코드에서 스크립트로 가져오지 않고, AI가 iOS · AOS · 웹 코드를 분석해 만든 후보 중 사람이 고른 것만 원천과 문서에 더해요. 그래서 지금 코드와 수치가 조금 다를 수 있어요. iOS와 AOS는 iOS 기준으로 색 · 크기 · 글꼴을 통일하고, 웹은 iOS와 달라도 돼요. React Native(PopPang-RN)는 iOS · AOS 다음 플랫폼으로, 앱 세트를 따라요(8단계).</p>
+
+<nav class="toc"><a href="#overview">한눈에 보기</a><a href="#s2">요약</a><a href="#s3">개념 정리</a><a href="#s4">요구사항과 동작</a><a href="#s5">구현 설계</a><a href="#s6">결정과 질문</a><a href="#s7">개발 체크리스트</a><a href="#s8">근거 1. seed-design (dev 1de4a04, 2026-11-28)</a><a href="#s9">근거 2. PopPang-iOS (origin/main 36c5d09, 2026-11-28)</a><a href="#s10">근거 3. PopPang-AOS (main 26831e2, 2026-11-28)</a><a href="#s11">근거 4. PopPang-FE (main d5d746d, 2026-11-28)</a><a href="#s12">근거 5. seed-design 문서 사이트 · 라이브러리 · MCP (dev 1de4a04, 2026-11-28)</a><a href="#s13">근거 6. PopPang-RN (main b13ce98, 2026-11-29)</a><a href="#s14">진행과 이력</a></nav>
+</header>
+<section id="overview"><h2>한눈에 보기: 로드맵 · 통일 규칙 · 1차 구조 · 경계</h2>
+<p>seed-design <code>1de4a04</code>, PopPang-iOS <code>36c5d09</code>, PopPang-AOS <code>26831e2</code>, PopPang-FE <code>d5d746d</code> 기준이에요.</p>
+<div class="ov-grid"><div class="ov-card"><h3>① 로드맵: 원천 하나에서 문서 사이트 · 라이브러리 · MCP로 키워요</h3><svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="① 로드맵: 원천 하나에서 문서 사이트 · 라이브러리 · MCP로 키워요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="g1-ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">차수별 산출물</text>
+<rect x="20" y="48" width="64" height="34" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="69.5">1차</text>
+<text class="t" x="98" y="70">토큰 원천 · 생성기 5 (Swift · Kotlin · RN · CSS · JSON) · 8단계</text>
+<rect x="20" y="96" width="64" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="117.5">2차</text>
+<text class="t" x="98" y="118">문서 사이트 (Astro + Fumadocs)</text>
+<rect x="20" y="144" width="64" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="165.5">3차</text>
+<text class="t" x="98" y="166">라이브러리 SPM · Maven · npm (조직 안 배포)</text>
+<rect x="20" y="192" width="64" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="213.5">4차</text>
+<text class="t" x="98" y="214">llms.txt · MCP tool 5개 · Skill</text>
+<rect x="20" y="240" width="64" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="261.5">5차~</text>
+<text class="t" x="98" y="262">컴포넌트</text>
+<text class="m" x="98" y="300">← 1차가 이 스펙, 2차 이후는 다음 테크 스펙</text>
+<text class="m" x="20" y="322">기준: 로드맵 표 · D-21</text>
+</svg></div>
+<div class="ov-card"><h3>② 통일 규칙: 앱은 iOS 값 하나, 웹은 따로 정의해요</h3><svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="② 통일 규칙: 앱은 iOS 값 하나, 웹은 따로 정의해요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="g2-ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">코드 분석(AI) → 후보 표 → 사람이 고름 → 원천 · 문서</text>
+<rect x="20" y="48" width="110" height="34" rx="8" fill="var(--ov-purple, #7c4dd8)"/><text class="w" x="32" y="69.5">코드 분석(AI)</text>
+<line class="ln" x1="130" y1="65" x2="155" y2="65" marker-end="url(#g2-ov-arrow)"/>
+<rect x="160" y="48" width="90" height="34" rx="8" fill="var(--ov-purple, #7c4dd8)"/><text class="w" x="172" y="69.5">후보 표</text>
+<line class="ln" x1="250" y1="65" x2="275" y2="65" marker-end="url(#g2-ov-arrow)"/>
+<rect x="280" y="48" width="100" height="34" rx="8" fill="var(--ov-purple, #7c4dd8)"/><text class="w" x="292" y="69.5">사람이 고름</text>
+<line class="ln" x1="380" y1="65" x2="405" y2="65" marker-end="url(#g2-ov-arrow)"/>
+<rect x="410" y="48" width="95" height="34" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="422" y="69.5">원천 · 문서</text>
+<rect x="20" y="110" width="90" height="32" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="130.5">iOS</text>
+<rect x="118" y="110" width="90" height="32" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="130" y="130.5">AOS</text>
+<text class="t" x="222" y="131">앱 세트 (iOS · AOS · RN 공통) = iOS 코드를 기준으로 고른 값</text>
+<rect x="20" y="160" width="188" height="32" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="32" y="180.5">웹</text>
+<text class="t" x="222" y="181">웹 세트 (따로 정의) = 웹 코드를 기준으로 고른 값</text>
+<text class="t" x="20" y="230">지금 코드와 수치가 조금 다를 수 있음</text>
+<text class="t" x="20" y="255">항목마다 지원 플랫폼 iOS · AOS · RN · 웹</text>
+<text class="m" x="20" y="318">기준: R17 · D-14 · D-29 · D-30</text>
+</svg></div>
+<div class="ov-card"><h3>③ 1차 구조: 원천 → 검사 → 생성기 4 → dist 4개</h3><svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="③ 1차 구조: 원천 → 검사 → 생성기 4 → dist 4개" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="g3-ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">원천 → 검사 → 생성기 4 → dist 4개</text>
+<rect x="20" y="50" width="150" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="71.5">tokens/app/*.yaml 7</text>
+<rect x="20" y="92" width="150" height="34" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="32" y="113.5">tokens/web/*.yaml</text>
+<line class="ln" x1="170" y1="88" x2="205" y2="88" marker-end="url(#g3-ov-arrow)"/>
+<rect x="210" y="70" width="90" height="36" rx="8" fill="var(--ov-purple, #7c4dd8)"/><text class="w" x="222" y="92.5">validate</text>
+<line class="ln" x1="300" y1="88" x2="335" y2="88" marker-end="url(#g3-ov-arrow)"/>
+<rect x="340" y="70" width="100" height="36" rx="8" fill="var(--ov-purple, #7c4dd8)"/><text class="w" x="352" y="92.5">생성기 4</text>
+<rect x="20" y="150" width="230" height="32" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="170.5">PPTokens.swift</text>
+<rect x="20" y="190" width="230" height="32" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="210.5">PPTokens.kt</text>
+<rect x="270" y="150" width="230" height="32" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="282" y="170.5">poppang-tokens.css</text>
+<rect x="270" y="190" width="230" height="32" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="282" y="210.5">tokens.json</text>
+<text class="t" x="20" y="255">analysis/candidates.md에서 고른 행만 원천으로 · check · 태그 v0.1.0</text>
+<text class="t" x="20" y="280">앱 세트: 팔레트 13 · 역할 14 · 간격 9 · 반경 3 · 글자 11</text>
+<text class="m" x="20" y="318">기준: 구현 설계 · 체크리스트</text>
+</svg></div>
+<div class="ov-card"><h3>④ 경계: 1차는 앱 코드를 건드리지 않아요</h3><svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="④ 경계: 1차는 앱 코드를 건드리지 않아요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="g4-ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">1차에서 하지 않는 것</text>
+<rect x="20" y="50" width="34" height="32" rx="8" fill="var(--ov-red, #c8372b)"/><text class="w" x="31" y="70.5">×</text>
+<text class="t" x="68" y="71">iOS · AOS 앱 내부 (D-15)</text>
+<rect x="20" y="94" width="34" height="32" rx="8" fill="var(--ov-red, #c8372b)"/><text class="w" x="31" y="114.5">×</text>
+<text class="t" x="68" y="115">웹 앱 적용 (D-20)</text>
+<rect x="20" y="138" width="34" height="32" rx="8" fill="var(--ov-red, #c8372b)"/><text class="w" x="31" y="158.5">×</text>
+<text class="t" x="68" y="159">다크 모드 값 (D-8)</text>
+<rect x="20" y="182" width="34" height="32" rx="8" fill="var(--ov-red, #c8372b)"/><text class="w" x="31" y="202.5">×</text>
+<text class="t" x="68" y="203">Figma MCP · Rootage CDN · CLI registry</text>
+<rect x="20" y="226" width="34" height="32" rx="8" fill="var(--ov-red, #c8372b)"/><text class="w" x="31" y="246.5">×</text>
+<text class="t" x="68" y="247">SDUI Spec 연동 (D-1)</text>
+<text class="m" x="20" y="318">기준: 범위 · D-1 · D-8 · D-15 · D-20</text>
+</svg></div></div>
+<div class="ov-notes"><div><h3>① 로드맵: 원천 하나에서 문서 사이트 · 라이브러리 · MCP로 키워요</h3><ul><li>2차 이후는 각각 다음 테크 스펙이에요(D-21).</li><li>각 차수가 seed의 무엇에 대응하는지는 요약의 로드맵 표에 있어요.</li></ul></div>
+<div><h3>② 통일 규칙: 앱은 iOS 값 하나, 웹은 따로 정의해요</h3><ul><li>스크립트로 앱 코드 값을 가져오지 않아요. 후보 표에서 채택 · 수정한 것만 원천에 들어가요(D-30, R17).</li><li>웹 세트는 앱 세트와 이름이 같아도 값이 독립이고, Swift · Kotlin 출력은 앱 세트에서만 나와요(D-29, R15).</li></ul></div>
+<div><h3>③ 1차 구조: 원천 → 검사 → 생성기 4 → dist 4개</h3><ul><li><code>tokens.json</code>은 2차 문서 사이트와 4차 MCP가 함께 읽는 데이터예요(D-23).</li><li>Swift · Kotlin 출력은 앱 코드에 기대지 않는 독립 코드예요(D-22).</li></ul></div>
+<div><h3>④ 경계: 1차는 앱 코드를 건드리지 않아요</h3><ul><li>앱 · 웹이 토큰을 쓰는 방법은 3차 라이브러리와 문서 설치 안내로 다뤄요.</li><li>컴포넌트는 5차 이후예요.</li></ul></div></div>
+</section>
+<section id="s2"><h2>요약</h2>
+<p>Poppang Design 로드맵과 그 1차 계획이에요. 2026-11-28에 사용자가 체크리스트를 승인했고, 남은 질문은 모두 추천을 채택했어요. 새 저장소 PopPang-DesignSystem(team-PopPang, 비공개)에서 1단계를 끝냈어요. 후보 표 판정은 AI 제안을 사용자가 그대로 승인했어요. 앱 저장소 코드는 고치지 않았어요.</p>
+<h3>범위</h3>
+<ul><li>한다 (1차, 이번 테크 스펙)<ul><li>AI가 iOS(<code>36c5d09</code>) · AOS(<code>26831e2</code>) · 웹(<code>d5d746d</code>) 코드를 분석해 토큰 후보 표(<code>analysis/candidates.md</code>)를 만들고, 사람이 행마다 채택 · 수정 · 제외를 정해요(D-30).</li><li>새 저장소에 Rootage 형식 YAML 원천을 둬요. 후보 표에서 고른 값만 앱 세트 <code>tokens/app/</code>(iOS · AOS 공통)와 웹 세트 <code>tokens/web/</code>에 따로 넣어요.</li><li>원천 검사기와 생성기 4종(Swift · Kotlin · CSS · JSON), 생성물 최신 검사(<code>check</code>)를 둬요.</li><li>README에 통일 표(AOS가 iOS를 따르려면 바꿀 값 · 새로 따를 값, 웹 세트 값)를 두고, STATUS.md에 항목별 iOS · AOS · 웹 지원 상태 표를 둬요.</li><li>React Native(PopPang-RN)를 iOS · AOS 다음 플랫폼으로 더해요. 앱 세트에서 <code>dist/react-native/tokens.ts</code>를 만들고 지원 플랫폼에 <code>react-native</code>를 넣어요(8단계, D-31 · D-32).</li><li>2차 이후 목표 기능을 아래 로드맵 표에 적어요.</li></ul></li><li>안 한다<ul><li>SDUI Spec과의 통합 · 연동 · 토큰 공유 (D-1)</li><li>iOS · AOS 앱 내부에 붙이는 일: DSKit 확장, AOS <code>ui/theme</code> 교체 (D-15)</li><li>웹 앱(PopPang-FE)에 생성 CSS를 넣는 일 (D-20)</li><li>2차 문서 사이트 · 3차 라이브러리 배포 · 4차 llms · MCP · Skill · 5차 이후 컴포넌트: 다음 테크 스펙 (D-21)</li><li>화면 하드코딩 값 이관(iOS <code>.padding(숫자)</code> 약 315~335곳, AOS <code>N.dp</code> 756건 등) (D-15)</li><li>지금 앱 코드에서 값을 스크립트로 추출 · 동기화하는 일, 앱 코드와 원천 값을 같게 유지하는 검사 (D-30)</li><li>그림자 · 모션 · 햅틱 · 그라디언트 토큰, 다크 모드 값 (D-8)</li><li>Figma 동기화 · Figma MCP(Q12), codemod, Rootage CDN, CLI registry</li></ul></li><li>정하지 않은 것<ul><li>PopPang-RN과 PopPang-Admin을 대상에 넣을지</li><li>아이콘 체계(seed 아이콘은 저장소 밖 <code>@karrotmarket/*</code>)</li><li>새 저장소의 CI 구성(릴리스 워크플로는 3차)</li><li>문서 사이트 호스팅 위치와 공개 여부(2차, seed는 Cloudflare Pages)</li><li>Swift 모듈 이름 · Maven group · npm 이름(3차). 1차 생성물에는 Kotlin 패키지 이름만 들어가요(D-22)</li><li>글꼴 파일을 패키지 · 문서 사이트에 넣을지(라이선스 확인 못 함)</li></ul></li></ul>
+<p>로드맵이에요.</p>
+<div class="table-wrap"><table><thead><tr><th>차수</th><th>목표</th><th>주요 산출물(seed 대응 근거)</th><th>테크 스펙</th></tr></thead><tbody><tr><td>1차</td><td>토큰 원천 · 통일 규칙 · 생성기</td><td>앱 세트 YAML 7개 · 웹 세트 YAML, <code>validate</code>, 생성기 4, <code>check</code>, 태그 <code>v0.1.0</code>, README 통일 표, STATUS.md (seed <code>packages/rootage/color.yaml:1-8</code>, <code>docs/lib/rootage.ts:1-20</code>, <code>docs/lib/platform-status.ts:7-24</code>)</td><td>이 스펙 (8단계, 8단계는 React Native 출력 · 플랫폼 추가)</td></tr><tr><td>2차</td><td>문서 사이트에서 토큰을 렌더링해 보여 주기</td><td>AI 코드 분석 → 후보 표 → 사람이 고른 것만 쪽에 더하는 절차(D-30), Astro + Fumadocs 정적 사이트(seed <code>docs/astro.config.ts:1-30</code>). Foundations: 팔레트 스와치 앱 · 웹 두 줄(<code>color-grid.tsx:12-40</code>), 역할 표, 토큰 레퍼런스 표(<code>token-reference.tsx:1-42</code>, 열은 이름 · 앱 값 · 웹 값 · alias 체인 · Swift · Kotlin · CSS 이름), 타이포 11 스타일 견본, 간격 · 반경 표(<code>spacing.mdx</code>), 통일 규칙 쪽, 플랫폼 지원 표(<code>progress-board.mdx</code>, STATUS 데이터), 설치 안내 자리, <code>/tokens/*.json</code> 게시(<code>src/pages/rootage/[...path].ts:1-25</code>), 문서 검색(<code>src/pages/api/search.json.ts:1-25</code>)</td><td>다음 <code>02_design-docs-site</code>(안)</td></tr><tr><td>3차</td><td>라이브러리화</td><td>iOS SPM(저장소 루트 <code>Package.swift</code>, git 태그, 선례 iOS <code>Tuist/Package.swift:147</code>), Android GitHub Packages Maven(선례 AOS <code>settings.gradle.kts:14-40</code>), 웹 npm 토큰 패키지(CSS 변수 · Tailwind v4 <code>@theme</code> · tokens.json, seed <code>css</code> · <code>tailwind4-theme</code> · <code>rootage-artifacts</code>), 원천 version 하나로 세 레지스트리 릴리스(seed <code>release-publish.yml</code>을 lockstep으로 줄임), React Native npm 토큰 패키지(앱 세트 <code>tokens.ts</code>, GitHub Packages npm, D-31), 문서 설치 안내 4쪽(seed <code>installation/vite.mdx</code>), CHANGELOG 쪽, 생성 Swift · Kotlin 컴파일 확인</td><td>다음 <code>03_design-libraries</code>(안)</td></tr><tr><td>4차</td><td>AI 에이전트가 쓰게</td><td><code>/llms.txt</code> · <code>/llms/&lt;경로&gt;.txt</code> · <code>llms-full.txt</code>(seed <code>src/pages/llms.txt.ts</code>, <code>scripts/generate-llms-full.ts</code>), 쪽마다 "LLM용 마크다운"(<code>DocsArticle.astro:54</code>), 문서 MCP tool 5개(<code>discover</code> · <code>list_docs</code> · <code>get_doc</code> · <code>get_full_docs</code> · <code>get_tokens</code>, seed <code>packages/docs-mcp/src/tools/</code>), stdio + <code>npx</code>, 데이터는 패키지에 넣음(D-27), <code>poppang-design</code> Skill(seed <code>skills/seed-design/SKILL.md:1-25</code>, 플랫폼은 iOS · Android · 웹으로 판별)</td><td>다음 <code>04_design-ai</code>(안)</td></tr><tr><td>5차 이후</td><td>컴포넌트</td><td>컴포넌트 스펙(seed <code>components/*.yaml</code>), 버튼 · 칩 · 토스트 · 시트 · 다이얼로그, 컴포넌트마다 iOS · AOS · React Native · 웹 지원을 따로 가짐(D-29 · D-31), RN 컴포넌트는 PopPang-RN <code>src/PopPangDesignSystem/components/</code> 4개가 출발 후보, 문서 컴포넌트 쪽(웹은 라이브 예제 <code>ComponentExample.astro:1-45</code>, iOS · AOS는 캡처), CLI registry 재판단</td><td>이후</td></tr><tr><td>범위 밖</td><td>하지 않음</td><td>Figma MCP · Figma 동기화 · codegen · 위젯, Rootage CDN, Storybook · Chromatic, Sanity, codemod, 과거 버전 문서, 번들러 플러그인</td><td>없음</td></tr></tbody></table></div>
+<p>seed에서 가져올 것 · 줄일 것 · 뺄 것이에요.</p>
+<div class="table-wrap"><table><thead><tr><th>영역</th><th>seed가 하는 것</th><th>팝팡</th><th>차수</th><th>이유</th><th>근거</th></tr></thead><tbody><tr><td>토큰 원천</td><td>Rootage YAML(<code>kind: Tokens</code>, <code>values.&lt;mode&gt;</code>, <code>$</code> alias)</td><td>가져와요</td><td>1차</td><td>사람이 읽는 원천</td><td>seed <code>packages/rootage/color.yaml:1-8</code></td></tr><tr><td>컬렉션 · 모드</td><td>global · color(light · dark) · motion · viewport-width</td><td>줄여요: <code>global(default)</code> · <code>color(theme-light)</code></td><td>1차</td><td>다크 모드 자리만(D-8)</td><td>seed <code>collections.yaml:5-33</code></td></tr><tr><td>플랫폼별 값</td><td>플랫폼 축이 없어요</td><td>더해요: 앱 세트 · 웹 세트</td><td>1차</td><td>iOS · AOS는 같고 웹은 다를 수 있어요(D-14, D-29)</td><td>seed <code>collections.yaml</code></td></tr><tr><td>생성 엔진</td><td>rootage-core · cli(<code>private</code> <code>0.0.0</code>, Swift · Kotlin 없음)</td><td>빼고 직접 작성해요</td><td>1차</td><td>npm으로 못 받고 네이티브 출력이 없어요</td><td>seed <code>ecosystem/rootage/core/package.json:2-4</code></td></tr><tr><td>토큰 JSON</td><td><code>rootage-artifacts</code> JSON을 문서가 import하고 <code>/rootage/**</code>로 게시</td><td>가져와요: <code>dist/json/tokens.json</code></td><td>1차(게시는 2차)</td><td>문서 · MCP 공통 데이터</td><td>seed <code>docs/lib/rootage.ts:1-20</code></td></tr><tr><td>생성물 규칙</td><td>직접 수정 금지, 출력 전체 일치 테스트</td><td>가져와요</td><td>1차</td><td>원천과 어긋남 방지</td><td>seed <code>AGENTS.md:35</code></td></tr><tr><td>문서 사이트 기술</td><td>Astro + Fumadocs(<code>@fumadocs/astro@0.3.0</code>), React island</td><td>가져와요(D-25)</td><td>2차</td><td>토큰 표 · llms 라우트를 옮기기 쉬워요</td><td>seed <code>docs/astro.config.ts:1-30</code></td></tr><tr><td>Foundations</td><td>color · typography · spacing · radius 외 12종</td><td>줄여요: 색 · 역할 · 토큰 레퍼런스 · 타이포 · 간격 · 반경 · 통일 규칙</td><td>2차</td><td>토큰이 있는 종류만</td><td>seed <code>docs/content/foundations/</code></td></tr><tr><td>색 스와치 · 토큰 표</td><td><code>ColorGrid</code> · <code>TokenReference</code>(이름 · 값 · 참조 체인)</td><td>가져와요 + 앱 · 웹 두 값, 세 플랫폼 이름 열</td><td>2차</td><td>통일 규칙을 눈으로 봐요</td><td>seed <code>color-grid.tsx:12-40</code>, <code>token-reference.tsx:1-42</code></td></tr><tr><td>타이포 미리보기</td><td>전용 컴포넌트가 없어요</td><td>더해요: 11 스타일 견본</td><td>2차</td><td>"렌더링해서 보여주는" 요청</td><td>seed <code>typography.mdx:37-85</code></td></tr><tr><td>라이브 예제 · 컴포넌트 가이드</td><td><code>ComponentExample</code>(React island), 컴포넌트 약 55쪽, <code>ComponentSpecBlock</code></td><td>빼요(5차 이후)</td><td>5차 이후</td><td>컴포넌트가 없어요</td><td>seed <code>ComponentExample.astro:1-45</code></td></tr><tr><td>플랫폼 상태</td><td><code>ProgressBoardTable</code>(Figma · React · Lynx · iOS · Android), 값은 Sanity</td><td>줄여요: STATUS.md(iOS · AOS · 웹), Sanity 없이</td><td>1차 표 · 2차 쪽</td><td>원격 CMS가 필요 없는 규모</td><td>seed <code>platform-status.ts:7-24</code></td></tr><tr><td>검색</td><td>Orama 색인(문서 · changelog · 컴포넌트 · 토큰), 한국어 토크나이저</td><td>줄여요: 문서 검색 하나</td><td>2차</td><td>문서가 적어요</td><td>seed <code>search.json.ts:1-25</code></td></tr><tr><td>다크 모드 토글 · 과거 버전 문서 · Storybook</td><td>있음</td><td>빼요</td><td>범위 밖</td><td>다크 값이 없고 규모 대비 비용이 커요</td><td>seed <code>root-attributes.ts:6-12</code>, <code>docs-version-switcher.tsx:1-40</code></td></tr><tr><td>변경 이력</td><td>CHANGELOG 파싱 뷰어, 업그레이드 가이드</td><td>줄여요: CHANGELOG 한 쪽</td><td>3차</td><td>버전이 하나(D-26)</td><td>seed <code>docs/components/changelog-viewer/</code></td></tr><tr><td>llms.txt</td><td>전체 · 섹션 · 쪽별 <code>.txt</code>, <code>llms-full</code>, MDX AST 룰 13개</td><td>줄여요: 전체 · 쪽별 · full 하나, 룰은 토큰 표 하나</td><td>4차</td><td>커스텀 MDX 태그가 적어요</td><td>seed <code>docs/lib/llms/AGENTS.md:1-30</code></td></tr><tr><td>문서 MCP</td><td><code>@seed-design/docs-mcp</code> tool 8개, stdio, 런타임 fetch(LRU 5분 · 100개 · 50MB)</td><td>줄여요: tool 5개(아이콘 3개는 아이콘 체계가 없어 뺌), stdio, 데이터는 패키지에 넣음</td><td>4차</td><td>설치한 버전과 답이 맞아요(D-27)</td><td>seed <code>packages/docs-mcp/src/tools/</code>, <code>fetch.ts:8-10</code></td></tr><tr><td>Figma MCP</td><td><code>@seed-design/mcp</code> tool 13개 + 실험 5개, WebSocket 플러그인</td><td>빼요</td><td>범위 밖</td><td>Figma 변수 확인 못 함(Q12)</td><td>seed <code>packages/mcp/src/tools.ts:167-714</code></td></tr><tr><td>Skill</td><td><code>seed-design</code> Skill(탐색 · 판정, Doctor)</td><td>줄여요: <code>poppang-design</code> Skill, Doctor 뺌</td><td>4차</td><td>판정할 컴포넌트가 없어요</td><td>seed <code>skills/seed-design/SKILL.md:1-25</code></td></tr><tr><td>웹 패키지</td><td>최상위 20개 + headless · utils 약 84개, 모두 public</td><td>줄여요: 토큰 npm 하나</td><td>3차</td><td>웹은 Tailwind v4 <code>@theme</code>만 써요</td><td>근거 5 주제 6, 웹 <code>globals.css:18-35</code></td></tr><tr><td>번들러 플러그인 · Tailwind 3</td><td>vite · webpack · rsbuild, tailwind3-plugin</td><td>빼요</td><td>범위 밖</td><td>웹이 쓰지 않아요</td><td>seed <code>installation/vite.mdx:114-126</code></td></tr><tr><td>네이티브 라이브러리</td><td>공개 저장소에 없음(<code>.swift</code> · <code>.kt</code> 0개)</td><td>더해요: SPM · Maven</td><td>3차</td><td>seed 선례가 없어 팝팡 선례를 따라요</td><td>iOS <code>Tuist/Package.swift:147</code>, AOS <code>settings.gradle.kts:14-40</code></td></tr><tr><td>CLI registry</td><td><code>@seed-design/cli add ui:&lt;id&gt;</code></td><td>빼요(5차 이후 재판단)</td><td>5차 이후</td><td>복사할 스니펫이 없어요</td><td>seed <code>docs/registry/schema.ts:1-40</code></td></tr><tr><td>codemod · Rootage CDN</td><td>transform 19개 · R2 + Worker</td><td>빼요</td><td>범위 밖</td><td>이관은 앱 일이고 <code>/tokens/*.json</code> · npm JSON으로 충분해요</td><td>seed <code>tools/rootage-cdn/README.md:3-11</code></td></tr><tr><td>릴리스</td><td>changesets 독립 버전</td><td>줄여요: 원천 version 하나 lockstep + git 태그</td><td>3차</td><td>원천이 하나예요</td><td>seed <code>.changeset/config.json:5-8</code></td></tr></tbody></table></div>
+<h3>남은 결정</h3>
+<p>없음. 2026-11-28 승인 때 Q2 · Q4 · Q5 · Q12 · Q13 · Q15 · Q16 · Q17 · Q19 · Q20 · Q21 · Q22 · Q25, 2026-11-29 승인 때 Q26의 추천을 채택했어요.</p>
+<h3>확인 못 한 것</h3>
+<div class="table-wrap"><table><thead><tr><th>무엇</th><th>왜 못 했나</th><th>영향 받는 곳</th><th>확인할 방법</th></tr></thead><tbody><tr><td>seed의 iOS · Android 구현 위치와 컴포넌트별 네이티브 상태 값</td><td>저장소에 <code>.swift</code> · <code>.kt</code>가 0개이고, 상태 값은 Sanity 원격 데이터예요(<code>component.ts:80-90</code>)</td><td>D-26, 3차 네이티브 패키지 형태</td><td>사용자 동의 후 seed-design.io progress-board 쪽 열기</td></tr><tr><td>docs-mcp tool 이름이 문서와 코드에서 달라요</td><td>문서 <code>docs-mcp.mdx</code>는 <code>discover_tools</code> · <code>list_react_*</code> 등, 코드 <code>registerTool</code>은 8개예요</td><td>4차 tool 목록(코드 기준)</td><td>npm <code>@seed-design/docs-mcp@0.7.1</code>과 대조</td></tr><tr><td>seed react-headless · lynx-react-headless · utils의 공개 여부</td><td>근거 5 조사에서 확인 못 했고, 검토가 <code>private</code> 없는 패키지 104개를 셌어요</td><td>웹 패키지 비교 표</td><td>패키지별 <code>package.json</code> 확인</td></tr><tr><td>Rootage CDN의 대상 사용자, seed가 Next에서 Astro로 옮긴 이유, <code>@fumadocs/astro@0.3.0</code> 안정성, seed <code>docs:generate</code> 루트 스크립트</td><td>문서에 없거나 depth 1 clone이라 이력이 없어요</td><td>D-25, 2차</td><td>2차 조사</td></tr><tr><td>S-CoreDream · Pretendard 재배포 라이선스</td><td>라이선스 문서를 보지 않았어요</td><td>D-26, 3차 글꼴 등록, 2차 타이포 견본</td><td>글꼴 라이선스 원문 확인</td></tr><tr><td>SPM 루트 <code>Package.swift</code> · 태그 형식(<code>v0.1.0</code> · <code>0.1.0</code>) · 비공개 저장소의 <code>tuist install</code> 인증</td><td>확인하지 않았어요</td><td>D-24, D-26, 6단계 태그</td><td><code>git ls-remote --tags https://github.com/team-PopPang/PopPangListKit.git</code></td></tr><tr><td>GitHub Packages npm 범위 이름 규칙과 토큰 필요 여부</td><td>GitHub 문서를 보지 않았어요</td><td>D-26, D-28(MCP <code>npx</code> 설정)</td><td>GitHub Packages 문서 확인</td></tr><tr><td>생성 Swift · Kotlin이 컴파일되는지</td><td>1차 완료 조건은 출력 전체 일치뿐이에요</td><td>R4, R5</td><td>3차 첫 단계 패키지 빌드</td></tr><tr><td>웹 색 12개의 쓰임과 iOS 역할의 대응</td><td>웹 세트는 앱 세트와 독립이라 1차에는 필요 없지만, 문서 표에서 두 값을 나란히 놓을 기준이 이름뿐이에요</td><td>2차 토큰 표</td><td>디자이너 · 웹 담당자 확인</td></tr><tr><td>웹 brand(#e8503c)를 누가 왜 정했는지</td><td>웹 <code>docs/superpowers/</code> 12개를 읽지 않았어요</td><td>웹 세트 값</td><td>그 문서 읽기 또는 웹 담당자 확인</td></tr><tr><td>웹 굵기 숫자 대응(light~extra-bold → 숫자)</td><td>근거가 없어요(웹은 bold 13회 · semibold 4회)</td><td>R6, 2차 타이포 견본</td><td>디자이너 확인</td></tr><tr><td>AOS <code>RenewalBold</code> scdream7 · <code>Black20</code> scdream9의 의도</td><td>이름과 파일이 달라요(<code>RenewalUi.kt:50</code>, <code>Type.kt:9-10</code>)</td><td>R11 통일 표</td><td>디자이너 확인</td></tr><tr><td>Figma "팝팡 리뉴얼 최종"에 변수가 있는지</td><td>iOS <code>design-system.md:28</code>과 <code>:49</code>가 어긋나요</td><td>R2, Q12</td><td>사용자 동의 후 Figma 변수 조회</td></tr><tr><td>웹 <code>AGENTS.md</code> "첫 수직 단위" 제한이 지금도 유효한지</td><td>문서에 없어요</td><td>3차 웹 npm 설치(D-20)</td><td>웹 담당자 확인</td></tr><tr><td>하드코딩 개수(정규식에 따라 iOS <code>.padding</code> 315~335, AOS Toast 31~46), AOS <code>Vendor/</code> · ktlint, <code>colors.xml</code> 참조, 토스트 · 칩 다른 이름, seed 토큰 계층</td><td>1판에서 확인 못 했고 앱 적용이 범위 밖이 됐어요</td><td>3차 설치 안내, 5차 컴포넌트</td><td>그 차수 조사</td></tr><tr><td>새 저장소를 만들 권한과 조직 설정</td><td>조사 범위 밖이에요</td><td>D-2, 1단계</td><td>사용자 확인</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>개념 정리</h2>
+<div class="table-wrap"><table><thead><tr><th>개념</th><th>한 줄 뜻</th><th>이 기능에서 왜 필요한가</th><th>자세한 곳</th></tr></thead><tbody><tr><td>토큰 원천(seed: Rootage)</td><td><code>kind: Tokens</code> · <code>data.collection</code> · <code>tokens.$이름.values.&lt;모드&gt;</code> YAML이에요</td><td>모든 출력이 여기서 나와요</td><td>근거 1 주제 2</td></tr><tr><td>코드 분석 후보 표</td><td><code>analysis/candidates.md</code>. AI가 앱 · 웹 코드를 읽어 행마다 세트 · 토큰 이름 · 지금 코드 값 · 코드 위치 · 제안 값 · 판정(채택 · 수정 · 제외)을 적어요</td><td>원천은 이 표에서 채택 · 수정한 행만 받아요. 값이 지금 코드와 달라도 돼요(D-30)</td><td>R17</td></tr><tr><td>앱 세트</td><td><code>tokens/app/</code>. iOS 코드를 기준으로 고른 값이고 iOS · AOS가 같이 써요. React Native도 8단계부터 같이 써요(D-32)</td><td>iOS 기준 통일의 원천이에요(D-14)</td><td>근거 2</td></tr><tr><td>웹 세트</td><td><code>tokens/web/</code>. 웹 코드를 기준으로 고른 값이고 앱 세트와 이름이 같아도 값은 독립이에요</td><td>웹은 iOS와 다를 수 있어요(D-29)</td><td>근거 4</td></tr><tr><td>지원 플랫폼</td><td>항목마다 iOS · AOS · 웹 지원을 따로 가져요. 한 플랫폼에만 있는 항목도 있어요</td><td>토큰과 나중 컴포넌트가 플랫폼마다 다를 수 있어요(D-29)</td><td>seed <code>platform-status.ts:7-24</code></td></tr><tr><td>팔레트 / 역할(seed: Scale / Semantic)</td><td><code>$color.palette.main-orange</code> → <code>$color.role.brand</code></td><td>화면은 역할 이름만 써요</td><td>seed <code>design-token/index.mdx:19-25</code></td></tr><tr><td>alias</td><td><code>$</code>로 시작하는 값은 같은 세트의 다른 토큰을 가리켜요. 없으면 생성이 실패해요(R3)</td><td>역할 → 팔레트 연결을 검사해요</td><td>seed <code>color.yaml</code></td></tr><tr><td>컬렉션 · 모드</td><td><code>global(default)</code>, <code>color(theme-light)</code></td><td>다크 모드 자리예요(D-8)</td><td>seed <code>collections.yaml:5-12</code></td></tr><tr><td>굵기 이름 → 글꼴</td><td>light 3 · regular 4 · medium 5 · bold 6 · extra-bold 7. PostScript 이름은 <code>S-CoreDream-6Bold</code>, 파일은 <code>SCDream6</code>이에요</td><td>독립 Swift · Kotlin이 글꼴을 가리켜요(D-22)</td><td>iOS <code>UIFont+SCDream.swift:6-28</code></td></tr><tr><td>단위 변환</td><td><code>4px</code> → Swift <code>4</code>, Kotlin <code>4.dp</code>, 글자 <code>.sp</code>, CSS rem(÷16)</td><td>플랫폼마다 단위가 달라요</td><td>웹 <code>globals.css:32-33</code></td></tr><tr><td>생성 파일</td><td><code>PPTokens.swift</code> · <code>PPTokens.kt</code> · <code>poppang-tokens.css</code> · <code>tokens.json</code>. 머리에 원천 버전</td><td>손으로 고치면 어긋나요(R7, R12)</td><td>seed <code>AGENTS.md:35</code></td></tr><tr><td>토큰 JSON(seed: rootage-artifacts)</td><td>토큰마다 세트 · 값 · alias 체인 · 지원 플랫폼 · 세 플랫폼 이름</td><td>문서 표와 MCP가 같은 데이터를 읽어요(D-23)</td><td>seed <code>docs/lib/rootage.ts:1-20</code></td></tr><tr><td>플랫폼 상태 값</td><td>ready · in-progress · not-ready · deprecated · not-planned</td><td>STATUS.md와 2차 지원 표의 값이에요</td><td>seed <code>platform-status.ts:7-24</code></td></tr><tr><td>llms.txt</td><td><code>/llms.txt</code>(인덱스), <code>/llms/&lt;경로&gt;.txt</code>(쪽별, 줄 1 제목 · 줄 2 URL · 줄 3 Source), <code>llms-full.txt</code></td><td>4차에 에이전트가 문서를 텍스트로 읽어요</td><td>seed <code>generate-llms-full.ts:13-22</code></td></tr><tr><td>MCP tool · stdio</td><td>에이전트가 부르는 함수이고, <code>npx -y &lt;패키지&gt;</code>로 띄워 표준 입출력으로 통신해요</td><td>4차 범위와 배포 방식이에요(D-27, D-28)</td><td>seed <code>docs-mcp/src/stdio.ts:1-12</code></td></tr><tr><td>Skill</td><td><code>SKILL.md</code>에 탐색 · 판정 절차만 두고 문서는 복사하지 않아요. <code>npx skills add &lt;저장소&gt; --skill &lt;이름&gt;</code></td><td>4차 <code>poppang-design</code> Skill 형태예요</td><td>seed <code>skills/seed-design/SKILL.md:1-25</code></td></tr><tr><td>lockstep 버전</td><td>원천 <code>package.json</code> version 하나를 세 패키지 · MCP가 같이 써요</td><td>앱 셋의 토큰 버전이 같아야 통일이 확인돼요(D-26)</td><td>seed <code>.changeset/config.json:5-8</code></td></tr></tbody></table></div>
+</section>
+<section id="s4"><h2>요구사항과 동작</h2>
+<div class="table-wrap"><table><thead><tr><th>번호</th><th>조건</th><th>결과</th><th>예외 · 비고</th><th>결정</th></tr></thead><tbody><tr><td>R1</td><td>새 저장소에서 <code>npm run generate</code>를 실행하면</td><td><code>dist/ios/PPTokens.swift</code>, <code>dist/android/PPTokens.kt</code>, <code>dist/web/poppang-tokens.css</code>, <code>dist/json/tokens.json</code> 4개가 나와요</td><td>명령은 만들 명령이에요</td><td>D-2, D-3, D-4, D-5, D-23</td></tr><tr><td>R2</td><td>앱 세트(<code>tokens/app/</code>)에 넣는 토큰</td><td>팔레트 13, 역할 14(<code>tab-selected</code>는 팔레트 없이 #A3172B 직접 값), 간격 9, 반경 3, 글자 크기 11, 굵기 이름 5, 스타일별 기본 굵기 11, 행간 1.4 · 자간 0.02, 글꼴 패밀리 1(<code>$font-family.base</code> S-CoreDream)</td><td>종류와 수는 iOS <code>36c5d09</code> 분석의 출발 후보예요. 값은 후보 표에서 확정하고 지금 코드와 다를 수 있어요. <code>color</code> 모드는 <code>theme-light</code> 하나예요</td><td>D-7, D-8, D-14, D-18, D-19, D-30</td></tr><tr><td>R3</td><td>다음 중 하나라도 있으면: 같은 세트에 없는 토큰을 가리키는 alias, 모드 값 빠짐, <code>$&lt;종류&gt;.</code>로 시작하지 않는 이름, 지원 플랫폼 값이 iOS · AOS · 웹 밖임</td><td><code>npm run generate</code>가 0이 아닌 종료 코드로 끝나고 <code>dist/</code>를 쓰지 않아요</td><td>다크 값이 없어도 실패하지 않아요</td><td>D-3, D-8, D-29</td></tr><tr><td>R4</td><td>Swift 생성기</td><td>앱 세트에서 <code>PPTokens</code>를 내요: 팔레트 · 역할 색(SwiftUI <code>Color(red:green:blue:)</code>), 간격 · 반경(<code>CGFloat</code>), 글자 크기 · 기본 굵기, 굵기 → PostScript 이름(<code>S-CoreDream-6Bold</code>)과 파일 이름(<code>SCDream6</code>)</td><td><code>import SwiftUI</code>만 쓰고 DSKit에 기대지 않아요. 웹 세트 값은 들어가지 않아요</td><td>D-22, D-15</td></tr><tr><td>R5</td><td>Kotlin 생성기</td><td>앱 세트에서 <code>com.poppang.design.tokens</code> 패키지의 <code>PPPalette</code> · <code>PPColor</code> · <code>PPSpacing</code> · <code>PPRadius</code> · <code>PPFontSize</code>(Compose <code>Color</code> · <code>Dp</code> · <code>TextUnit</code>)와 굵기 → 글꼴 파일 이름 문자열(<code>scdream3</code>~<code>scdream7</code>)을 내요</td><td>앱 패키지와 앱 <code>R.font</code>에 기대지 않아요. 웹 세트 값은 들어가지 않아요</td><td>D-22, D-7</td></tr><tr><td>R6</td><td>CSS 생성기</td><td>웹 세트에서 <code>:root</code>에 <code>--pp-&lt;종류&gt;-&lt;분류&gt;-&lt;이름&gt;</code>을 내요(예: <code>--pp-color-role-brand: #e8503c</code>). 웹 색 12개와 <code>--pp-font-family-base</code>(Pretendard)가 들어가요. 크기는 rem(÷16)이에요</td><td>굵기 숫자는 내지 않아요(확인 못 함)</td><td>D-7, D-19, D-29</td></tr><tr><td>R7</td><td><code>dist/</code>가 원천에서 다시 만든 결과와 다르면</td><td><code>npm run check</code>가 종료 코드 1로 끝나요</td><td>머리 주석과 <code>$generated</code>의 원천 버전도 비교해요</td><td>D-13, D-23</td></tr><tr><td>R8</td><td>iOS DSKit에 생성 파일을 넣는 일</td><td>범위 밖(D-15)</td><td>앱이 쓰는 방법은 3차 문서 설치 안내로 다뤄요</td><td>D-15</td></tr><tr><td>R9</td><td>AOS <code>ui/theme</code>에 생성 파일을 넣는 일</td><td>범위 밖(D-15)</td><td>AOS 코드와 원천의 차이는 R11 참고 표에 둬요</td><td>D-15</td></tr><tr><td>R10</td><td>웹 <code>globals.css</code>에 생성 파일을 넣는 일</td><td>범위 밖(D-20)</td><td>웹이 쓰는 방법은 3차 npm과 설치 안내로 다뤄요</td><td>D-20</td></tr><tr><td>R11</td><td>README를 열면</td><td>통일 표 세 부분이 보여요. (1) 앱 세트 값은 후보 표에서 고른 값 (2) 분석 시점 AOS 코드와의 차이(참고, 앱 코드는 사람이 UI를 구현하며 맞춰요): 같은 이름 · 값 9개는 그대로, mainRed #E06B00 → #DD0000, 이름 mainGray1 → mainGray, AOS에 이름이 없는 iOS 역할 팔레트 3개(subOrange2 #FFF6ED · subBlack #000000 · subWhite #FFFFFF)를 새로 따름, 간격 9 · 반경 3을 새로 따름, 글자 스타일 26 → 11(AOS에만 있는 24 · 8 · 7sp, iOS에만 있는 26pt), <code>RenewalBold</code> scdream7 → bold 6, 리뉴얼 Inter · Noto Sans KR → S-CoreDream, <code>Black20</code>(scdream9)은 굵기 이름 밖 (3) 웹 세트 값: 색 12 · Pretendard</td><td>AOS의 apple(#000000) · google(#FFFFFF)은 값이 같지만 로그인 브랜드 색이라 앱 세트와 따로 둬요. 원천 밖 AOS 색(kakao · mainGray9 등)은 넣지 않아요. (2)의 값은 1판 조사(<code>26831e2</code>) 기준이고, 원천 값이 바뀌면 함께 고쳐요</td><td>D-14, D-18, D-30</td></tr><tr><td>R12</td><td>생성 파일 4개의 머리</td><td>Swift · Kotlin · CSS는 "생성 파일. 직접 고치지 않는다"와 원천 버전(<code>0.1.0</code>)을 주석으로 적어요. JSON은 <code>$generated: { note, sourceVersion }</code> 필드로 적어요</td><td>통합 확인에서 네 파일의 원천 버전이 같아야 해요</td><td>D-13</td></tr><tr><td>R13</td><td>웹 세트(<code>tokens/web/</code>)에 넣는 토큰</td><td>출발 후보는 웹 <code>d5d746d</code> <code>globals.css</code>의 색 12개(page-background · surface · surface-muted · text-strong · text-muted · brand · brand-strong · brand-deep · border-soft · focus · state-open · state-upcoming), 반경 <code>card</code> 1rem, <code>$font-family.base</code> Pretendard</td><td>값은 후보 표에서 확정하고 지금 웹 코드와 다를 수 있어요. 이름이 앱 세트와 같아도(brand · text-strong) 값은 독립이에요</td><td>D-29, D-30</td></tr><tr><td>R14</td><td><code>dist/json/tokens.json</code></td><td>토큰마다 id · 세트(app · web) · 종류 · 컬렉션 · 모드별 값 · alias 체인 · 지원 플랫폼(iOS · AOS · 웹) · Swift 이름 · Kotlin 이름 · CSS 변수 이름이 있어요</td><td>2차 문서 표와 4차 MCP <code>get_tokens</code>가 이 파일을 읽어요</td><td>D-23, D-29</td></tr><tr><td>R15</td><td>통일 검사</td><td>Swift · Kotlin 출력의 토큰 이름 · 값이 앱 세트와 하나하나 같고, 둘이 서로 같아요</td><td>다르면 <code>npm test -- unify</code>가 실패해요</td><td>D-14, D-22</td></tr><tr><td>R16</td><td>STATUS.md를 열면</td><td>행(토큰 원천 · 앱 세트 · 웹 세트 · iOS 패키지 · Android 패키지 · npm 패키지 · 문서 사이트 · MCP)마다 iOS · AOS · 웹 열을 따로 가진 지원 상태 표가 보여요. 값은 seed 상태 5개예요</td><td>한 플랫폼에만 있는 행은 다른 열이 not-planned예요(예: 웹 세트는 iOS · AOS가 not-planned)</td><td>D-29</td></tr><tr><td>R17</td><td>원천에 토큰을 더하거나 값을 바꾸려면</td><td>먼저 <code>analysis/candidates.md</code> 후보 표에 행(세트 · 토큰 이름 · 지금 코드 값 · 코드 위치 · 제안 값 · 판정)을 두고, 판정이 채택 · 수정인 행만 원천에 들어가요. 원천의 토큰 · 값은 후보 표의 채택 · 수정 행과 하나하나 같고, 제외 행은 원천에 없어요</td><td>후보 표는 AI가 코드를 분석해 쓰고 사람이 판정해요. 앱 코드에서 값을 자동으로 가져오는 스크립트는 두지 않아요. 다르면 <code>npm test -- candidates-sync</code>가 실패해요</td><td>D-30</td></tr><tr><td>R18</td><td>React Native 생성기(8단계)</td><td>앱 세트에서 <code>dist/react-native/tokens.ts</code>를 내요: <code>export const ppTokens = { palette, color, spacing, radius, fontSize, lineHeightRatio, letterSpacingRatio, fontFamily, fontWeight, defaultWeight } as const</code>. 색은 hex 문자열, 크기는 숫자(dp), 굵기는 글꼴 파일 이름(<code>scdreamN</code>)이에요. 앱 세트 <code>platforms</code>에 <code>react-native</code>를 넣고, 통일 검사(R15)가 RN 출력도 같은 값인지 보고, STATUS.md에 React Native 열을 더해요</td><td>웹 세트 값은 들어가지 않아요. 후보 표에 RN 지금 값(PopPang-RN <code>colors.ts</code> 10색) 열을 더해요. RN 컴포넌트 · 앱 적용은 범위 밖(D-15)이에요</td><td>D-31, D-32</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>구현 설계</h2>
+<figure><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" class="arch-svg" viewBox="0 0 980 1304" role="img" aria-label="Poppang Design 로드맵과 1차(토큰 원천 · 통일 규칙 · 생성기) 아키텍처 (안)" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<style>
+svg.arch-svg{--a-bg:#ffffff;--a-band:#f1f4f7;--a-fg:#1b2430;--a-muted:#5d6b78;--a-add:#1f9d55;--a-add-bg:#e8f6ee;--a-mod:#d9730d;--a-mod-bg:#fdf0e3;--a-del:#d93636;--a-del-bg:#fdecec;--a-same:#8a96a3;--a-box:#ffffff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) svg.arch-svg,svg.arch-svg:root{--a-bg:#12171d;--a-band:#1b232c;--a-fg:#e4e9ee;--a-muted:#98a6b3;--a-add:#4cc38a;--a-add-bg:#15302a;--a-mod:#f0a050;--a-mod-bg:#33261a;--a-del:#f07070;--a-del-bg:#3a1d1f;--a-same:#7d8995;--a-box:#151c23}}
+:root[data-theme="dark"] svg.arch-svg{--a-bg:#12171d;--a-band:#1b232c;--a-fg:#e4e9ee;--a-muted:#98a6b3;--a-add:#4cc38a;--a-add-bg:#15302a;--a-mod:#f0a050;--a-mod-bg:#33261a;--a-del:#f07070;--a-del-bg:#3a1d1f;--a-same:#7d8995;--a-box:#151c23}
+svg.arch-svg .bg{fill:var(--a-bg)}svg.arch-svg .band{fill:var(--a-band)}svg.arch-svg .lay{font-size:12px;font-weight:700;fill:var(--a-fg)}svg.arch-svg .sub{font-size:11px;fill:var(--a-muted)}
+svg.arch-svg .t{font-size:12.5px;font-weight:700;fill:var(--a-fg)}svg.arch-svg .l{font-size:11.5px;fill:var(--a-muted)}svg.arch-svg .ld{font-size:11.5px;fill:var(--a-del);text-decoration:line-through}
+svg.arch-svg .add{fill:var(--a-add-bg);stroke:var(--a-add);stroke-width:1.8}svg.arch-svg .mod{fill:var(--a-mod-bg);stroke:var(--a-mod);stroke-width:1.8}
+svg.arch-svg .del{fill:var(--a-del-bg);stroke:var(--a-del);stroke-width:1.8;stroke-dasharray:6 4}svg.arch-svg .same{fill:var(--a-box);stroke:var(--a-same);stroke-width:1.2;stroke-dasharray:5 4}
+svg.arch-svg .s-add{fill:var(--a-add)}svg.arch-svg .s-mod{fill:var(--a-mod)}svg.arch-svg .s-del{fill:var(--a-del)}svg.arch-svg .ar{fill:none;stroke:var(--a-muted);stroke-width:1.4}svg.arch-svg .ah{fill:var(--a-muted)}svg.arch-svg .al{font-size:10.5px;fill:var(--a-muted)}svg.arch-svg .alb{fill:var(--a-band);opacity:.92}
+</style>
+<defs><marker id="g5-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+<rect class="bg" x="0" y="0" width="980" height="1304"/>
+<rect class="band" x="6" y="10" width="968" height="162" rx="8"/>
+<text class="lay" x="18" y="34">소비자</text>
+<text class="sub" x="18" y="50">앱 · 웹 · 에이전트</text>
+<rect class="band" x="6" y="180" width="968" height="98" rx="8"/>
+<text class="lay" x="18" y="204">AI 연동</text>
+<text class="sub" x="18" y="220">4차</text>
+<rect class="band" x="6" y="286" width="968" height="98" rx="8"/>
+<text class="lay" x="18" y="310">문서 사이트</text>
+<text class="sub" x="18" y="326">2차 · Astro + Fumadocs</text>
+<rect class="band" x="6" y="392" width="968" height="162" rx="8"/>
+<text class="lay" x="18" y="416">플랫폼 패키지</text>
+<text class="sub" x="18" y="432">3차 · 조직 안 배포</text>
+<rect class="band" x="6" y="562" width="968" height="243" rx="8"/>
+<text class="lay" x="18" y="586">dist · 문서</text>
+<text class="sub" x="18" y="602">1차</text>
+<rect class="band" x="6" y="813" width="968" height="243" rx="8"/>
+<text class="lay" x="18" y="837">생성기</text>
+<text class="sub" x="18" y="853">1차 · Node 24</text>
+<rect class="band" x="6" y="1064" width="968" height="196" rx="8"/>
+<text class="lay" x="18" y="1088">토큰 원천</text>
+<text class="sub" x="18" y="1104">1차 · Rootage 형식 YAML</text>
+<path class="ar" d="M191,50.5 H181 V432.5 H191" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M430,77 V88 H169 V432.5 H377" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M847,77 L732,406" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M266.5,158 L291,194" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M266.5,158 L514.16,194" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M514.16,247 L568,300" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M191,229 H157 V764.5 H191" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M191,335 H145 V764.5 H191" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M471,326.5 L443,335" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M191,432.5 H133 V602.5 H191" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M482.5,459 L563.5,576" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M632,459 V478 H121 V683.5 H462.24" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M390,853.5 L362,853.5" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M362,853.5 L632,853.5" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M276.5,880 L289.94,908" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M276.5,880 L775.72,908" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M191,853.5 H109 V1015.5 H191" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M191,853.5 H97 V1015.5 H401.76" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M648,827 V802 H85 V602.5 H191" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M191,934.5 H73 V602.5 H432" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M704.12,908 V879 H61 V683.5 H462.24" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M191,1015.5 H49 V764.5 H191" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M535.76,1042 L391,1078" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M535.76,1042 L757,1078" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M391,1148 L301.5,1176" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M757,1148 L301.5,1176" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M608,77 V110 H37 V513.5 H191" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M191,513.5 H25 V683.5 H191" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M432.88,908 V871 H13 V683.5 H191" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M276.5,880 L538.5,908" marker-end="url(#g5-ah)"/>
+<rect class="same" x="191" y="24" width="195" height="53" rx="6"/>
+<text class="t" x="203" y="44">PopPang-iOS</text>
+<text class="l" x="203" y="62">앱 내부는 다루지 않음(D-15)</text>
+<rect class="same" x="414" y="24" width="150" height="53" rx="6"/>
+<text class="t" x="426" y="44">PopPang-AOS</text>
+<text class="l" x="426" y="62">iOS 값을 따름(D-14)</text>
+<rect class="same" x="592" y="24" width="152" height="53" rx="6"/>
+<text class="t" x="604" y="44">PopPang-RN</text>
+<text class="l" x="604" y="62">앱 세트를 따름(D-32)</text>
+<rect class="same" x="772" y="24" width="150" height="53" rx="6"/>
+<text class="t" x="784" y="44">PopPang-FE</text>
+<text class="l" x="784" y="62">웹 세트를 씀(D-29)</text>
+<rect class="same" x="191" y="105" width="151" height="53" rx="6"/>
+<text class="t" x="203" y="125">AI 에이전트</text>
+<text class="l" x="203" y="143">4차부터 MCP · Skill</text>
+<rect class="add" x="191" y="194" width="200" height="70" rx="6"/>
+<text class="t" x="203" y="214"><tspan class="s-add">+ </tspan>문서 MCP</text>
+<text class="l" x="203" y="232">(4차) tool 5개 · stdio</text>
+<text class="l" x="203" y="249">데이터는 패키지에 넣음(D-27)</text>
+<rect class="add" x="419" y="194" width="190.32000000000002" height="53" rx="6"/>
+<text class="t" x="431" y="214"><tspan class="s-add">+ </tspan>poppang-design Skill</text>
+<text class="l" x="431" y="232">(4차) 탐색 · 판정 절차</text>
+<rect class="add" x="191" y="300" width="252" height="70" rx="6"/>
+<text class="t" x="203" y="320"><tspan class="s-add">+ </tspan>Foundations 쪽</text>
+<text class="l" x="203" y="338">(2차) 스와치 · 토큰 표 · 타이포 견본</text>
+<text class="l" x="203" y="355">통일 규칙 · 지원 표</text>
+<rect class="add" x="471" y="300" width="194" height="53" rx="6"/>
+<text class="t" x="483" y="320"><tspan class="s-add">+ </tspan>llms.txt 라우트</text>
+<text class="l" x="483" y="338">(4차) 인덱스 · 쪽별 · full</text>
+<rect class="add" x="191" y="406" width="158" height="53" rx="6"/>
+<text class="t" x="203" y="426"><tspan class="s-add">+ </tspan>Package.swift</text>
+<text class="l" x="203" y="444">(3차) SPM · git 태그</text>
+<rect class="add" x="377" y="406" width="211" height="53" rx="6"/>
+<text class="t" x="389" y="426"><tspan class="s-add">+ </tspan>Android 라이브러리</text>
+<text class="l" x="389" y="444">(3차) GitHub Packages Maven</text>
+<rect class="add" x="616" y="406" width="232" height="53" rx="6"/>
+<text class="t" x="628" y="426"><tspan class="s-add">+ </tspan>npm 토큰 패키지</text>
+<text class="l" x="628" y="444">(3차) CSS · Tailwind v4 · JSON</text>
+<rect class="add" x="191" y="487" width="197" height="53" rx="6"/>
+<text class="t" x="203" y="507"><tspan class="s-add">+ </tspan>RN 토큰 패키지</text>
+<text class="l" x="203" y="525">(3차) GitHub Packages npm</text>
+<rect class="add" x="191" y="576" width="213" height="53" rx="6"/>
+<text class="t" x="203" y="596"><tspan class="s-add">+ </tspan>dist/ios/PPTokens.swift</text>
+<text class="l" x="203" y="614">앱 세트 · DSKit 의존 없음</text>
+<rect class="add" x="432" y="576" width="263" height="53" rx="6"/>
+<text class="t" x="444" y="596"><tspan class="s-add">+ </tspan>dist/android/PPTokens.kt</text>
+<text class="l" x="444" y="614">앱 세트 · com.poppang.design.tokens</text>
+<rect class="add" x="191" y="657" width="243.24" height="53" rx="6"/>
+<text class="t" x="203" y="677"><tspan class="s-add">+ </tspan>dist/react-native/tokens.ts</text>
+<text class="l" x="203" y="695">(8단계) 앱 세트 · as const</text>
+<rect class="add" x="462.24" y="657" width="243.24" height="53" rx="6"/>
+<text class="t" x="474.24" y="677"><tspan class="s-add">+ </tspan>dist/web/poppang-tokens.css</text>
+<text class="l" x="474.24" y="695">웹 세트 · --pp-* · rem</text>
+<rect class="add" x="191" y="738" width="275" height="53" rx="6"/>
+<text class="t" x="203" y="758"><tspan class="s-add">+ </tspan>dist/json/tokens.json</text>
+<text class="l" x="203" y="776">두 세트 · alias · 지원 플랫폼 · 세 이름</text>
+<rect class="add" x="494" y="738" width="150" height="53" rx="6"/>
+<text class="t" x="506" y="758"><tspan class="s-add">+ </tspan>README.md</text>
+<text class="l" x="506" y="776">통일 표</text>
+<rect class="add" x="672" y="738" width="201" height="53" rx="6"/>
+<text class="t" x="684" y="758"><tspan class="s-add">+ </tspan>STATUS.md</text>
+<text class="l" x="684" y="776">iOS · AOS · 웹 지원 상태 표</text>
+<rect class="add" x="191" y="827" width="171" height="53" rx="6"/>
+<text class="t" x="203" y="847"><tspan class="s-add">+ </tspan>scripts/generate</text>
+<text class="l" x="203" y="865">검사 실패 시 dist 안 씀</text>
+<rect class="add" x="390" y="827" width="214" height="53" rx="6"/>
+<text class="t" x="402" y="847"><tspan class="s-add">+ </tspan>scripts/check</text>
+<text class="l" x="402" y="865">다시 만든 결과와 dist 4개 비교</text>
+<rect class="add" x="632" y="827" width="190.32000000000002" height="53" rx="6"/>
+<text class="t" x="644" y="847"><tspan class="s-add">+ </tspan>src/generators/swift</text>
+<text class="l" x="644" y="865">앱 세트만</text>
+<rect class="add" x="191" y="908" width="197.88000000000002" height="53" rx="6"/>
+<text class="t" x="203" y="928"><tspan class="s-add">+ </tspan>src/generators/kotlin</text>
+<text class="l" x="203" y="946">앱 세트만 · 통일 검사(R15)</text>
+<rect class="add" x="416.88" y="908" width="243.24" height="53" rx="6"/>
+<text class="t" x="428.88" y="928"><tspan class="s-add">+ </tspan>src/generators/react-native</text>
+<text class="l" x="428.88" y="946">(8단계) 앱 세트만</text>
+<rect class="add" x="688.12" y="908" width="175.20000000000002" height="53" rx="6"/>
+<text class="t" x="700.12" y="928"><tspan class="s-add">+ </tspan>src/generators/css</text>
+<text class="l" x="700.12" y="946">웹 세트 · px → rem</text>
+<rect class="add" x="191" y="989" width="182.76000000000002" height="53" rx="6"/>
+<text class="t" x="203" y="1009"><tspan class="s-add">+ </tspan>src/generators/json</text>
+<text class="l" x="203" y="1027">두 세트 · $generated</text>
+<rect class="add" x="401.76" y="989" width="268" height="53" rx="6"/>
+<text class="t" x="413.76" y="1009"><tspan class="s-add">+ </tspan>src/model/load · validate</text>
+<text class="l" x="413.76" y="1027">alias · 모드 · 이름 · 지원 플랫폼 검사</text>
+<rect class="add" x="191" y="1078" width="400" height="70" rx="6"/>
+<text class="t" x="203" y="1098"><tspan class="s-add">+ </tspan>tokens/app/</text>
+<text class="l" x="203" y="1116">iOS · AOS 공통 · iOS 코드 기준으로 고른 값</text>
+<text class="l" x="203" y="1133">출발 후보: 팔레트 13 · 역할 14 · 간격 9 · 반경 3 · 글자 11</text>
+<rect class="add" x="619" y="1078" width="276" height="70" rx="6"/>
+<text class="t" x="631" y="1098"><tspan class="s-add">+ </tspan>tokens/web/</text>
+<text class="l" x="631" y="1116">웹 코드 기준으로 고른 값</text>
+<text class="l" x="631" y="1133">출발 후보: 색 12 · 반경 1 · Pretendard</text>
+<rect class="add" x="191" y="1176" width="221" height="70" rx="6"/>
+<text class="t" x="203" y="1196"><tspan class="s-add">+ </tspan>analysis/candidates.md</text>
+<text class="l" x="203" y="1214">AI 코드 분석 후보 · 사람 판정</text>
+<text class="l" x="203" y="1231">채택 · 수정 행만 원천으로(D-30)</text>
+<rect class="alb" x="115.69999999999999" y="234.5" width="59.300000000000004" height="15" rx="3"/><text class="al" x="119.69999999999999" y="245.5">설치(3차)</text>
+<rect class="alb" x="103.69999999999999" y="234.5" width="59.300000000000004" height="15" rx="3"/><text class="al" x="107.69999999999999" y="245.5">설치(3차)</text>
+<rect class="alb" x="791.5" y="234.5" width="59.300000000000004" height="15" rx="3"/><text class="al" x="795.5" y="245.5">설치(3차)</text>
+<rect class="alb" x="280.75" y="169" width="61.1" height="15" rx="3"/><text class="al" x="284.75" y="180">tool 호출</text>
+<rect class="alb" x="392.33" y="169" width="29.6" height="15" rx="3"/><text class="al" x="396.33" y="180">읽음</text>
+<rect class="alb" x="543.0799999999999" y="266.5" width="57.5" height="15" rx="3"/><text class="al" x="547.0799999999999" y="277.5">문서 탐색</text>
+<rect class="alb" x="121.4" y="489.75" width="29.6" height="15" rx="3"/><text class="al" x="125.4" y="500.75">번들</text>
+<rect class="alb" x="109.4" y="542.75" width="29.6" height="15" rx="3"/><text class="al" x="113.4" y="553.75">읽음</text>
+<rect class="alb" x="422.85" y="287" width="68.30000000000001" height="13" rx="3"/><text class="al" x="426.85" y="298">쪽에서 생성</text>
+<rect class="alb" x="97.4" y="510.5" width="29.6" height="15" rx="3"/><text class="al" x="101.4" y="521.5">포함</text>
+<rect class="alb" x="525" y="510.5" width="29.6" height="15" rx="3"/><text class="al" x="529" y="521.5">포함</text>
+<rect class="alb" x="-2.799999999999997" y="551" width="117.8" height="15" rx="3"/><text class="al" x="1.2000000000000028" y="562">포함 · tokens.json</text>
+<rect class="alb" x="347.25" y="814" width="57.5" height="13" rx="3"/><text class="al" x="351.25" y="825">다시 만듦</text>
+<rect class="alb" x="482.2" y="814" width="29.6" height="13" rx="3"/><text class="al" x="486.2" y="825">호출</text>
+<rect class="alb" x="285.22" y="887" width="29.6" height="15" rx="3"/><text class="al" x="289.22" y="898">호출</text>
+<rect class="alb" x="528.11" y="887" width="29.6" height="15" rx="3"/><text class="al" x="532.11" y="898">호출</text>
+<rect class="alb" x="73.4" y="927.5" width="29.6" height="15" rx="3"/><text class="al" x="77.4" y="938.5">호출</text>
+<rect class="alb" x="33.5" y="927.5" width="57.5" height="15" rx="3"/><text class="al" x="37.5" y="938.5">읽고 검사</text>
+<rect class="alb" x="60.2" y="721" width="18.8" height="15" rx="3"/><text class="al" x="64.2" y="732">씀</text>
+<rect class="alb" x="48.2" y="761.5" width="18.8" height="15" rx="3"/><text class="al" x="52.2" y="772.5">씀</text>
+<rect class="alb" x="36.2" y="802" width="18.8" height="15" rx="3"/><text class="al" x="40.2" y="813">씀</text>
+<rect class="alb" x="24.2" y="883" width="18.8" height="15" rx="3"/><text class="al" x="28.2" y="894">씀</text>
+<rect class="alb" x="465.38" y="1053" width="29.6" height="15" rx="3"/><text class="al" x="469.38" y="1064">읽음</text>
+<rect class="alb" x="648.38" y="1053" width="29.6" height="15" rx="3"/><text class="al" x="652.38" y="1064">읽음</text>
+<rect class="alb" x="348.25" y="1155" width="87.2" height="15" rx="3"/><text class="al" x="352.25" y="1166">채택 · 수정 행</text>
+<rect class="alb" x="531.25" y="1155" width="87.2" height="15" rx="3"/><text class="al" x="535.25" y="1166">채택 · 수정 행</text>
+<rect class="alb" x="-28.300000000000004" y="275" width="59.300000000000004" height="15" rx="3"/><text class="al" x="-24.300000000000004" y="286">설치(3차)</text>
+<rect class="alb" x="-10.600000000000001" y="591.5" width="29.6" height="15" rx="3"/><text class="al" x="-6.600000000000001" y="602.5">포함</text>
+<rect class="alb" x="-11.8" y="802" width="18.8" height="15" rx="3"/><text class="al" x="-7.800000000000001" y="813">씀</text>
+<rect class="alb" x="409.5" y="887" width="29.6" height="15" rx="3"/><text class="al" x="413.5" y="898">호출</text>
+<text class="lay" x="18" y="1290">범례 (안)</text>
+<rect class="add" x="82" y="1278" width="18" height="14" rx="3"/>
+<text class="l" x="106" y="1290">+ 추가</text>
+<rect class="mod" x="166" y="1278" width="18" height="14" rx="3"/>
+<text class="l" x="190" y="1290">~ 변경</text>
+<rect class="del" x="250" y="1278" width="18" height="14" rx="3"/>
+<text class="l" x="274" y="1290">- 삭제</text>
+<rect class="same" x="334" y="1278" width="18" height="14" rx="3"/>
+<text class="l" x="358" y="1290">그대로 씀</text>
+<text class="l" x="435" y="1290">화살표: 부르는 방향 · 채택 · 주입</text>
+</svg></div><details class="text-fig"><summary>텍스트로 보기</summary><pre><code>범례 (안): + 추가   ~ 변경   - 삭제   (그대로) 바꾸지 않고 씀   지운 멤버는 [-…-]
+
+소비자 앱 · 웹 · 에이전트           (그대로) PopPang-iOS  앱 내부는 다루지 않음(D-15)
+                                    (그대로) PopPang-AOS  iOS 값을 따름(D-14)
+                                    (그대로) PopPang-RN  앱 세트를 따름(D-32)
+                                    (그대로) PopPang-FE  웹 세트를 씀(D-29)
+                                    (그대로) AI 에이전트  4차부터 MCP · Skill
+AI 연동 4차                         + 문서 MCP  (4차) tool 5개 · stdio · 데이터는 패키지에 넣음(D-27)
+                                    + poppang-design Skill  (4차) 탐색 · 판정 절차
+문서 사이트 2차 · Astro + Fumadocs  + Foundations 쪽  (2차) 스와치 · 토큰 표 · 타이포 견본 · 통일 규칙 · 지원 표
+                                    + llms.txt 라우트  (4차) 인덱스 · 쪽별 · full
+플랫폼 패키지 3차 · 조직 안 배포    + Package.swift  (3차) SPM · git 태그
+                                    + Android 라이브러리  (3차) GitHub Packages Maven
+                                    + npm 토큰 패키지  (3차) CSS · Tailwind v4 · JSON
+                                    + RN 토큰 패키지  (3차) GitHub Packages npm
+dist · 문서 1차                     + dist/ios/PPTokens.swift  앱 세트 · DSKit 의존 없음
+                                    + dist/android/PPTokens.kt  앱 세트 · com.poppang.design.tokens
+                                    + dist/react-native/tokens.ts  (8단계) 앱 세트 · as const
+                                    + dist/web/poppang-tokens.css  웹 세트 · --pp-* · rem
+                                    + dist/json/tokens.json  두 세트 · alias · 지원 플랫폼 · 세 이름
+                                    + README.md  통일 표
+                                    + STATUS.md  iOS · AOS · 웹 지원 상태 표
+생성기 1차 · Node 24                + scripts/generate  검사 실패 시 dist 안 씀
+                                    + scripts/check  다시 만든 결과와 dist 4개 비교
+                                    + src/generators/swift  앱 세트만
+                                    + src/generators/kotlin  앱 세트만 · 통일 검사(R15)
+                                    + src/generators/react-native  (8단계) 앱 세트만
+                                    + src/generators/css  웹 세트 · px → rem
+                                    + src/generators/json  두 세트 · $generated
+                                    + src/model/load · validate  alias · 모드 · 이름 · 지원 플랫폼 검사
+토큰 원천 1차 · Rootage 형식 YAML   + tokens/app/  iOS · AOS 공통 · iOS 코드 기준으로 고른 값 · 출발 후보: 팔레트 13 · 역할 14 · 간격 9 · 반경 3 · 글자 11
+                                    + tokens/web/  웹 코드 기준으로 고른 값 · 출발 후보: 색 12 · 반경 1 · Pretendard
+                                    + analysis/candidates.md  AI 코드 분석 후보 · 사람 판정 · 채택 · 수정 행만 원천으로(D-30)
+
+흐름: PopPang-iOS → Package.swift(설치(3차)), PopPang-AOS → Android 라이브러리(설치(3차)), PopPang-FE → npm 토큰 패키지(설치(3차)), AI 에이전트 → 문서 MCP(tool 호출), AI 에이전트 → poppang-design Skill(읽음), poppang-design Skill → llms.txt 라우트(문서 탐색), 문서 MCP → dist/json/tokens.json(번들), Foundations 쪽 → dist/json/tokens.json(읽음), llms.txt 라우트 → Foundations 쪽(쪽에서 생성), Package.swift → dist/ios/PPTokens.swift(포함), Android 라이브러리 → dist/android/PPTokens.kt(포함), npm 토큰 패키지 → dist/web/poppang-tokens.css(포함 · tokens.json), scripts/check → scripts/generate(다시 만듦), scripts/generate → src/generators/swift(호출), scripts/generate → src/generators/kotlin(호출), scripts/generate → src/generators/css(호출), scripts/generate → src/generators/json(호출), scripts/generate → src/model/load · validate(읽고 검사), src/generators/swift → dist/ios/PPTokens.swift(씀), src/generators/kotlin → dist/android/PPTokens.kt(씀), src/generators/css → dist/web/poppang-tokens.css(씀), src/generators/json → dist/json/tokens.json(씀), src/model/load · validate → tokens/app/(읽음), src/model/load · validate → tokens/web/(읽음), tokens/app/ → analysis/candidates.md(채택 · 수정 행), tokens/web/ → analysis/candidates.md(채택 · 수정 행), PopPang-RN → RN 토큰 패키지(설치(3차)), RN 토큰 패키지 → dist/react-native/tokens.ts(포함), src/generators/react-native → dist/react-native/tokens.ts(씀), scripts/generate → src/generators/react-native(호출)</code></pre></details></figure>
+<ul><li>(n차)가 붙은 상자는 다음 테크 스펙에서 만들어요. 1차에서 만드는 것은 표시가 없는 상자예요.</li><li>"씀" · "포함" · "번들" 화살표는 호출이 아니라 코드 생성 · 배포의 파일 흐름이에요.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>레이어</th><th>추가</th><th>변경</th><th>그대로 씀</th></tr></thead><tbody><tr><td>소비자(iOS <code>36c5d09</code> · AOS <code>26831e2</code> · 웹 <code>d5d746d</code> · AI 에이전트)</td><td>없음</td><td>없음</td><td>전부(D-15, D-20). 설치는 3차 이후</td></tr><tr><td>AI 연동(4차)</td><td>다음 스펙: 문서 MCP, <code>poppang-design</code> Skill</td><td>없음</td><td>없음</td></tr><tr><td>문서 사이트(2차)</td><td>다음 스펙: Foundations 쪽, <code>/tokens/*.json</code>, llms 라우트(4차)</td><td>없음</td><td>없음</td></tr><tr><td>플랫폼 패키지(3차)</td><td>다음 스펙: 루트 <code>Package.swift</code>, Android 라이브러리 모듈, npm 토큰 패키지</td><td>없음</td><td>없음</td></tr><tr><td>새 저장소 · dist · 문서(1차)</td><td><code>dist/ios/PPTokens.swift</code>, <code>dist/android/PPTokens.kt</code>, <code>dist/web/poppang-tokens.css</code>, <code>dist/json/tokens.json</code>, <code>README.md</code>, <code>STATUS.md</code></td><td>없음</td><td>없음</td></tr><tr><td>새 저장소 · 생성기(1차)</td><td><code>src/model/load</code>, <code>src/model/validate</code>, <code>src/generators/swift</code>, <code>src/generators/kotlin</code>, <code>src/generators/css</code>, <code>src/generators/json</code>, <code>scripts/generate</code>, <code>scripts/check</code>, <code>package.json</code>(version <code>0.1.0</code>, 만들 명령 <code>test</code> · <code>generate</code> · <code>check</code>), 테스트, fixture(iOS <code>36c5d09</code> · 웹 <code>d5d746d</code> 값)</td><td>없음</td><td>없음</td></tr><tr><td>새 저장소 · 토큰 원천(1차)</td><td><code>tokens/app/</code> 7개(<code>collections</code> · <code>color</code> · <code>dimension</code> · <code>radius</code> · <code>font-size</code> · <code>font-weight</code> · <code>font-family</code>), <code>tokens/web/</code> 4개(<code>collections</code> · <code>color</code> · <code>radius</code> · <code>font-family</code>)</td><td>없음</td><td>없음</td></tr></tbody></table></div>
+<p>원천 형식(안)이에요. 앱 세트와 웹 세트는 같은 형식이고, 파일마다 <code>platforms</code>로 지원 플랫폼을 적어요(<code>platforms</code>는 seed에 없는 팝팡 확장이에요). 이름은 iOS 이름을 kebab-case로 바꾼 것(<code>mainOrange</code> → <code>main-orange</code>)이에요(D-7).</p>
+<pre><code class="lang-yaml"># tokens/app/color.yaml
+kind: Tokens
+metadata:
+  id: color
+  set: app
+  platforms: [ios, android]
+data:
+  collection: color
+  tokens:
+    $color.palette.main-orange:
+      values:
+        theme-light: "#FF7A00"
+    $color.role.brand:
+      values:
+        theme-light: $color.palette.main-orange
+    $color.role.tab-selected:
+      values:
+        theme-light: "#A3172B"</code></pre>
+<pre><code class="lang-yaml"># tokens/web/color.yaml
+kind: Tokens
+metadata:
+  id: color
+  set: web
+  platforms: [web]
+data:
+  collection: color
+  tokens:
+    $color.role.brand:
+      values:
+        theme-light: "#e8503c"
+    $color.role.page-background:
+      values:
+        theme-light: "#fbf7f2"</code></pre>
+</section>
+<section id="s6"><h2>결정과 질문</h2>
+<h3>결정</h3>
+<div class="table-wrap"><table><thead><tr><th>번호</th><th>결정</th><th>이유</th><th>정한 사람 · 날짜</th><th>반영한 곳</th></tr></thead><tbody><tr><td>D-1</td><td>디자인 시스템은 PopPang-SDUI-Spec(및 SDUI-iOS · Android SDK)과 별개로 판단해요. 조사 · 통합 · 연동하지 않아요</td><td>사용자 지시</td><td>사용자 · 2026-11-28</td><td>범위, 카드 ④</td></tr><tr><td>D-2</td><td>team-PopPang에 새 저장소 PopPang-DesignSystem을 둬요</td><td>A 새 저장소: 세 앱 어디에도 속하지 않는 주인이 생기고 PopPangListKit처럼 별도 저장소 관례가 있어요 / B iOS 저장소 안: AOS · 웹이 iOS 저장소에 기대요 / C 각 앱 따로: 값이 갈려요</td><td>사용자 · 2026-11-28 (Q1)</td><td>R1, 1단계</td></tr><tr><td>D-3</td><td>토큰 원천은 seed Rootage 형식 YAML이에요</td><td>A Rootage YAML: <code>$</code> alias · 모드를 그대로 쓰고 읽기 쉬워요 / B 같은 구조의 JSON: 주석과 가독성이 떨어져요 / C 플랫폼 코드 그대로: 원천이 셋이 돼요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q2)</td><td>R1, R3</td></tr><tr><td>D-4</td><td>생성기는 팝팡이 직접 써요</td><td>A 직접 작성: 토큰 수가 적고 Swift · Kotlin 출력이 필요해요 / B seed <code>ecosystem/rootage</code> 포크: bun 모노레포 유지비가 들고 Swift · Kotlin 언어가 없어요 / C npm 패키지: <code>private</code> <code>0.0.0</code>이라 불가예요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q2)</td><td>R4~R6</td></tr><tr><td>D-5</td><td>생성기 도구는 Node 24 · npm · vitest예요</td><td>A Node: 웹 저장소와 같은 도구예요(<code>.nvmrc</code> 24, vitest) / B bun: seed와 같지만 팀에서 쓰는 곳이 없어요 / C Swift 스크립트: AOS · 웹 담당자가 다루기 어려워요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q2)</td><td>R1, 1단계</td></tr><tr><td>D-6</td><td>대체됨: D-16 · D-26. (1판: 생성 파일을 앱 PR로 복사하고 패키지 배포는 하지 않음)</td><td>라이브러리화가 기획의 중심이 됐어요</td><td>사용자 · 2026-11-28</td><td>로드맵 3차</td></tr><tr><td>D-7</td><td>이름은 <code>$color.palette.&lt;iOS 팔레트 이름 kebab&gt;</code> · <code>$color.role.&lt;iOS PPColor 이름 kebab&gt;</code>, <code>$dimension.s4</code>, <code>$radius.small</code>, 접두사 <code>pp</code>예요</td><td>A iOS 이름: <code>PPColor.</code> 21곳을 그대로 쓰고 문서도 있어요 / B seed 이름(<code>bg.brand-solid</code>): 세 플랫폼 모두 이름을 바꿔야 해요 / C Material3 이름(primary · surface): iOS 21곳과 웹 12색 이름을 바꿔야 해요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q4)</td><td>R2, R5, R6</td></tr><tr><td>D-8</td><td>원천에 모드 축을 두되 <code>color</code> 컬렉션은 <code>theme-light</code> 하나만 둬요</td><td>A 구조만: 나중에 모드와 값만 더하면 돼요 / B 지금 다크 값까지: 세 플랫폼 모두 라이트 고정이라 쓸 곳이 없어요 / C 모드 축 없이: 나중에 원천 형식부터 바꿔야 해요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q5)</td><td>R2, R3</td></tr><tr><td>D-9</td><td>대체됨: D-15. (1판: iOS DSKit 확장)</td><td>앱 내부 아키텍처는 다루지 않아요</td><td>사용자 · 2026-11-28</td><td>R8</td></tr><tr><td>D-10</td><td>대체됨: D-14 · D-19. (1판: 글꼴은 플랫폼별 유지, 원천에 패밀리 없음)</td><td>AOS는 iOS 글꼴을 따르고 웹만 다를 수 있어요</td><td>사용자 · 2026-11-28</td><td>R2, R13</td></tr><tr><td>D-11</td><td>대체됨: D-14 · D-29. (1판: 원천은 앱 값, 차이는 표로만)</td><td>목적이 통일이 됐어요</td><td>사용자 · 2026-11-28</td><td>R11</td></tr><tr><td>D-12</td><td>대체됨: D-21. (1판: 1차 토큰 / 2차 컴포넌트)</td><td>2~4차가 문서 · 라이브러리 · AI가 됐어요</td><td>사용자 · 2026-11-28 (Q18)</td><td>로드맵</td></tr><tr><td>D-13</td><td>생성 파일 머리 주석에는 원천 버전(<code>package.json</code> version)을 적어요. JSON은 <code>$generated</code> 필드예요</td><td>A 원천 버전: 커밋해도 값이 그대로라 <code>check</code>가 결정적이에요 / B git 커밋: dist를 커밋하면 HEAD가 바뀌어 <code>check</code>가 계속 어긋나요 / C 머리 주석을 비교에서 빼기: 버전이 어긋나도 못 잡아요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q13)</td><td>R7, R12</td></tr><tr><td>D-14</td><td>통일: iOS 기준으로 색 · 크기 · 글꼴을 맞추고 AOS가 따라요. 웹은 다를 수 있어요</td><td>사용자 지시</td><td>사용자 · 2026-11-28</td><td>R2, R11, R15</td></tr><tr><td>D-15</td><td>iOS · Android 앱 내부 아키텍처는 다루지 않아요</td><td>사용자 지시</td><td>사용자 · 2026-11-28</td><td>R8, R9, 범위</td></tr><tr><td>D-16</td><td>중심은 seed처럼 문서 사이트 · 라이브러리화 · MCP화예요</td><td>사용자 지시</td><td>사용자 · 2026-11-28</td><td>로드맵</td></tr><tr><td>D-17</td><td>대체됨: D-29. (계획 2판 안: 웹 값은 앱 원천 위의 오버라이드 파일)</td><td>사용자가 플랫폼별로 따로 정의하는 방식을 골랐어요</td><td>사용자 · 2026-11-28 (Q14)</td><td>R13</td></tr><tr><td>D-18</td><td>AOS가 따를 iOS 값은 앱 세트에 든 범위예요. 색: 역할 14 + 그 팔레트 13 / 크기: 간격 9 · 반경 3 · 글자 스타일 11 / 글꼴: S-CoreDream과 굵기 대응 light 3 ~ extra-bold 7</td><td>색 A 앱 세트 범위 / B iOS 팔레트 약 40개 전체: onboarding* · register* 같은 기능 전용 색까지 시스템이 돼요 / C A + AOS와 짝이 있는 색(kakao 등): 이름과 값이 엇갈려(AOS mainGray9 #999999 · iOS mainGray9 #666666) 디자이너 판단이 필요해요. 크기 A iOS 11 스타일 / B AOS에만 있는 크기 추가: 통일 목적과 어긋나요. 글꼴 A S-CoreDream / B 리뉴얼 Inter · Noto 유지: 통일 목적과 어긋나요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q15)</td><td>R2, R11</td></tr><tr><td>D-19</td><td>두 세트에 각각 <code>$font-family.base</code>를 둬요. 앱 세트는 S-CoreDream, 웹 세트는 Pretendard예요</td><td>A 원천 토큰: 문서 · MCP가 글꼴도 원천에서 답해요 / B 원천 밖: "글꼴 통일"을 원천이 표현하지 못해요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q16)</td><td>R2, R6, R13</td></tr><tr><td>D-20</td><td>웹 앱에 생성 CSS를 넣는 일도 범위 밖이에요. 웹 소비는 3차 npm과 설치 안내로 다뤄요</td><td>A 범위 밖: D-15와 같은 기준이고 웹 <code>AGENTS.md</code>의 승인 조건을 3차 dependency 추가 때 한 번에 다뤄요 / B 1차에 적용: 웹만 앱 적용이 남아 기준이 갈려요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q17)</td><td>R10</td></tr><tr><td>D-21</td><td>이 스펙은 Poppang Design 로드맵 + 1차(7단계)예요. 2 · 3 · 4 · 5차는 각각 다음 테크 스펙이에요</td><td>A 나눔: 서로 기대지 않는 기능(문서 · 배포 · AI)이 섞이고 한 스펙이면 8단계를 넘어요 / B 1차에 문서 사이트까지: 9단계 이상 / C 로드맵 스펙을 따로 두기: 이미 만든 폴더를 옮기지 않는 규칙과 번호 유지에 비해 이득이 없어요</td><td>사용자 · 2026-11-28 (Q18)</td><td>로드맵, 체크리스트</td></tr><tr><td>D-22</td><td>Swift · Kotlin 생성물은 앱 코드에 기대지 않는 독립 코드예요. Kotlin 패키지는 <code>com.poppang.design.tokens</code>예요</td><td>A 독립: 3차 패키지에 그대로 들어가요 / B 1판처럼 DSKit · 앱 <code>R</code>에 기댐: 패키지로 옮길 때 생성기를 다시 써야 해요. Maven group은 3차에 정해요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q19)</td><td>R4, R5</td></tr><tr><td>D-23</td><td>생성기가 <code>dist/json/tokens.json</code>을 내고 문서 사이트와 MCP가 이것을 공통 데이터로 써요</td><td>A JSON 산출물(seed rootage JSON과 같은 역할) / B 문서 · MCP가 YAML을 직접 파싱: alias · 세트 해석이 세 곳에 중복돼요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q20)</td><td>R1, R14</td></tr><tr><td>D-24</td><td>한 저장소에 원천 · 생성기 · 플랫폼 패키지 · 문서 사이트 · MCP를 함께 두고 SPM <code>Package.swift</code>는 저장소 루트에 둬요</td><td>A 모노레포(seed 방식): 원천 version 하나로 모두 맞춰요 / B 플랫폼별 저장소: CI가 생성물을 여러 저장소에 밀어 넣어야 해요 / C 문서 사이트만 분리: 문서가 원천 버전과 어긋날 수 있어요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q21)</td><td>로드맵</td></tr><tr><td>D-25</td><td>(2차) 문서 사이트는 Astro + Fumadocs로 seed 구조를 줄여 따라요</td><td>A Astro + Fumadocs: seed <code>TokenReference</code> · <code>ColorGrid</code>와 llms · <code>/rootage</code> 라우트를 옮기기 쉽고 정적 빌드예요 / B Next.js(웹 저장소와 같음): 익숙하지만 seed는 Next에서 Astro로 옮겼고(이유 미확인) 웹 <code>AGENTS.md</code>가 Next 16이 예전과 다르다고 경고해요 / C Storybook만: 네이티브 토큰 문서 · llms 라우트가 없어요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q22)</td><td>로드맵 2차</td></tr><tr><td>D-26</td><td>(3차) iOS는 SPM(이 저장소 git 태그), Android는 GitHub Packages Maven, 웹 · MCP는 GitHub Packages npm으로 조직 안에서만 배포하고, 세 패키지가 원천 version 하나를 같이 써요</td><td>A 조직 안 배포: AOS가 GitHub Packages를 이미 인증해 쓰고 iOS가 team-PopPang git SPM을 쓰는 선례가 있고, 글꼴 라이선스를 확인하기 전이에요 / B 공개(npmjs · Maven Central): 인증 없이 설치되지만 서명 · 네임스페이스 준비가 들고 글꼴 · 브랜드가 공개돼요 / C JitPack · git URL: 버전 관리가 약해요</td><td>사용자 · 2026-11-28</td><td>로드맵 3차</td></tr><tr><td>D-27</td><td>(4차) MCP는 같은 버전의 <code>tokens.json</code>과 문서 텍스트를 패키지에 넣어 답해요</td><td>A 번들: 설치한 버전과 답이 맞고 문서 사이트 공개 여부에 기대지 않아요 / B seed처럼 런타임 fetch(LRU 5분): 늘 최신이지만 사이트가 비공개면 실패해요 / C 번들 + fetch 전환: 시험이 늘어요</td><td>사용자 · 2026-11-28</td><td>로드맵 4차</td></tr><tr><td>D-28</td><td>(4차) MCP는 npm 패키지 + stdio(<code>npx</code>)로 배포해요</td><td>A npm + stdio(seed 두 MCP와 같음) / B 원격 HTTP MCP: 정적 사이트 밖 서버가 필요해요 / C 저장소 clone 후 <code>node</code> 실행: 버전 고정과 배포가 없어요. D-26과 겹쳐 에이전트 설정에 GitHub 토큰이 필요해요</td><td>사용자 · 2026-11-28 (승인 때 추천 채택, Q25)</td><td>로드맵 4차</td></tr><tr><td>D-29</td><td>iOS · AOS 코드와 웹 코드는 따로예요. 토큰은 앱 세트(iOS · AOS 공통)와 웹 세트를 각각 정의하고 같은 이름이어도 값은 독립이에요. 항목마다 지원 플랫폼(iOS · AOS · 웹)을 따로 가져서, 한 플랫폼에만 있는 항목(예: 앱에만 있는 버튼, 웹에만 있는 색)도 표현해요</td><td>사용자 답: "ios코드랑 aos코드랑 웹코드 각각 별개로 아닐까 예를들어 특정 버튼이있으면 ios, aos만 코드가 있을수도있고 어떤건 웹만 있을수도 있고"</td><td>사용자 · 2026-11-28 (Q14)</td><td>R3, R6, R13, R14, R16</td></tr><tr><td>D-30</td><td>토큰 값은 지금 앱 코드에서 스크립트로 가져오지 않아요. AI가 iOS · AOS · 웹 코드를 분석해 후보 표를 만들고, 사람이 고른 것만 원천과 문서 사이트에 선택적으로 더해요. 원천 값은 지금 코드와 조금 다를 수 있고, 앱 UI는 사람이 이 저장소와 앱 코드를 참고해 구현해요</td><td>사용자 지시: "지금 코드에서 스크립트같은걸로 가져오는 그런건 하는게아니야 AI로 코드분석하고 문서사이트에 선택적으로추가하는느낌"</td><td>사용자 · 2026-11-28</td><td>R2, R11, R13, R17, 1 · 2단계</td></tr><tr><td>D-31</td><td>React Native(PopPang-RN)를 iOS · AOS 다음 플랫폼으로 더해요</td><td>사용자 지시: "react native용도 추가하자 ios, aos 다음", "기획에넣어 react native"</td><td>사용자 · 2026-11-29</td><td>범위, R18, 로드맵 3 · 5차, 8단계</td></tr><tr><td>D-32</td><td>React Native는 앱 세트(iOS 기준)를 쓰고, 출력은 <code>dist/react-native/tokens.ts</code>(TypeScript 상수 객체)예요</td><td>A 앱 세트 + TS 상수: RN 화면은 Nativepiece로 iOS · AOS 앱 안에 들어가고, PopPang-RN <code>colors.ts</code>가 이미 iOS 값(red #DD0000 등)을 써요 / B RN 전용 세트: 같은 앱 안에서 값이 갈려요 / C 웹 세트 CSS 사용: RN은 CSS 변수를 못 써요</td><td>사용자 · 2026-11-29 (승인 때 추천 채택, Q26)</td><td>R18, 8단계</td></tr></tbody></table></div>
+<h3>질문</h3>
+<div class="table-wrap"><table><thead><tr><th>번호</th><th>질문</th><th>추천</th><th>이유</th><th>답</th></tr></thead><tbody><tr><td>Q1</td><td>team-PopPang에 새 저장소 PopPang-DesignSystem을 만들까요?</td><td>네</td><td>D-2</td><td>새 저장소 (사용자, 2026-11-28)</td></tr><tr><td>Q2</td><td>원천은 Rootage 형식 YAML로 쓰고, 생성기는 Node 24 · npm · vitest로 직접 만들까요?</td><td>네</td><td>D-3~D-5. seed 엔진은 비공개이고 Swift · Kotlin 출력이 없어요</td><td></td></tr><tr><td>Q3</td><td>1차는 생성 파일을 각 앱 PR로 복사할까요?</td><td>네</td><td>1판 D-6</td><td>대체됨(D-16 · D-26). 3차 패키지로 가요</td></tr><tr><td>Q4</td><td>토큰 이름은 iOS 이름의 kebab-case로 쓰고 접두사는 <code>pp</code>로 할까요?</td><td>네</td><td>D-7. iOS 21곳을 바꾸지 않아요</td><td></td></tr><tr><td>Q5</td><td>다크 모드는 모드 자리만 두고(<code>theme-light</code> 하나) 다크 값과 출력은 넣지 않을까요?</td><td>네</td><td>D-8. 세 플랫폼 모두 라이트만 써요</td><td></td></tr><tr><td>Q6</td><td>(1판) iOS 앱의 기존 디자인 모듈 DSKit이 생성 파일을 읽게 할까요?</td><td>네</td><td>1판 D-9</td><td>대체됨(D-15 · D-30). 앱 코드에 생성 파일을 연결하지 않아요. 더 답하지 않아도 돼요</td></tr><tr><td>Q7</td><td>글꼴은 플랫폼별로 유지할까요?</td><td>네</td><td>1판 D-10</td><td>플랫폼별 유지 (사용자, 2026-11-28). AOS 부분은 대체됨(D-14)</td></tr><tr><td>Q8</td><td>값이 다른 색은 앱 값 + 차이 표로 남길까요?</td><td>네</td><td>1판 D-11</td><td>앱 값 + 차이 표 (사용자, 2026-11-28). 대체됨(D-14 · D-29)</td></tr><tr><td>Q9</td><td>테크 스펙을 1차(토큰)와 2차(컴포넌트)로 나눌까요?</td><td>네</td><td>1판 D-12</td><td>대체됨(D-21, 사용자 Q18 답)</td></tr><tr><td>Q10</td><td>웹 1차 적용(CSS 한 파일 + vitest 하나)을 승인할까요?</td><td>네</td><td>웹 <code>AGENTS.md:14,16</code></td><td>대체됨(D-20, Q17 승인 때 추천 채택)</td></tr><tr><td>Q11</td><td>AOS <code>PopPangAOSTheme</code> colorScheme 연결을 미룰까요?</td><td>네</td><td>1판</td><td>대체됨(D-15). 범위 밖</td></tr><tr><td>Q12</td><td>1차 토큰 값은 지금 코드 값으로 두고 Figma 대조 · 동기화는 나중에 할까요?</td><td>네</td><td>Figma 변수가 있는지 확인 못 했고 iOS 문서 안에서도 서술이 어긋나요</td><td></td></tr><tr><td>Q13</td><td>생성 파일 머리 주석에 git 커밋 대신 원천 버전을 적을까요?</td><td>네</td><td>D-13. <code>check</code>가 커밋마다 어긋나지 않아요</td><td></td></tr><tr><td>Q14</td><td>웹이 iOS와 다른 값을 원천에 어떻게 담을까요?</td><td>웹 오버라이드 파일</td><td>계획 2판 안 D-17</td><td>iOS · AOS 코드와 웹 코드는 따로, 플랫폼별 정의 (사용자, 2026-11-28) → D-29</td></tr><tr><td>Q15</td><td>AOS가 따를 iOS 값은 앱 세트에 든 범위(색 역할 14 + 팔레트 13, 간격 9 · 반경 3 · 글자 스타일 11, S-CoreDream과 굵기 대응)로 할까요?</td><td>네</td><td>D-18. 기능 전용 색과 이름 · 값이 엇갈리는 AOS 색은 디자이너 판단이 필요해요</td><td></td></tr><tr><td>Q16</td><td>두 세트에 각각 글꼴 패밀리 토큰 <code>$font-family.base</code>를 두고 앱은 S-CoreDream, 웹은 Pretendard로 둘까요?</td><td>네</td><td>D-19. 문서 · MCP가 글꼴도 원천에서 답해요</td><td></td></tr><tr><td>Q17</td><td>웹 앱(PopPang-FE)에 생성 CSS를 넣는 일도 이 스펙에서 빼고, 웹 소비는 3차 npm과 문서 설치 안내로 다룰까요?</td><td>네</td><td>D-20. iOS · AOS와 같은 기준이에요</td><td></td></tr><tr><td>Q18</td><td>이 테크 스펙을 로드맵 + 1차(7단계)로 두고 2~5차를 각각 다음 테크 스펙으로 둘까요?</td><td>네</td><td>D-21</td><td>로드맵 + 1차 (사용자, 2026-11-28)</td></tr><tr><td>Q19</td><td>Swift · Kotlin 생성물은 앱 코드에 기대지 않는 독립 코드로 내고, Kotlin 패키지 이름은 <code>com.poppang.design.tokens</code>로 할까요?</td><td>네</td><td>D-22. 3차 패키지에 그대로 들어가요</td><td></td></tr><tr><td>Q20</td><td>생성기가 <code>dist/json/tokens.json</code>도 내서 문서 사이트와 MCP의 공통 데이터로 쓸까요?</td><td>네</td><td>D-23. seed rootage JSON과 같은 역할이에요</td><td></td></tr><tr><td>Q21</td><td>PopPang-DesignSystem 한 저장소에 원천 · 생성기 · 플랫폼 패키지 · 문서 사이트 · MCP를 함께 두고 SPM <code>Package.swift</code>는 저장소 루트에 둘까요?</td><td>네</td><td>D-24. 버전 하나로 모두 맞춰요</td><td></td></tr><tr><td>Q22</td><td>문서 사이트(2차)는 seed처럼 Astro + Fumadocs로 만들고 토큰 표 · 색 스와치 · llms 라우트 구조를 줄여 가져올까요?</td><td>네</td><td>D-25. 2차 테크 스펙에서 다시 확인해요</td><td></td></tr><tr><td>Q23</td><td>라이브러리(3차)는 조직 안에서만 배포하고 세 패키지가 원천 version 하나를 같이 쓸까요?</td><td>네</td><td>D-26</td><td>조직 안 배포 (사용자, 2026-11-28)</td></tr><tr><td>Q24</td><td>MCP(4차)는 문서 사이트를 런타임에 받지 않고 같은 버전의 데이터를 패키지에 넣어 답할까요?</td><td>네</td><td>D-27</td><td>패키지에 넣기 (사용자, 2026-11-28)</td></tr><tr><td>Q25</td><td>MCP(4차)는 npm 패키지 + stdio(<code>npx</code>)로 배포할까요?</td><td>네</td><td>D-28. seed 두 MCP와 같은 방식이에요</td><td></td></tr><tr><td>Q26</td><td>React Native는 앱 세트(iOS 기준)를 쓰고 <code>dist/react-native/tokens.ts</code>(TypeScript 상수 객체)로 낼까요?</td><td>네</td><td>D-32. RN 화면은 iOS · AOS 앱 안에 들어가고 PopPang-RN <code>colors.ts</code>가 이미 iOS 값을 써요</td><td>승인 때 추천 채택 (사용자, 2026-11-29)</td></tr></tbody></table></div>
+</section>
+<section id="s7"><h2>개발 체크리스트</h2>
+<p>검증 명령: 새 저장소(만들 명령, 1단계에서 <code>package.json</code>에 만들어요) <code>npm test</code>(vitest), <code>npm run generate</code>, <code>npm run check</code>. 도구 근거는 웹 <code>.nvmrc:1</code>, <code>package.json:11</code>이에요. 앱 저장소 명령은 쓰지 않아요(D-15, D-20).</p>
+<p>범위 밖 요구사항: R8 · R9(D-15), R10(D-20)은 단계가 없어요.</p>
+<h3>1. 저장소 골격 · 코드 분석 후보 표 · 앱 세트 원천 검사 (R2, R3, R17)</h3>
+<p>대상: <code>package.json</code>(version <code>0.1.0</code>, 스크립트 <code>test</code> · <code>generate</code> · <code>check</code>), <code>analysis/candidates.md</code>(앱 세트 행), <code>tokens/app/</code> YAML 7개, <code>src/model/load</code>, <code>src/model/validate</code>, 테스트 <code>validate</code> · <code>candidates-sync</code></p>
+<p>건드리지 않을 것: <code>tokens/web/</code>, <code>src/generators/</code>, <code>scripts/</code>, <code>dist/</code></p>
+<p>완료 조건: <code>npm test -- validate</code> 종료 코드 0, <code>npm test -- candidates-sync</code> 종료 코드 0</p>
+<ul class="tasks"><li class="task done"><input type="checkbox" disabled checked> 검사 먼저: 깨진 alias · 빠진 모드 · 잘못된 이름 · 잘못된 지원 플랫폼 · alias 순환 fixture에서 <code>validate</code>가 실패해야 하는 테스트와, 원천 토큰 · 값이 후보 표의 채택 · 수정 행과 같고 제외 행은 없어야 하는 <code>candidates-sync</code> 테스트를 써요. 지금은 둘 다 실패해야 해요 — 확인: 실패 <code>npx vitest run validate</code> 종료 코드 1 · <code>npx vitest run candidates-sync</code> 종료 코드 1 → 통과 <code>npm test -- validate</code> 종료 코드 0 · <code>npm test -- candidates-sync</code> 종료 코드 0 (PopPang-DesignSystem <code>ac1bab6</code>)</li><li class="task done"><input type="checkbox" disabled checked> AI가 iOS <code>36c5d09</code> · AOS <code>26831e2</code> 코드를 분석해 앱 세트 후보 행을 써요 — 확인: 눈 확인 <code>analysis/candidates.md</code> 93행(채택 69 · 제외 24, 판정은 AI 제안) (PopPang-DesignSystem <code>ac1bab6</code>)</li><li class="task done"><input type="checkbox" disabled checked> 사용자가 후보 표의 판정(채택 · 수정 · 제외)을 확인해요 — 확인: 사용자 승인(2026-11-28, AI 제안 그대로), <code>npm test</code> 종료 코드 0 (PopPang-DesignSystem <code>69df272</code>)</li><li class="task done"><input type="checkbox" disabled checked> <code>collections.yaml</code>: <code>global(default)</code>, <code>color(theme-light)</code> — 확인: <code>npm test -- validate</code> 종료 코드 0 (PopPang-DesignSystem <code>ac1bab6</code>)</li><li class="task done"><input type="checkbox" disabled checked> <code>color.yaml</code>: 후보 표에서 고른 팔레트 · 역할(출발 후보 팔레트 13 · 역할 14), <code>platforms: [ios, android]</code> — 확인: <code>npm test -- candidates-sync</code> 종료 코드 0 (PopPang-DesignSystem <code>ac1bab6</code>)</li><li class="task done"><input type="checkbox" disabled checked> <code>dimension</code> · <code>radius</code> · <code>font-size</code>(11 · 행간 1.4 · 자간 0.02) · <code>font-weight</code>(이름 5 · 스타일별 기본 굵기 11) · <code>font-family</code>(S-CoreDream) — 확인: <code>npm test -- candidates-sync</code> 종료 코드 0 (PopPang-DesignSystem <code>ac1bab6</code>)</li><li class="task done"><input type="checkbox" disabled checked> <code>validate</code>: 같은 세트 안 alias 해석, 모드 값 빠짐, 이름 규칙, 지원 플랫폼 값 — 확인: <code>npm test -- validate</code> 종료 코드 0(6개 통과) (PopPang-DesignSystem <code>ac1bab6</code>)</li></ul>
+<h3>2. 웹 세트 후보와 원천 (R3, R13, R17)</h3>
+<p>대상: <code>analysis/candidates.md</code>(웹 세트 행), <code>tokens/web/</code> YAML 4개(<code>collections</code> · <code>color</code> · <code>radius</code> · <code>font-family</code>), 테스트 <code>candidates-sync</code>의 웹 세트 경우</p>
+<p>건드리지 않을 것: <code>tokens/app/</code>, <code>src/model/</code>, <code>src/generators/</code>, <code>package.json</code></p>
+<p>완료 조건: <code>npm test -- candidates-sync</code> 종료 코드 0, <code>npm test -- validate</code> 종료 코드 0</p>
+<ul class="tasks"><li class="task done"><input type="checkbox" disabled checked> 검사 먼저: <code>candidates-sync</code>에 웹 세트 행을 넣고, 웹 세트 alias가 앱 세트 이름을 가리키면 실패해야 하는 테스트를 써요. 지금은 실패해야 해요 — 확인: 실패 <code>npx vitest run validate</code> 종료 코드 1 · <code>npx vitest run candidates-sync</code> 종료 코드 1 → 통과 <code>npm test -- validate</code> 종료 코드 0 · <code>npm test -- candidates-sync</code> 종료 코드 0 (PopPang-DesignSystem <code>03df3a8</code>)</li><li class="task done"><input type="checkbox" disabled checked> AI가 웹 <code>d5d746d</code> 코드를 분석해 웹 세트 후보 행을 써요 — 확인: 눈 확인 <code>analysis/candidates.md</code> 웹 세트 16행(채택 14 · 제외 2: <code>--container-content</code> 레이아웃 폭, <code>--shadow-card</code> 그림자) (PopPang-DesignSystem <code>03df3a8</code>)</li><li class="task done"><input type="checkbox" disabled checked> 사용자가 웹 세트 후보 행의 판정을 확인해요 — 확인: 사용자 승인(2026-11-29, AI 제안 그대로), <code>npm test</code> 종료 코드 0 (PopPang-DesignSystem <code>164bcdc</code>)</li><li class="task done"><input type="checkbox" disabled checked> <code>color.yaml</code>: 후보 표에서 고른 웹 색(출발 후보 12개), <code>platforms: [web]</code> — 확인: <code>npm test -- candidates-sync</code> 종료 코드 0 (PopPang-DesignSystem <code>03df3a8</code>)</li><li class="task done"><input type="checkbox" disabled checked> <code>radius.yaml</code>: <code>card</code> 1rem(원천 <code>16px</code>), <code>font-family.yaml</code>: Pretendard — 확인: <code>npm test -- candidates-sync</code> 종료 코드 0, <code>npm test</code> 종료 코드 0(10개) (PopPang-DesignSystem <code>03df3a8</code>)</li></ul>
+<h3>3. Swift · Kotlin 생성기와 통일 검사 (R4, R5, R12, R15)</h3>
+<p>대상: <code>src/generators/swift</code>, <code>src/generators/kotlin</code>, 테스트 <code>generator-swift</code> · <code>generator-kotlin</code> · <code>unify</code></p>
+<p>건드리지 않을 것: <code>tokens/</code>, <code>src/model/</code>, <code>src/generators/css</code>, <code>src/generators/json</code>, <code>dist/</code></p>
+<p>완료 조건: <code>npm test -- generator-swift</code>, <code>npm test -- generator-kotlin</code>, <code>npm test -- unify</code> 각각 종료 코드 0</p>
+<ul class="tasks"><li class="task done"><input type="checkbox" disabled checked> 검사 먼저: 기대 출력 전체 일치 테스트 두 개와 <code>unify</code> 테스트를 써요. <code>unify</code>는 두 출력의 이름 · 값이 앱 세트와 같고 웹 세트 값(#e8503c 등)이 없어야 해요. 지금은 실패해야 해요 — 확인: 실패 <code>npx vitest run generator-swift</code> · <code>generator-kotlin</code> · <code>unify</code> 각각 종료 코드 1(생성기 없음) → 통과 <code>npm test -- generator-swift</code> · <code>npm test -- generator-kotlin</code> · <code>npm test -- unify</code> 각각 종료 코드 0. 기대 출력(<code>test/expected/PPTokens.swift</code> · <code>.kt</code>)은 생성기 결과를 사람이 읽어 확정했어요 (PopPang-DesignSystem <code>0b77e8a</code>)</li><li class="task done"><input type="checkbox" disabled checked> Swift: <code>import SwiftUI</code>만, <code>Color(red:green:blue:)</code>, <code>CGFloat</code>, 굵기 → <code>S-CoreDream-NName</code> · <code>SCDreamN</code>, 머리 주석에 원천 버전 — 확인: <code>npm test -- generator-swift</code> 종료 코드 0, <code>xcrun swiftc -typecheck … test/expected/PPTokens.swift</code> 종료 코드 0 (PopPang-DesignSystem <code>0b77e8a</code>)</li><li class="task done"><input type="checkbox" disabled checked> Kotlin: <code>package com.poppang.design.tokens</code>, <code>Color(0xFF…)</code>, <code>.dp</code>, <code>.sp</code>, 굵기 → <code>"scdreamN"</code>, 머리 주석에 원천 버전 — 확인: <code>npm test -- generator-kotlin</code> 종료 코드 0 (Kotlin 컴파일은 하지 않음, 3차에서 확인) (PopPang-DesignSystem <code>0b77e8a</code>)</li></ul>
+<h3>4. CSS 생성기 (R6, R12)</h3>
+<p>대상: <code>src/generators/css</code>, 테스트 <code>generator-css</code></p>
+<p>건드리지 않을 것: <code>tokens/</code>, <code>src/model/</code>, <code>src/generators/swift</code> · <code>kotlin</code> · <code>json</code>, <code>dist/</code></p>
+<p>완료 조건: <code>npm test -- generator-css</code> 종료 코드 0</p>
+<ul class="tasks"><li class="task done"><input type="checkbox" disabled checked> 검사 먼저: 기대 출력 전체 일치 테스트를 써요(<code>--pp-color-role-brand: #e8503c</code>, 웹 색 12개, <code>--pp-radius-card</code>, <code>--pp-font-family-base</code>, rem, 머리 주석). 지금은 실패해야 해요 — 확인: 실패 <code>npx vitest run generator-css</code> 종료 코드 1(생성기 없음) → 통과 <code>npm test -- generator-css</code> 종료 코드 0. 기대 출력 <code>test/expected/poppang-tokens.css</code>는 생성기 결과를 사람이 읽어 확정했어요 (PopPang-DesignSystem <code>1d055d4</code>)</li><li class="task done"><input type="checkbox" disabled checked> 웹 세트에서 <code>:root</code>의 <code>--pp-*</code>를 내요. 굵기 숫자는 내지 않아요 — 확인: <code>npm test -- generator-css</code> 종료 코드 0(5개), <code>npm test</code> 종료 코드 0(24개) (PopPang-DesignSystem <code>1d055d4</code>)</li></ul>
+<h3>5. JSON 생성기 (R12, R14)</h3>
+<p>대상: <code>src/generators/json</code>, 테스트 <code>generator-json</code></p>
+<p>건드리지 않을 것: <code>tokens/</code>, <code>src/model/</code>, 다른 생성기, <code>dist/</code></p>
+<p>완료 조건: <code>npm test -- generator-json</code> 종료 코드 0</p>
+<ul class="tasks"><li class="task done"><input type="checkbox" disabled checked> 검사 먼저: 기대 출력 전체 일치 테스트를 써요. 토큰마다 id · 세트 · 종류 · 컬렉션 · 값 · alias 체인 · 지원 플랫폼 · Swift · Kotlin · CSS 이름과 <code>$generated.sourceVersion</code> <code>0.1.0</code>을 봐요. 지금은 실패해야 해요 — 확인: 실패 <code>npx vitest run generator-json</code> 종료 코드 1(생성기 없음) → 통과 <code>npm test -- generator-json</code> 종료 코드 0. 기대 출력 <code>test/expected/tokens.json</code>은 생성기 결과를 사람이 읽어 확정했고, 적힌 이름이 실제 Swift · Kotlin · CSS 출력에 있는지도 대조해요 (PopPang-DesignSystem <code>e982c3d</code>)</li><li class="task done"><input type="checkbox" disabled checked> 앱 세트와 웹 세트를 JSON 하나로 내요 — 확인: 토큰 83개(앱 69 · 웹 14), <code>npm test</code> 종료 코드 0(29개) (PopPang-DesignSystem <code>e982c3d</code>)</li></ul>
+<h3>6. generate 진입 · check · 첫 태그 (R1, R3, R7)</h3>
+<p>대상: <code>scripts/generate</code>, <code>scripts/check</code>, 테스트 <code>generate</code> · <code>check</code>, <code>dist/</code> 4개 커밋, git 태그 <code>v0.1.0</code></p>
+<p>건드리지 않을 것: <code>package.json</code>, <code>tokens/</code>, <code>src/</code>, README · STATUS</p>
+<p>완료 조건: <code>npm run generate</code> 종료 코드 0이고 <code>dist/</code> 파일 4개가 생김, 깨끗한 상태에서 <code>npm run check</code> 종료 코드 0, <code>npm test -- generate</code> · <code>npm test -- check</code> 종료 코드 0</p>
+<ul class="tasks"><li class="task done"><input type="checkbox" disabled checked> 검사 먼저: 깨진 원천 fixture로 <code>generate</code>를 돌리면 종료 코드가 0이 아니고 <code>dist/</code>가 그대로여야 하는 테스트와, 임시 폴더에서 <code>dist/</code> 파일 하나를 손으로 고치면 <code>check</code>가 종료 코드 1이어야 하는 테스트를 써요. 지금은 실패해야 해요 — 확인: 실패 <code>npx vitest run generate</code> · <code>npx vitest run check</code> 종료 코드 1(스크립트 없음) → 통과 <code>npm test -- generate</code> 종료 코드 0(2개) · <code>npm test -- check</code> 종료 코드 0(4개: 고친 파일 · 원천 버전 바뀜 · 파일 없음 포함) (PopPang-DesignSystem <code>5e36352</code>)</li><li class="task done"><input type="checkbox" disabled checked> <code>generate</code>: 검사가 실패하면 파일을 쓰지 않아요 — 확인: <code>npm run generate</code> 종료 코드 0, dist 4개가 <code>test/expected/</code> 기대 출력과 같음(<code>cmp</code>) (PopPang-DesignSystem <code>5e36352</code>)</li><li class="task done"><input type="checkbox" disabled checked> <code>check</code>: 다시 만든 결과와 <code>dist/</code>를 머리 주석 · <code>$generated</code>까지 비교 — 확인: 깨끗한 상태에서 <code>npm run check</code> 종료 코드 0 (PopPang-DesignSystem <code>5e36352</code>)</li><li class="task done"><input type="checkbox" disabled checked> 태그 <code>v0.1.0</code> — 확인: <code>git ls-remote --tags origin v0.1.0</code> 종료 코드 0, <code>refs/tags/v0.1.0</code> → <code>5e36352</code> (PopPang-DesignSystem <code>5e36352</code>)</li></ul>
+<h3>7. README 통일 표 · STATUS.md · 통합 확인 (R11, R16, R1~R15)</h3>
+<p>대상: <code>README.md</code>(통일 표 세 부분, 로드맵 요약, 생성 파일 규칙), <code>STATUS.md</code>(R16 지원 상태 표), 테스트 <code>docs-tables</code></p>
+<p>건드리지 않을 것: <code>tokens/</code>, <code>src/</code>, <code>scripts/</code>, <code>dist/</code></p>
+<p>완료 조건: <code>npm test -- docs-tables</code> 종료 코드 0, <code>npm test</code> 종료 코드 0, <code>npm run check</code> 종료 코드 0</p>
+<p>눈 확인: README 통일 표에 원천 값과 분석 시점 AOS 코드의 차이(참고: mainRed #E06B00 → #DD0000, mainGray1 → mainGray, 팔레트 3, 간격 9 · 반경 3, 글자 스타일 26 → 11, scdream7 → 6, Inter · Noto → S-CoreDream)과 웹 세트 값(색 12 · Pretendard), "생성 파일을 직접 고치지 않는다" 규칙이 보여요. STATUS.md는 토큰 원천 · 앱 세트 · 웹 세트만 ready이고 웹 세트의 iOS · AOS 열은 not-planned예요</p>
+<ul class="tasks"><li class="task done"><input type="checkbox" disabled checked> 검사 먼저: README 통일 표가 앱 세트 토큰 id를 모두 담고 STATUS.md 값이 상태 5개 안에 있어야 하는 <code>docs-tables</code> 테스트를 써요. 지금은 실패해야 해요 — 확인: 실패 <code>npx vitest run docs-tables</code> 종료 코드 1(README · STATUS 없음) → 통과 <code>npm test -- docs-tables</code> 종료 코드 0(4개) (PopPang-DesignSystem <code>bfeb4e7</code>)</li><li class="task done"><input type="checkbox" disabled checked> README 통일 표와 로드맵 요약을 써요. 원천 밖 AOS 색은 넣지 않아요 — 확인: 눈 확인 README 통일 표 세 부분(앱 세트 69 · Android 차이 9행 · 웹 세트 14)과 생성 파일 규칙, <code>npm test -- docs-tables</code> 종료 코드 0 (PopPang-DesignSystem <code>bfeb4e7</code>)</li><li class="task done"><input type="checkbox" disabled checked> STATUS.md 지원 상태 표를 써요 — 확인: 눈 확인 토큰 원천 · 앱 세트 · 웹 세트만 ready, 웹 세트의 iOS · AOS 열 not-planned, <code>npm test -- docs-tables</code> 종료 코드 0 (PopPang-DesignSystem <code>bfeb4e7</code>)</li><li class="task done"><input type="checkbox" disabled checked> <code>npm test</code>와 <code>npm run check</code>를 전체로 실행해요 — 확인: <code>npm test</code> 종료 코드 0(39개), <code>npm run check</code> 종료 코드 0 (PopPang-DesignSystem <code>bfeb4e7</code>)</li></ul>
+<h3>8. React Native 출력과 플랫폼 추가 (R18, R3, R15, R16)</h3>
+<p>대상: <code>analysis/candidates.md</code>(RN 지금 값 열), <code>tokens/app/*.yaml</code>의 <code>platforms</code>, <code>src/model/validate</code>(지원 플랫폼에 <code>react-native</code>), <code>src/generators/react-native</code>, <code>scripts/generate</code>(dist 5개), <code>dist/react-native/tokens.ts</code>, <code>STATUS.md</code>(React Native 열), 테스트 <code>generator-react-native</code> · <code>unify</code> · <code>docs-tables</code> · <code>generate</code></p>
+<p>건드리지 않을 것: <code>tokens/web/</code>, Swift · Kotlin · CSS · JSON 생성기의 출력 형식, PopPang-RN 저장소</p>
+<p>완료 조건: <code>npm test -- generator-react-native</code> 종료 코드 0, <code>npm test</code> 종료 코드 0, <code>npm run check</code> 종료 코드 0</p>
+<ul class="tasks"><li class="task done"><input type="checkbox" disabled checked> 검사 먼저: RN 기대 출력 전체 일치 테스트, <code>unify</code>에 RN 출력이 앱 세트와 같고 웹 값이 없어야 하는 경우, <code>docs-tables</code>에 React Native 열, <code>generate</code>에 dist 5개를 넣어요. 지금은 실패해야 해요 — 확인: 실패 <code>npx vitest run generator-react-native</code> · <code>unify</code> · <code>docs-tables</code> · <code>generate</code> · <code>generator-json</code> 각각 종료 코드 1 → 통과 <code>npm test -- generator-react-native</code> 종료 코드 0, <code>npm test</code> 종료 코드 0(42개) (PopPang-DesignSystem <code>d30c4ad</code>)</li><li class="task done"><input type="checkbox" disabled checked> AI가 PopPang-RN <code>b13ce98</code> <code>src/PopPangDesignSystem/foundation/colors.ts</code>를 분석해 후보 표에 RN 지금 값을 적어요 — 확인: 눈 확인 앱 세트 표에 RN 지금 값 열(10색, <code>colors.ts:2-11</code>), <code>npm test -- candidates-sync</code> 종료 코드 0 (PopPang-DesignSystem <code>d30c4ad</code>)</li><li class="task done"><input type="checkbox" disabled checked> 앱 세트 <code>platforms</code>에 <code>react-native</code>를 넣고 <code>validate</code>가 받게 해요 — 확인: <code>npm test -- validate</code> 종료 코드 0 (PopPang-DesignSystem <code>d30c4ad</code>)</li><li class="task done"><input type="checkbox" disabled checked> <code>src/generators/react-native</code>: <code>export const ppTokens = { … } as const</code>, 머리 주석에 원천 버전 — 확인: <code>npm test -- generator-react-native</code> 종료 코드 0, <code>tsc --noEmit --strict --skipLibCheck tokens.ts</code> 종료 코드 0 (PopPang-DesignSystem <code>d30c4ad</code>)</li><li class="task done"><input type="checkbox" disabled checked> <code>scripts/generate</code> · <code>check</code>가 <code>dist/react-native/tokens.ts</code>까지 다뤄요. STATUS.md에 React Native 열을 더해요 — 확인: <code>npm run generate</code> 종료 코드 0(dist 5개, 기대 출력과 같음), <code>npm run check</code> 종료 코드 0, <code>npm test -- docs-tables</code> 종료 코드 0 (PopPang-DesignSystem <code>d30c4ad</code>)</li></ul>
+</section>
+<section id="s8"><h2>근거 1. seed-design (dev <code>1de4a04</code>, 2026-11-28)</h2>
+<p>gp-research-app(sonnet) 조사예요. 저장소 github.com/daangn/seed-design, depth 1 clone.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>모노레포</td><td>bun 워크스페이스, 빌드 <code>ultra -r</code>, 버전 · 배포 changesets</td><td><code>package.json</code></td></tr><tr><td>패키지</td><td><code>rootage</code>(토큰 YAML, <code>@seed-design/rootage-artifacts</code> 3.6.0), <code>css</code> 3.5.0, <code>qvism-preset</code>, <code>react</code> 3.5.0(84폴더), <code>react-headless/*</code> 40개, <code>lynx-*</code>, <code>cli</code>, <code>codemod</code> 2.1.0, <code>figma</code>, <code>mcp</code>, <code>docs-mcp</code></td><td><code>packages/*/package.json</code></td></tr><tr><td>의존 방향(웹)</td><td><code>rootage</code> → <code>qvism-preset</code> → <code>css</code> → <code>react</code>, <code>react</code>는 <code>react-headless/*</code>를 조합</td><td><code>ARCHITECTURE.md:19</code></td></tr><tr><td>토큰 원천</td><td>YAML <code>kind: Tokens</code>, 컴포넌트는 <code>kind: ComponentSpec</code>(JSON Schema 검증)</td><td><code>packages/rootage/color.yaml:1-8</code>, <code>components/action-button.yaml:1-8</code></td></tr><tr><td>컬렉션 · 모드</td><td><code>global(default)</code>, <code>color(theme-light · theme-dark)</code>, <code>motion(preferred · reduced)</code>, <code>viewport-width(base 0 · sm 480 · md 768 · lg 1280 · xl 1440)</code></td><td><code>packages/rootage/collections.yaml:5-33</code></td></tr><tr><td>이름 규칙</td><td><code>$type.category.name</code>, 반걸음은 <code>x0_5</code>. 생성 CSS 변수는 <code>--seed-color-bg-brand-solid</code></td><td><code>packages/rootage/AGENTS.md:10</code>, <code>packages/css/vars/color/bg.mjs</code></td></tr><tr><td>생성 순서</td><td><code>generate:all</code> = rootage → qvism → lynx → docs. 생성기 언어는 css, typescript, tailwind3 · 4, jsonschema, breakpoints, exchange</td><td><code>package.json</code>, <code>ecosystem/rootage/core/src/languages/</code></td></tr><tr><td>네이티브 출력</td><td><code>.swift</code> · <code>.kt</code> · <code>.kts</code> 0개. README만 "React, iOS, Android, Lynx"를 말함</td><td><code>git ls-files</code> 0건, <code>README.md:6</code>, <code>packages/rootage/README.md:10</code></td></tr><tr><td>엔진 공개 여부</td><td><code>rootage-core</code> · <code>rootage-cli</code>는 <code>"private": true</code>, <code>0.0.0</code></td><td><code>ecosystem/rootage/core/package.json:2-4</code>, <code>ecosystem/rootage/cli/package.json:2-4</code></td></tr><tr><td>토큰 수</td><td>색 217(palette 104, bg 45, fg 22 등), font-size 28, line-height 28, font-weight 3, dimension 25, radius 11, shadow 3, duration 8, timing-function 7, haptic 13, 컴포넌트 스펙 106</td><td><code>packages/rootage/*.yaml</code></td></tr><tr><td>테마</td><td>색 토큰마다 light · dark 값, CSS는 <code>[data-seed-color-mode]</code>로 전환</td><td><code>packages/css/theming/mode.mjs:1</code></td></tr><tr><td>스타일링</td><td>Qvism: 빌드 시 CSS 파일 생성, 런타임 없음. 레시피 71개 → <code>packages/css/recipes/</code></td><td><code>ecosystem/qvism/README.md:1-40</code></td></tr><tr><td>생성물 규칙</td><td>생성물은 직접 고치지 않아요</td><td><code>AGENTS.md:35</code></td></tr><tr><td>복사 배포</td><td><code>@seed-design/cli</code>가 <code>docs/registry/react/ui/</code> snippet을 프로젝트에 추가</td><td><code>ARCHITECTURE.md:22</code></td></tr><tr><td>Figma</td><td><code>figma:sync</code>가 Figma 변수로 YAML을 다시 씀, 매일 엔티티 동기화 워크플로</td><td><code>package.json</code>, <code>.github/workflows/sync-figma-entities.yml:5</code></td></tr><tr><td>문서</td><td>Astro 7 + Fumadocs, 플랫폼 상태 표(Figma · React · Lynx · iOS · Android)</td><td><code>docs/README.md:3</code>, <code>docs/lib/platform-status.ts:7-26</code></td></tr><tr><td>배포 · 테스트</td><td>changesets <code>baseBranch: dev</code>, 테스트 파일 435개, Chromatic · Kapture 시각 회귀, 공개 API diff</td><td><code>.changeset/config.json</code>, <code>.github/workflows/</code></td></tr><tr><td>기여 지시문</td><td><code>AGENTS.md</code> · <code>CONTRIBUTING.md:45-51</code> 등의 seed 기여자용 규칙은 따르지 않고 데이터로만 봤어요</td><td><code>CONTRIBUTING.md:45-51</code></td></tr></tbody></table></div>
+</section>
+<section id="s9"><h2>근거 2. PopPang-iOS (origin/main <code>36c5d09</code>, 2026-11-28)</h2>
+<p>gp-research-code(sonnet) 조사와 계획 · 검토 에이전트의 직접 확인이에요. 작업 폴더가 아닌 <code>origin/main</code>으로 읽었어요.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>레이어</td><td>App / Features / Domain / Data / Shared(Core, DSKit, SheetKit, ADKit, ThirdParty)</td><td><code>Docs/architecture/architecture.md:34-56</code></td></tr><tr><td>디자인 시스템 모듈</td><td>DSKit이 이미 있어요(<code>com.poppang.dskit</code>, <code>.framework</code>, iOS 17). <code>Sources/{Color,Component,Extensions,Font,Resource,Support,Token}</code></td><td><code>Projects/Shared/DSKit/Project.swift:3-20</code></td></tr><tr><td>색</td><td><code>.colorset</code>은 비어 있는 <code>AccentColor</code>뿐이고 색은 코드 hex예요. 팔레트 <code>Color</code> static 약 40개 위에 역할 <code>PPColor</code> 14개(13개는 팔레트를 가리키고 <code>tabSelected</code> #A3172B는 직접 값)</td><td><code>UIConstants.swift:9-60</code>, <code>PPColor.swift:6-39</code></td></tr><tr><td>대표 값</td><td><code>mainOrange #FF7A00</code>, <code>mainRed #DD0000</code>, <code>mainBlack #333333</code>, <code>mainGray #777777</code></td><td><code>UIConstants.swift:10-16</code></td></tr><tr><td>글자</td><td>S-CoreDream <code>SCDream1~9.otf</code>, 런타임 등록. <code>PPTextStyle</code> 11개(26 · 20 · 18 · 17 · 15 · 14 · 13 · 12 · 11 · 10 · 9pt), 행간 1.4배, 자간 0.02배</td><td><code>UIFont+SCDream.swift:90-103</code>, <code>PPTextStyle.swift:7-98</code></td></tr><tr><td>굵기 → 파일</td><td>light 3, regular 4, medium 5, bold 6, extraBold 7</td><td><code>UIFont+SCDream.swift:6-28</code></td></tr><tr><td>간격 · 반경</td><td><code>PPSpacing</code> s4 · 5 · 8 · 10 · 12 · 15 · 20 · 24와 <code>screenHorizontal</code> 15, <code>PPRadius</code> small 5 · medium 10 · large 16</td><td><code>PPSpacing.swift:5-27</code></td></tr><tr><td>하드코딩</td><td><code>.padding(숫자)</code> 약 315~335곳, <code>.scdream(</code> 253곳/49파일(DSKit 정의 포함, 문서 기준 153), <code>PPColor.</code> 사용 21곳/9파일</td><td>git grep, <code>design-system.md:140</code></td></tr><tr><td>그림자 · 모션</td><td>토큰 없음. <code>.shadow(</code> 8곳, <code>withAnimation</code> · <code>.animation(</code> 36곳</td><td>git grep</td></tr><tr><td>컴포넌트</td><td>모두 SwiftUI. <code>PPButtonStyle</code>(large 56 · medium 44 · small 32), 텍스트필드 4종, <code>CustomPopupView</code>, SheetKit 시트, 스켈레톤. 토스트 · 칩은 이름 검색으로 못 찾음</td><td><code>Component/*</code>, <code>PPButtonStyle.swift:5,100</code></td></tr><tr><td>카탈로그</td><td><code>DSKitDemo</code> 앱의 <code>DSKitCatalogView</code></td><td><code>Projects/Shared/DSKit/Demo/Sources/*</code></td></tr><tr><td>다크 모드</td><td>없음. <code>UIUserInterfaceStyle: Light</code></td><td><code>Projects/App/Project.swift:125</code></td></tr><tr><td>아이콘</td><td>DSKit imageset 78개(대부분 PNG), SF Symbols 70곳</td><td><code>DSKitResource.swift:4-10</code></td></tr><tr><td>외부 패키지</td><td><code>Tuist/Package.swift</code>에 exact 버전, ThirdParty 허브. 사내 PopPangListKit 1.1.0, PopPangRN. SDUI 패키지는 쓰지 않음</td><td><code>Tuist/Package.swift:137-147</code></td></tr><tr><td>테스트</td><td>DSKit에는 테스트 타깃이 없고, 시각 확인은 DSKitDemo로 해요. SwiftLint 없음</td><td><code>Docs/development/testing.md</code>, <code>swiftstyle.md:21</code></td></tr><tr><td>저장소 규칙</td><td><code>AGENTS.md</code> 1장은 코드 변경 전 계획서와 사용자 승인을 요구해요. 이 테크 스펙이 그 계획서이고, 4단계 전에 승인을 받아요</td><td><code>AGENTS.md</code> 1장</td></tr></tbody></table></div>
+</section>
+<section id="s10"><h2>근거 3. PopPang-AOS (main <code>26831e2</code>, 2026-11-28)</h2>
+<p>gp-research-code(sonnet) 조사와 직접 확인이에요. depth 1 clone이고 아키텍처 문서는 없어 폴더 이름을 따랐어요.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>UI 기술</td><td>Compose만 써요(<code>res/layout</code> 0개), Material3, Compose BOM 2025.12.01, Kotlin 2.3.0</td><td><code>app/build.gradle.kts:90,94,110</code></td></tr><tr><td>모듈</td><td><code>:app</code> 하나, 디자인 시스템 모듈 없음. version catalog 사용</td><td><code>settings.gradle.kts:45</code>, <code>gradle/libs.versions.toml</code></td></tr><tr><td>저장소 해석</td><td>google, mavenCentral, 로컬 <code>Vendor/PopPangRN/repository</code>, GitHub Packages(자격 증명 있을 때만), kakao, naver</td><td><code>settings.gradle.kts:14-40</code></td></tr><tr><td>색</td><td><code>ui/theme/Color.kt</code>에 최상위 <code>val</code> 19개, 시맨틱 이름 없음. <code>mainOrange</code> #FF7A00, <code>mainRed</code> #E06B00, google #FFFFFF, apple #000000</td><td><code>ui/theme/Color.kt:5-27</code></td></tr><tr><td>하드코딩 색</td><td><code>Color(0x</code> 127건 중 <code>ui/theme</code> 밖 108건. 리뉴얼 전용 <code>RenewalInk</code> 등 따로 정의</td><td><code>view/renewal/RenewalUi.kt:44-47</code></td></tr><tr><td>Material 연결</td><td><code>lightColorScheme()</code> · <code>darkColorScheme()</code>를 인자 없이 호출해 브랜드 색이 연결되지 않음</td><td><code>ui/theme/Theme.kt:11-12</code></td></tr><tr><td>글자</td><td>S-CoreDream 9개 + Inter · Noto Sans KR. <code>Type.kt</code>에 <code>TextStyle</code> 최상위 <code>val</code> 26개(7~24sp, 행간 1.4배, 자간 0.02em), <code>MaterialTheme.typography</code> 미연결. 리뉴얼은 <code>RenewalUi.kt</code>에 별도 <code>FontFamily</code></td><td><code>ui/theme/Type.kt:9-17</code>, <code>RenewalUi.kt:49-75</code></td></tr><tr><td>간격 · 반경</td><td><code>dimens.xml</code>과 간격 상수 없음. <code>N.dp</code> 756건, <code>RoundedCornerShape(</code> 76건</td><td>git grep</td></tr><tr><td>컴포넌트</td><td>기존 <code>CustomButton</code>~<code>CustomButton5</code>, 리뉴얼 <code>RenewalPrimaryButton</code> · <code>RenewalChip</code> · <code>RenewalTag</code>. Toast · ModalBottomSheet(18) · AlertDialog(11)는 화면마다 직접 호출</td><td><code>view/CustomButton.kt:35</code>, <code>view/renewal/RenewalUi.kt:106-208</code></td></tr><tr><td>다크 모드</td><td>사실상 없음(<code>values-night</code> 없음, 색 하드코딩)</td><td><code>ui/theme/Theme.kt:15-18</code></td></tr><tr><td>아이콘</td><td><code>drawable</code> PNG 42개 + XML 4개, <code>drawable-nodpi</code> PNG 26개</td><td><code>git ls-files app/src/main/res/drawable*</code></td></tr><tr><td>사내 패키지</td><td><code>poppang-rn-android</code> 1.6.0. SDUI 의존 없음</td><td><code>gradle/libs.versions.toml:34-35</code></td></tr><tr><td>명령</td><td><code>:app:assembleDebug</code>, <code>:app:bundleRelease</code>(README는 Windows 표기), ktlint 플러그인 14.0.1</td><td><code>README.md:11,26</code>, <code>build.gradle.kts:7</code></td></tr></tbody></table></div>
+</section>
+<section id="s11"><h2>근거 4. PopPang-FE (main <code>d5d746d</code>, 2026-11-28)</h2>
+<p>gp-research-code(sonnet) 조사와 직접 확인이에요. depth 1 clone이에요.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>스택</td><td>Next.js 16.2.10(app router), React 19.2.4, Tailwind ^4(<code>@tailwindcss/postcss</code>), CSS Modules 2개. UI 라이브러리 없음, runtime dependency 3개</td><td><code>package.json:20-35</code>, <code>postcss.config.mjs:1-7</code></td></tr><tr><td>레이어</td><td><code>app</code> → <code>features</code> → <code>shared</code>, <code>features</code> → <code>generated</code>. <code>scripts/architecture-check.mjs</code>가 강제</td><td><code>docs/architecture.md:32-45</code>, <code>architecture-check.mjs:154-183</code></td></tr><tr><td>색</td><td><code>:root</code> CSS 변수 12개를 <code>@theme inline</code>의 <code>--color-*</code> 12개가 참조. <code>--brand</code> #e8503c 등, #ffffff(<code>--surface</code>) 하나만 앱 값과 같음</td><td><code>src/shared/styles/globals.css:3-30</code></td></tr><tr><td>글자</td><td><code>next/font/local</code>로 Pretendard Variable, 크기 스케일은 Tailwind 기본. <code>font-semibold</code> 4번</td><td><code>src/app/layout.tsx:10-15</code></td></tr><tr><td>반경 · 그림자</td><td><code>--radius-card: 1rem</code> 하나, <code>--shadow-card</code> 하나, 모션 토큰 없음</td><td><code>globals.css:32-34</code></td></tr><tr><td>공통 UI</td><td><code>src/shared/ui</code>에 <code>refresh-button.tsx</code> 하나. 버튼 클래스가 5곳에 복붙</td><td><code>not-found.tsx:22</code>, <code>popup-card.tsx:30</code></td></tr><tr><td>다크 모드 · Storybook</td><td>둘 다 없음. Playwright e2e 3개, 스크린샷 비교 없음</td><td><code>globals.css:3-16</code>, <code>playwright.config.ts</code></td></tr><tr><td>패키지 구조</td><td>단일 앱, <code>.npmrc</code> 없음</td><td><code>package.json</code></td></tr><tr><td>명령</td><td><code>npm run verify</code> = api · security · architecture · lint · typecheck · test · test:ops · e2e · build</td><td><code>package.json:19</code>, <code>scripts/verify.mjs:5-15</code></td></tr><tr><td>저장소 규칙</td><td>승인 없는 dependency · 아키텍처 추가 금지, 완료 전 <code>npm run verify</code>, 첫 수직 단위에서 범용 디자인 시스템을 만들지 않음 → Q10과 6단계 완료 조건에 반영</td><td><code>AGENTS.md:14-16</code></td></tr></tbody></table></div>
+</section>
+<section id="s12"><h2>근거 5. seed-design 문서 사이트 · 라이브러리 · MCP (dev <code>1de4a04</code>, 2026-11-28)</h2>
+<p>gp-research-app(sonnet) 조사와 검토 에이전트의 직접 확인이에요. 고쳐 달라는 요청(D-16)에 맞춰 문서 사이트 · 라이브러리 · MCP · AI 연동을 다시 봤어요.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>문서 정보 구조</td><td>최상위 섹션 10개(get-started, foundations, components, patterns, react, lynx, ai-integration, updates, breeze, docs). <code>SECTIONS</code> 배열 하나가 콘텐츠 · 라우트 · llms · 검색 태그를 만들어요</td><td><code>docs/src/content/sections.ts:15-26</code></td></tr><tr><td>Foundations</td><td>color(palette · role), design-token, typography, spacing, radius, elevation, gradient, motion, layout, state, iconography, feedback, writing, voice-and-tone, inclusive-design, international-design</td><td><code>docs/content/foundations/</code></td></tr><tr><td>토큰 렌더링</td><td><code>ColorGrid</code>가 <code>$color.palette.&lt;prefix&gt;-&lt;n&gt;</code>를 light · dark로 풀어 <code>ColorSwatch</code>에 넘겨요. <code>TokenReference</code>가 토큰 id를 prefix로 걸러 이름 · 값 · 참조 체인 표로 그려요. 타이포 · 간격 · 반경 전용 시각화 컴포넌트는 없어요</td><td><code>docs/components/color-grid.tsx:12-40</code>, <code>docs/components/token-reference.tsx:1-42</code></td></tr><tr><td>컴포넌트 쪽</td><td>디자인 가이드(Anatomy · Properties · Guidelines, 약 55쪽)와 React 쪽(라이브 예제 · 설치 · Props 표 · <code>ComponentSpecBlock</code>)이 따로 있어요</td><td><code>docs/content/components/action-button.mdx:6-60</code>, <code>docs/content/react/components/action-button.mdx:6-30</code></td></tr><tr><td>예제 렌더링</td><td><code>ComponentExample</code>이 Astro island(<code>client:visible</code>)로 React 컴포넌트를 직접 렌더해요(iframe 아님). Stackflow만 iframe이고 Storybook은 별도 사이트예요</td><td><code>docs/src/mdx/islands/ComponentExample.astro:1-45</code>, <code>docs/.storybook/main.ts:7-22</code></td></tr><tr><td>플랫폼 상태</td><td><code>ProgressBoardTable</code>이 Figma · React · Lynx · iOS · Android 열을 보여 줘요. 값은 Sanity(<code>&lt;platform&gt;Status</code>)에 있고 빌드 때 JSON 스냅숏이 돼요</td><td><code>docs/lib/platform-status.ts:7-24</code>, <code>docs/scripts/prepare-sanity-snapshot.ts:1-15</code></td></tr><tr><td>검색 · 다크 모드 · 변경 이력</td><td>Orama 색인(한국어 토크나이저, 문서 · changelog · 컴포넌트 · 토큰), 헤더 다크 모드 토글, CHANGELOG 파싱 뷰어와 업그레이드 가이드, archive 버전 문서. 다국어는 없어요</td><td><code>docs/src/pages/api/search.json.ts:1-25</code>, <code>docs/src/shell/root-attributes.ts:6-12</code>, <code>docs/components/docs-version-switcher.tsx:1-40</code></td></tr><tr><td>기술 · 배포</td><td>Astro 정적 빌드 + <code>@fumadocs/astro@0.3.0</code> + React island, Sanity는 상태 데이터, Cloudflare Pages(<code>seed-design-v3</code>) 배포</td><td><code>docs/astro.config.ts:1-30</code>, <code>.github/workflows/deploy-seed-design-docs-prod-pages.yml:145</code></td></tr><tr><td>토큰 데이터</td><td>문서가 <code>packages/rootage/__generated__/**/*.json</code>과 <code>@seed-design/rootage-artifacts</code>를 import하고 <code>/rootage/**</code>로 같은 JSON을 게시해요</td><td><code>docs/lib/rootage.ts:1-20</code>, <code>docs/src/pages/rootage/[...path].ts:1-25</code></td></tr><tr><td>llms.txt</td><td><code>/llms.txt</code>, <code>/&lt;section&gt;/llms.txt</code>, <code>/llms/&lt;section&gt;/&lt;slug&gt;.txt</code>, <code>/&lt;section&gt;/llms-full.txt</code>. MDX AST 룰 13개(토큰 표 · 예제 · 상태 등)로 텍스트를 만들어요. 쪽마다 "LLM용 마크다운" 액션이 있어요</td><td><code>docs/lib/llms/AGENTS.md:1-30</code>, <code>docs/scripts/generate-llms-full.ts:13-22</code>, <code>docs/src/layouts/DocsArticle.astro:54</code></td></tr><tr><td>문서 MCP</td><td><code>@seed-design/docs-mcp</code> 0.7.1 public, stdio, tool 8개(discover_seed_docs · list_docs · get_doc · get_full_docs · get_rootage · list_icons · search_icons · get_icon_details), 데이터는 seed-design.io를 런타임 fetch(LRU 5분 · 100개 · 50MB), <code>claude mcp add seed-docs -- npx -y @seed-design/docs-mcp</code></td><td><code>packages/docs-mcp/src/tools/</code>, <code>packages/docs-mcp/src/fetch.ts:8-10</code>, <code>docs/content/ai-integration/(mcp)/docs-mcp.mdx</code></td></tr><tr><td>Figma MCP</td><td><code>@seed-design/mcp</code> 3.0.2 public, stdio, REST · WebSocket(포트 3055), tool 13개 + <code>--experimental</code> 편집 5개, prompt 2개, Figma 플러그인과 channel로 연결</td><td><code>packages/mcp/src/tools.ts:167-714</code>, <code>packages/mcp/src/prompts.ts:4,32</code>, <code>tools/figma-mcp/src/ui/App.tsx:52</code></td></tr><tr><td>Skill</td><td><code>npx skills add https://github.com/daangn/seed-design --skill seed-design</code>. 문서를 복사하지 않고 탐색 · 판정 절차와 Doctor(읽기 전용 진단)만 둬요</td><td><code>skills/seed-design/SKILL.md:1-25</code>, <code>docs/content/ai-integration/skill/doctor.mdx:6-20</code></td></tr><tr><td>npm 공개 패키지</td><td>최상위 20개(react 3.5.0, css 3.5.0, rootage-artifacts 3.6.0, tailwind4-theme, vite · webpack · rsbuild 플러그인, cli 1.7.4, codemod, figma, mcp, docs-mcp, lynx-* 등)와 headless · utils 패키지. 검토가 <code>private</code>이 없는 패키지를 104개 셌어요</td><td>각 <code>packages/*/package.json</code></td></tr><tr><td>설치 방식</td><td><code>@seed-design/react @seed-design/css</code> + <code>import "@seed-design/css/base.css"</code>, Tailwind v4는 <code>@import "@seed-design/tailwind4-theme"</code>. 라이브러리 작성자는 SEED를 <code>peerDependencies</code>로만 선언해요(CSS 두 벌 방지)</td><td><code>docs/content/react/getting-started/installation/vite.mdx:6-30</code>, <code>styling/tailwind-css.mdx:29-33</code>, <code>library-authors.mdx:11-18</code></td></tr><tr><td>CLI registry</td><td><code>npx @seed-design/cli@latest add ui:action-button</code>, <code>docs/registry/react/{ui,block,breeze,icon,lib}</code>, <code>seed-design.json</code> 설정</td><td><code>docs/content/react/getting-started/cli/commands.mdx:6-16</code>, <code>docs/registry/schema.ts:1-40</code></td></tr><tr><td>네이티브 지원</td><td>iOS · Android 설치 안내 쪽과 네이티브 토큰 사용 안내가 없어요. 상태 표 열만 있어요</td><td><code>docs/src/content/sections.ts:15-26</code>, <code>packages/rootage/README.md:10</code></td></tr><tr><td>Rootage CDN</td><td>npm JSON을 R2에 불변 버전(<code>/rootage/v{version}/…</code>)으로 두고 Worker로 제공해요. 대상 사용자는 명시가 없어요</td><td><code>tools/rootage-cdn/README.md:3-11</code></td></tr><tr><td>확인 못 함</td><td>docs-mcp tool 이름이 문서(<code>discover_tools</code> · <code>list_react_*</code> 등)와 코드(8개)에서 달라요. 컴포넌트별 iOS · Android 상태 값은 Sanity에만 있어요</td><td><code>docs-mcp.mdx</code>, <code>component.ts:80-90</code></td></tr></tbody></table></div>
+</section>
+<section id="s13"><h2>근거 6. PopPang-RN (main <code>b13ce98</code>, 2026-11-29)</h2>
+<p>메인이 직접 읽었어요(조사 서브에이전트 없음).</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>스택</td><td>React Native 0.86.0, TypeScript ^5.8.3. iOS · AOS 앱에 Nativepiece로 들어가요(iOS <code>PopPangRN</code> 패키지, AOS <code>poppang-rn-android</code> 1.6.0)</td><td><code>package.json</code>, 근거 2 · 3</td></tr><tr><td>디자인 시스템 폴더</td><td><code>src/PopPangDesignSystem/</code>에 파일 7개: <code>foundation/colors.ts</code> · <code>foundation/date.ts</code> · <code>index.ts</code>, 컴포넌트 <code>PopPangNavigationHeader</code> · <code>PopPangSelectableChip</code> · <code>form/PopPangFormControls</code> · <code>form/PopPangRecommendationCategoryPicker</code></td><td><code>git ls-files src/PopPangDesignSystem</code></td></tr><tr><td>색</td><td><code>colors</code> 10개: background #F8F8F8 · black #333333 · categoryOrange #FFF4EA · gray #777777 · gray2 #AAAAAA · gray3 #CCCCCC · green #006813 · orange #FF7A00 · red #DD0000 · white #FFFFFF. 값이 iOS 팔레트와 같아요(red는 iOS #DD0000, AOS는 #E06B00)</td><td><code>src/PopPangDesignSystem/foundation/colors.ts:2-11</code></td></tr></tbody></table></div>
+</section>
+<section id="s14"><h2>진행과 이력</h2>
+<h3>구현 기록 (<code>d30c4ad</code>, 2026-11-29)</h3>
+<p>구현은 second-brain이 아니라 새 저장소 PopPang-DesignSystem(<a href="https://github.com/team-PopPang/PopPang-DesignSystem">https://github.com/team-PopPang/PopPang-DesignSystem</a>, 비공개, <code>main</code>)에서 해요. 아래 파일은 그 저장소의 커밋 <code>ac1bab6</code>(1단계), <code>69df272</code>(앱 세트 판정 확정), <code>03df3a8</code>(2단계), <code>164bcdc</code>(웹 세트 판정 확정), <code>0b77e8a</code>(3단계), <code>1d055d4</code>(4단계), <code>e982c3d</code>(5단계), <code>5e36352</code>(6단계, 태그 <code>v0.1.0</code>), <code>bfeb4e7</code>(7단계), <code>d30c4ad</code>(8단계, 태그 <code>v0.2.0</code>) 기준이에요.</p>
+<figure><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" class="arch-svg" viewBox="0 0 980 1514" role="img" aria-label="Poppang Design 1차 구현 (PopPang-DesignSystem d30c4ad · v0.2.0)" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<style>
+svg.arch-svg{--a-bg:#ffffff;--a-band:#f1f4f7;--a-fg:#1b2430;--a-muted:#5d6b78;--a-add:#1f9d55;--a-add-bg:#e8f6ee;--a-mod:#d9730d;--a-mod-bg:#fdf0e3;--a-del:#d93636;--a-del-bg:#fdecec;--a-same:#8a96a3;--a-box:#ffffff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) svg.arch-svg,svg.arch-svg:root{--a-bg:#12171d;--a-band:#1b232c;--a-fg:#e4e9ee;--a-muted:#98a6b3;--a-add:#4cc38a;--a-add-bg:#15302a;--a-mod:#f0a050;--a-mod-bg:#33261a;--a-del:#f07070;--a-del-bg:#3a1d1f;--a-same:#7d8995;--a-box:#151c23}}
+:root[data-theme="dark"] svg.arch-svg{--a-bg:#12171d;--a-band:#1b232c;--a-fg:#e4e9ee;--a-muted:#98a6b3;--a-add:#4cc38a;--a-add-bg:#15302a;--a-mod:#f0a050;--a-mod-bg:#33261a;--a-del:#f07070;--a-del-bg:#3a1d1f;--a-same:#7d8995;--a-box:#151c23}
+svg.arch-svg .bg{fill:var(--a-bg)}svg.arch-svg .band{fill:var(--a-band)}svg.arch-svg .lay{font-size:12px;font-weight:700;fill:var(--a-fg)}svg.arch-svg .sub{font-size:11px;fill:var(--a-muted)}
+svg.arch-svg .t{font-size:12.5px;font-weight:700;fill:var(--a-fg)}svg.arch-svg .l{font-size:11.5px;fill:var(--a-muted)}svg.arch-svg .ld{font-size:11.5px;fill:var(--a-del);text-decoration:line-through}
+svg.arch-svg .add{fill:var(--a-add-bg);stroke:var(--a-add);stroke-width:1.8}svg.arch-svg .mod{fill:var(--a-mod-bg);stroke:var(--a-mod);stroke-width:1.8}
+svg.arch-svg .del{fill:var(--a-del-bg);stroke:var(--a-del);stroke-width:1.8;stroke-dasharray:6 4}svg.arch-svg .same{fill:var(--a-box);stroke:var(--a-same);stroke-width:1.2;stroke-dasharray:5 4}
+svg.arch-svg .s-add{fill:var(--a-add)}svg.arch-svg .s-mod{fill:var(--a-mod)}svg.arch-svg .s-del{fill:var(--a-del)}svg.arch-svg .ar{fill:none;stroke:var(--a-muted);stroke-width:1.4}svg.arch-svg .ah{fill:var(--a-muted)}svg.arch-svg .al{font-size:10.5px;fill:var(--a-muted)}svg.arch-svg .alb{fill:var(--a-band);opacity:.92}
+</style>
+<defs><marker id="g6-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+<rect class="bg" x="0" y="0" width="980" height="1514"/>
+<rect class="band" x="6" y="10" width="968" height="56" rx="8"/>
+<text class="lay" x="18" y="34">소비자</text>
+<text class="sub" x="18" y="50">앱 · 웹 · 에이전트</text>
+<text class="l" x="218" y="36">바뀌지 않음</text>
+<rect class="band" x="6" y="74" width="968" height="243" rx="8"/>
+<text class="lay" x="18" y="98">dist · 문서</text>
+<text class="sub" x="18" y="114">1차</text>
+<rect class="band" x="6" y="325" width="968" height="422" rx="8"/>
+<text class="lay" x="18" y="349">생성기</text>
+<text class="sub" x="18" y="365">src/model · src/generators</text>
+<rect class="band" x="6" y="755" width="968" height="196" rx="8"/>
+<text class="lay" x="18" y="779">토큰 원천</text>
+<text class="sub" x="18" y="795">Rootage 형식 YAML</text>
+<rect class="band" x="6" y="959" width="968" height="405" rx="8"/>
+<text class="lay" x="18" y="983">테스트</text>
+<rect class="band" x="6" y="1372" width="968" height="98" rx="8"/>
+<text class="lay" x="18" y="1396">설정</text>
+<path class="ar" d="M507,455 L479,446.5" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M218,446.5 H208 V804 H218" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M218,999.5 H196 V455 H507" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M467.44,973 V960 H184 V446.5 H218" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M580.94,1026 L339.62,1054" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M218,1080.5 H172 V902 H718" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M218,446.5 H160 V893.5 H218" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M467,544.5 L439,544.5" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M366.5,599 L328.5,571" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M328.5,518 L648,490" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M505.24,1054 V1035 H148 V544.5 H467" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M218,1161.5 H136 V625.5 H218" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M559,599 V576 H124 V455 H507" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M504,1135 V1110 H112 V625.5 H543" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M218,706.5 H100 V544.5 H218" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M218,706.5 H88 V455 H507" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M218,1242.5 H76 V706.5 H218" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M487,365.5 L459,365.5" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M218,365.5 H64 V544.5 H467" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M218,365.5 H52 V706.5 H218" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M338.5,339 L328.5,303" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M512.8,1216 V1179 H40 V365.5 H218" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M218,1323.5 H28 V276.5 H467" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M218,1323.5 H16 V276.5 H714" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M534,680 V637 H4 V544.5 H218" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M218,365.5 H-8 V706.5 H518" marker-end="url(#g6-ah)"/>
+<path class="ar" d="M490.12,1297 V1250 H-20 V706.5 H518" marker-end="url(#g6-ah)"/>
+<rect class="add" x="218" y="88" width="213" height="53" rx="6"/>
+<text class="t" x="230" y="108"><tspan class="s-add">+ </tspan>dist/ios/PPTokens.swift</text>
+<text class="l" x="230" y="126">원천 버전 0.2.0</text>
+<rect class="add" x="459" y="88" width="220.56" height="53" rx="6"/>
+<text class="t" x="471" y="108"><tspan class="s-add">+ </tspan>dist/android/PPTokens.kt</text>
+<text class="l" x="471" y="126">원천 버전 0.2.0</text>
+<rect class="add" x="218" y="169" width="279" height="53" rx="6"/>
+<text class="t" x="230" y="189"><tspan class="s-add">+ </tspan>dist/react-native/tokens.ts</text>
+<text class="l" x="230" y="207">ppTokens as const · tsc --strict 통과</text>
+<rect class="add" x="525" y="169" width="243.24" height="53" rx="6"/>
+<text class="t" x="537" y="189"><tspan class="s-add">+ </tspan>dist/web/poppang-tokens.css</text>
+<text class="l" x="537" y="207">원천 버전 0.2.0</text>
+<rect class="add" x="218" y="250" width="221" height="53" rx="6"/>
+<text class="t" x="230" y="270"><tspan class="s-add">+ </tspan>dist/json/tokens.json</text>
+<text class="l" x="230" y="288">토큰 83개 · names.reactNative</text>
+<rect class="add" x="467" y="250" width="219" height="53" rx="6"/>
+<text class="t" x="479" y="270"><tspan class="s-add">+ </tspan>README.md</text>
+<text class="l" x="479" y="288">통일 표 세 부분 · 규칙 · 로드맵</text>
+<rect class="add" x="714" y="250" width="210" height="53" rx="6"/>
+<text class="t" x="726" y="270"><tspan class="s-add">+ </tspan>STATUS.md</text>
+<text class="l" x="726" y="288">iOS · Android · 웹 지원 상태</text>
+<rect class="add" x="218" y="339" width="241" height="53" rx="6"/>
+<text class="t" x="230" y="359"><tspan class="s-add">+ </tspan>scripts/generate.mjs</text>
+<text class="l" x="230" y="377">검사 실패 시 dist 안 씀 · build()</text>
+<rect class="add" x="487" y="339" width="226" height="53" rx="6"/>
+<text class="t" x="499" y="359"><tspan class="s-add">+ </tspan>scripts/check.mjs</text>
+<text class="l" x="499" y="377">dist 4개를 다시 만든 결과와 비교</text>
+<rect class="add" x="218" y="420" width="261" height="53" rx="6"/>
+<text class="t" x="230" y="440"><tspan class="s-add">+ </tspan>src/model/load.mjs</text>
+<text class="l" x="230" y="458">loadSet(dir, set): YAML → 원천 모델</text>
+<rect class="add" x="507" y="420" width="282" height="70" rx="6"/>
+<text class="t" x="519" y="440"><tspan class="s-add">+ </tspan>src/model/validate.mjs</text>
+<text class="l" x="519" y="458">validateSet · resolve</text>
+<text class="l" x="519" y="475">alias · 모드 · 이름 · 지원 플랫폼 · 세트</text>
+<rect class="add" x="218" y="518" width="221" height="53" rx="6"/>
+<text class="t" x="230" y="538"><tspan class="s-add">+ </tspan>src/generators/names.mjs</text>
+<text class="l" x="230" y="556">id → 플랫폼 이름 · 앱 세트 묶음</text>
+<rect class="add" x="467" y="518" width="220.56" height="53" rx="6"/>
+<text class="t" x="479" y="538"><tspan class="s-add">+ </tspan>src/generators/swift.mjs</text>
+<text class="l" x="479" y="556">PPTokens.swift · SwiftUI만</text>
+<rect class="add" x="218" y="599" width="297" height="53" rx="6"/>
+<text class="t" x="230" y="619"><tspan class="s-add">+ </tspan>src/generators/kotlin.mjs</text>
+<text class="l" x="230" y="637">PPTokens.kt · com.poppang.design.tokens</text>
+<rect class="add" x="543" y="599" width="256" height="53" rx="6"/>
+<text class="t" x="555" y="619"><tspan class="s-add">+ </tspan>src/generators/css.mjs</text>
+<text class="l" x="555" y="637">poppang-tokens.css · 웹 세트 · rem</text>
+<rect class="add" x="218" y="680" width="272" height="53" rx="6"/>
+<text class="t" x="230" y="700"><tspan class="s-add">+ </tspan>src/generators/json.mjs</text>
+<text class="l" x="230" y="718">tokens.json · 두 세트 · 세 플랫폼 이름</text>
+<rect class="add" x="518" y="680" width="273.48" height="53" rx="6"/>
+<text class="t" x="530" y="700"><tspan class="s-add">+ </tspan>src/generators/react-native.mjs</text>
+<text class="l" x="530" y="718">앱 세트 → tokens.ts</text>
+<rect class="add" x="218" y="769" width="367" height="70" rx="6"/>
+<text class="t" x="230" y="789"><tspan class="s-add">+ </tspan>tokens/app/ 7개</text>
+<text class="l" x="230" y="807">platforms: ios · android · react-native</text>
+<text class="l" x="230" y="824">collections · color · dimension · radius · font-*</text>
+<rect class="add" x="218" y="867" width="472" height="53" rx="6"/>
+<text class="t" x="230" y="887"><tspan class="s-add">+ </tspan>tokens/web/ 4개</text>
+<text class="l" x="230" y="905">collections · color(12) · radius(card) · font-family(Pretendard)</text>
+<rect class="add" x="718" y="867" width="205.44" height="70" rx="6"/>
+<text class="t" x="730" y="887"><tspan class="s-add">+ </tspan>analysis/candidates.md</text>
+<text class="l" x="730" y="905">앱 93행(RN 값 열) · 웹 16행</text>
+<text class="l" x="730" y="922">판정 사용자 승인</text>
+<rect class="add" x="218" y="973" width="205.44" height="53" rx="6"/>
+<text class="t" x="230" y="993"><tspan class="s-add">+ </tspan>test/validate.test.mjs</text>
+<text class="l" x="230" y="1011">8개 · fixtures/invalid 6종</text>
+<rect class="add" x="451.44" y="973" width="259" height="53" rx="6"/>
+<text class="t" x="463.44" y="993"><tspan class="s-add">+ </tspan>test/candidates-sync.test.mjs</text>
+<text class="l" x="463.44" y="1011">앱 · 웹 원천 = 후보 표 채택 · 수정 행</text>
+<rect class="add" x="218" y="1054" width="243.24" height="53" rx="6"/>
+<text class="t" x="230" y="1074"><tspan class="s-add">+ </tspan>test/helpers/candidates.mjs</text>
+<text class="l" x="230" y="1092">후보 표 파서</text>
+<rect class="add" x="489.24" y="1054" width="324" height="53" rx="6"/>
+<text class="t" x="501.24" y="1074"><tspan class="s-add">+ </tspan>generator-swift · kotlin 테스트</text>
+<text class="l" x="501.24" y="1092">test/expected/PPTokens.swift · .kt 전체 일치</text>
+<rect class="add" x="218" y="1135" width="242" height="53" rx="6"/>
+<text class="t" x="230" y="1155"><tspan class="s-add">+ </tspan>test/unify.test.mjs</text>
+<text class="l" x="230" y="1173">두 출력 = 앱 세트, 웹 값 없음(R15)</text>
+<rect class="add" x="488" y="1135" width="243.24" height="53" rx="6"/>
+<text class="t" x="500" y="1155"><tspan class="s-add">+ </tspan>test/generator-css.test.mjs</text>
+<text class="l" x="500" y="1173">5개 · 기대 출력 전체 일치</text>
+<rect class="add" x="218" y="1216" width="250.8" height="53" rx="6"/>
+<text class="t" x="230" y="1236"><tspan class="s-add">+ </tspan>test/generator-json.test.mjs</text>
+<text class="l" x="230" y="1254">5개 · 이름이 생성 파일에 있는지 대조</text>
+<rect class="add" x="496.8" y="1216" width="222" height="53" rx="6"/>
+<text class="t" x="508.8" y="1236"><tspan class="s-add">+ </tspan>generate · check 테스트</text>
+<text class="l" x="508.8" y="1254">임시 폴더에서 실제 명령 6개 경우</text>
+<rect class="add" x="218" y="1297" width="228.12" height="53" rx="6"/>
+<text class="t" x="230" y="1317"><tspan class="s-add">+ </tspan>test/docs-tables.test.mjs</text>
+<text class="l" x="230" y="1335">4개 · README · STATUS 표 검사</text>
+<rect class="add" x="474.12" y="1297" width="281.04" height="53" rx="6"/>
+<text class="t" x="486.12" y="1317"><tspan class="s-add">+ </tspan>generator-react-native · rn-eval</text>
+<text class="l" x="486.12" y="1335">기대 출력 일치 · unify에 RN 값</text>
+<rect class="add" x="218" y="1386" width="281.04" height="70" rx="6"/>
+<text class="t" x="230" y="1406"><tspan class="s-add">+ </tspan>package.json · package-lock.json</text>
+<text class="l" x="230" y="1424">0.1.0 · test · generate · check</text>
+<text class="l" x="230" y="1441">vitest 3.2.4 · yaml 2.8.1</text>
+<rect class="add" x="527.04" y="1386" width="182.76000000000002" height="53" rx="6"/>
+<text class="t" x="539.04" y="1406"><tspan class="s-add">+ </tspan>.nvmrc · .gitignore</text>
+<text class="l" x="539.04" y="1424">Node 24</text>
+<rect class="alb" x="478.2" y="407" width="29.6" height="13" rx="3"/><text class="al" x="482.2" y="418">모델</text>
+<rect class="alb" x="172.4" y="618.25" width="29.6" height="15" rx="3"/><text class="al" x="176.4" y="629.25">읽음</text>
+<rect class="alb" x="160.4" y="720.25" width="29.6" height="15" rx="3"/><text class="al" x="164.4" y="731.25">검사</text>
+<rect class="alb" x="120.5" y="716" width="57.5" height="15" rx="3"/><text class="al" x="124.5" y="727">원천 읽음</text>
+<rect class="alb" x="462.28000000000003" y="1033" width="74.60000000000001" height="15" rx="3"/><text class="al" x="466.28000000000003" y="1044">후보 표 읽음</text>
+<rect class="alb" x="136.4" y="984.25" width="29.6" height="15" rx="3"/><text class="al" x="140.4" y="995.25">파싱</text>
+<rect class="alb" x="124.4" y="663" width="29.6" height="15" rx="3"/><text class="al" x="128.4" y="674">읽음</text>
+<rect class="alb" x="415.7" y="505" width="74.60000000000001" height="13" rx="3"/><text class="al" x="419.7" y="516">앱 세트 묶음</text>
+<rect class="alb" x="349.5" y="578" width="74.60000000000001" height="15" rx="3"/><text class="al" x="353.5" y="589">앱 세트 묶음</text>
+<rect class="alb" x="490.25" y="497" width="52.1" height="15" rx="3"/><text class="al" x="494.25" y="508">resolve</text>
+<rect class="alb" x="112.4" y="805.5" width="29.6" height="15" rx="3"/><text class="al" x="116.4" y="816.5">검사</text>
+<rect class="alb" x="100.4" y="886.5" width="29.6" height="15" rx="3"/><text class="al" x="104.4" y="897.5">검사</text>
+<rect class="alb" x="65.9" y="533.25" width="52.1" height="15" rx="3"/><text class="al" x="69.9" y="544.25">resolve</text>
+<rect class="alb" x="76.4" y="886.5" width="29.6" height="15" rx="3"/><text class="al" x="80.4" y="897.5">검사</text>
+<rect class="alb" x="54.5" y="618.5" width="39.5" height="15" rx="3"/><text class="al" x="58.5" y="629.5">camel</text>
+<rect class="alb" x="29.9" y="573.75" width="52.1" height="15" rx="3"/><text class="al" x="33.9" y="584.75">resolve</text>
+<rect class="alb" x="40.4" y="967.5" width="29.6" height="15" rx="3"/><text class="al" x="44.4" y="978.5">검사</text>
+<rect class="alb" x="446.95" y="326" width="52.1" height="13" rx="3"/><text class="al" x="450.95" y="337">build()</text>
+<rect class="alb" x="28.4" y="448" width="29.6" height="15" rx="3"/><text class="al" x="32.4" y="459">호출</text>
+<rect class="alb" x="16.4" y="529" width="29.6" height="15" rx="3"/><text class="al" x="20.4" y="540">호출</text>
+<rect class="alb" x="335.5" y="314" width="54.800000000000004" height="15" rx="3"/><text class="al" x="339.5" y="325">씀 · 4개</text>
+<rect class="alb" x="4.399999999999999" y="797" width="29.6" height="15" rx="3"/><text class="al" x="8.399999999999999" y="808">실행</text>
+<rect class="alb" x="-7.600000000000001" y="793" width="29.6" height="15" rx="3"/><text class="al" x="-3.6000000000000014" y="804">검사</text>
+<rect class="alb" x="-19.6" y="793" width="29.6" height="15" rx="3"/><text class="al" x="-15.600000000000001" y="804">검사</text>
+<rect class="alb" x="-76.60000000000001" y="618.5" width="74.60000000000001" height="15" rx="3"/><text class="al" x="-72.60000000000001" y="629.5">앱 세트 묶음</text>
+<rect class="alb" x="-43.6" y="529" width="29.6" height="15" rx="3"/><text class="al" x="-39.6" y="540">호출</text>
+<rect class="alb" x="-55.6" y="1008" width="29.6" height="15" rx="3"/><text class="al" x="-51.6" y="1019">검사</text>
+<text class="lay" x="18" y="1500">범례</text>
+<rect class="add" x="82" y="1488" width="18" height="14" rx="3"/>
+<text class="l" x="106" y="1500">+ 추가</text>
+<rect class="mod" x="166" y="1488" width="18" height="14" rx="3"/>
+<text class="l" x="190" y="1500">~ 변경</text>
+<rect class="del" x="250" y="1488" width="18" height="14" rx="3"/>
+<text class="l" x="274" y="1500">- 삭제</text>
+<rect class="same" x="334" y="1488" width="18" height="14" rx="3"/>
+<text class="l" x="358" y="1500">그대로 씀</text>
+<text class="l" x="435" y="1500">화살표: 부르는 방향 · 채택 · 주입</text>
+</svg></div><details class="text-fig"><summary>텍스트로 보기</summary><pre><code>범례: + 추가   ~ 변경   - 삭제   (그대로) 바꾸지 않고 씀   지운 멤버는 [-…-]
+
+소비자 앱 · 웹 · 에이전트          바뀌지 않음
+dist · 문서 1차                    + dist/ios/PPTokens.swift  원천 버전 0.2.0
+                                   + dist/android/PPTokens.kt  원천 버전 0.2.0
+                                   + dist/react-native/tokens.ts  ppTokens as const · tsc --strict 통과
+                                   + dist/web/poppang-tokens.css  원천 버전 0.2.0
+                                   + dist/json/tokens.json  토큰 83개 · names.reactNative
+                                   + README.md  통일 표 세 부분 · 규칙 · 로드맵
+                                   + STATUS.md  iOS · Android · 웹 지원 상태
+생성기 src/model · src/generators  + scripts/generate.mjs  검사 실패 시 dist 안 씀 · build()
+                                   + scripts/check.mjs  dist 4개를 다시 만든 결과와 비교
+                                   + src/model/load.mjs  loadSet(dir, set): YAML → 원천 모델
+                                   + src/model/validate.mjs  validateSet · resolve · alias · 모드 · 이름 · 지원 플랫폼 · 세트
+                                   + src/generators/names.mjs  id → 플랫폼 이름 · 앱 세트 묶음
+                                   + src/generators/swift.mjs  PPTokens.swift · SwiftUI만
+                                   + src/generators/kotlin.mjs  PPTokens.kt · com.poppang.design.tokens
+                                   + src/generators/css.mjs  poppang-tokens.css · 웹 세트 · rem
+                                   + src/generators/json.mjs  tokens.json · 두 세트 · 세 플랫폼 이름
+                                   + src/generators/react-native.mjs  앱 세트 → tokens.ts
+토큰 원천 Rootage 형식 YAML        + tokens/app/ 7개  platforms: ios · android · react-native · collections · color · dimension · radius · font-*
+                                   + tokens/web/ 4개  collections · color(12) · radius(card) · font-family(Pretendard)
+                                   + analysis/candidates.md  앱 93행(RN 값 열) · 웹 16행 · 판정 사용자 승인
+테스트                             + test/validate.test.mjs  8개 · fixtures/invalid 6종
+                                   + test/candidates-sync.test.mjs  앱 · 웹 원천 = 후보 표 채택 · 수정 행
+                                   + test/helpers/candidates.mjs  후보 표 파서
+                                   + generator-swift · kotlin 테스트  test/expected/PPTokens.swift · .kt 전체 일치
+                                   + test/unify.test.mjs  두 출력 = 앱 세트, 웹 값 없음(R15)
+                                   + test/generator-css.test.mjs  5개 · 기대 출력 전체 일치
+                                   + test/generator-json.test.mjs  5개 · 이름이 생성 파일에 있는지 대조
+                                   + generate · check 테스트  임시 폴더에서 실제 명령 6개 경우
+                                   + test/docs-tables.test.mjs  4개 · README · STATUS 표 검사
+                                   + generator-react-native · rn-eval  기대 출력 일치 · unify에 RN 값
+설정                               + package.json · package-lock.json  0.1.0 · test · generate · check · vitest 3.2.4 · yaml 2.8.1
+                                   + .nvmrc · .gitignore  Node 24
+
+흐름: src/model/validate.mjs → src/model/load.mjs(모델), src/model/load.mjs → tokens/app/ 7개(읽음), test/validate.test.mjs → src/model/validate.mjs(검사), test/candidates-sync.test.mjs → src/model/load.mjs(원천 읽음), test/candidates-sync.test.mjs → test/helpers/candidates.mjs(후보 표 읽음), test/helpers/candidates.mjs → analysis/candidates.md(파싱), src/model/load.mjs → tokens/web/ 4개(읽음), src/generators/swift.mjs → src/generators/names.mjs(앱 세트 묶음), src/generators/kotlin.mjs → src/generators/names.mjs(앱 세트 묶음), src/generators/names.mjs → src/model/validate.mjs(resolve), generator-swift · kotlin 테스트 → src/generators/swift.mjs(검사), test/unify.test.mjs → src/generators/kotlin.mjs(검사), src/generators/css.mjs → src/model/validate.mjs(resolve), test/generator-css.test.mjs → src/generators/css.mjs(검사), src/generators/json.mjs → src/generators/names.mjs(camel), src/generators/json.mjs → src/model/validate.mjs(resolve), test/generator-json.test.mjs → src/generators/json.mjs(검사), scripts/check.mjs → scripts/generate.mjs(build()), scripts/generate.mjs → src/generators/swift.mjs(호출), scripts/generate.mjs → src/generators/json.mjs(호출), scripts/generate.mjs → dist/json/tokens.json(씀 · 4개), generate · check 테스트 → scripts/generate.mjs(실행), test/docs-tables.test.mjs → README.md(검사), test/docs-tables.test.mjs → STATUS.md(검사), src/generators/react-native.mjs → src/generators/names.mjs(앱 세트 묶음), scripts/generate.mjs → src/generators/react-native.mjs(호출), generator-react-native · rn-eval → src/generators/react-native.mjs(검사)</code></pre></details></figure>
+<div class="table-wrap"><table><thead><tr><th>레이어</th><th>추가</th><th>변경</th><th>삭제</th></tr></thead><tbody><tr><td>생성기</td><td><code>src/model/load.mjs</code>, <code>src/model/validate.mjs</code>, <code>src/generators/names.mjs</code>, <code>src/generators/swift.mjs</code>, <code>src/generators/kotlin.mjs</code>, <code>src/generators/css.mjs</code>, <code>src/generators/json.mjs</code>, <code>src/generators/react-native.mjs</code></td><td>없음</td><td>없음</td></tr><tr><td>토큰 원천</td><td><code>tokens/app/collections.yaml</code>, <code>tokens/app/color.yaml</code>, <code>tokens/app/dimension.yaml</code>, <code>tokens/app/radius.yaml</code>, <code>tokens/app/font-size.yaml</code>, <code>tokens/app/font-weight.yaml</code>, <code>tokens/app/font-family.yaml</code>, <code>tokens/web/collections.yaml</code>, <code>tokens/web/color.yaml</code>, <code>tokens/web/radius.yaml</code>, <code>tokens/web/font-family.yaml</code>, <code>analysis/candidates.md</code></td><td>없음</td><td>없음</td></tr><tr><td>테스트</td><td><code>test/validate.test.mjs</code>, <code>test/candidates-sync.test.mjs</code>, <code>test/generator-swift.test.mjs</code>, <code>test/generator-kotlin.test.mjs</code>, <code>test/unify.test.mjs</code>, <code>test/generator-css.test.mjs</code>, <code>test/generator-json.test.mjs</code>, <code>test/generator-react-native.test.mjs</code>, <code>test/helpers/rn-eval.mjs</code>, <code>test/expected/tokens.ts</code>, <code>test/generate.test.mjs</code>, <code>test/docs-tables.test.mjs</code>, <code>test/check.test.mjs</code>, <code>test/helpers/temp-root.mjs</code>, <code>test/expected/tokens.json</code>, <code>test/expected/PPTokens.swift</code>, <code>test/expected/PPTokens.kt</code>, <code>test/expected/poppang-tokens.css</code>, <code>test/helpers/candidates.mjs</code>, <code>test/helpers/app-model.mjs</code>, <code>test/fixtures/invalid/{alias-cycle,bad-name,bad-platform,broken-alias,cross-set-alias,missing-mode}/collections.yaml</code> · <code>color.yaml</code>(12개)</td><td>없음</td><td>없음</td></tr><tr><td>설정</td><td><code>package.json</code>, <code>package-lock.json</code>, <code>.nvmrc</code>, <code>.gitignore</code></td><td>없음</td><td>없음</td></tr><tr><td>생성 진입 · dist</td><td><code>scripts/generate.mjs</code>, <code>scripts/check.mjs</code>, <code>dist/ios/PPTokens.swift</code>, <code>dist/android/PPTokens.kt</code>, <code>dist/react-native/tokens.ts</code>, <code>dist/web/poppang-tokens.css</code>, <code>dist/json/tokens.json</code></td><td>없음</td><td>없음</td></tr><tr><td>문서</td><td><code>README.md</code>, <code>STATUS.md</code></td><td>없음</td><td>없음</td></tr><tr><td>바뀌지 않음</td><td>소비자(세 앱 저장소)</td><td></td><td></td></tr></tbody></table></div>
+<p>계획 밖 변경이에요.</p>
+<div class="table-wrap"><table><thead><tr><th>파일</th><th>이유</th><th>결정 번호</th></tr></thead><tbody><tr><td><code>test/helpers/candidates.mjs</code></td><td>후보 표 파서를 테스트 도우미로 뒀어요. 원천 모델(<code>src/model</code>)에 넣지 않아 생성기가 후보 표에 기대지 않아요</td><td>D-30</td></tr><tr><td><code>test/fixtures/invalid/*</code> 12개</td><td><code>validate</code> 실패 경우(alias 순환 · 세트 넘는 alias 포함 6종)를 검사 먼저 항목대로 재현해요</td><td>R3</td></tr><tr><td><code>package-lock.json</code>, <code>.nvmrc</code>, <code>.gitignore</code></td><td>의존성 고정(vitest 3.2.4 · yaml 2.8.1), Node 24(D-5)</td><td>D-5</td></tr><tr><td><code>src/generators/names.mjs</code></td><td>토큰 id → 플랫폼 이름 변환과 앱 세트 묶음을 Swift · Kotlin 생성기가 같이 써요. 통일(R15)을 한 곳에서 보장해요</td><td>D-14, D-22</td></tr><tr><td><code>test/helpers/app-model.mjs</code>, <code>test/expected/*</code></td><td>생성기 테스트가 같이 쓰는 원천 읽기와 기대 출력 파일이에요</td><td>R4, R5</td></tr><tr><td><code>test/helpers/temp-root.mjs</code></td><td><code>generate</code> · <code>check</code> 테스트가 임시 폴더에 원천을 복사해 실제 명령을 돌려요. 저장소의 <code>dist/</code>를 건드리지 않아요</td><td>R3, R7</td></tr><tr><td><code>package.json</code> version <code>0.2.0</code>, 태그 <code>v0.2.0</code></td><td>8단계에서 생성 결과(지원 플랫폼 · RN 이름 · dist 5개)가 바뀌어 원천 버전을 올렸어요. <code>generate</code> · <code>check</code> 테스트의 버전 하드코딩도 <code>package.json</code>을 읽게 고쳤어요</td><td>D-13, D-31</td></tr><tr><td><code>test/helpers/rn-eval.mjs</code></td><td>생성된 <code>tokens.ts</code>를 JS로 읽어 통일 검사(R15)에 RN 값을 넣어요</td><td>R18</td></tr></tbody></table></div>
+<ul><li>바꾸지 않고 쓴 것: 없음(새 저장소).</li><li>연동한 것: 없음. 앱 저장소는 읽기만 했어요(iOS <code>origin/main</code> <code>36c5d09</code>, AOS <code>26831e2</code>).</li><li>검증: <code>npm test</code> 종료 코드 0(42개: validate 8 · candidates-sync 2 · generator-swift 3 · generator-kotlin 2 · unify 4 · generator-css 5 · generator-json 5 · generate 2 · check 4 · docs-tables 4 · generator-react-native 2 · unify RN 1 · 그 밖 보강), <code>npm run generate</code> · <code>npm run check</code> 종료 코드 0, 생성 <code>tokens.ts</code> <code>tsc --strict</code> 종료 코드 0, 생성 Swift <code>swiftc -typecheck</code> 종료 코드 0. Kotlin 컴파일은 하지 않았어요(3차). 로컬 Node는 26.10.0이에요(<code>.nvmrc</code>는 24).</li><li>안과 달라진 점: <code>validate</code>가 alias 순환(<code>alias-cycle</code>)과 세트 불일치(<code>set-mismatch</code>)도 검사해요(R3 범위 안). <code>$line-height.ratio</code> · <code>$letter-spacing.ratio</code>는 <code>font-size.yaml</code>에, 스타일별 기본 굵기는 <code>$font-weight.default.&lt;스타일&gt;</code>로 <code>font-weight.yaml</code>에 뒀어요(R2).</li></ul>
+<h3>진행 기록</h3>
+<ul><li>2026-11-28: agent-skillbook의 global-planning(#115)을 다시 설치하고 이 스킬로 기획을 시작했어요.</li><li>2026-11-28: 조사 4건을 띄웠어요. seed-design(gp-research-app · sonnet), iOS · AOS · 웹(gp-research-code · sonnet). 웹 조사는 건너뛰었어요(seed-design 저장소에 코드와 문서가 있음). PopPang-SDUI-Spec은 사용자 지시로 조사하지 않았어요(D-1). 조사 전후 저장소 상태는 같았어요.</li><li>2026-11-28: 계획(gp-plan · opus)이 네트워크 오류로 한 번 끊겨 같은 에이전트로 이어서 받았어요.</li><li>2026-11-28: 1판 검토(gp-review · opus) 판정은 "어긋남 9 · 애매 8 · 대조 못 함 4"예요. 검토: 어긋남 9건 중 9건 반영.</li><li>2026-11-28: 사용자가 Q1 · Q7 · Q8에 답했어요. 1판 화면 확인(Chrome 헤드리스), <code>check-spec.mjs</code> 종료 코드 0. 1판 커밋 <code>78aa908</code>.</li><li>2026-11-28: 고쳐 달라는 요청을 받았어요(D-14 · D-15 · D-16). seed-design 문서 사이트 · 라이브러리 · MCP 조사 1건(gp-research-app · sonnet)을 더 띄우고 2판 계획(gp-plan · opus)을 받았어요. 조사 전후 저장소 상태는 같았어요.</li><li>2026-11-28: 2판 검토(gp-review · opus) 판정은 "어긋남 9 · 애매 9 · 대조 못 함 4"예요. 검토: 어긋남 9건 중 9건 반영. npm 공개 패키지 수, MCP tool 5개(<code>get_full_docs</code> 유지), 6단계 R3 검사, 검증 명령 줄 형식, 답 전 질문 표기, AOS 간격 · 반경, 그림의 generate 상자 · 이름 통일, D-18 근거 줄을 고쳤어요. 애매 9건 중 "바뀐 점" 문구를 본문에서 빼고, 7단계 검사 먼저(<code>docs-tables</code>), D-3~D-13 대안 비교 유지, D-22 Maven group 문구, 그림의 파일 흐름 설명 줄은 반영했어요.</li><li>2026-11-28: 사용자가 Q14(iOS · AOS 코드와 웹 코드는 따로 → D-29, 오버라이드 안 D-17 대체) · Q18(로드맵 + 1차) · Q23(조직 안 배포) · Q24(MCP 데이터는 패키지에 넣기)에 답했어요. 2판으로 고쳐 썼어요: 원천을 앱 세트 · 웹 세트로 나누고 앱 적용 단계(1판 4~6단계)를 빼고 로드맵을 더했어요.</li><li>2026-11-28: 2판 화면 확인(Chrome 헤드리스). 카드 4개 2×2, 아키텍처 그림 라벨 겹침 없음. <code>check-spec.mjs</code> 종료 코드 0. <code>--base 78aa908</code>은 스펙 폴더 밖 변경이 없는데도 "구현 기록 없음"으로 실패해서(스킬 검사 스크립트 문제) <code>--base</code> 없이 검사했어요.</li><li>2026-11-28: 사용자가 값 출처를 정했어요(D-30): 앱 코드에서 스크립트로 가져오지 않고 AI 코드 분석 후보 중 사람이 고른 것만 원천 · 문서에 더해요. 후보 표(<code>analysis/candidates.md</code>) · R17 · <code>candidates-sync</code> 검사를 더하고, 앱 코드 값과 같아야 한다는 fixture 검사(<code>app-values</code> · <code>web-values</code>)를 뺐어요. Q6에 앱 코드에 연결하지 않는다고 적었어요. 3판.</li><li>2026-11-28: 사용자가 체크리스트를 승인했어요(남은 질문 13개는 추천 채택). 새 저장소 PopPang-DesignSystem을 로컬에 만들고 1단계를 구현했어요(<code>ac1bab6</code>). 후보 표 판정 확인과 team-PopPang 원격 저장소 만들기가 남았어요.</li><li>2026-11-28: 사용자가 후보 표 판정(AI 제안 그대로)과 원격 저장소 만들기를 승인했어요. 판정을 확정하고(<code>69df272</code>) team-PopPang/PopPang-DesignSystem(비공개)을 만들어 푸시했어요. 개발을 시작해서 second-brain 기능 폴더를 <code>01_brief/</code>에서 <code>02_process/</code>로 옮겼어요.</li><li>2026-11-29: 사용자가 2단계를 승인했어요. 웹 <code>d5d746d</code> 분석 후보 16행과 <code>tokens/web/</code> 4개를 만들고 테스트 10개가 통과했어요(<code>03df3a8</code>, 푸시). 웹 세트 판정 확인이 남았어요.</li><li>2026-11-29: 사용자가 웹 세트 판정(AI 제안 그대로)을 승인해 2단계를 끝냈어요(<code>164bcdc</code>).</li><li>2026-11-29: 3단계를 구현했어요(<code>0b77e8a</code>, 푸시). Swift · Kotlin 생성기와 통일 검사, 테스트 19개 통과, 생성 Swift typecheck 통과.</li><li>2026-11-29: 4단계를 구현했어요(<code>1d055d4</code>, 푸시). CSS 생성기, 출력값이 웹 <code>globals.css</code>(<code>d5d746d</code>) 값과 같아요. 테스트 24개 통과.</li><li>2026-11-29: 5단계를 구현했어요(<code>e982c3d</code>, 푸시). JSON 생성기, 토큰 83개(앱 69 · 웹 14), 테스트 29개 통과.</li><li>2026-11-29: 6단계를 구현했어요(<code>5e36352</code>, 푸시). <code>npm run generate</code> · <code>npm run check</code>, dist 4개 커밋, 태그 <code>v0.1.0</code> 푸시. 테스트 35개 통과.</li><li>2026-11-29: 7단계를 구현했어요(<code>bfeb4e7</code>, 푸시). README 통일 표 · STATUS.md, 테스트 39개 · <code>npm run check</code> 통과.</li><li>2026-11-29: 사용자가 React Native를 iOS · AOS 다음 플랫폼으로 기획에 넣으라고 했어요(D-31). PopPang-RN <code>colors.ts</code>(근거 6)를 보고 앱 세트를 쓰는 안(D-32 · Q26)과 8단계를 더했어요.</li><li>2026-11-29: 사용자가 Q26을 승인해 8단계를 구현했어요(<code>d30c4ad</code>, 태그 <code>v0.2.0</code>, 푸시). RN 생성기, 테스트 42개 · <code>npm run check</code> 통과, <code>tokens.ts</code> <code>tsc --strict</code> 통과. 1차 체크리스트를 모두 끝냈어요.</li><li>2026-11-29: 1차를 정리했어요. second-brain 기능 폴더를 <code>02_process/</code>에서 <code>03_release/</code>로 옮기고 릴리스 노트 <code>03_release/v0.2.0.md</code>를 썼어요. 다음은 2차 문서 사이트 테크 스펙이에요.</li></ul>
+<h3>버전 히스토리</h3>
+<div class="table-wrap"><table><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody><tr><td>2026-11-28</td><td>1판. 조사 4건 · 계획 · 검토 반영, Q1 · Q7 · Q8 답 반영</td></tr><tr><td>2026-11-28</td><td>2판. 목적을 iOS 기준 통일과 문서 사이트 · 라이브러리 · MCP로 바꿈(D-14~D-16). 앱 세트 · 웹 세트(D-29), 로드맵(D-21), 근거 5 추가. 1판 D-6 · D-9 · D-10 · D-11 · D-12 대체, R8~R10 범위 밖</td></tr><tr><td>2026-11-28</td><td>3판. 값 출처를 AI 코드 분석 후보 표 + 사람 판정으로 정함(D-30, R17). 앱 코드 값 일치 fixture 검사를 후보 표 일치 검사로 바꿈</td></tr><tr><td>2026-11-28</td><td>승인 반영(질문 추천 채택), 1단계 구현 기록(<code>ac1bab6</code>)</td></tr><tr><td>2026-11-28</td><td>1단계 완료(후보 표 판정 승인, <code>69df272</code>), 원격 저장소 생성, 기능 폴더를 <code>02_process/</code>로 옮김</td></tr><tr><td>2026-11-29</td><td>2단계 완료(<code>03df3a8</code>, 웹 세트 판정 승인 <code>164bcdc</code>)</td></tr><tr><td>2026-11-29</td><td>3단계 완료(<code>0b77e8a</code>)</td></tr><tr><td>2026-11-29</td><td>4단계 완료(<code>1d055d4</code>)</td></tr><tr><td>2026-11-29</td><td>5단계 완료(<code>e982c3d</code>)</td></tr><tr><td>2026-11-29</td><td>6단계 완료(<code>5e36352</code>, 태그 <code>v0.1.0</code>)</td></tr><tr><td>2026-11-29</td><td>7단계 완료(<code>bfeb4e7</code>). React Native 추가(D-31 · D-32 · Q26 · R18 · 8단계 · 근거 6)</td></tr><tr><td>2026-11-29</td><td>8단계 완료(<code>d30c4ad</code>, <code>v0.2.0</code>), Q26 승인. 1차 구현 완료</td></tr><tr><td>2026-11-29</td><td>1차 정리: 기능 폴더를 <code>03_release/</code>로 옮기고 릴리스 노트 <code>v0.2.0.md</code>를 씀</td></tr></tbody></table></div>
+</section>
+</main>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById("theme-toggle");
+  function label(){btn.textContent=root.getAttribute("data-theme")==="dark"?"라이트":"다크";}
+  try{var saved=localStorage.getItem("gp-theme");if(saved==="light"||saved==="dark")root.setAttribute("data-theme",saved);}catch(e){}
+  label();
+  btn.addEventListener("click",function(){
+    var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem("gp-theme",next);}catch(e){}
+    label();
+  });
+})();
+</script>
+</body>
+</html>

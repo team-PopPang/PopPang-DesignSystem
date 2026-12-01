@@ -4,3 +4,4 @@ docs/out/
 docs/.astro/
 .build/
 .swiftpm/
+.obsidian/

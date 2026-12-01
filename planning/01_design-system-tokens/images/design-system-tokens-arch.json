@@ -1,0 +1,436 @@
+{
+  "title": "Poppang Design 1차 구현 (PopPang-DesignSystem d30c4ad · v0.2.0)",
+  "plan": false,
+  "layers": [
+    {
+      "name": "소비자",
+      "sub": "앱 · 웹 · 에이전트",
+      "boxes": []
+    },
+    {
+      "name": "dist · 문서",
+      "sub": "1차",
+      "boxes": [
+        {
+          "id": "d-swift",
+          "kind": "add",
+          "name": "dist/ios/PPTokens.swift",
+          "lines": [
+            "원천 버전 0.2.0"
+          ]
+        },
+        {
+          "id": "d-kt",
+          "kind": "add",
+          "name": "dist/android/PPTokens.kt",
+          "lines": [
+            "원천 버전 0.2.0"
+          ]
+        },
+        {
+          "id": "d-rn",
+          "kind": "add",
+          "name": "dist/react-native/tokens.ts",
+          "lines": [
+            "ppTokens as const · tsc --strict 통과"
+          ]
+        },
+        {
+          "id": "d-css",
+          "kind": "add",
+          "name": "dist/web/poppang-tokens.css",
+          "lines": [
+            "원천 버전 0.2.0"
+          ]
+        },
+        {
+          "id": "d-json",
+          "kind": "add",
+          "name": "dist/json/tokens.json",
+          "lines": [
+            "토큰 83개 · names.reactNative"
+          ]
+        },
+        {
+          "id": "d-readme",
+          "kind": "add",
+          "name": "README.md",
+          "lines": [
+            "통일 표 세 부분 · 규칙 · 로드맵"
+          ]
+        },
+        {
+          "id": "d-status",
+          "kind": "add",
+          "name": "STATUS.md",
+          "lines": [
+            "iOS · Android · 웹 지원 상태"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "생성기",
+      "sub": "src/model · src/generators",
+      "boxes": [
+        {
+          "id": "s-gen",
+          "kind": "add",
+          "name": "scripts/generate.mjs",
+          "lines": [
+            "검사 실패 시 dist 안 씀 · build()"
+          ]
+        },
+        {
+          "id": "s-check",
+          "kind": "add",
+          "name": "scripts/check.mjs",
+          "lines": [
+            "dist 4개를 다시 만든 결과와 비교"
+          ]
+        },
+        {
+          "id": "load",
+          "kind": "add",
+          "name": "src/model/load.mjs",
+          "lines": [
+            "loadSet(dir, set): YAML → 원천 모델"
+          ]
+        },
+        {
+          "id": "validate",
+          "kind": "add",
+          "name": "src/model/validate.mjs",
+          "lines": [
+            "validateSet · resolve",
+            "alias · 모드 · 이름 · 지원 플랫폼 · 세트"
+          ]
+        },
+        {
+          "id": "g-names",
+          "kind": "add",
+          "name": "src/generators/names.mjs",
+          "lines": [
+            "id → 플랫폼 이름 · 앱 세트 묶음"
+          ]
+        },
+        {
+          "id": "g-swift",
+          "kind": "add",
+          "name": "src/generators/swift.mjs",
+          "lines": [
+            "PPTokens.swift · SwiftUI만"
+          ]
+        },
+        {
+          "id": "g-kt",
+          "kind": "add",
+          "name": "src/generators/kotlin.mjs",
+          "lines": [
+            "PPTokens.kt · com.poppang.design.tokens"
+          ]
+        },
+        {
+          "id": "g-css",
+          "kind": "add",
+          "name": "src/generators/css.mjs",
+          "lines": [
+            "poppang-tokens.css · 웹 세트 · rem"
+          ]
+        },
+        {
+          "id": "g-json",
+          "kind": "add",
+          "name": "src/generators/json.mjs",
+          "lines": [
+            "tokens.json · 두 세트 · 세 플랫폼 이름"
+          ]
+        },
+        {
+          "id": "g-rn",
+          "kind": "add",
+          "name": "src/generators/react-native.mjs",
+          "lines": [
+            "앱 세트 → tokens.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "토큰 원천",
+      "sub": "Rootage 형식 YAML",
+      "boxes": [
+        {
+          "id": "app",
+          "kind": "add",
+          "name": "tokens/app/ 7개",
+          "lines": [
+            "platforms: ios · android · react-native",
+            "collections · color · dimension · radius · font-*"
+          ]
+        },
+        {
+          "id": "web",
+          "kind": "add",
+          "name": "tokens/web/ 4개",
+          "lines": [
+            "collections · color(12) · radius(card) · font-family(Pretendard)"
+          ]
+        },
+        {
+          "id": "cand",
+          "kind": "add",
+          "name": "analysis/candidates.md",
+          "lines": [
+            "앱 93행(RN 값 열) · 웹 16행",
+            "판정 사용자 승인"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "테스트",
+      "boxes": [
+        {
+          "id": "t-valid",
+          "kind": "add",
+          "name": "test/validate.test.mjs",
+          "lines": [
+            "8개 · fixtures/invalid 6종"
+          ]
+        },
+        {
+          "id": "t-cand",
+          "kind": "add",
+          "name": "test/candidates-sync.test.mjs",
+          "lines": [
+            "앱 · 웹 원천 = 후보 표 채택 · 수정 행"
+          ]
+        },
+        {
+          "id": "t-help",
+          "kind": "add",
+          "name": "test/helpers/candidates.mjs",
+          "lines": [
+            "후보 표 파서"
+          ]
+        },
+        {
+          "id": "t-gen",
+          "kind": "add",
+          "name": "generator-swift · kotlin 테스트",
+          "lines": [
+            "test/expected/PPTokens.swift · .kt 전체 일치"
+          ]
+        },
+        {
+          "id": "t-unify",
+          "kind": "add",
+          "name": "test/unify.test.mjs",
+          "lines": [
+            "두 출력 = 앱 세트, 웹 값 없음(R15)"
+          ]
+        },
+        {
+          "id": "t-css",
+          "kind": "add",
+          "name": "test/generator-css.test.mjs",
+          "lines": [
+            "5개 · 기대 출력 전체 일치"
+          ]
+        },
+        {
+          "id": "t-json",
+          "kind": "add",
+          "name": "test/generator-json.test.mjs",
+          "lines": [
+            "5개 · 이름이 생성 파일에 있는지 대조"
+          ]
+        },
+        {
+          "id": "t-run",
+          "kind": "add",
+          "name": "generate · check 테스트",
+          "lines": [
+            "임시 폴더에서 실제 명령 6개 경우"
+          ]
+        },
+        {
+          "id": "t-docs",
+          "kind": "add",
+          "name": "test/docs-tables.test.mjs",
+          "lines": [
+            "4개 · README · STATUS 표 검사"
+          ]
+        },
+        {
+          "id": "t-rn",
+          "kind": "add",
+          "name": "generator-react-native · rn-eval",
+          "lines": [
+            "기대 출력 일치 · unify에 RN 값"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "설정",
+      "boxes": [
+        {
+          "id": "pkg",
+          "kind": "add",
+          "name": "package.json · package-lock.json",
+          "lines": [
+            "0.1.0 · test · generate · check",
+            "vitest 3.2.4 · yaml 2.8.1"
+          ]
+        },
+        {
+          "id": "cfg",
+          "kind": "add",
+          "name": ".nvmrc · .gitignore",
+          "lines": [
+            "Node 24"
+          ]
+        }
+      ]
+    }
+  ],
+  "arrows": [
+    {
+      "from": "validate",
+      "to": "load",
+      "label": "모델"
+    },
+    {
+      "from": "load",
+      "to": "app",
+      "label": "읽음"
+    },
+    {
+      "from": "t-valid",
+      "to": "validate",
+      "label": "검사"
+    },
+    {
+      "from": "t-cand",
+      "to": "load",
+      "label": "원천 읽음"
+    },
+    {
+      "from": "t-cand",
+      "to": "t-help",
+      "label": "후보 표 읽음"
+    },
+    {
+      "from": "t-help",
+      "to": "cand",
+      "label": "파싱"
+    },
+    {
+      "from": "load",
+      "to": "web",
+      "label": "읽음"
+    },
+    {
+      "from": "g-swift",
+      "to": "g-names",
+      "label": "앱 세트 묶음"
+    },
+    {
+      "from": "g-kt",
+      "to": "g-names",
+      "label": "앱 세트 묶음"
+    },
+    {
+      "from": "g-names",
+      "to": "validate",
+      "label": "resolve"
+    },
+    {
+      "from": "t-gen",
+      "to": "g-swift",
+      "label": "검사"
+    },
+    {
+      "from": "t-unify",
+      "to": "g-kt",
+      "label": "검사"
+    },
+    {
+      "from": "g-css",
+      "to": "validate",
+      "label": "resolve"
+    },
+    {
+      "from": "t-css",
+      "to": "g-css",
+      "label": "검사"
+    },
+    {
+      "from": "g-json",
+      "to": "g-names",
+      "label": "camel"
+    },
+    {
+      "from": "g-json",
+      "to": "validate",
+      "label": "resolve"
+    },
+    {
+      "from": "t-json",
+      "to": "g-json",
+      "label": "검사"
+    },
+    {
+      "from": "s-check",
+      "to": "s-gen",
+      "label": "build()"
+    },
+    {
+      "from": "s-gen",
+      "to": "g-swift",
+      "label": "호출"
+    },
+    {
+      "from": "s-gen",
+      "to": "g-json",
+      "label": "호출"
+    },
+    {
+      "from": "s-gen",
+      "to": "d-json",
+      "label": "씀 · 4개"
+    },
+    {
+      "from": "t-run",
+      "to": "s-gen",
+      "label": "실행"
+    },
+    {
+      "from": "t-docs",
+      "to": "d-readme",
+      "label": "검사"
+    },
+    {
+      "from": "t-docs",
+      "to": "d-status",
+      "label": "검사"
+    },
+    {
+      "from": "g-rn",
+      "to": "g-names",
+      "label": "앱 세트 묶음"
+    },
+    {
+      "from": "s-gen",
+      "to": "g-rn",
+      "label": "호출"
+    },
+    {
+      "from": "t-rn",
+      "to": "g-rn",
+      "label": "검사"
+    }
+  ]
+}

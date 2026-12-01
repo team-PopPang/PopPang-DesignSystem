@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="① 목표: Button · Chip을 웹 라이브 미리보기와 플랫폼 코드 탭으로 문서에 보여요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="28">/components/button/ · /components/chip/</text>
+<rect x="20" y="40" width="480" height="196" rx="9" fill="none" stroke="var(--ov-line,#c9d3db)" stroke-width="2"/>
+<rect x="34" y="52" width="70" height="24" rx="6" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="44" y="69">미리보기</text>
+<rect x="110" y="52" width="52" height="24" rx="6" fill="none" stroke="var(--ov-line,#c9d3db)" stroke-width="1.5"/><text class="t" x="122" y="69">코드</text>
+<rect x="34" y="86" width="452" height="62" rx="7" fill="none" stroke="var(--ov-line,#c9d3db)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="50" y="100" width="110" height="34" rx="6" fill="var(--ov-orange, #d9631c)"/><text class="w" x="78" y="122">Button</text>
+<rect x="176" y="102" width="74" height="30" rx="15" fill="none" stroke="var(--ov-orange, #d9631c)" stroke-width="2"/><text class="t" x="199" y="122">Chip</text>
+<text class="m" x="270" y="122">웹 React · client:visible</text>
+<rect x="34" y="160" width="84" height="26" rx="6" fill="var(--ov-teal, #0e7490)"/><text class="w" x="45" y="178">SwiftUI</text>
+<rect x="124" y="160" width="84" height="26" rx="6" fill="var(--ov-teal, #0e7490)"/><text class="w" x="132" y="178">Compose</text>
+<rect x="214" y="160" width="58" height="26" rx="6" fill="var(--ov-teal, #0e7490)"/><text class="w" x="231" y="178">RN</text>
+<rect x="278" y="160" width="58" height="26" rx="6" fill="var(--ov-teal, #0e7490)"/><text class="w" x="295" y="178">웹</text>
+<text class="m" x="350" y="178">복사 버튼</text>
+<text class="t" x="34" y="214">코드 탭: 예제 파일이 있는 플랫폼만 생겨요</text>
+<rect x="20" y="250" width="160" height="30" rx="7" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="270">버전 0.5.0</text>
+<text class="m" x="20" y="318">기준: R10 · R11 · R12 · D-79 · D-87 · D-95</text>
+</svg>

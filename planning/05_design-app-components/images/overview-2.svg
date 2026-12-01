@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="② 구조: docs/registry 한 벌이 패키지 소스이자 직접 코딩 원문이에요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="28">원본 하나</text>
+<rect x="130" y="40" width="260" height="34" rx="8" fill="var(--ov-purple, #7c4dd8)"/><text class="w" x="150" y="62">docs/registry/{ios,android,rn}</text>
+<line class="ln" x1="160" y1="74" x2="90" y2="118" marker-end="url(#ov-arrow)"/>
+<line class="ln" x1="260" y1="74" x2="260" y2="118" marker-end="url(#ov-arrow)"/>
+<line class="ln" x1="360" y1="74" x2="430" y2="118" marker-end="url(#ov-arrow)"/>
+<rect x="20" y="120" width="150" height="46" rx="7" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="30" y="140">SPM target path</text><text class="w" x="30" y="158">docs/registry/ios</text>
+<rect x="185" y="120" width="150" height="46" rx="7" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="195" y="140">Gradle :components</text><text class="w" x="195" y="158">srcDir</text>
+<rect x="350" y="120" width="150" height="46" rx="7" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="360" y="140">RN tsc rootDir</text><text class="w" x="360" y="158">→ lib (CJS)</text>
+<rect x="20" y="200" width="480" height="30" rx="7" fill="var(--ov-teal, #0e7490)"/><text class="w" x="32" y="220">직접 코딩 = 같은 파일 원문 + 토큰 패키지</text>
+<text class="m" x="20" y="318">기준: R4 · D-108 · D-109 · D-110</text>
+</svg>

@@ -1,0 +1,455 @@
+{
+  "title": "Poppang Design 4차 구현 (PopPang-DesignSystem c6089e6, v0.5.0)",
+  "plan": false,
+  "layers": [
+    {
+      "name": "CI · 배포 대상",
+      "boxes": [
+        {
+          "id": "release",
+          "kind": "mod",
+          "name": ".github/workflows/release.yml",
+          "lines": [
+            "npm 루프에 react · swift job에 --swift typecheck"
+          ]
+        },
+        {
+          "id": "pkgyml",
+          "kind": "mod",
+          "name": ".github/workflows/packages.yml",
+          "lines": [
+            "+ snippets:check(tsc) · :snippets 컴파일"
+          ]
+        },
+        {
+          "id": "gpr",
+          "kind": "mod",
+          "name": "GitHub Packages · git 태그 v0.5.0",
+          "lines": [
+            "+ poppang-design-react 0.5.0 · Maven · npm 3 · SPM 0.5.0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "문서 사이트",
+      "boxes": [
+        {
+          "id": "pages",
+          "kind": "add",
+          "name": "content/components/{button,chip}.mdx · meta.json",
+          "lines": [
+            "지원 · 미리보기 · 설치 · 예제 · 사양 · Props"
+          ]
+        },
+        {
+          "id": "cex",
+          "kind": "add",
+          "name": "ComponentExample.astro · DemoCard.astro",
+          "lines": [
+            "미리보기/코드 탭 · 없는 이름은 빌드 실패"
+          ]
+        },
+        {
+          "id": "install",
+          "kind": "add",
+          "name": "ComponentInstall.astro",
+          "lines": [
+            "설치 절: 앱 구현 코드 3 · 웹 설치 탭"
+          ]
+        },
+        {
+          "id": "island",
+          "kind": "add",
+          "name": "ExamplePreview.tsx",
+          "lines": [
+            "client:visible · eager glob · inert 해제"
+          ]
+        },
+        {
+          "id": "code",
+          "kind": "add",
+          "name": "PlatformCode · CopyButton · widgets.ts",
+          "lines": [
+            "Shiki 하이라이트 · 플랫폼 탭 · 복사 · 예제/설치 공용"
+          ]
+        },
+        {
+          "id": "specblock",
+          "kind": "add",
+          "name": "ComponentSpecBlock · ComponentPlatforms",
+          "lines": [
+            "앱 · 웹 사양 표 · 지원 플랫폼"
+          ]
+        },
+        {
+          "id": "exlib",
+          "kind": "add",
+          "name": "docs/lib/examples.ts · components.ts",
+          "lines": [
+            "glob ?raw 예제 · registry · components.json 행"
+          ]
+        },
+        {
+          "id": "ex",
+          "kind": "add",
+          "name": "docs/examples/{web,ios,android,react-native}",
+          "lines": [
+            "예제 6개 × 플랫폼 4개"
+          ]
+        },
+        {
+          "id": "cfg",
+          "kind": "mod",
+          "name": "astro.config · tsconfig · docs/package.json",
+          "lines": [
+            "React 패키지 alias → src · shiki 4.6.0"
+          ]
+        },
+        {
+          "id": "reg",
+          "kind": "add",
+          "name": "docs/registry/{ios,android,react-native}",
+          "lines": [
+            "복사해 쓰는 Button · Chip 구현"
+          ]
+        },
+        {
+          "id": "inst",
+          "kind": "mod",
+          "name": "installation.mdx · InstallSnippet · lib/status.ts",
+          "lines": [
+            "웹 절 4. React 컴포넌트 · STATUS 10행"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "npm 패키지",
+      "boxes": [
+        {
+          "id": "react",
+          "kind": "add",
+          "name": "packages/react",
+          "lines": [
+            "@team-poppang/poppang-design-react · Button · Chip"
+          ]
+        },
+        {
+          "id": "pweb",
+          "kind": "mod",
+          "name": "packages/web · scripts/prepare-packages.mjs",
+          "lines": [
+            "+ poppang-components.css 복사 · react tsc · 패키지 4개"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Android 프로젝트",
+      "boxes": [
+        {
+          "id": "snip",
+          "kind": "add",
+          "name": "android/snippets · settings.gradle.kts",
+          "lines": [
+            "배포 안 함 · :tokens + Compose foundation 컴파일"
+          ]
+        },
+        {
+          "id": "atok",
+          "kind": "same",
+          "name": "android/tokens",
+          "lines": [
+            "배포 모듈 · 그대로"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Swift 패키지",
+      "boxes": []
+    },
+    {
+      "name": "저장소 루트 · 스크립트",
+      "boxes": [
+        {
+          "id": "chk",
+          "kind": "mod",
+          "name": "scripts/check.mjs",
+          "lines": [
+            "주석만: 토큰 6 + 컴포넌트 2"
+          ]
+        },
+        {
+          "id": "lock",
+          "kind": "mod",
+          "name": "package.json · package-lock.json",
+          "lines": [
+            "react-native 0.86.0 · @types/react · snippets:check"
+          ]
+        },
+        {
+          "id": "csn",
+          "kind": "add",
+          "name": "scripts/check-snippets.mjs",
+          "lines": [
+            "웹 · RN tsc / --swift 모듈 + 컴포넌트별 (node_modules 없이)"
+          ]
+        },
+        {
+          "id": "bump",
+          "kind": "mod",
+          "name": "scripts/bump-version.mjs",
+          "lines": [
+            "PACKAGES + react · 웹 peer · dist 8파일"
+          ]
+        },
+        {
+          "id": "rootdocs",
+          "kind": "mod",
+          "name": "CHANGELOG.md · STATUS.md · README.md",
+          "lines": [
+            "0.5.0 · 컴포넌트 행 · 로드맵 · 명령"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "테스트",
+      "boxes": [
+        {
+          "id": "tspec",
+          "kind": "add",
+          "name": "component-spec · component-candidates-sync",
+          "lines": [
+            "오류 코드 6개 · 판정 상태 · 표 = 스펙"
+          ]
+        },
+        {
+          "id": "tfix",
+          "kind": "add",
+          "name": "fixtures/components · helpers/component-candidates.mjs",
+          "lines": [
+            "잘못된 스펙 6개 · 후보 표 읽기"
+          ]
+        },
+        {
+          "id": "tgen",
+          "kind": "add",
+          "name": "generator-components · expected 2파일",
+          "lines": [
+            "expected 대조 · 클래스 · 상태 순서"
+          ]
+        },
+        {
+          "id": "tgen2",
+          "kind": "mod",
+          "name": "generate.test · bump-version.test · helpers/temp-root.mjs",
+          "lines": [
+            "파일 8개 · components 복사 · react 버전 · peer"
+          ]
+        },
+        {
+          "id": "treact",
+          "kind": "add",
+          "name": "react-components · packages.test",
+          "lines": [
+            "빌드한 lib SSR 마크업 · exports · pack 목록"
+          ]
+        },
+        {
+          "id": "tdocs",
+          "kind": "add",
+          "name": "examples-lib · components-lib · checks/components",
+          "lines": [
+            "island · inert · 코드 탭 · 복사 · 사양 행"
+          ]
+        },
+        {
+          "id": "tsnip",
+          "kind": "add",
+          "name": "test/snippets.test.mjs",
+          "lines": [
+            "플랫폼 파일 · hex 없음 · 숫자 ⊆ 스펙"
+          ]
+        },
+        {
+          "id": "tinst",
+          "kind": "mod",
+          "name": "installation · rules-status · changelog-lib · status-lib · docs-tables",
+          "lines": [
+            "React 좌표 · 0.5.0 · 10행 · 40칸"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "생성기",
+      "boxes": [
+        {
+          "id": "gen",
+          "kind": "mod",
+          "name": "scripts/generate.mjs",
+          "lines": [
+            "파일 6 → 8개 · components/ 없으면 6개"
+          ]
+        },
+        {
+          "id": "genjson",
+          "kind": "add",
+          "name": "src/generators/components-json.mjs",
+          "lines": [
+            "세트별 ref + 푼 value"
+          ]
+        },
+        {
+          "id": "gencss",
+          "kind": "add",
+          "name": "src/generators/component-css.mjs",
+          "lines": [
+            "seed recipe식 클래스 · 상태 · px→rem"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dist",
+      "boxes": [
+        {
+          "id": "cjson",
+          "kind": "add",
+          "name": "dist/json/components.json",
+          "lines": [
+            "사양 표 · 5차 MCP가 읽음"
+          ]
+        },
+        {
+          "id": "ccss",
+          "kind": "add",
+          "name": "dist/web/poppang-components.css",
+          "lines": [
+            ".pp-button · .pp-chip"
+          ]
+        },
+        {
+          "id": "dver",
+          "kind": "mod",
+          "name": "dist 토큰 6파일 · test/expected",
+          "lines": [
+            "[REL] 0.5.0 버전 줄"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "원천",
+      "boxes": [
+        {
+          "id": "spec",
+          "kind": "add",
+          "name": "components/{app,web}/{button,chip}.yaml",
+          "lines": [
+            "kind: ComponentSpec"
+          ]
+        },
+        {
+          "id": "model",
+          "kind": "add",
+          "name": "src/model/component.mjs",
+          "lines": [
+            "읽기 · 검사 · 같은 세트 토큰으로 풀기"
+          ]
+        },
+        {
+          "id": "tok",
+          "kind": "same",
+          "name": "tokens/app · tokens/web",
+          "lines": [
+            "참조 대상 · 그대로"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "분석",
+      "boxes": [
+        {
+          "id": "cand",
+          "kind": "add",
+          "name": "analysis/component-candidates.md",
+          "lines": [
+            "후보 80행 · 사용자 승인(2026-11-29)"
+          ]
+        }
+      ]
+    }
+  ],
+  "arrows": [
+    {
+      "from": "release",
+      "to": "csn",
+      "label": "--swift"
+    },
+    {
+      "from": "pages",
+      "to": "cex",
+      "label": "import"
+    },
+    {
+      "from": "cex",
+      "to": "island",
+      "label": "client:visible"
+    },
+    {
+      "from": "install",
+      "to": "reg",
+      "label": "?raw"
+    },
+    {
+      "from": "snip",
+      "to": "atok",
+      "label": "project"
+    },
+    {
+      "from": "cfg",
+      "to": "react",
+      "label": "alias"
+    },
+    {
+      "from": "pweb",
+      "to": "react",
+      "label": "tsc"
+    },
+    {
+      "from": "gen",
+      "to": "genjson",
+      "label": "호출"
+    },
+    {
+      "from": "genjson",
+      "to": "cjson",
+      "label": "생성"
+    },
+    {
+      "from": "gencss",
+      "to": "ccss",
+      "label": "생성"
+    },
+    {
+      "from": "model",
+      "to": "tok",
+      "label": "참조 검사"
+    },
+    {
+      "from": "cand",
+      "to": "spec",
+      "label": "채택 · 수정 행"
+    },
+    {
+      "from": "inst",
+      "to": "rootdocs",
+      "label": "STATUS.md ?raw"
+    }
+  ]
+}

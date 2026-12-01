@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poppang Design 6차: 홈 화면 컴포넌트 · 컴포넌트 개요</title>
+<style>
+:root{--gp-bg:#ffffff;--gp-surface:#f6f8fa;--gp-fg:#17232b;--gp-muted:#5b6b75;--gp-line:#d8e0e4;--gp-accent:#1f6fb2;--gp-code:#eef2f5;--gp-done:#2f8a12}
+:root[data-theme="dark"]{--gp-bg:#0f161b;--gp-surface:#172229;--gp-fg:#e3eaee;--gp-muted:#93a4ae;--gp-line:#2a3a43;--gp-accent:#5aa9ea;--gp-code:#1d2a32;--gp-done:#5fd13a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gp-bg:#0f161b;--gp-surface:#172229;--gp-fg:#e3eaee;--gp-muted:#93a4ae;--gp-line:#2a3a43;--gp-accent:#5aa9ea;--gp-code:#1d2a32;--gp-done:#5fd13a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gp-bg);color:var(--gp-fg);font:15px/1.7 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main.gp{max-width:1040px;margin:0 auto;padding:32px 16px 80px}
+header{border-bottom:1px solid var(--gp-line);padding-bottom:16px;margin-bottom:8px}
+.eyebrow{color:var(--gp-muted);font-size:13px;letter-spacing:.02em}
+h1{font-size:28px;line-height:1.3;margin:4px 0 12px}
+h2{font-size:21px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--gp-line)}
+h3{font-size:16.5px;margin:24px 0 8px}
+h4{font-size:15px;margin:18px 0 6px}
+.meta{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:2px;color:var(--gp-muted);font-size:13.5px}
+.lede{font-size:17px;margin:12px 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.toc a{font-size:12.5px;padding:3px 10px;border:1px solid var(--gp-line);border-radius:999px;color:var(--gp-muted);text-decoration:none}
+.toc a:hover{color:var(--gp-fg);border-color:var(--gp-accent)}
+a{color:var(--gp-accent)}
+code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--gp-code);padding:1px 5px;border-radius:4px}
+pre{background:var(--gp-code);border-radius:8px;padding:12px 14px;overflow-x:auto}
+pre code{background:none;padding:0;white-space:pre}
+.table-wrap{overflow-x:auto;margin:8px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--gp-line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--gp-surface)}
+@media (max-width:600px){.table-wrap table{min-width:560px}}
+blockquote{margin:8px 0;padding:4px 14px;border-left:3px solid var(--gp-line);color:var(--gp-muted)}
+figure{margin:12px 0 20px}
+.fig{border:1px solid var(--gp-line);border-radius:10px;overflow-x:auto;background:var(--gp-surface)}
+.fig svg{display:block;width:100%;height:auto;min-width:560px}
+.fig img{display:block;max-width:100%;margin:0 auto}
+figcaption{color:var(--gp-muted);font-size:13px;margin-top:4px}
+details.text-fig{margin-top:6px}
+details.text-fig summary{cursor:pointer;color:var(--gp-muted);font-size:13px}
+ul.tasks{list-style:none;padding-left:4px}
+li.task input{margin:0 6px 0 0;vertical-align:middle;accent-color:var(--gp-done)}
+li.task.done{color:var(--gp-muted)}
+.missing{color:#c8372b;font-weight:700}
+.theme-toggle{position:fixed;top:12px;right:12px;z-index:10;border:1px solid var(--gp-line);background:var(--gp-surface);color:var(--gp-fg);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.theme-toggle:focus-visible{outline:2px solid var(--gp-accent);outline-offset:2px}
+#overview{--ov-fg:var(--gp-fg);--ov-muted:var(--gp-muted);--ov-line:var(--gp-line);--ov-surface:var(--gp-bg);--ov-blue:#1f6fb2;--ov-orange:#c2410c;--ov-teal:#0e7490;--ov-purple:#7c4dd8;--ov-red:#c8372b;--ov-green:#2f8a12}
+:root[data-theme="dark"] #overview{--ov-blue:#5aa9ea;--ov-orange:#ff8a3d;--ov-teal:#2fb2c4;--ov-purple:#a98bf5;--ov-red:#ff6b5e;--ov-green:#5fd13a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #overview{--ov-blue:#5aa9ea;--ov-orange:#ff8a3d;--ov-teal:#2fb2c4;--ov-purple:#a98bf5;--ov-red:#ff6b5e;--ov-green:#5fd13a}}
+#overview h2{border-top:none;margin-top:24px}
+#overview .ov-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 16px}
+@media (max-width:760px){#overview .ov-grid{grid-template-columns:1fr}}
+#overview .ov-card{border:1px solid var(--gp-line);border-radius:10px;background:var(--gp-bg);padding:10px 10px 6px}
+#overview .ov-card h3{margin:0 0 6px;font-size:14px}
+#overview .ov-card svg{display:block;width:100%;height:auto}
+#overview .ov-notes h3{margin:14px 0 4px;font-size:15px}
+#overview .ov-notes ul{margin:4px 0}
+</style>
+</head>
+<body>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="화면 테마 바꾸기">라이트</button>
+<main class="gp">
+<header>
+<div class="eyebrow">design-system (PopPang-DesignSystem) · 06_design-home-components</div>
+<h1>Poppang Design 6차: 홈 화면 컴포넌트 · 컴포넌트 개요</h1>
+<ul class="meta"><li>프로젝트: design-system (PopPang-DesignSystem)</li><li>브랜치: PopPang-DesignSystem <code>feature/design-home-components</code> (main <code>e46c970</code>에서 땀)</li><li>상태: 구현 중 (단계 0/8, <code>e46c970</code>) 2026-12-01</li><li>작성일: 2026-12-01</li><li>출처: 사용자 요청(2026-12-01) "현재 ios기준 팝팡 홈화면에서 사용하는 컴포넌트들 웹에추가하고싶고, seed design처럼 여러 컴포넌트 한눈에 보고싶어", "popoang designsystem이야 착각이야", "응 디자인시스템에서 다시 기획해", "승인 진행해", "second brain이 아니라 poppang-designsystem에서 폴더만들어서 추가해 기획 거기에 모을거야", "기획대로 진행해 한브랜치에서"</li><li>같은 내용: <code>tech-spec.html</code></li></ul>
+<p class="lede">PopPang-iOS(<code>origin/main</code> <code>36c5d09</code>) 홈 화면이 쓰는 컴포넌트 10개(내비게이션 바 1, 섹션 헤더 3, 카드 3, 버튼 3)를 PopPang-DesignSystem에 넣는 기능이에요. 값은 앱 세트 후보 표 → <code>components/app/*.yaml</code> → <code>dist/json/components.json</code> 한 줄기로 들어가요. 문서 사이트는 이 값으로 iOS 모양 그대로 미리보기를 그려요. Seed Design처럼 컴포넌트 12개(Button · Chip 포함)를 카드로 한눈에 보는 개요 쪽 <code>components/overview</code>도 더해요. 웹 React 패키지와 앱 패키지는 바꾸지 않아요.</p>
+
+<nav class="toc"><a href="#overview">한눈에 보기</a><a href="#s2">요약</a><a href="#s3">개념 정리</a><a href="#s4">요구사항과 동작</a><a href="#s5">구현 설계</a><a href="#s6">결정과 질문</a><a href="#s7">개발 체크리스트</a><a href="#s8">근거 1. PopPang-DesignSystem (origin/main e46c970, 2026-12-01)</a><a href="#s9">근거 2. PopPang-iOS 홈 화면 (origin/main 36c5d09, 2026-12-01)</a><a href="#s10">근거 3. PopPang-SDUI-Spec (origin/main b73c26d, 2026-12-01)</a><a href="#s11">근거 4. Seed Design 문서 사이트 (2026-12-01 열람)</a><a href="#s12">근거 5. PopPang-SDUI v0 예제와 다른 값 (main a96d3bd, 2026-12-01)</a><a href="#s13">진행과 이력</a></nav>
+</header>
+<section id="overview"><h2>한눈에 보기: 목표 · 구조 · 개요 · 경계</h2>
+<p>PopPang-DesignSystem <code>e46c970</code>, PopPang-iOS <code>36c5d09</code> 기준이에요.</p>
+<div class="ov-grid"><div class="ov-card"><h3>① 목표: iOS 홈 컴포넌트 10개를 문서 사이트에서 iOS 값 그대로 그려요</h3><svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="① 목표: iOS 홈 컴포넌트 10개를 문서 사이트에서 iOS 값 그대로 그려요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="g1-ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">PopPang-iOS 36c5d09 홈 → 문서 사이트 미리보기</text>
+<rect x="20" y="48" width="110" height="46" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="36" y="76">+ 카드 3</text>
+<rect x="142" y="48" width="110" height="46" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="158" y="76">+ 헤더 3</text>
+<rect x="264" y="48" width="110" height="46" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="274" y="76">+ 내비게이션 바 1</text>
+<rect x="386" y="48" width="114" height="46" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="402" y="76">+ 버튼 3</text>
+<text class="t" x="20" y="124">Best 194×271 · Coming 283×138 · Grid 172.5 (이미지 217)</text>
+<text class="t" x="20" y="146">버튼 = 지역 · 정렬 · 위로 가기</text>
+<rect x="20" y="170" width="200" height="50" rx="8" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="36" y="200">컴포넌트 2 (Button · Chip)</text>
+<line class="ln" x1="220" y1="195" x2="290" y2="195" marker-end="url(#g1-ov-arrow)"/>
+<rect x="295" y="170" width="205" height="50" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="311" y="200">컴포넌트 12</text>
+<text class="t" x="20" y="256">미리보기 폭 390 · iOS 1pt = CSS 1px · 값이 다르면 iOS를 따라요</text>
+<text class="m" x="20" y="318">기준: R5~R12 · D-2 · PopPang-DesignSystem e46c970</text>
+</svg></div>
+<div class="ov-card"><h3>② 구조: 값은 후보 표 → 앱 스펙 → components.json → CSS 변수 한 줄기로만 흘러요</h3><svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="② 구조: 값은 후보 표 → 앱 스펙 → components.json → CSS 변수 한 줄기로만 흘러요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="g2-ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">값이 흐르는 길 (한 줄기)</text>
+<rect x="20" y="48" width="230" height="40" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="34" y="73">~ component-candidates.md</text>
+<line class="ln" x1="135" y1="88" x2="135" y2="106" marker-end="url(#g2-ov-arrow)"/>
+<rect x="20" y="110" width="230" height="40" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="34" y="135">+ components/app/*.yaml</text>
+<text class="m" x="145" y="165">platforms: [ios]</text>
+<line class="ln" x1="135" y1="150" x2="135" y2="168" marker-end="url(#g2-ov-arrow)"/>
+<rect x="20" y="172" width="230" height="40" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="34" y="197">npm run generate</text>
+<line class="ln" x1="135" y1="212" x2="135" y2="230" marker-end="url(#g2-ov-arrow)"/>
+<rect x="20" y="234" width="230" height="40" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="34" y="259">~ components.json</text>
+<line class="ln" x1="250" y1="254" x2="290" y2="254" marker-end="url(#g2-ov-arrow)"/>
+<rect x="295" y="234" width="205" height="40" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="309" y="259">+ --pp-app-* 변수</text>
+<rect x="295" y="48" width="205" height="102" rx="8" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2" stroke-dasharray="6 4"/>
+<text class="t" x="309" y="76">그대로</text>
+<text class="t" x="309" y="100">토큰 83개 · tokens/</text>
+<text class="t" x="309" y="124">dist/web · packages/</text>
+<text class="m" x="20" y="318">기준: R1~R4 · D-6 · D-7 · D-15</text>
+</svg></div>
+<div class="ov-card"><h3>③ 개요: 한 쪽에서 컴포넌트 12개를 카드로 한눈에 봐요</h3><svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="③ 개요: 한 쪽에서 컴포넌트 12개를 카드로 한눈에 봐요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="g3-ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">components/overview (Seed Design처럼 한눈에)</text>
+<text class="t" x="20" y="56">기본 컴포넌트 (2)</text>
+<rect x="20" y="66" width="80" height="54" rx="6" fill="none" stroke="var(--ov-blue, #1f6fb2)" stroke-width="2"/><text class="t" x="34" y="98">Button</text>
+<rect x="110" y="66" width="80" height="54" rx="6" fill="none" stroke="var(--ov-blue, #1f6fb2)" stroke-width="2"/><text class="t" x="128" y="98">Chip</text>
+<text class="t" x="20" y="146">홈 화면 (iOS) (10)</text>
+<g fill="none" stroke="var(--ov-green, #2f8a12)" stroke-width="2">
+<rect x="20" y="156" width="88" height="44" rx="6"/><rect x="116" y="156" width="88" height="44" rx="6"/><rect x="212" y="156" width="88" height="44" rx="6"/><rect x="308" y="156" width="88" height="44" rx="6"/><rect x="404" y="156" width="88" height="44" rx="6"/>
+<rect x="20" y="208" width="88" height="44" rx="6"/><rect x="116" y="208" width="88" height="44" rx="6"/><rect x="212" y="208" width="88" height="44" rx="6"/><rect x="308" y="208" width="88" height="44" rx="6"/><rect x="404" y="208" width="88" height="44" rx="6"/>
+</g>
+<text class="t" x="230" y="98">카드 12장 = 썸네일(inert) · 이름 · 설명 · 링크</text>
+<text class="t" x="20" y="282">목록은 components.json에서 읽어요 · 썸네일 없는 id는 빌드 오류</text>
+<text class="m" x="20" y="318">기준: R14 · D-13 · D-17</text>
+</svg></div>
+<div class="ov-card"><h3>④ 경계: 패키지는 그대로이고, 시트·광고·상태 화면은 그리지 않아요</h3><svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="④ 경계: 패키지는 그대로이고, 시트·광고·상태 화면은 그리지 않아요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="g4-ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">그리지 않는 것</text>
+<rect x="20" y="45" width="230" height="170" rx="8" fill="none" stroke="var(--ov-red, #c8372b)" stroke-width="2" stroke-dasharray="6 4"/>
+<text class="t" x="34" y="72">- 지역 · 정렬 시트 2개</text>
+<text class="t" x="34" y="96">- HomeNativeAdGridCell(광고)</text>
+<text class="t" x="34" y="120">- 홈 전체 스크롤 · 헤더 고정</text>
+<text class="t" x="34" y="144">- 찜 · 지역 · 정렬 API</text>
+<text class="t" x="34" y="168">- 로딩 · 빈 · 오류 · 다크</text>
+<text class="t" x="34" y="192">- packages/ 변경 · 새 토큰</text>
+<text class="h" x="270" y="30">대신 그리는 것</text>
+<rect x="270" y="45" width="230" height="50" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="282" y="75">S-Core Dream → system-ui</text>
+<text class="m" x="270" y="110">약관에서 웹 임베드 확인 전까지</text>
+<rect x="270" y="122" width="230" height="40" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="282" y="147">SF Symbol 3 → 자리표시</text>
+<rect x="270" y="175" width="230" height="40" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="282" y="200">팝업 이미지 → 자리표시</text>
+<text class="t" x="20" y="250">iOS PNG 7개는 복사해 mask로 색을 입혀요 (Q4)</text>
+<text class="m" x="20" y="318">기준: R16 · D-3 · D-5 · Q4 · Q5</text>
+</svg></div></div>
+<div class="ov-notes"><div><h3>① 목표: iOS 홈 컴포넌트 10개를 문서 사이트에서 iOS 값 그대로 그려요</h3><ul><li>대상은 홈 화면 코드가 직접 그리는 10개예요. 시트와 광고 셀은 빼요(④).</li><li>값의 기준은 PopPang-iOS <code>36c5d09</code>예요. SDUI v0 예제와 Spec 1.x 값이 달라도 iOS를 따라요(D-2, D-11).</li><li>Grid 카드 폭은 화면 폭에서 나와요. 미리보기 폭 390에서 (390 − 15×2 − 15) / 2 = 172.5예요.</li></ul></div>
+<div><h3>② 구조: 값은 후보 표 → 앱 스펙 → components.json → CSS 변수 한 줄기로만 흘러요</h3><ul><li>후보 표 행이 먼저예요. 스펙 YAML은 후보 표와 같아야 하고 <code>component-candidates-sync</code> 검사가 봐요.</li><li>미리보기 CSS는 hex · px를 쓰지 않고 <code>var(--pp-app-*)</code>만 써요. 변수 값은 <code>components.json</code> 해석값에서 와요(D-6).</li><li>새 토큰은 없어요. 토큰 83개, <code>dist/web/*</code>, <code>packages/</code>는 그대로예요(D-15).</li></ul></div>
+<div><h3>③ 개요: 한 쪽에서 컴포넌트 12개를 카드로 한눈에 봐요</h3><ul><li>개요 쪽은 <code>docs/content/components/overview.mdx</code>(<code>/poppang-design/components/overview/</code>)예요.</li><li>카드 목록은 <code>components.json</code>에서 읽어요. 컴포넌트를 더할 때 손으로 고칠 목록을 늘리지 않아요(D-13).</li></ul></div>
+<div><h3>④ 경계: 패키지는 그대로이고, 시트·광고·상태 화면은 그리지 않아요</h3><ul><li>시트는 README 로드맵 "7차 이후: 컴포넌트 더하기(토스트 · 시트 · 다이얼로그 등)"에 맞춰 이번에 넣지 않아요.</li><li>로딩 · 빈 · 오류 표시는 iOS 홈 화면 코드에 없어요. 쪽에 "iOS 홈에 없음"으로 적어요.</li></ul></div></div>
+</section>
+<section id="s2"><h2>요약</h2>
+<p>iOS 홈 컴포넌트 10개를 앱 세트 스펙으로 넣고, 문서 사이트에 미리보기 쪽 10개와 컴포넌트 개요 쪽 하나를 더해요. 구현은 2026-12-01에 승인을 받았어요.</p>
+<h3>범위</h3>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>한다</td><td>후보 표 행과 <code>components/app/&lt;id&gt;.yaml</code> 10개(<code>platforms: [ios]</code>), <code>components.json</code> 2 → 12, 미리보기 함수 · 컴포넌트, 홈 컴포넌트 쪽 10개, 개요 쪽, 사이드바 · 첫 쪽 · README · STATUS 메모 · CHANGELOG</td></tr><tr><td>안 한다</td><td>웹 React 패키지 export, iOS · Android · RN 패키지와 <code>docs/registry</code>, 지역 · 정렬 시트, 광고 셀, 홈 전체 화면 조립(스크롤 · 헤더 고정 · 페이징), 찜 · 지역 · 정렬 API, 로딩 · 빈 · 오류 · 다크, S-Core Dream 파일 · <code>@font-face</code>, 새 토큰, README:18 1~5차 문구 정리</td></tr><tr><td>정하지 않은 것</td><td>Android · RN 홈 값과 앱 플랫폼 구현, 웹 제품(PopPang-FE)이 쓸지, 0.7.0 릴리스 시점, 약관 확인 뒤 S-Core Dream으로 바꾸는 방법</td></tr></tbody></table></div>
+<h3>남은 결정</h3>
+<p>구현 승인(2026-12-01) 때 아래 추천을 모두 채택했어요.</p>
+<div class="table-wrap"><table><thead><tr><th>번호</th><th>질문</th><th>추천</th></tr></thead><tbody><tr><td>Q1</td><td>이 기획을 6차로 두고 llms.txt · 문서 MCP · Skill을 7차로 미룰까요?</td><td>네</td></tr><tr><td>Q2</td><td>홈 컴포넌트를 문서 사이트 미리보기로만 두고 React 패키지에는 넣지 않을까요?</td><td>네</td></tr><tr><td>Q3</td><td>홈 10개 후보 표 판정을 AI 제안 그대로 승인할까요?</td><td>네</td></tr><tr><td>Q4</td><td>iOS PNG 7개는 복사해 쓰고, SF Symbol 3개는 자리표시로 둘까요?</td><td>네 (공개 사이트라 디자이너 확인 한 번)</td></tr><tr><td>Q5</td><td>팝업 이미지는 <code>main-gray4</code> 자리표시로 그릴까요?</td><td>네</td></tr><tr><td>Q6</td><td>대체 글꼴은 <code>system-ui, sans-serif</code>로 할까요?</td><td>네</td></tr><tr><td>Q7</td><td>홈 스펙 색은 팔레트 토큰을 참조할까요?</td><td>네</td></tr><tr><td>Q8</td><td>미리보기 폭을 390으로 할까요?</td><td>네</td></tr><tr><td>Q9</td><td>컴포넌트 id를 iOS 타입 이름의 kebab-case로 할까요?</td><td>네</td></tr><tr><td>Q10</td><td>개요와 홈 컴포넌트를 테크 스펙 하나로 둘까요?</td><td>네</td></tr><tr><td>Q11</td><td>README:18에 6차 기획 위치(<code>planning/</code>)만 덧붙일까요?</td><td>네</td></tr><tr><td>Q12</td><td>CHANGELOG에 <code>## 0.7.0</code> 절만 쓰고 릴리스는 따로 할까요?</td><td>네</td></tr><tr><td>Q13</td><td>STATUS는 새 행 대신 기존 <code>컴포넌트</code> 행 메모에만 적을까요?</td><td>네</td></tr></tbody></table></div>
+<h3>확인 못 한 것</h3>
+<div class="table-wrap"><table><thead><tr><th>무엇</th><th>왜 못 했나</th><th>영향 받는 곳</th><th>확인할 방법</th></tr></thead><tbody><tr><td>S-Core Dream 웹 임베드 허용</td><td>Spec 약관 표에서 웹폰트 조항을 찾지 못했어요. DesignSystem에는 약관도 파일도 없어요</td><td>R12, D-3, Q6</td><td>Spec <code>assets/S-Core-Dream-License.txt</code> 원문과 배포처 약관</td></tr><tr><td>iOS PNG의 그림 · 해상도(@1x~3x) · 템플릿 렌더링 여부 · 사용 허락</td><td>파일을 열어 보지 않았어요</td><td>R5~R12, Q4</td><td><code>Assets.xcassets/*/Contents.json</code>과 PNG 열기, 디자이너 확인</td></tr><tr><td>SF Symbol의 웹 사용 조건</td><td>조사하지 않았어요</td><td>R5, R7, Q4</td><td>Apple SF Symbols 사용 조건</td></tr><tr><td>공개 문서 사이트에 앱 아이콘을 올려도 되는지</td><td>팀 정책 근거가 없어요</td><td>R12</td><td>디자이너 · 팀 확인</td></tr><tr><td>PopPangListKit 스크롤 · 헤더 고정 · 페이징</td><td>외부 패키지라 소스가 <code>Projects</code> 아래에 없어요</td><td>범위 밖(전체 화면 조립)</td><td>패키지 소스</td></tr><tr><td>홈의 로딩 · 빈 · 오류 표시</td><td>iOS 홈 화면 코드에 그리는 곳이 없어요(<code>isLoading</code>, <code>errorMessage</code>는 상태에만 있음)</td><td>R16</td><td>디자이너 확인</td></tr><tr><td>문서 사이트 다크 모드</td><td><code>global.css</code> · <code>shell/</code>을 grep만 했어요</td><td>R16</td><td><code>global.css</code> 전체 읽기</td></tr><tr><td><code>meta.json</code>에 없는 MDX도 쪽이 만들어지는지</td><td>fumadocs <code>listPages</code>를 실행해 보지 않았어요</td><td>5 · 6단계 완료 조건</td><td>5단계 <code>docs:build</code> 뒤 <code>out/components/home/</code> 확인. 안 되면 <code>meta.json</code> 변경을 5단계로 옮겨요</td></tr><tr><td><code>docs/checks</code>의 고정 수 39 · 11 · 9 · 40 · 3이 무엇을 세는지</td><td>검토에서 숫자만 찾았어요(83은 토큰 수)</td><td>5~7단계</td><td><code>docs/checks/*.check.mjs</code>를 열어 새 쪽 · 링크 수에 묶이는지 확인</td></tr><tr><td>루트 vitest가 <code>.tsx</code> 렌더 테스트를 돌리는지</td><td>설정 파일이 없고 실행해 보지 않았어요</td><td>3 · 4단계 검사</td><td>안 되면 <code>.ts</code> + <code>createElement</code>나 빌드 HTML 검사로 옮겨요</td></tr><tr><td>TSX에서 PNG import가 base <code>/poppang-design</code>을 붙인 URL을 주는지</td><td>Astro 이미지 import 형태를 확인하지 않았어요</td><td>3 · 4단계</td><td>빌드 뒤 <code>out/</code>의 이미지 경로</td></tr><tr><td>Coming 테두리 0.05가 브라우저에서 보이는지</td><td>렌더해 보지 않았어요</td><td>R10</td><td>5단계 눈 확인</td></tr><tr><td>줄 높이 1.551 · 1.151이 실제 iOS 화면과 같은지</td><td>Spec 문서 값만 봤어요</td><td>D-9</td><td>8단계 시뮬레이터 캡처 비교</td></tr><tr><td>Android 홈 값</td><td>조사 범위 밖이에요</td><td>D-7(<code>platforms: [ios]</code>)</td><td>PopPang-AOS 홈 조사</td></tr><tr><td>Seed Design 개요 쪽 모양</td><td><code>/react/components</code>가 404였어요. 저장소 <code>docs</code>(Gatsby · Storybook)와 지금 사이트 구성이 다를 수 있어요</td><td>R14(모양은 이 기획이 정해요)</td><td>브라우저로 seed-design.io 확인</td></tr><tr><td>README:18 경로와 second-brain 폴더(<code>03_release/01~05</code>)가 다름</td><td>저장소 밖 구조가 바뀌었어요</td><td>Q11</td><td>second-brain README와 대조</td></tr><tr><td><code>component-candidates.md</code> 인용(<code>UIConstants.swift:13</code> 등)이 지금 iOS와 같은지</td><td>DesignSystem 조사에서 다른 저장소를 대조하지 않았어요</td><td>R1</td><td>1단계에서 <code>36c5d09</code>와 대조</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>개념 정리</h2>
+<div class="table-wrap"><table><thead><tr><th>개념</th><th>한 줄 뜻</th><th>이 기능에서 왜 필요한가</th><th>자세한 곳</th></tr></thead><tbody><tr><td>앱 세트 · 웹 세트</td><td>앱 세트는 iOS 값(<code>main-orange</code> #FF7A00 등), 웹 세트는 FE 값(brand #E8503C 등)이고 서로 독립이에요</td><td>홈 컴포넌트는 앱 세트만 쓰고, 문서 셸과 Button · Chip 미리보기는 웹 세트예요. 한 쪽에 두 세트가 같이 보여요</td><td>근거 1</td></tr><tr><td>앱 컴포넌트 미리보기</td><td>문서 사이트 안에서만 그리는 iOS 값 React 미리보기예요. 패키지로 내지 않아요</td><td>"웹에 추가"를 웹 React 패키지로 오해하지 않게 해요</td><td>D-5, D-12</td></tr><tr><td>추천 팝업 카드 (Best)</td><td>194×271 포스터 카드. 코드 <code>best</code>, 서버 <code>random</code>, 헤더 문구 "님을 위한 팝업"이 같은 것이에요</td><td>이름이 세 가지라 본문은 "Best 카드"로 써요</td><td>근거 2</td></tr><tr><td>오픈 예정 카드 (Coming)</td><td>283×138 가로 카드와 D-day. 섹션 id <code>comming</code>(철자 그대로), 서버 <code>upcoming</code>이 같은 것이에요</td><td>본문은 "Coming 카드"로 써요</td><td>근거 2</td></tr><tr><td>팝업 그리드 카드 (Grid)</td><td>2열 카드와 찜 하트. 지역 · 정렬 필터 결과 목록이에요</td><td>폭이 화면 폭에서 나와서 미리보기 폭을 정해야 해요</td><td>근거 2</td></tr><tr><td>정의 키 · 상태</td><td><code>base:enabled</code>, <code>base:pressed</code>, <code>base:selected</code>(찜 켬)</td><td>찜 켬 · 끔과 눌림을 스펙에 담아요</td><td>근거 1</td></tr><tr><td>해석값</td><td><code>components.json</code>의 <code>{ref, value}</code>예요. 미리보기는 <code>value</code>만 <code>--pp-app-&lt;슬롯&gt;-&lt;속성&gt;</code>으로 써요</td><td>값이 원천 한 줄기로만 와요</td><td>D-6</td></tr><tr><td>굵기 숫자</td><td>S-Core Dream 파일 번호(3~9)예요. 웹에서는 ×100(Black 9 → 900)</td><td>앱 세트 굵기가 파일 번호로 저장돼요</td><td>근거 1</td></tr><tr><td>줄 높이 두 방식</td><td><code>ppStyleFont</code> · <code>ppStyleFontFixedSpacing</code> 글자는 1.551배, 방식 없는 <code>.font(.scdream)</code> 글자는 1.151배예요</td><td>대체 글꼴에서도 iOS와 상자 높이가 같아요. 앱 세트 <code>$line-height.ratio</code> 1.4는 iOS가 더하는 값이에요</td><td>근거 3</td></tr><tr><td>그림자 blur</td><td>CSS blur는 iOS <code>applyShadow</code>의 blur 값 그대로예요(SwiftUI radius는 blur ÷ 2)</td><td>Coming 13, Grid 찜 3, 위로 가기 4를 iOS와 맞춰요</td><td>근거 2</td></tr><tr><td>짧은 주소</td><td><code>roadAddress</code>를 공백으로 나눈 앞 두 낱말("서울 성동구 성수동" → "서울 성동구")</td><td>카드 3종의 주소 글자예요</td><td>근거 2</td></tr><tr><td>D-day 문구</td><td>오늘 0시와 시작일 0시의 차이가 1 이상이면 "오픈 D-N", 아니면 "오늘 오픈"</td><td>Coming 카드 예시예요. SDUI v0("진행 중")와 달라요</td><td>근거 2</td></tr><tr><td>아이콘 색 입히기</td><td>PNG를 CSS mask로 쓰고 배경색에 스펙 색을 넣어요</td><td>iOS가 템플릿 렌더링으로 찜 · 주소 · 위로 가기 색을 바꿔요</td><td>근거 2</td></tr><tr><td>카탈로그 데이터 (<code>catalog.json</code>)</td><td>PopPang-SDUI-Spec 릴리스 파일이에요. 이 기능의 개요 쪽과 다른 것이에요</td><td>이름이 겹쳐서 구분해요</td><td>근거 4</td></tr></tbody></table></div>
+</section>
+<section id="s4"><h2>요구사항과 동작</h2>
+<div class="table-wrap"><table><thead><tr><th>번호</th><th>조건</th><th>결과</th><th>예외 · 비고</th><th>결정</th></tr></thead><tbody><tr><td>R1</td><td>홈 컴포넌트 10개를 후보 표에 넣을 때</td><td><code>analysis/component-candidates.md</code>에 <code>&lt;id&gt; · 앱 세트</code> 절 10개가 있어요. 행마다 iOS 값과 <code>파일:줄</code>, 제안 값, 판정, SDUI v0 차이 메모가 있어요</td><td>AOS · RN · FE 열은 "—". 판정은 Q3</td><td>D-7, Q3</td></tr><tr><td>R2</td><td>후보 표에서 채택 · 수정한 행이 있으면</td><td><code>components/app/&lt;id&gt;.yaml</code> 10개(<code>set: app</code>, <code>platforms: [ios]</code>)가 후보 표와 같고 <code>component-candidates-sync</code>가 통과해요</td><td>색은 팔레트 참조, 토큰에 없는 치수는 <code>Npx</code>, Black 굵기는 숫자 <code>9</code></td><td>D-7, D-8, D-15</td></tr><tr><td>R3</td><td><code>npm run generate</code>를 돌리면</td><td><code>components.json</code> 컴포넌트가 12개예요. 홈 10개는 <code>sets.app</code>만 있어요. <code>poppang-components.css</code>와 토큰 파일은 그대로예요</td><td>생성기 코드는 바꾸지 않아요. CSS 생성기는 web 세트만 읽어요</td><td>D-6</td></tr><tr><td>R4</td><td>미리보기가 값을 쓸 때</td><td><code>docs/lib/app-preview.ts</code>가 해석값을 <code>--pp-app-&lt;슬롯&gt;-&lt;속성&gt;</code> 변수로 바꿔요. 굵기는 ×100, 그림자는 색 · 투명도 · x · y · blur를 하나로 합쳐요</td><td>미리보기 CSS에는 hex · px가 없어요(검사)</td><td>D-6, D-9, D-10</td></tr><tr><td>R5</td><td>내비게이션 바 미리보기</td><td>높이 55, 위 여백 10, 좌우 15예요. "POP PANG"은 20, 굵기 9, <code>main-orange</code>, 줄 높이 1.551, 자간 0.02em이에요. 오른쪽은 검색(<code>SearchDark</code> 25), 알림(<code>Bell</code> 20, 안쪽 10, 반경 6), 제보 자리(21×21, 안쪽 10, y −1.5, <code>sub-black</code>) 순이에요</td><td>예는 "일반"과 "관리자"(제보 관리 <code>tray.full</code> 자리 추가). 누르면 0.95배 · 불투명도 0.85 · 100ms</td><td>D-9, Q4</td></tr><tr><td>R6</td><td>섹션 헤더 3종 미리보기</td><td>Best: 닉네임 Bold 15 <code>main-orange</code> + "님을 위한 팝업" Bold 15 <code>main-black</code>. Coming: "COMING SOON" Medium 11 <code>main-orange</code>, 간격 3, "오픈 예정 팝업" Bold 15, 오른쪽 <code>navigationButton</code> 16×16. Filter: 지역명과 구 Medium 17(줄 높이 1.551), 오른쪽에 지역 버튼(leading −10)과 정렬 버튼</td><td>Filter 예는 "전체"와 "서울 성동구", 닉네임 예는 "홍길동"</td><td>D-9, D-11</td></tr><tr><td>R7</td><td>지역 · 정렬 버튼 미리보기</td><td>알약 모양이에요. Light 10 <code>main-gray</code>와 <code>chevron.down</code> 10×10 자리, 안쪽 위아래 8 · 좌우 10, 최소 너비 지역 60 · 정렬 80, 배경 <code>sub-white</code>, 반경 17, 테두리 1 <code>main-gray5</code></td><td>정렬 글자 예는 "최신순". 시트는 열지 않아요</td><td>D-16, Q4</td></tr><tr><td>R8</td><td>위로 가기 버튼 미리보기</td><td>지름 52 원, <code>sub-white</code>, 그림자 <code>sub-black</code> 0.05 · 0/4 · blur 4, <code>TopAnchor</code> 20 <code>main-black</code>이에요</td><td>홈에서는 오른쪽 20 · 아래 20에 놓여요. 보임 · 숨김 페이드는 그리지 않아요</td><td>D-10</td></tr><tr><td>R9</td><td>Best 카드 미리보기</td><td>194×271, 직각이에요. 아래 높이 100 그라데이션(<code>main-black</code> 0 → 0.5 → 1, 위치 0 / 0.52 / 0.83), 안쪽 11, 제목 Bold 15 <code>sub-white</code> 한 줄 말줄임, <code>Address</code> 15 + 주소 Medium 12 <code>main-gray5</code>(간격 2)</td><td>예는 기본과 긴 제목</td><td>D-8, D-11</td></tr><tr><td>R10</td><td>Coming 카드 미리보기</td><td>283×138, 반경 5, <code>sub-white</code>, 테두리 <code>main-gray3</code> 0.05, 그림자 <code>main-gray3</code> 0.2 · 0/0 · blur 13이에요. 이미지 94.4×118(반경 5, 바깥 10), 글자 간격 5 · 위아래 15로 D-day Bold 11 <code>main-orange</code>, 이름 Medium 13(줄 제한 없음), 주소 Regular 11 <code>main-gray</code></td><td>D-day는 남은 일수 1 이상이면 "오픈 D-N", 아니면 "오늘 오픈"(지난 날짜 포함). 예는 D-3과 오늘 오픈</td><td>D-10, D-11</td></tr><tr><td>R11</td><td>Grid 카드 미리보기</td><td>폭 172.5, 이미지 높이 217이에요. 찜 25×25(바깥 10), 켬 <code>favorite_fill</code> <code>main-orange</code> · 끔 <code>favorite</code> <code>sub-white</code>, 그림자 <code>main-black</code> 0.25 · 0/1 · blur 3. 주소 Regular 12 <code>main-black</code>(위 10), 이름 Medium 14 한 줄(위 5), 기간 Regular 12 <code>main-gray</code> 자간 −1(위 5)</td><td>기간은 "yy.MM.dd - yy.MM.dd". 찜 켬은 <code>base:selected</code></td><td>D-11, Q8</td></tr><tr><td>R12</td><td>아이콘 · 이미지 · 글꼴</td><td>PNG 7개(Address, favorite, favorite_fill, TopAnchor, navigationButton, SearchDark, Bell)는 복사해 mask로 색을 입혀요. SF Symbol 3개(<code>square.and.pencil</code>, <code>tray.full</code>, <code>chevron.down</code>)는 같은 크기 자리표시, 팝업 이미지는 <code>main-gray4</code> 자리표시, 글꼴은 <code>system-ui, sans-serif</code>예요</td><td><code>circle</code> · <code>circle_filled</code>는 시트를 빼서 쓰지 않아요. 문서가 공개 사이트라 아이콘도 공개돼요</td><td>D-3, Q4, Q5, Q6</td></tr><tr><td>R13</td><td>홈 컴포넌트 쪽 10개</td><td><code>docs/content/components/home/&lt;id&gt;.mdx</code>가 <code>ComponentPlatforms</code>, <code>AppComponentPreview</code>(코드 탭 없음), <code>ComponentSpecBlock set="app"</code>, iOS 원본 위치 문장으로 이루어져요</td><td>MDX에 hex · px 없음. 쪽 머리 플랫폼은 iOS 하나</td><td>D-12</td></tr><tr><td>R14</td><td>개요 쪽</td><td><code>components/overview</code>가 <code>components.json</code>의 모든 컴포넌트를 카드로 그려요. 그룹은 "기본 컴포넌트"와 "홈 화면 (iOS)"이고, 카드는 썸네일(정적, <code>inert</code>, <code>aria-hidden</code>), 이름, 설명, 플랫폼, 쪽 링크예요</td><td>썸네일 없는 id가 있으면 빌드가 실패해요. Button · Chip 썸네일은 웹 세트 React 컴포넌트예요</td><td>D-13, D-14, D-17</td></tr><tr><td>R15</td><td>사이드바와 안내</td><td><code>meta.json</code>에 "개요"와 "---홈 화면 (iOS)---" 10개가 있고 <code>index.mdx</code>에 개요 링크가 있어요. README 폴더 줄 · 로드맵 · <code>:18</code>, STATUS <code>컴포넌트</code> 행 메모, CHANGELOG <code>## 0.7.0</code> 절이 이 기능을 적어요</td><td>차수는 Q1, 기획 위치는 Q11, STATUS는 Q13, 릴리스는 Q12</td><td>Q1, Q11, Q12, Q13</td></tr><tr><td>R16</td><td>경계</td><td>토큰 83개, <code>packages/</code>, <code>dist/web/</code>, <code>docs/examples</code>, <code>docs/registry</code>는 바뀌지 않아요. 기존 <code>['button','chip']</code> 검사는 그대로 통과해요</td><td>로딩 · 빈 · 오류 · 다크는 쪽에 "iOS 홈에 없음"으로 적어요</td><td>D-5, D-14, D-15</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>구현 설계</h2>
+<figure><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" class="arch-svg" viewBox="0 0 980 1125" role="img" aria-label="홈 화면 컴포넌트 · 컴포넌트 개요 쪽 아키텍처 (안)" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<style>
+svg.arch-svg{--a-bg:#ffffff;--a-band:#f1f4f7;--a-fg:#1b2430;--a-muted:#5d6b78;--a-add:#1f9d55;--a-add-bg:#e8f6ee;--a-mod:#d9730d;--a-mod-bg:#fdf0e3;--a-del:#d93636;--a-del-bg:#fdecec;--a-same:#8a96a3;--a-box:#ffffff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) svg.arch-svg,svg.arch-svg:root{--a-bg:#12171d;--a-band:#1b232c;--a-fg:#e4e9ee;--a-muted:#98a6b3;--a-add:#4cc38a;--a-add-bg:#15302a;--a-mod:#f0a050;--a-mod-bg:#33261a;--a-del:#f07070;--a-del-bg:#3a1d1f;--a-same:#7d8995;--a-box:#151c23}}
+:root[data-theme="dark"] svg.arch-svg{--a-bg:#12171d;--a-band:#1b232c;--a-fg:#e4e9ee;--a-muted:#98a6b3;--a-add:#4cc38a;--a-add-bg:#15302a;--a-mod:#f0a050;--a-mod-bg:#33261a;--a-del:#f07070;--a-del-bg:#3a1d1f;--a-same:#7d8995;--a-box:#151c23}
+svg.arch-svg .bg{fill:var(--a-bg)}svg.arch-svg .band{fill:var(--a-band)}svg.arch-svg .lay{font-size:12px;font-weight:700;fill:var(--a-fg)}svg.arch-svg .sub{font-size:11px;fill:var(--a-muted)}
+svg.arch-svg .t{font-size:12.5px;font-weight:700;fill:var(--a-fg)}svg.arch-svg .l{font-size:11.5px;fill:var(--a-muted)}svg.arch-svg .ld{font-size:11.5px;fill:var(--a-del);text-decoration:line-through}
+svg.arch-svg .add{fill:var(--a-add-bg);stroke:var(--a-add);stroke-width:1.8}svg.arch-svg .mod{fill:var(--a-mod-bg);stroke:var(--a-mod);stroke-width:1.8}
+svg.arch-svg .del{fill:var(--a-del-bg);stroke:var(--a-del);stroke-width:1.8;stroke-dasharray:6 4}svg.arch-svg .same{fill:var(--a-box);stroke:var(--a-same);stroke-width:1.2;stroke-dasharray:5 4}
+svg.arch-svg .s-add{fill:var(--a-add)}svg.arch-svg .s-mod{fill:var(--a-mod)}svg.arch-svg .s-del{fill:var(--a-del)}svg.arch-svg .ar{fill:none;stroke:var(--a-muted);stroke-width:1.4}svg.arch-svg .ah{fill:var(--a-muted)}svg.arch-svg .al{font-size:10.5px;fill:var(--a-muted)}svg.arch-svg .alb{fill:var(--a-band);opacity:.92}
+</style>
+<defs><marker id="g5-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+<rect class="bg" x="0" y="0" width="980" height="1125"/>
+<rect class="band" x="6" y="10" width="968" height="375" rx="8"/>
+<text class="lay" x="18" y="34">문서 사이트</text>
+<text class="sub" x="18" y="50">docs/</text>
+<rect class="band" x="6" y="393" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="417">웹 React 소스</text>
+<text class="sub" x="18" y="433">packages/react/src</text>
+<rect class="band" x="6" y="482" width="968" height="98" rx="8"/>
+<text class="lay" x="18" y="506">생성물</text>
+<text class="sub" x="18" y="522">dist/</text>
+<rect class="band" x="6" y="588" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="612">생성기·검사</text>
+<text class="sub" x="18" y="628">src/ · test/</text>
+<rect class="band" x="6" y="677" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="701">컴포넌트 스펙</text>
+<text class="sub" x="18" y="717">components/app</text>
+<rect class="band" x="6" y="766" width="968" height="98" rx="8"/>
+<text class="lay" x="18" y="790">토큰 원천</text>
+<text class="sub" x="18" y="806">tokens/app</text>
+<rect class="band" x="6" y="872" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="896">후보 표</text>
+<text class="sub" x="18" y="912">analysis/</text>
+<rect class="band" x="6" y="961" width="968" height="56" rx="8"/>
+<text class="lay" x="18" y="985">앱 구현 원문</text>
+<text class="sub" x="18" y="1001">docs/registry</text>
+<text class="l" x="165.60000000000002" y="987">바뀌지 않음</text>
+<rect class="band" x="6" y="1025" width="968" height="56" rx="8"/>
+<text class="lay" x="18" y="1049">iOS·Android 패키지</text>
+<text class="l" x="165.60000000000002" y="1051">바뀌지 않음</text>
+<path class="ar" d="M654.48,50.5 L682.48,59" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M555.5400000000001,77 L738.64,122" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M796.54,94 L293.1,122" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M297.1,94 L293.1,122" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M165.60000000000002,59 H155.60000000000002 V433.5 H165.60000000000002" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M165.60000000000002,59 H143.60000000000002 V246.5 H165.60000000000002" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M420.6,157 L448.6,148.5" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M464.6,175 V188 H131.60000000000002 V531 H165.60000000000002" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M738.64,175 L293.1,220" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M165.60000000000002,246.5 H119.60000000000002 V531 H165.60000000000002" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M703.1800000000001,655 L264.54,691" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M703.1800000000001,602 L276.1,566" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M264.54,744 L271.6,780" marker-end="url(#g5-ah)"/>
+<path class="ar" d="M165.60000000000002,717.5 H107.60000000000002 V912.5 H165.60000000000002" marker-end="url(#g5-ah)"/>
+<rect class="add" x="165.60000000000002" y="24" width="263" height="70" rx="6"/>
+<text class="t" x="177.60000000000002" y="44"><tspan class="s-add">+ </tspan>ComponentOverview</text>
+<text class="l" x="177.60000000000002" y="62">components/overview.mdx · 카드 12장</text>
+<text class="l" x="177.60000000000002" y="79">목록은 components.json에서</text>
+<rect class="add" x="456.6" y="24" width="197.88000000000002" height="53" rx="6"/>
+<text class="t" x="468.6" y="44"><tspan class="s-add">+ </tspan>components/home/*.mdx</text>
+<text class="l" x="468.6" y="62">홈 컴포넌트 쪽 10개</text>
+<rect class="add" x="682.48" y="24" width="228.12" height="70" rx="6"/>
+<text class="t" x="694.48" y="44"><tspan class="s-add">+ </tspan>AppComponentPreview.astro</text>
+<text class="l" x="694.48" y="62">DemoCard 재사용</text>
+<text class="l" x="694.48" y="79">코드 탭 없음 · island 없음</text>
+<rect class="add" x="165.60000000000002" y="122" width="255" height="70" rx="6"/>
+<text class="t" x="177.60000000000002" y="142"><tspan class="s-add">+ </tspan>app-preview/*</text>
+<text class="l" x="177.60000000000002" y="160">미리보기 React 10개 · CSS는 var()만</text>
+<text class="l" x="177.60000000000002" y="177">아이콘 PNG 7개</text>
+<rect class="add" x="448.6" y="122" width="182" height="53" rx="6"/>
+<text class="t" x="460.6" y="142"><tspan class="s-add">+ </tspan>app-preview.ts</text>
+<text class="l" x="460.6" y="160">해석값 → --pp-app-* 변수</text>
+<rect class="same" x="658.6" y="122" width="160.08" height="53" rx="6"/>
+<text class="t" x="670.6" y="142">ComponentSpecBlock</text>
+<text class="l" x="670.6" y="160">set="app" 사양 표</text>
+<rect class="same" x="165.60000000000002" y="220" width="255" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="240">components.ts</text>
+<text class="l" x="177.60000000000002" y="258">getComponent · componentPlatforms</text>
+<rect class="mod" x="448.6" y="220" width="242" height="70" rx="6"/>
+<text class="t" x="460.6" y="240"><tspan class="s-mod">~ </tspan>meta.json · index.mdx</text>
+<text class="l" x="460.6" y="258">사이드바 개요 · 홈 화면 (iOS) 10개</text>
+<text class="l" x="460.6" y="275">첫 쪽 개요 링크</text>
+<rect class="add" x="165.60000000000002" y="318" width="417.12" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="338"><tspan class="s-add">+ </tspan>app-components · overview · sidebar-home.check.mjs</text>
+<text class="l" x="177.60000000000002" y="356">빌드 결과 검사</text>
+<rect class="same" x="165.60000000000002" y="407" width="165" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="427">Button · Chip</text>
+<text class="l" x="177.60000000000002" y="445">개요 썸네일로 그대로 씀</text>
+<rect class="mod" x="165.60000000000002" y="496" width="221" height="70" rx="6"/>
+<text class="t" x="177.60000000000002" y="516"><tspan class="s-mod">~ </tspan>components.json</text>
+<text class="l" x="177.60000000000002" y="534">컴포넌트 2 → 12</text>
+<text class="l" x="177.60000000000002" y="551">poppang-components.css 그대로</text>
+<rect class="mod" x="165.60000000000002" y="602" width="365.28000000000003" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="622"><tspan class="s-mod">~ </tspan>generator-components · component-spec 테스트</text>
+<text class="l" x="177.60000000000002" y="640">id 12개 · 홈은 app 세트 · ios만</text>
+<rect class="same" x="558.8800000000001" y="602" width="288.6" height="53" rx="6"/>
+<text class="t" x="570.8800000000001" y="622">component.mjs · components-json.mjs</text>
+<text class="l" x="570.8800000000001" y="640">코드 변경 없음</text>
+<rect class="add" x="165.60000000000002" y="691" width="197.88000000000002" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="711"><tspan class="s-add">+ </tspan>components/app/*.yaml</text>
+<text class="l" x="177.60000000000002" y="729">홈 10개 · platforms [ios]</text>
+<rect class="same" x="165.60000000000002" y="780" width="212" height="70" rx="6"/>
+<text class="t" x="177.60000000000002" y="800">tokens/app/</text>
+<text class="l" x="177.60000000000002" y="818">팔레트 · 글자 크기 · 간격 참조</text>
+<text class="l" x="177.60000000000002" y="835">토큰 83개 그대로</text>
+<rect class="mod" x="165.60000000000002" y="886" width="213" height="53" rx="6"/>
+<text class="t" x="177.60000000000002" y="906"><tspan class="s-mod">~ </tspan>component-candidates.md</text>
+<text class="l" x="177.60000000000002" y="924">홈 10개 앱 세트 행</text>
+<rect class="alb" x="642.88" y="11" width="51.2" height="13" rx="3"/><text class="al" x="646.88" y="22">미리보기</text>
+<rect class="alb" x="649.09" y="92.5" width="46.7" height="15" rx="3"/><text class="al" x="653.09" y="103.5">사양 표</text>
+<rect class="alb" x="546.8199999999999" y="101" width="29.6" height="15" rx="3"/><text class="al" x="550.8199999999999" y="112">그림</text>
+<rect class="alb" x="297.1" y="101" width="40.4" height="15" rx="3"/><text class="al" x="301.1" y="112">썸네일</text>
+<rect class="alb" x="109.20000000000002" y="239.25" width="40.4" height="15" rx="3"/><text class="al" x="113.20000000000002" y="250.25">썸네일</text>
+<rect class="alb" x="56.70000000000002" y="145.75" width="80.9" height="15" rx="3"/><text class="al" x="60.70000000000002" y="156.75">목록 · 플랫폼</text>
+<rect class="alb" x="407.20000000000005" y="109" width="54.800000000000004" height="13" rx="3"/><text class="al" x="411.20000000000005" y="120">CSS 변수</text>
+<rect class="alb" x="57.30000000000001" y="332.75" width="68.30000000000001" height="15" rx="3"/><text class="al" x="61.30000000000001" y="343.75">해석값 읽기</text>
+<rect class="alb" x="517.87" y="190.5" width="58.4" height="15" rx="3"/><text class="al" x="521.87" y="201.5">specRows</text>
+<rect class="alb" x="84.00000000000003" y="381.75" width="29.6" height="15" rx="3"/><text class="al" x="88.00000000000003" y="392.75">읽기</text>
+<rect class="alb" x="485.86" y="666" width="70.1" height="15" rx="3"/><text class="al" x="489.86" y="677">읽기 · 검사</text>
+<rect class="alb" x="491.64000000000004" y="577" width="108.8" height="15" rx="3"/><text class="al" x="495.64000000000004" y="588">npm run generate</text>
+<rect class="alb" x="270.07000000000005" y="755" width="42.2" height="15" rx="3"/><text class="al" x="274.07000000000005" y="766">$ 참조</text>
+<rect class="alb" x="-0.8999999999999773" y="808" width="102.5" height="15" rx="3"/><text class="al" x="3.1000000000000227" y="819">candidates-sync</text>
+<text class="lay" x="18" y="1111">범례 (안)</text>
+<rect class="add" x="82" y="1099" width="18" height="14" rx="3"/>
+<text class="l" x="106" y="1111">+ 추가</text>
+<rect class="mod" x="166" y="1099" width="18" height="14" rx="3"/>
+<text class="l" x="190" y="1111">~ 변경</text>
+<rect class="del" x="250" y="1099" width="18" height="14" rx="3"/>
+<text class="l" x="274" y="1111">- 삭제</text>
+<rect class="same" x="334" y="1099" width="18" height="14" rx="3"/>
+<text class="l" x="358" y="1111">그대로 씀</text>
+<text class="l" x="435" y="1111">화살표: 부르는 방향 · 채택 · 주입</text>
+</svg></div><details class="text-fig"><summary>텍스트로 보기</summary><pre><code>범례 (안): + 추가   ~ 변경   - 삭제   (그대로) 바꾸지 않고 씀   지운 멤버는 [-…-]
+
+문서 사이트 docs/                 + ComponentOverview  components/overview.mdx · 카드 12장 · 목록은 components.json에서
+                                  + components/home/*.mdx  홈 컴포넌트 쪽 10개
+                                  + AppComponentPreview.astro  DemoCard 재사용 · 코드 탭 없음 · island 없음
+                                  + app-preview/*  미리보기 React 10개 · CSS는 var()만 · 아이콘 PNG 7개
+                                  + app-preview.ts  해석값 → --pp-app-* 변수
+                                  (그대로) ComponentSpecBlock  set="app" 사양 표
+                                  (그대로) components.ts  getComponent · componentPlatforms
+                                  ~ meta.json · index.mdx  사이드바 개요 · 홈 화면 (iOS) 10개 · 첫 쪽 개요 링크
+                                  + app-components · overview · sidebar-home.check.mjs  빌드 결과 검사
+웹 React 소스 packages/react/src  (그대로) Button · Chip  개요 썸네일로 그대로 씀
+생성물 dist/                      ~ components.json  컴포넌트 2 → 12 · poppang-components.css 그대로
+생성기·검사 src/ · test/          ~ generator-components · component-spec 테스트  id 12개 · 홈은 app 세트 · ios만
+                                  (그대로) component.mjs · components-json.mjs  코드 변경 없음
+컴포넌트 스펙 components/app      + components/app/*.yaml  홈 10개 · platforms [ios]
+토큰 원천 tokens/app              (그대로) tokens/app/  팔레트 · 글자 크기 · 간격 참조 · 토큰 83개 그대로
+후보 표 analysis/                 ~ component-candidates.md  홈 10개 앱 세트 행
+앱 구현 원문 docs/registry        바뀌지 않음
+iOS·Android 패키지                바뀌지 않음
+
+흐름: components/home/*.mdx → AppComponentPreview.astro(미리보기), components/home/*.mdx → ComponentSpecBlock(사양 표), AppComponentPreview.astro → app-preview/*(그림), ComponentOverview → app-preview/*(썸네일), ComponentOverview → Button · Chip(썸네일), ComponentOverview → components.ts(목록 · 플랫폼), app-preview/* → app-preview.ts(CSS 변수), app-preview.ts → components.json(해석값 읽기), ComponentSpecBlock → components.ts(specRows), components.ts → components.json(읽기), component.mjs · components-json.mjs → components/app/*.yaml(읽기 · 검사), component.mjs · components-json.mjs → components.json(npm run generate), components/app/*.yaml → tokens/app/($ 참조), components/app/*.yaml → component-candidates.md(candidates-sync)</code></pre></details></figure>
+<h3>레이어별로 둘 것</h3>
+<p>기준은 PopPang-DesignSystem <code>origin/main</code> <code>e46c970</code>이에요.</p>
+<div class="table-wrap"><table><thead><tr><th>레이어</th><th>추가</th><th>변경</th><th>그대로 씀</th></tr></thead><tbody><tr><td>후보 표</td><td>—</td><td><code>analysis/component-candidates.md</code>(홈 10개 앱 세트 절, 판정 머리 문장)</td><td>기존 Button · Chip 행</td></tr><tr><td>컴포넌트 스펙</td><td><code>components/app/{home-navigation-bar, home-best-header, home-coming-header, home-filter-header, region-button, sort-button, home-top-anchor-button, best-popup-cell, coming-popup-cell, grid-popup-cell}.yaml</code></td><td>—</td><td><code>components/app/button.yaml</code> · <code>chip.yaml</code>, <code>components/web/*</code></td></tr><tr><td>토큰 원천</td><td>—</td><td>—</td><td><code>tokens/app/</code>(팔레트 <code>color.yaml:11-43</code>, 간격 <code>dimension.yaml:25-37</code>), 토큰 83개</td></tr><tr><td>생성기 · 검사</td><td>—</td><td><code>test/generator-components.test.mjs:20-26</code>(id 12개, 웹 세트 없는 컴포넌트 분기), <code>test/component-spec.test.mjs:12,15-19,21-26</code>(목록 · 플랫폼 · 상태 기대), 기대 파일 <code>test/expected/components.json</code>(<code>test/helpers/app-model.mjs:8</code>)</td><td><code>src/model/component.mjs</code>(<code>:52-54</code> 플랫폼 부분 집합 허용), <code>src/generators/components-json.mjs</code>, <code>component-css.mjs</code>(web만, <code>:65</code>)</td></tr><tr><td>생성물</td><td>—</td><td><code>dist/json/components.json</code>(2 → 12)</td><td><code>dist/web/poppang-components.css</code>, <code>poppang-tokens.css</code>, 나머지 <code>dist/</code></td></tr><tr><td>웹 React 소스</td><td>—</td><td>—</td><td><code>packages/react/src</code> <code>Button</code> · <code>Chip</code>(개요 썸네일)</td></tr><tr><td>앱 구현 원문</td><td>—</td><td>—</td><td><code>docs/registry/*</code></td></tr><tr><td>문서 사이트</td><td><code>docs/lib/app-preview.ts</code>, <code>docs/src/components/app-preview/*.tsx · *.css · icons/*.png · format.ts</code>, <code>docs/src/components/components/AppComponentPreview.astro</code> · <code>ComponentOverview.astro</code> · <code>overview-thumbnails.tsx</code>, <code>docs/content/components/home/*.mdx</code>(10), <code>docs/content/components/overview.mdx</code>, <code>docs/checks/{app-components, overview, sidebar-home}.check.mjs</code>, <code>docs/test/app-preview-{lib, controls, cards}.test.*</code>, <code>docs/test/helpers/literals.ts</code></td><td><code>docs/content/meta.json</code>, <code>docs/content/index.mdx</code>, <code>docs/test/content-literals.test.ts</code>(<code>findLiterals</code>를 헬퍼에서 가져옴)</td><td><code>ComponentSpecBlock.astro</code>, <code>ComponentPlatforms.astro</code>, <code>DemoCard.astro</code>, <code>docs/lib/components.ts</code>, <code>components.check.mjs</code></td></tr><tr><td>iOS · Android 패키지</td><td>—</td><td>—</td><td><code>Package.swift</code>, <code>android/</code></td></tr><tr><td>저장소 문서(레이어 밖)</td><td>—</td><td><code>README.md</code>(폴더 줄 <code>:46</code>, 로드맵 <code>:206-207</code>, <code>:18</code>), <code>STATUS.md</code>(<code>:15</code> 컴포넌트 행 메모, <code>:16</code> MCP 차수), <code>CHANGELOG.md</code>(<code>## 0.7.0</code>)</td><td><code>.github/workflows/*</code></td></tr></tbody></table></div>
+<h3>데이터 · 값 · 렌더 설계</h3>
+<ul><li><strong>홈 컴포넌트를 어디에 낼지 (D-5)</strong>: 문서 사이트 안 미리보기로만 둬요. React 패키지로 내면 웹 제품이 앱 값(#FF7A00)을 쓰게 돼 웹 세트(#E8503C, <code>tokens/web/color.yaml:25-27</code>)와 부딪히고 공개 API가 돼요. 앱 패키지까지 내는 안은 Android 홈 값을 확인하지 못해 범위 밖이에요.</li><li><strong>iOS 값을 웹에서 쓰는 법 (D-6)</strong>: <code>components.json</code> 해석값을 미리보기가 <code>--pp-app-*</code> 인라인 변수로 넣어요. 대안 셋은 이래요.<ul><li>앱 세트 토큰을 웹 CSS로도 내보내기: 색 · 크기 토큰만 풀리고 194×271 같은 치수는 따로 필요해요. 생성기 · check · README의 "8개"도 고쳐야 해요.</li><li>웹 세트에 새 토큰 넣기: 앱 값이 두 곳에 복사되고 FE 기준 웹 세트와 83 고정값이 깨져요.</li><li>갤러리 전용 CSS에 hex 쓰기: 원천과 어긋나도 잡는 검사가 없어요.</li></ul></li><li><strong>렌더 (D-12, D-16)</strong>: 홈 쪽은 새 <code>AppComponentPreview.astro</code>가 <code>DemoCard</code>를 다시 써서 정적으로 그려요. <code>ComponentExample</code>은 <code>docs/examples/web</code> 예제와 "웹" 코드 탭을 요구해서, 미리보기 코드를 웹 사용 예로 잘못 보여 줄 수 있어요. 상태는 나란히 놓고 눌림만 CSS <code>:active</code>로 그려요.</li><li><strong>검사 범위 (D-14)</strong>: 새 검사는 대상 id를 <code>components.json</code>에서 골라요(<code>sets</code>가 <code>app</code>뿐인 것). 기존 <code>describe.each(['button','chip'])</code>(<code>components.check.mjs:25</code>), <code>examples-lib</code>, <code>snippets</code> 목록은 그대로 둬요. <code>component-spec.test.mjs</code>와 <code>generator-components.test.mjs</code>는 홈 스펙이 들어가면 실패하므로 1단계에서 같이 고쳐요.</li></ul>
+</section>
+<section id="s6"><h2>결정과 질문</h2>
+<h3>결정</h3>
+<div class="table-wrap"><table><thead><tr><th>번호</th><th>결정</th><th>이유</th><th>정한 사람 · 날짜</th><th>반영한 곳</th></tr></thead><tbody><tr><td>D-1</td><td>대상 저장소는 PopPang-DesignSystem <code>e46c970</code>이에요</td><td>처음 PopPang-SDUI로 잘못 잡았고, 사용자가 "디자인시스템에서 다시 기획해"라고 했어요</td><td>사용자 · 2026-12-01</td><td>머리, 전체</td></tr><tr><td>D-2</td><td>값의 기준은 PopPang-iOS <code>36c5d09</code>예요. SDUI v0 · Spec 1.x와 다르면 iOS를 따라요</td><td>요청 "ios기준"</td><td>사용자 · 2026-12-01</td><td>R5~R12, D-11</td></tr><tr><td>D-3</td><td>S-Core Dream은 약관에서 웹 임베드 허용을 확인하기 전에는 넣지 않고 대체 글꼴을 써요</td><td>재배포 무료는 확인했지만 웹폰트 조항은 못 찾았어요</td><td>사용자 · 2026-12-01</td><td>R12, ④</td></tr><tr><td>D-4</td><td>대체됨: D-18. 기획 문서는 second-brain <code>design-system/01_brief/06_design-home-components/</code>에 둬요</td><td>저장소 README:18이 기획 위치를 second-brain으로 적어요</td><td>메인(저장소 관례) · 2026-12-01</td><td>—</td></tr><tr><td>D-5</td><td>홈 컴포넌트는 문서 사이트 미리보기로만 두고 React 패키지에는 넣지 않아요</td><td>위 "데이터 · 값 · 렌더 설계"의 대안 비교</td><td>계획 추천 · Q2</td><td>R13, R16</td></tr><tr><td>D-6</td><td>앱 값은 <code>components.json</code> 해석값을 <code>--pp-app-*</code> 변수로 넣어 쓰고, 구조 CSS는 <code>var()</code>만 써요</td><td>생성기 · <code>dist/</code> 파일 수 · 토큰 83개가 그대로이고 값이 한 줄기로 와요</td><td>계획 추천 · Q2</td><td>R3, R4</td></tr><tr><td>D-7</td><td>스펙은 <code>components/app/&lt;id&gt;.yaml</code>, <code>platforms: [ios]</code>에 두고 후보 표 행을 먼저 둬요</td><td>저장소 관례(<code>README.md:16</code>, <code>component-candidates.md:3</code>)예요. 검사기(<code>component.mjs:52-54</code>)는 부분 집합을 허용하지만 <code>component-spec.test.mjs:15-19</code>가 세 플랫폼을 요구해서 1단계에서 같이 고쳐요</td><td>계획 추천</td><td>R1, R2</td></tr><tr><td>D-8</td><td>색은 iOS 원색 이름 그대로 팔레트를 참조해요(<code>$color.palette.main-orange</code> 등)</td><td>홈 코드는 <code>Color.mainOrange</code> 같은 원색 이름을 써요. 역할 <code>text-on-brand</code>(#F1F1F1)는 Best 제목 <code>bestPostTitle</code>(#FFFFFF)과 어긋나요</td><td>계획 추천 · Q7</td><td>R2, R9</td></tr><tr><td>D-9</td><td>줄 높이는 <code>ppStyleFont</code> 계열 1.551, 방식 없는 글자 1.151이에요. 자간은 <code>ppStyleFont</code> 0.02em, Grid 기간 −1이에요</td><td>iOS DSKit은 글꼴 기본 줄 높이 1.151 위에 크기 × 0.4를 더해요(Spec <code>tokens/README.md:67</code>)</td><td>계획 추천</td><td>R4~R6</td></tr><tr><td>D-10</td><td>그림자 CSS blur는 iOS <code>applyShadow</code>의 blur 값을 그대로 써요</td><td><code>applyShadow</code>가 blur를 SwiftUI radius(blur ÷ 2)로 바꿔요(<code>View+DSKit.swift:27-40</code>)</td><td>계획 추천</td><td>R8, R10, R11</td></tr><tr><td>D-11</td><td>출처가 다르면 iOS를 따라요: Coming 그림자 <code>main-gray3</code> 0.2 blur 13, 찜 25, 지난 날짜 "오늘 오픈", Coming 이름 줄 제한 없음, 주소 아이콘 <code>Address</code>, Coming 화살표 <code>navigationButton</code> 16</td><td>D-2를 값마다 적용했어요. SDUI v0 값은 근거 2 · 5에 남겨요</td><td>계획 추천(D-2에서 나옴)</td><td>R6, R9~R11</td></tr><tr><td>D-12</td><td>홈 컴포넌트 쪽은 새 <code>AppComponentPreview.astro</code>(DemoCard 재사용, 코드 탭 · island 없음)로 그려요</td><td><code>ComponentExample</code>은 웹 예제와 "웹" 코드 탭이 있어야 해요(<code>ComponentExample.astro:17-27</code>)</td><td>계획 추천</td><td>R13</td></tr><tr><td>D-13</td><td>개요 목록은 <code>components.json</code>에서 읽고, 썸네일 대응표에 빠진 id가 있으면 오류를 내요</td><td>손으로 고칠 목록(<code>['button','chip']</code> 같은)을 늘리지 않아요</td><td>계획 추천</td><td>R14</td></tr><tr><td>D-14</td><td>새 검사는 대상 id를 <code>components.json</code>에서 골라요. 기존 하드코딩 검사는 그대로 두고, <code>generator-components.test.mjs:20-26</code>과 <code>component-spec.test.mjs:12,15-19,21-26</code>만 고쳐요</td><td>기존 검사는 설치 카드 7탭처럼 웹+앱 컴포넌트 쪽 구조를 봐요(<code>components.check.mjs:25,43,76</code>). 홈 쪽은 구조가 달라요</td><td>계획 추천(검토 반영)</td><td>R14, R16</td></tr><tr><td>D-15</td><td>토큰을 더하지 않아요. Black은 숫자 <code>9</code>, 11 · 2 · 3 · 17 · 6 · 94.4 같은 값은 <code>Npx</code>로 써요</td><td>글자 크기 · 굵기 3~6 · 간격 · 반경 5는 앱 세트에 있고, 83 고정값(<code>tokens.check.mjs:32</code>, <code>tokens-lib.test.ts:17,54</code>)도 그대로예요</td><td>계획 추천</td><td>R2, R16</td></tr><tr><td>D-16</td><td>미리보기는 정적으로 그리고, 상태는 나란히, 눌림만 CSS <code>:active</code>로 그려요</td><td>찜 API · 시트 · 스크롤 동작은 범위 밖이고, island가 없으면 hydrate 검사도 필요 없어요</td><td>계획 추천</td><td>R7</td></tr><tr><td>D-17</td><td>개요 쪽 경로는 <code>docs/content/components/overview.mdx</code>(<code>/poppang-design/components/overview/</code>)예요</td><td><code>meta.json</code>이 쪽을 명시 slug로 등록해요(<code>meta.json:3-19</code>)</td><td>계획 추천</td><td>R14</td></tr><tr><td>D-18</td><td>기획 문서는 PopPang-DesignSystem 저장소 <code>planning/</code> 폴더에 모아요. 이 기능은 <code>planning/06_design-home-components/</code>예요</td><td>사용자가 기획을 저장소 안에 모으기로 했어요. <code>docs/</code>는 Astro 사이트 루트라 쓰지 않아요. 번호 06은 1~5차 다음 차수예요</td><td>사용자 · 2026-12-01</td><td>이 폴더, <code>CLAUDE.md</code> <code>## global-planning</code></td></tr></tbody></table></div>
+<h3>질문</h3>
+<div class="table-wrap"><table><thead><tr><th>번호</th><th>질문</th><th>추천</th><th>이유</th><th>답</th></tr></thead><tbody><tr><td>Q1</td><td>이 기획을 6차(<code>06_design-home-components</code>)로 두고 llms.txt · 문서 MCP · Skill을 7차로 미룰까요?</td><td>네. 저장소 README 로드맵(<code>:206-207</code>), STATUS MCP 행(<code>:16</code>), second-brain <code>design-system/README.md:7</code>의 "6차"를 "7차"로 고쳐요</td><td>6차는 폴더 없이 "다음"으로만 적혀 있어요. 문서 MCP가 새 컴포넌트까지 담으려면 뒤에 하는 편이 나아요</td><td>승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01)</td></tr><tr><td>Q2</td><td>홈 컴포넌트를 문서 사이트 미리보기로만 두고 React 패키지에는 넣지 않을까요(D-5, D-6)?</td><td>네</td><td>웹 세트 독립 규칙을 지키고, 공개 API와 패키지 릴리스 부담이 없어요. 나중에 패키지로 내도 스펙은 다시 써요</td><td>승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01)</td></tr><tr><td>Q3</td><td>홈 10개 후보 표 판정을 AI 제안 그대로 승인할까요?</td><td>네. 5차처럼 "사용자 승인(날짜)"을 머리에 적어요</td><td><code>component-candidates.md:6</code> 선례가 있고 값이 iOS 코드 그대로예요</td><td>승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01)</td></tr><tr><td>Q4</td><td>iOS PNG 7개는 복사해 쓰고, SF Symbol 3개는 같은 크기 자리표시로 둘까요?</td><td>네. 공개 사이트라 디자이너에게 한 번 확인받아요</td><td>저장소에 아이콘이 하나도 없고, SF Symbol 웹 사용 조건은 확인하지 못했어요</td><td>승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01)</td></tr><tr><td>Q5</td><td>팝업 이미지는 <code>main-gray4</code> 자리표시로 그릴까요?</td><td>네. 쪽에 "iOS Grid 로딩 자리표시는 <code>sub-white</code>"를 적어요</td><td>공개 문서에 운영 이미지를 올리지 않아요. iOS 로딩 자리표시 <code>sub-white</code>(<code>GridPopupCell.swift:85-89</code>)는 흰 배경에서 이미지 자리가 안 보여요. Spec <code>PPImage</code>도 같은 색이에요</td><td>승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01)</td></tr><tr><td>Q6</td><td>대체 글꼴은 문서 셸과 같은 <code>system-ui, sans-serif</code>로 할까요?</td><td>네</td><td>Pretendard도 파일이 실려 있지 않아 결국 system-ui로 그려져요(<code>global.css:11</code>)</td><td>승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01)</td></tr><tr><td>Q7</td><td>홈 스펙 색은 역할이 아니라 팔레트 토큰을 참조할까요(D-8)?</td><td>네</td><td>iOS 홈 코드가 원색 이름을 써요</td><td>승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01)</td></tr><tr><td>Q8</td><td>미리보기 기준 폭을 390으로 할까요?</td><td>네</td><td>Spec 스크린샷 촬영 폭이 390이고, Grid 카드 폭이 화면 폭으로 정해져요</td><td>승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01)</td></tr><tr><td>Q9</td><td>컴포넌트 id를 iOS 타입 이름의 kebab-case(<code>grid-popup-cell</code> 등)로 할까요?</td><td>네</td><td>토큰 이름 규칙(iOS 이름 kebab-case)과 같아서 iOS 원본을 바로 찾아요</td><td>승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01)</td></tr><tr><td>Q10</td><td>개요와 홈 컴포넌트를 테크 스펙 하나로 둘까요?</td><td>네. 8단계 안에 들어가요</td><td>개요 썸네일이 홈 미리보기 컴포넌트를 다시 써서 서로 기대요</td><td>승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01)</td></tr><tr><td>Q11</td><td>README:18에 6차 기획 위치(<code>planning/06_design-home-components</code>)만 덧붙이고 1~5차 문구는 그대로 둘까요?</td><td>네. 1~5차를 <code>planning/</code>으로 옮길지는 따로 정해요</td><td><code>readme-docs.test.ts:15-19</code>가 1 · 2차 문자열을 검사해요</td><td>승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01)</td></tr><tr><td>Q12</td><td>CHANGELOG에 <code>## 0.7.0</code> 절만 쓰고 릴리스 실행은 따로 할까요?</td><td>네</td><td>문서는 main push 때 배포되고 패키지 내용은 바뀌지 않아요</td><td>승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01)</td></tr><tr><td>Q13</td><td>STATUS에는 새 행 대신 기존 <code>컴포넌트</code> 행(<code>STATUS.md:15</code>) 메모에 홈 미리보기를 적을까요?</td><td>네</td><td><code>docs/lib/status.ts:5</code>가 행 10개로 고정이라 새 행은 쪽에 나오지 않아요. 늘리면 <code>docs-tables</code> · <code>status-lib</code> · <code>rules-status</code> 검사 4곳을 같이 고쳐야 해요</td><td>승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01)</td></tr></tbody></table></div>
+</section>
+<section id="s7"><h2>개발 체크리스트</h2>
+<p>검증 명령: <code>npm test</code> (package.json:15), <code>npm run generate</code> (package.json:16), <code>npm run check</code> (package.json:17), <code>npm run docs:build</code> (package.json:19), <code>npm run docs:check</code> (package.json:20), <code>npm run packages:build</code> (package.json:21), <code>npm run snippets:check</code> (package.json:22). 린트 스크립트는 없어요.</p>
+<h3>1. 후보 표 · 앱 스펙 · components.json (R1, R2, R3)</h3>
+<p>대상: 후보 표 <code>analysis/component-candidates.md</code>, 컴포넌트 스펙 <code>components/app/&lt;홈 10개&gt;.yaml</code>, 생성물 <code>dist/json/components.json</code>, 생성기·검사 <code>test/generator-components.test.mjs</code> · <code>test/component-spec.test.mjs</code>와 기대 파일 <code>test/expected/components.json</code></p>
+<p>건드리지 않을 것: <code>tokens/</code>, <code>components/web/</code>, <code>dist/web/*</code>, <code>src/</code>, <code>packages/</code>, <code>docs/</code></p>
+<p>완료 조건: <code>npm test</code> 종료 코드 0, <code>npm run check</code> 종료 코드 0</p>
+<ul class="tasks"><li class="task"><input type="checkbox" disabled> 검사 먼저: <code>generator-components.test.mjs:20-26</code>(id 12개, Button · Chip은 <code>['app','web']</code>, 홈 10개는 <code>['app']</code>와 <code>platforms ['ios']</code>, 웹 세트 없는 컴포넌트 분기)과 <code>component-spec.test.mjs:12,15-19,21-26</code>(목록 · 플랫폼 · 상태 기대)을 바꿔요. 지금 코드에서 <code>npm test -- generator-components component-spec</code> 종료 코드 1이 나와야 해요</li><li class="task"><input type="checkbox" disabled> 후보 표에 홈 10개 <code>· 앱 세트</code> 절을 더해요. 행은 iOS 값과 <code>파일:줄</code>(<code>36c5d09</code>), 제안 값(팔레트 참조, <code>Npx</code>, 숫자 <code>9</code>), 판정(Q3), SDUI v0 차이 메모예요</li><li class="task"><input type="checkbox" disabled> YAML 10개를 써요. 슬롯 속성 이름은 camelCase예요(<code>width</code>, <code>height</code>, <code>gap</code>, <code>paddingTop</code>, <code>lineHeight</code>, <code>letterSpacing</code>, <code>shadowColor</code>, <code>shadowOpacity</code>, <code>shadowX</code>, <code>shadowY</code>, <code>shadowBlur</code> 등)</li><li class="task"><input type="checkbox" disabled> <code>npm run generate</code>를 돌리고 기대 파일을 갱신해요. <code>npm test -- component-candidates-sync</code> 종료 코드 0을 확인해요</li></ul>
+<h3>2. 해석값 → CSS 변수 함수 (R4)</h3>
+<p>대상: 문서 사이트 <code>docs/lib/app-preview.ts</code>, <code>docs/test/app-preview-lib.test.ts</code></p>
+<p>건드리지 않을 것: <code>docs/lib/components.ts</code>, <code>dist/</code>, <code>components/</code></p>
+<p>완료 조건: <code>npm test -- app-preview-lib</code> 종료 코드 0</p>
+<ul class="tasks"><li class="task"><input type="checkbox" disabled> 검사 먼저: <code>appVars('grid-popup-cell')</code>에 찜 크기 25, <code>home-navigation-bar</code> 제목 굵기 900, 그림자 합성 문자열(<code>main-black</code> 0.25 · 0/1 · blur 3), 줄 높이 1.551 · 1.151이 나오는지 보는 테스트를 써요. 모듈이 없어 종료 코드 1이 나와야 해요</li><li class="task"><input type="checkbox" disabled> <code>appVars(id, { definition, state })</code>를 구현해요. 굵기 ×100, 그림자 합성, <code>--pp-app-&lt;슬롯&gt;-&lt;속성&gt;</code> 이름을 만들어요</li></ul>
+<h3>3. 내비게이션 바 · 헤더 · 버튼 미리보기 7개 (R5, R6, R7, R8)</h3>
+<p>대상: 문서 사이트 <code>docs/src/components/app-preview/{HomeNavigationBar, HomeBestHeader, HomeComingHeader, HomeFilterHeader, RegionButton, SortButton, HomeTopAnchorButton}.tsx · .css</code>, <code>docs/src/components/app-preview/icons/{SearchDark, Bell, navigationButton, TopAnchor}.png</code>, <code>docs/test/app-preview-controls.test.*</code>, <code>docs/test/helpers/literals.ts</code>, <code>docs/test/content-literals.test.ts</code>(import만)</p>
+<p>건드리지 않을 것: 카드 3개 파일, <code>docs/lib/</code>, <code>docs/content/</code>, <code>packages/</code></p>
+<p>완료 조건: <code>npm test -- app-preview-controls content-literals</code> 종료 코드 0</p>
+<p>눈 확인: 5단계 쪽에서 390 프레임으로 iOS 홈 위쪽과 비교해요</p>
+<ul class="tasks"><li class="task"><input type="checkbox" disabled> 검사 먼저: 7개의 정적 렌더에 <code>pp-app-&lt;id&gt;</code> 클래스가 있는지, 7개 CSS 파일에 <code>findLiterals</code> 결과가 0인지 보는 테스트를 써요. 파일이 없어 종료 코드 1이 나와야 해요</li><li class="task"><input type="checkbox" disabled> <code>findLiterals</code>를 <code>docs/test/helpers/literals.ts</code>로 옮기고 <code>content-literals.test.ts</code>가 가져다 쓰게 해요(테스트 파일 import로 <code>describe</code>가 두 번 돌지 않게)</li><li class="task"><input type="checkbox" disabled> 7개 컴포넌트와 CSS를 써요(<code>var(--pp-app-*)</code>만, 글꼴 <code>system-ui, sans-serif</code>, 눌림 <code>:active</code> 0.95배 · 0.85 · 100ms)</li><li class="task"><input type="checkbox" disabled> PNG 4개를 복사하고 mask로 색을 입혀요. SF Symbol 3개는 같은 크기 자리표시예요(Q4)</li></ul>
+<h3>4. 카드 미리보기 3개 (R9, R10, R11, R12)</h3>
+<p>대상: 문서 사이트 <code>docs/src/components/app-preview/{BestPopupCell, ComingPopupCell, GridPopupCell}.tsx · .css</code>, <code>format.ts</code>(짧은 주소 · D-day · 기간), <code>icons/{Address, favorite, favorite_fill}.png</code>, <code>docs/test/app-preview-cards.test.*</code></p>
+<p>건드리지 않을 것: 3단계 파일, <code>docs/lib/</code>, <code>docs/content/</code></p>
+<p>완료 조건: <code>npm test -- app-preview-cards</code> 종료 코드 0</p>
+<ul class="tasks"><li class="task"><input type="checkbox" disabled> 검사 먼저: 테스트를 써요. 지금은 파일이 없어 종료 코드 1이 나와야 해요. 확인할 것은 다음과 같아요<ul><li><code>format.ts</code>: "서울 성동구 성수동" → "서울 성동구", 남은 3일 → "오픈 D-3", 0일과 −2일 → "오늘 오픈", 기간 "25.12.01 - 25.12.31" 형식. 기준일은 인자로 받아 빌드 결과가 늘 같아요</li><li>카드 3개의 렌더 클래스</li><li>CSS 리터럴 0</li></ul></li><li class="task"><input type="checkbox" disabled> 카드 3개를 구현해요. Best 그라데이션, Coming 그림자와 0.05 테두리, Grid 폭 172.5와 찜 켬 · 끔(<code>aria-pressed</code>)이에요</li><li class="task"><input type="checkbox" disabled> 팝업 이미지 자리표시는 <code>main-gray4</code>예요(Q5)</li></ul>
+<h3>5. 홈 컴포넌트 쪽 10개 (R13)</h3>
+<p>대상: 문서 사이트 <code>docs/src/components/components/AppComponentPreview.astro</code>, <code>docs/content/components/home/&lt;id&gt;.mdx</code>(10개), <code>docs/checks/app-components.check.mjs</code></p>
+<p>건드리지 않을 것: <code>docs/content/meta.json</code>, <code>index.mdx</code>, 기존 <code>components/button.mdx</code> · <code>chip.mdx</code>, <code>components.check.mjs</code></p>
+<p>완료 조건: <code>npm run docs:build &amp;&amp; npm run docs:check -- app-components</code> 종료 코드 0, <code>npm test -- content-literals</code> 종료 코드 0</p>
+<p>눈 확인: <code>npm run docs:dev</code> → <code>/poppang-design/components/home/grid-popup-cell/</code>에서 찜 끔 · 켬 카드 두 장과 앱 세트 사양 표가 보여요. <code>/poppang-design/components/home/home-navigation-bar/</code>에서 일반 · 관리자 두 예가 보여요</p>
+<ul class="tasks"><li class="task"><input type="checkbox" disabled> 검사 먼저: <code>app-components.check.mjs</code>를 써요. 쪽이 없어 실패해야 해요. 확인할 것은 다음과 같아요<ul><li><code>components.json</code>에서 <code>sets</code>가 <code>app</code>뿐인 id마다 쪽이 있어요</li><li><code>pp-app-&lt;id&gt;</code> 클래스가 있어요</li><li><code>data-spec-row="app"</code> 수가 정의 값 수와 같아요</li><li><code>data-install-card</code>와 <code>ExamplePreview</code> island가 없어요</li><li><code>data-support-platform="ios"</code>만 있어요</li></ul></li><li class="task"><input type="checkbox" disabled> <code>AppComponentPreview.astro</code>를 써요. DemoCard 미리보기 칸만 쓰고 390 프레임이에요</li><li class="task"><input type="checkbox" disabled> MDX 10개를 써요. 미리보기 예, 사양 표, iOS 원본 위치, "로딩 · 빈 · 오류 상태는 iOS 홈에 없음"을 넣고 hex · px는 쓰지 않아요</li></ul>
+<h3>6. 컴포넌트 개요 쪽 (R14)</h3>
+<p>대상: 문서 사이트 <code>docs/content/components/overview.mdx</code>, <code>docs/src/components/components/ComponentOverview.astro</code>, <code>overview-thumbnails.tsx</code>, <code>docs/checks/overview.check.mjs</code></p>
+<p>건드리지 않을 것: <code>meta.json</code>, 5단계 파일, <code>packages/react/src</code></p>
+<p>완료 조건: <code>npm run docs:build &amp;&amp; npm run docs:check -- overview</code> 종료 코드 0</p>
+<p>눈 확인: <code>/poppang-design/components/overview/</code>에서 "기본 컴포넌트" 2장과 "홈 화면 (iOS)" 10장 카드가 썸네일과 함께 보이고, 카드를 누르면 각 쪽으로 가요</p>
+<ul class="tasks"><li class="task"><input type="checkbox" disabled> 검사 먼저: <code>overview.check.mjs</code>를 써요. 쪽이 없어 실패해야 해요. 카드 수가 <code>components.json</code> 컴포넌트 수(12)와 같은지, 링크마다 <code>out/</code>에 쪽이 있는지, 썸네일이 <code>inert</code> · <code>aria-hidden</code>인지 봐요</li><li class="task"><input type="checkbox" disabled> 썸네일 대응표를 만들어요. 빠진 id가 있으면 빌드 오류예요(D-13). Button · Chip은 React 패키지 컴포넌트를 정적으로 그려요</li><li class="task"><input type="checkbox" disabled> <code>ComponentOverview.astro</code>와 <code>overview.mdx</code>를 써요</li></ul>
+<h3>7. 사이드바 · 안내 연결 (R15)</h3>
+<p>대상: 문서 사이트 <code>docs/content/meta.json</code> · <code>docs/content/index.mdx</code> · <code>docs/checks/sidebar-home.check.mjs</code>, 저장소 문서 <code>README.md</code> · <code>STATUS.md</code> · <code>CHANGELOG.md</code>, second-brain <code>design-system/README.md</code>(Q1)</p>
+<p>건드리지 않을 것: 5 · 6단계 MDX와 컴포넌트, <code>docs/test/readme-docs.test.ts</code>의 기대 문자열(1 · 2차), <code>docs/lib/status.ts</code>(Q13)</p>
+<p>완료 조건: <code>npm test</code> 종료 코드 0, <code>npm run docs:build &amp;&amp; npm run docs:check</code> 종료 코드 0</p>
+<ul class="tasks"><li class="task"><input type="checkbox" disabled> 검사 먼저: <code>sidebar-home.check.mjs</code>를 써요. 사이드바에 개요와 홈 10개 링크가 있는지, 첫 쪽에 개요 링크가 있는지 봐요. 지금은 실패해야 해요</li><li class="task"><input type="checkbox" disabled> <code>meta.json</code>에 <code>components/overview</code>와 <code>---홈 화면 (iOS)---</code> 10개를 넣고, <code>index.mdx</code>에 개요 안내를 더해요</li><li class="task"><input type="checkbox" disabled> README 폴더 줄(<code>:46</code>), 로드맵 6 · 7차(<code>:206-207</code>, Q1), <code>:18</code> 6차 위치(Q11)를 고쳐요. STATUS <code>컴포넌트</code> 행 메모(<code>:15</code>, Q13)와 MCP 차수(<code>:16</code>)를 고치고, CHANGELOG에 <code>## 0.7.0</code> 절을 써요(Q12). second-brain <code>design-system/README.md:7</code>의 차수도 고쳐요</li></ul>
+<h3>8. 통합 확인 (R16)</h3>
+<p>대상: 없음(확인만)</p>
+<p>건드리지 않을 것: 모든 소스</p>
+<p>완료 조건: <code>npm test</code>, <code>npm run check</code>, <code>npm run docs:build &amp;&amp; npm run docs:check</code>, <code>npm run packages:build</code>, <code>npm run snippets:check</code>가 모두 종료 코드 0이고, <code>git diff --stat e46c970 -- packages/ dist/web/ tokens/ docs/registry/ docs/examples/</code> 출력이 비어 있어요</p>
+<p>눈 확인: 개요 쪽과 카드 3쪽을 iOS 시뮬레이터 홈 화면 캡처(390)와 나란히 놓고 크기 · 색 · 간격을 비교해요</p>
+<ul class="tasks"><li class="task"><input type="checkbox" disabled> 검사 먼저: 위 명령을 1~7단계 전에 한 번 돌려 지금 모두 종료 코드 0인지 기록해요(통합 단계라 실패 대상은 없어요)</li><li class="task"><input type="checkbox" disabled> 위 명령을 모두 돌려요</li><li class="task"><input type="checkbox" disabled> 토큰 83개를 확인해요(<code>npm run docs:check -- tokens</code>)</li><li class="task"><input type="checkbox" disabled> 눈 확인 결과를 진행 기록에 남겨요</li></ul>
+</section>
+<section id="s8"><h2>근거 1. PopPang-DesignSystem (origin/main <code>e46c970</code>, 2026-12-01)</h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>기획 위치</td><td>1~5차 기획은 second-brain <code>design-system/NN_*</code> 기능 폴더의 <code>tech-spec.md</code>예요. 저장소 안에는 기획 문서를 두지 않아요</td><td><code>README.md:18</code></td></tr><tr><td>웹 컴포넌트</td><td>React 19 함수 컴포넌트 2개(Button, Chip)와 순수 CSS 클래스예요</td><td><code>packages/react/src/index.ts:1-4</code>, <code>Button.tsx:3-18</code></td></tr><tr><td>홈 컴포넌트와 겹침</td><td>내비게이션 바, 섹션 헤더, 지역 · 정렬 · 위로 가기 버튼, 시트, 카드 모두 없어요</td><td><code>components/</code> 목록</td></tr><tr><td>앱 세트 색</td><td><code>main-orange</code> #FF7A00, <code>main-black</code> #333333, <code>sub-black</code> #000000, <code>sub-white</code> #FFFFFF, <code>main-gray</code> #777777, <code>main-gray3</code> #CCCCCC, <code>main-gray4</code> #F8F8F8, <code>main-gray5</code> #EEEEEE</td><td><code>tokens/app/color.yaml:11-43</code></td></tr><tr><td>웹 세트</td><td>웹 CSS 변수 14개, brand #E8503C 등 앱 세트와 독립된 값이에요</td><td><code>dist/web/poppang-tokens.css:4-17</code>, <code>tokens/web/color.yaml:25-27</code></td></tr><tr><td>간격 · 반경</td><td><code>$dimension.s15</code>(15), <code>screen-horizontal</code>(= s15), <code>$radius.small</code> 5 · medium 10 · large 16</td><td><code>tokens/app/dimension.yaml:25-37</code></td></tr><tr><td>글꼴</td><td>앱 세트 <code>S-CoreDream</code>, 웹 세트 <code>Pretendard</code>. 글꼴 파일 · <code>@font-face</code> 없음. 문서는 <code>var(--pp-font-family-base), system-ui</code></td><td><code>tokens/app/font-family.yaml:12</code>, <code>docs/src/styles/global.css:11</code></td></tr><tr><td>아이콘</td><td>이미지 자원 파일이 하나도 없어요</td><td><code>git ls-tree -r origin/main</code></td></tr><tr><td>문서 사이트</td><td>Astro 7.4.13, <code>@fumadocs/astro</code> 0.3.0, base <code>/poppang-design</code>, outDir <code>./out</code>, collection dir <code>content</code></td><td><code>docs/package.json:12-20</code>, <code>docs/astro.config.mjs:9-23</code></td></tr><tr><td>컴포넌트 쪽</td><td>수동 MDX + <code>ComponentExample</code>(웹 예제 · 코드 탭) + <code>ComponentSpecBlock</code>(사양 표)</td><td><code>docs/content/components/button.mdx:6-69</code>, <code>ComponentExample.astro:17-27</code></td></tr><tr><td>개요 쪽</td><td>없어요. 사이드바 컴포넌트는 button · chip 둘이에요</td><td><code>docs/content/index.mdx:8-29</code>, <code>docs/content/meta.json:11-13</code></td></tr><tr><td>하드코딩된 목록</td><td><code>describe.each(['button','chip'])</code>, <code>components.json</code> id 목록, 앱 세트 세 플랫폼, 상태 목록, 토큰 83</td><td><code>components.check.mjs:25</code>, <code>generator-components.test.mjs:20-26</code>, <code>component-spec.test.mjs:12,15-19,21-26</code>, <code>tokens.check.mjs:32</code></td></tr><tr><td>STATUS 표</td><td>쪽은 <code>ROWS</code> 10개만 그리고 목록 밖 행은 건너뛰어요</td><td><code>docs/lib/status.ts:5,20</code>, <code>status-lib.test.ts:10</code></td></tr><tr><td>MDX 리터럴</td><td><code>docs/content</code>의 MDX에 hex · px를 쓰지 않아요</td><td><code>docs/test/content-literals.test.ts:34-41</code></td></tr><tr><td>로드맵</td><td>6차 llms.txt · 문서 MCP · Skill(다음), 7차 이후 컴포넌트 더하기(토스트 · 시트 · 다이얼로그 등)</td><td><code>README.md:206-207</code></td></tr><tr><td>검증 명령</td><td><code>test</code> · <code>generate</code> · <code>check</code> · <code>docs:build</code> · <code>docs:check</code> · <code>packages:build</code> · <code>snippets:check</code></td><td><code>package.json:15-22</code></td></tr></tbody></table></div>
+</section>
+<section id="s9"><h2>근거 2. PopPang-iOS 홈 화면 (origin/main <code>36c5d09</code>, 2026-12-01)</h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>화면 순서</td><td>HomeNavigationBar, 여백 16, best · comming · grid 섹션. 헤더는 고정, 헤더 아래 10</td><td><code>HomeFeatureView.swift:28-72,139-149</code></td></tr><tr><td>섹션 배치</td><td>Best 셀 간격 15 · 좌우 15 · 아래 50, Coming 아래 65 · 그룹 페이징, Grid 2열 · 열 15 · 줄 20 · 아래 20</td><td><code>HomeFeatureView.swift:124-258</code></td></tr><tr><td>내비게이션 바</td><td>높이 55, 위 10, 좌우 15. "POP PANG" SCDream Black 20 <code>mainOrange</code>. 검색 <code>SearchDark</code> 25, 알림 <code>Bell</code> 20, 제보 <code>square.and.pencil</code>, 관리자만 <code>tray.full</code></td><td><code>CustomNavigationBar.swift:15-34</code>, <code>HomeNavigationBar.swift:11-84</code>(<code>:22</code>, <code>:28</code>, <code>:57</code>)</td></tr><tr><td>헤더</td><td>Best 닉네임 + "님을 위한 팝업" Bold 15, Coming "COMING SOON" Medium 11 + "오픈 예정 팝업" Bold 15 + <code>navigationButton</code> 16, Filter 지역 · 구 Medium 17</td><td><code>HomeBestHeader.swift:10-24</code>, <code>HomeComingHeader.swift:12-40</code>, <code>HomeFilterHeader.swift:12-38</code></td></tr><tr><td>Best 카드</td><td>194×271, 아래 100 그라데이션 0 / 0.52 / 0.83, 안쪽 11, 제목 Bold 15 #FFFFFF, 주소 Medium 12 #EEEEEE + <code>Address</code> 15, 모서리 없음</td><td><code>BestPopupCell.swift:14-63</code>, <code>UIConstants.swift:28-30</code></td></tr><tr><td>Coming 카드</td><td>283×138, 반경 5, 테두리 #CCCCCC 0.05, 그림자 #CCCCCC 0.2 blur 13, 이미지 94.4×118</td><td><code>ComingPopupCell.swift:15-59</code></td></tr><tr><td>D-day</td><td>1 이상 "오픈 D-N", 그 외 "오늘 오픈"</td><td><code>ComingPopupCell.swift:68-81</code></td></tr><tr><td>Grid 카드</td><td>폭 (화면 − 15×2 − 15) / 2, 이미지 217, 찜 25 · 바깥 10 · 그림자 <code>applyShadow(.mainBlack, 0.25, 0, 1, 3)</code>, 기간 Regular 12 자간 −1, 로딩 자리표시 <code>subWhite</code></td><td><code>GridPopupCell.swift:71-131</code>(<code>:85-89</code>, <code>:107</code>, <code>:123-124</code>)</td></tr><tr><td>광고 셀</td><td><code>HomeNativeAdGridCell</code>, ADKit <code>AdNativeAdLayout.grid</code></td><td><code>GridPopupCell.swift:133~</code></td></tr><tr><td>위로 가기</td><td>지름 52, <code>subWhite</code>, 그림자 <code>subBlack</code> 0.05 · y 4 · blur 4, 오른쪽 · 아래 20</td><td><code>HomeTopAnchorButton.swift:11-38</code>(<code>:22</code>, <code>:35-36</code>)</td></tr><tr><td>지역 · 정렬 버튼</td><td>Light 10 <code>mainGray</code>, <code>chevron.down</code> 10, 여백 8/10, 최소 60 · 80, 반경 17, 테두리 1 <code>mainGray5</code></td><td><code>RegionButton.swift:12-35</code>, <code>SortButton.swift:17-62</code></td></tr><tr><td>정렬 시트 원</td><td><code>circle_filled</code> / <code>circle</code>, 색은 시스템 <code>.orange</code> / <code>.gray</code></td><td><code>SortButton.swift:100-103</code></td></tr><tr><td>눌림 효과</td><td>0.95배, 불투명도 0.85, 0.1초</td><td><code>IconButton.swift:21-42</code>, <code>PressableButtonStyle.swift:15-19</code></td></tr><tr><td>글꼴 적용</td><td><code>.font(.scdream)</code>(줄 높이 · 자간 없음), <code>ppStyleFont</code>(1.4 · 0.02em), <code>ppStyleFontFixedSpacing</code></td><td><code>FontStyleModifier.swift:52-92</code></td></tr><tr><td>짧은 주소</td><td>공백으로 나눈 앞 두 낱말</td><td><code>Core/.../String+Core.swift:4-8</code></td></tr><tr><td>아이콘 원본</td><td>DSKit <code>Assets.xcassets</code>의 PNG: Address, favorite(likeTab), favorite_fill(bookmarkTabFilled), TopAnchor, navigationButton(navigationBtn), SearchDark, Bell, circle, circle_filled</td><td><code>git ls-tree origin/main Projects/Shared/DSKit/Resources</code></td></tr><tr><td>로딩 · 빈 · 오류</td><td>상태(<code>isLoading</code>, <code>errorMessage</code>)만 있고 그리는 코드는 없어요</td><td><code>HomeFeature.swift:20-21</code></td></tr><tr><td>줄 번호 주의</td><td>조사 원문의 Header · NavigationBar · Button · GridPopupCell 줄 번호는 빈 줄을 뺀 번호라, 이 표는 메인이 <code>git show origin/main:</code>으로 다시 잡은 번호예요</td><td>메인 확인</td></tr></tbody></table></div>
+</section>
+<section id="s10"><h2>근거 3. PopPang-SDUI-Spec (origin/main <code>b73c26d</code>, 2026-12-01)</h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>iOS 줄 높이</td><td>iOS DSKit은 S-Core Dream 기본 줄 높이 1.151배 위에 크기 × 0.4를 더해요. 그래서 1.551배예요</td><td><code>tokens/README.md:67</code></td></tr><tr><td>글꼴 약관</td><td>SCDream 3 · 4 · 5 · 6 · 7 · 9 otf, 상업 · 재배포 무료, 파일 수정 금지, 저작권 안내 필요. 웹 임베드 조항은 확인 못 함</td><td><code>assets/README.md</code></td></tr><tr><td>스크린샷 폭</td><td>폭 390, 3배, ko</td><td><code>screenshots/README.md</code></td></tr><tr><td>PPImage</td><td><code>placeholderColor</code> 기본 <code>backgroundSecondary</code>(#F8F8F8)</td><td><code>elements/PPImage.json</code></td></tr><tr><td>Studio · 웹 렌더러</td><td>Studio는 TypeScript + React SPA(P3), 웹 렌더러는 나중(P5). DesignSystem과는 별개로 다뤄요</td><td><code>docs/decisions/0003-general-sdui.md:51-52</code></td></tr></tbody></table></div>
+</section>
+<section id="s11"><h2>근거 4. Seed Design 문서 사이트 (2026-12-01 열람)</h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>사이트</td><td>seed-design.io. 상단 Get Started · Foundations · Components · Patterns · Develop · AI &amp; Tools · Updates</td><td><a href="https://seed-design.io">https://seed-design.io</a></td></tr><tr><td>컴포넌트 상세</td><td>미리보기 + import 코드, Installation, Props 표, Examples(변형 · 상태), 오른쪽 목차</td><td><a href="https://seed-design.io/react/components/action-button">https://seed-design.io/react/components/action-button</a></td></tr><tr><td>개요 쪽</td><td><code>/react/components</code>는 404. 카드 개요 쪽이 있는지 확인 못 함</td><td><a href="https://seed-design.io/react/components">https://seed-design.io/react/components</a></td></tr><tr><td>저장소</td><td>daangn/seed-design, Apache-2.0. 저장소 <code>docs</code>는 Gatsby · Storybook이지만 지금 사이트와 같은지는 확인 못 함</td><td><a href="https://github.com/daangn/seed-design">https://github.com/daangn/seed-design</a></td></tr></tbody></table></div>
+</section>
+<section id="s12"><h2>근거 5. PopPang-SDUI v0 예제와 다른 값 (main <code>a96d3bd</code>, 2026-12-01)</h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>Coming 그림자</td><td>검정 0.08, 반경 6, 테두리 없음</td><td><code>ios/Sources/SDUIExamples/PopupCarouselComponent.swift:107-134</code></td></tr><tr><td>찜</td><td>SF <code>heart</code> 20pt, 그림자 반경 3, 누르면 화면 먼저 바꿈</td><td><code>PopupGridComponent.swift:54-87</code></td></tr><tr><td>D-day 지난 날짜</td><td>"진행 중"</td><td><code>PopPangProps.swift:50-62</code></td></tr><tr><td>Best 주소</td><td>body.sm Regular 12 #FFFFFF + <code>mappin.and.ellipse</code></td><td><code>PopupCarouselComponent.swift:85-93</code></td></tr><tr><td>Coming 이름</td><td>최대 2줄</td><td><code>PopupCarouselComponent.swift:120</code></td></tr><tr><td>헤더 화살표</td><td><code>chevron.right</code> 14pt, 터치 32×32</td><td><code>SectionHeaderComponent.swift:45-56</code></td></tr></tbody></table></div>
+</section>
+<section id="s13"><h2>진행과 이력</h2>
+<h3>진행 기록</h3>
+<ul><li>2026-12-01: agent-skillbook에서 global-planning 스킬을 다시 받았어요(원본과 차이 없음).</li><li>2026-12-01: 처음에 PopPang-SDUI를 대상으로 조사 · 계획했어요. 사용자가 "popoang designsystem이야 착각이야"라고 해서 PopPang-SDUI에 만든 폴더를 지우고 이 저장소로 다시 시작했어요.</li><li>2026-12-01: 조사했어요. PopPang-DesignSystem(gp-research-code), PopPang-iOS · PopPang-SDUI-Spec(gp-research-app), Seed Design(gp-research-web), PopPang-SDUI(참고)예요. 조사 전후 <code>git status --porcelain</code>은 같았어요.</li><li>2026-12-01: 사용자 답은 값 기준 iOS 앱 실제 값, 글꼴은 약관 확인 뒤 넣기예요. 이후 "승인 진행해"라고 해서 남은 질문은 추천을 임시로 적용했어요.</li><li>2026-12-01: 계획(gp-plan)을 세웠어요. 검토: 어긋남 6건 중 6건 반영(<code>component-spec.test.mjs</code> 추가, <code>generator-components.test.mjs:20-26</code>, STATUS 행은 Q13, <code>package.json</code> 줄 번호, <code>README.md:16</code>, <code>color.yaml:25-27</code>), 애매 7건 중 7건 반영(상자 문구, Q5 이유, Q1 second-brain README, <code>findLiterals</code> 헬퍼, 확인된 3건 정리, base 경로, 이름 대응 개념).</li><li>2026-12-01: 기획 폴더를 저장소 관례대로 second-brain <code>01_brief/06_design-home-components/</code>에 만들었어요.</li><li>2026-12-01: 1~5차 기획도 second-brain에서 <code>planning/</code>으로 옮겼어요. README:18과 <code>docs/test/readme-docs.test.ts</code>를 <code>planning/</code> 경로로 고쳤어요.</li><li>2026-12-01: 사용자가 기획을 저장소 안에 모으기로 해서 폴더째 PopPang-DesignSystem <code>planning/06_design-home-components/</code>로 옮기고(D-18), <code>CLAUDE.md</code>에 저장 경로 <code>planning</code>을 적었어요. second-brain에는 남기지 않았어요.</li></ul>
+<h3>버전 히스토리</h3>
+<div class="table-wrap"><table><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody><tr><td>2026-12-01</td><td>첫 작성 (조사 · 계획 · 검토 반영)</td></tr><tr><td>2026-12-01</td><td>기획 위치를 저장소 <code>planning/</code>으로 옮김(D-18)</td></tr><tr><td>2026-12-01</td><td>구현 승인, 질문 Q1~Q13 추천 채택, 브랜치 <code>feature/design-home-components</code></td></tr></tbody></table></div>
+</section>
+</main>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById("theme-toggle");
+  function label(){btn.textContent=root.getAttribute("data-theme")==="dark"?"라이트":"다크";}
+  try{var saved=localStorage.getItem("gp-theme");if(saved==="light"||saved==="dark")root.setAttribute("data-theme",saved);}catch(e){}
+  label();
+  btn.addEventListener("click",function(){
+    var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem("gp-theme",next);}catch(e){}
+    label();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="① 목표: 앱 3플랫폼도 Button · Chip을 패키지로 받고, 문서는 패키지로 쓰기와 직접 코딩을 함께 보여요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="28">패키지로 쓰기</text>
+<rect x="20" y="40" width="480" height="28" rx="7" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="59">iOS  import PopPangDesignComponents</text>
+<rect x="20" y="74" width="480" height="28" rx="7" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="93">Android  poppang-design-android-components</text>
+<rect x="20" y="108" width="480" height="28" rx="7" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="127">RN  @team-poppang/poppang-design-react-native-components</text>
+<text class="h" x="20" y="166">문서 설치 절</text>
+<rect x="20" y="178" width="234" height="30" rx="7" fill="var(--ov-teal, #0e7490)"/><text class="w" x="32" y="198">### 패키지로 쓰기</text>
+<rect x="266" y="178" width="234" height="30" rx="7" fill="var(--ov-purple, #7c4dd8)"/><text class="w" x="278" y="198">### 직접 코딩</text>
+<rect x="20" y="232" width="160" height="30" rx="7" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="252">버전 0.6.0</text>
+<text class="m" x="20" y="318">기준: R1 · R2 · R3 · R7 · D-107 · D-115</text>
+</svg>

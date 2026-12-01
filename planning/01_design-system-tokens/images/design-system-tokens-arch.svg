@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-svg" viewBox="0 0 980 1514" role="img" aria-label="Poppang Design 1차 구현 (PopPang-DesignSystem d30c4ad · v0.2.0)" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<style>
+svg.arch-svg{--a-bg:#ffffff;--a-band:#f1f4f7;--a-fg:#1b2430;--a-muted:#5d6b78;--a-add:#1f9d55;--a-add-bg:#e8f6ee;--a-mod:#d9730d;--a-mod-bg:#fdf0e3;--a-del:#d93636;--a-del-bg:#fdecec;--a-same:#8a96a3;--a-box:#ffffff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) svg.arch-svg,svg.arch-svg:root{--a-bg:#12171d;--a-band:#1b232c;--a-fg:#e4e9ee;--a-muted:#98a6b3;--a-add:#4cc38a;--a-add-bg:#15302a;--a-mod:#f0a050;--a-mod-bg:#33261a;--a-del:#f07070;--a-del-bg:#3a1d1f;--a-same:#7d8995;--a-box:#151c23}}
+:root[data-theme="dark"] svg.arch-svg{--a-bg:#12171d;--a-band:#1b232c;--a-fg:#e4e9ee;--a-muted:#98a6b3;--a-add:#4cc38a;--a-add-bg:#15302a;--a-mod:#f0a050;--a-mod-bg:#33261a;--a-del:#f07070;--a-del-bg:#3a1d1f;--a-same:#7d8995;--a-box:#151c23}
+svg.arch-svg .bg{fill:var(--a-bg)}svg.arch-svg .band{fill:var(--a-band)}svg.arch-svg .lay{font-size:12px;font-weight:700;fill:var(--a-fg)}svg.arch-svg .sub{font-size:11px;fill:var(--a-muted)}
+svg.arch-svg .t{font-size:12.5px;font-weight:700;fill:var(--a-fg)}svg.arch-svg .l{font-size:11.5px;fill:var(--a-muted)}svg.arch-svg .ld{font-size:11.5px;fill:var(--a-del);text-decoration:line-through}
+svg.arch-svg .add{fill:var(--a-add-bg);stroke:var(--a-add);stroke-width:1.8}svg.arch-svg .mod{fill:var(--a-mod-bg);stroke:var(--a-mod);stroke-width:1.8}
+svg.arch-svg .del{fill:var(--a-del-bg);stroke:var(--a-del);stroke-width:1.8;stroke-dasharray:6 4}svg.arch-svg .same{fill:var(--a-box);stroke:var(--a-same);stroke-width:1.2;stroke-dasharray:5 4}
+svg.arch-svg .s-add{fill:var(--a-add)}svg.arch-svg .s-mod{fill:var(--a-mod)}svg.arch-svg .s-del{fill:var(--a-del)}svg.arch-svg .ar{fill:none;stroke:var(--a-muted);stroke-width:1.4}svg.arch-svg .ah{fill:var(--a-muted)}svg.arch-svg .al{font-size:10.5px;fill:var(--a-muted)}svg.arch-svg .alb{fill:var(--a-band);opacity:.92}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+<rect class="bg" x="0" y="0" width="980" height="1514"/>
+<rect class="band" x="6" y="10" width="968" height="56" rx="8"/>
+<text class="lay" x="18" y="34">소비자</text>
+<text class="sub" x="18" y="50">앱 · 웹 · 에이전트</text>
+<text class="l" x="218" y="36">바뀌지 않음</text>
+<rect class="band" x="6" y="74" width="968" height="243" rx="8"/>
+<text class="lay" x="18" y="98">dist · 문서</text>
+<text class="sub" x="18" y="114">1차</text>
+<rect class="band" x="6" y="325" width="968" height="422" rx="8"/>
+<text class="lay" x="18" y="349">생성기</text>
+<text class="sub" x="18" y="365">src/model · src/generators</text>
+<rect class="band" x="6" y="755" width="968" height="196" rx="8"/>
+<text class="lay" x="18" y="779">토큰 원천</text>
+<text class="sub" x="18" y="795">Rootage 형식 YAML</text>
+<rect class="band" x="6" y="959" width="968" height="405" rx="8"/>
+<text class="lay" x="18" y="983">테스트</text>
+<rect class="band" x="6" y="1372" width="968" height="98" rx="8"/>
+<text class="lay" x="18" y="1396">설정</text>
+<path class="ar" d="M507,455 L479,446.5" marker-end="url(#ah)"/>
+<path class="ar" d="M218,446.5 H208 V804 H218" marker-end="url(#ah)"/>
+<path class="ar" d="M218,999.5 H196 V455 H507" marker-end="url(#ah)"/>
+<path class="ar" d="M467.44,973 V960 H184 V446.5 H218" marker-end="url(#ah)"/>
+<path class="ar" d="M580.94,1026 L339.62,1054" marker-end="url(#ah)"/>
+<path class="ar" d="M218,1080.5 H172 V902 H718" marker-end="url(#ah)"/>
+<path class="ar" d="M218,446.5 H160 V893.5 H218" marker-end="url(#ah)"/>
+<path class="ar" d="M467,544.5 L439,544.5" marker-end="url(#ah)"/>
+<path class="ar" d="M366.5,599 L328.5,571" marker-end="url(#ah)"/>
+<path class="ar" d="M328.5,518 L648,490" marker-end="url(#ah)"/>
+<path class="ar" d="M505.24,1054 V1035 H148 V544.5 H467" marker-end="url(#ah)"/>
+<path class="ar" d="M218,1161.5 H136 V625.5 H218" marker-end="url(#ah)"/>
+<path class="ar" d="M559,599 V576 H124 V455 H507" marker-end="url(#ah)"/>
+<path class="ar" d="M504,1135 V1110 H112 V625.5 H543" marker-end="url(#ah)"/>
+<path class="ar" d="M218,706.5 H100 V544.5 H218" marker-end="url(#ah)"/>
+<path class="ar" d="M218,706.5 H88 V455 H507" marker-end="url(#ah)"/>
+<path class="ar" d="M218,1242.5 H76 V706.5 H218" marker-end="url(#ah)"/>
+<path class="ar" d="M487,365.5 L459,365.5" marker-end="url(#ah)"/>
+<path class="ar" d="M218,365.5 H64 V544.5 H467" marker-end="url(#ah)"/>
+<path class="ar" d="M218,365.5 H52 V706.5 H218" marker-end="url(#ah)"/>
+<path class="ar" d="M338.5,339 L328.5,303" marker-end="url(#ah)"/>
+<path class="ar" d="M512.8,1216 V1179 H40 V365.5 H218" marker-end="url(#ah)"/>
+<path class="ar" d="M218,1323.5 H28 V276.5 H467" marker-end="url(#ah)"/>
+<path class="ar" d="M218,1323.5 H16 V276.5 H714" marker-end="url(#ah)"/>
+<path class="ar" d="M534,680 V637 H4 V544.5 H218" marker-end="url(#ah)"/>
+<path class="ar" d="M218,365.5 H-8 V706.5 H518" marker-end="url(#ah)"/>
+<path class="ar" d="M490.12,1297 V1250 H-20 V706.5 H518" marker-end="url(#ah)"/>
+<rect class="add" x="218" y="88" width="213" height="53" rx="6"/>
+<text class="t" x="230" y="108"><tspan class="s-add">+ </tspan>dist/ios/PPTokens.swift</text>
+<text class="l" x="230" y="126">원천 버전 0.2.0</text>
+<rect class="add" x="459" y="88" width="220.56" height="53" rx="6"/>
+<text class="t" x="471" y="108"><tspan class="s-add">+ </tspan>dist/android/PPTokens.kt</text>
+<text class="l" x="471" y="126">원천 버전 0.2.0</text>
+<rect class="add" x="218" y="169" width="279" height="53" rx="6"/>
+<text class="t" x="230" y="189"><tspan class="s-add">+ </tspan>dist/react-native/tokens.ts</text>
+<text class="l" x="230" y="207">ppTokens as const · tsc --strict 통과</text>
+<rect class="add" x="525" y="169" width="243.24" height="53" rx="6"/>
+<text class="t" x="537" y="189"><tspan class="s-add">+ </tspan>dist/web/poppang-tokens.css</text>
+<text class="l" x="537" y="207">원천 버전 0.2.0</text>
+<rect class="add" x="218" y="250" width="221" height="53" rx="6"/>
+<text class="t" x="230" y="270"><tspan class="s-add">+ </tspan>dist/json/tokens.json</text>
+<text class="l" x="230" y="288">토큰 83개 · names.reactNative</text>
+<rect class="add" x="467" y="250" width="219" height="53" rx="6"/>
+<text class="t" x="479" y="270"><tspan class="s-add">+ </tspan>README.md</text>
+<text class="l" x="479" y="288">통일 표 세 부분 · 규칙 · 로드맵</text>
+<rect class="add" x="714" y="250" width="210" height="53" rx="6"/>
+<text class="t" x="726" y="270"><tspan class="s-add">+ </tspan>STATUS.md</text>
+<text class="l" x="726" y="288">iOS · Android · 웹 지원 상태</text>
+<rect class="add" x="218" y="339" width="241" height="53" rx="6"/>
+<text class="t" x="230" y="359"><tspan class="s-add">+ </tspan>scripts/generate.mjs</text>
+<text class="l" x="230" y="377">검사 실패 시 dist 안 씀 · build()</text>
+<rect class="add" x="487" y="339" width="226" height="53" rx="6"/>
+<text class="t" x="499" y="359"><tspan class="s-add">+ </tspan>scripts/check.mjs</text>
+<text class="l" x="499" y="377">dist 4개를 다시 만든 결과와 비교</text>
+<rect class="add" x="218" y="420" width="261" height="53" rx="6"/>
+<text class="t" x="230" y="440"><tspan class="s-add">+ </tspan>src/model/load.mjs</text>
+<text class="l" x="230" y="458">loadSet(dir, set): YAML → 원천 모델</text>
+<rect class="add" x="507" y="420" width="282" height="70" rx="6"/>
+<text class="t" x="519" y="440"><tspan class="s-add">+ </tspan>src/model/validate.mjs</text>
+<text class="l" x="519" y="458">validateSet · resolve</text>
+<text class="l" x="519" y="475">alias · 모드 · 이름 · 지원 플랫폼 · 세트</text>
+<rect class="add" x="218" y="518" width="221" height="53" rx="6"/>
+<text class="t" x="230" y="538"><tspan class="s-add">+ </tspan>src/generators/names.mjs</text>
+<text class="l" x="230" y="556">id → 플랫폼 이름 · 앱 세트 묶음</text>
+<rect class="add" x="467" y="518" width="220.56" height="53" rx="6"/>
+<text class="t" x="479" y="538"><tspan class="s-add">+ </tspan>src/generators/swift.mjs</text>
+<text class="l" x="479" y="556">PPTokens.swift · SwiftUI만</text>
+<rect class="add" x="218" y="599" width="297" height="53" rx="6"/>
+<text class="t" x="230" y="619"><tspan class="s-add">+ </tspan>src/generators/kotlin.mjs</text>
+<text class="l" x="230" y="637">PPTokens.kt · com.poppang.design.tokens</text>
+<rect class="add" x="543" y="599" width="256" height="53" rx="6"/>
+<text class="t" x="555" y="619"><tspan class="s-add">+ </tspan>src/generators/css.mjs</text>
+<text class="l" x="555" y="637">poppang-tokens.css · 웹 세트 · rem</text>
+<rect class="add" x="218" y="680" width="272" height="53" rx="6"/>
+<text class="t" x="230" y="700"><tspan class="s-add">+ </tspan>src/generators/json.mjs</text>
+<text class="l" x="230" y="718">tokens.json · 두 세트 · 세 플랫폼 이름</text>
+<rect class="add" x="518" y="680" width="273.48" height="53" rx="6"/>
+<text class="t" x="530" y="700"><tspan class="s-add">+ </tspan>src/generators/react-native.mjs</text>
+<text class="l" x="530" y="718">앱 세트 → tokens.ts</text>
+<rect class="add" x="218" y="769" width="367" height="70" rx="6"/>
+<text class="t" x="230" y="789"><tspan class="s-add">+ </tspan>tokens/app/ 7개</text>
+<text class="l" x="230" y="807">platforms: ios · android · react-native</text>
+<text class="l" x="230" y="824">collections · color · dimension · radius · font-*</text>
+<rect class="add" x="218" y="867" width="472" height="53" rx="6"/>
+<text class="t" x="230" y="887"><tspan class="s-add">+ </tspan>tokens/web/ 4개</text>
+<text class="l" x="230" y="905">collections · color(12) · radius(card) · font-family(Pretendard)</text>
+<rect class="add" x="718" y="867" width="205.44" height="70" rx="6"/>
+<text class="t" x="730" y="887"><tspan class="s-add">+ </tspan>analysis/candidates.md</text>
+<text class="l" x="730" y="905">앱 93행(RN 값 열) · 웹 16행</text>
+<text class="l" x="730" y="922">판정 사용자 승인</text>
+<rect class="add" x="218" y="973" width="205.44" height="53" rx="6"/>
+<text class="t" x="230" y="993"><tspan class="s-add">+ </tspan>test/validate.test.mjs</text>
+<text class="l" x="230" y="1011">8개 · fixtures/invalid 6종</text>
+<rect class="add" x="451.44" y="973" width="259" height="53" rx="6"/>
+<text class="t" x="463.44" y="993"><tspan class="s-add">+ </tspan>test/candidates-sync.test.mjs</text>
+<text class="l" x="463.44" y="1011">앱 · 웹 원천 = 후보 표 채택 · 수정 행</text>
+<rect class="add" x="218" y="1054" width="243.24" height="53" rx="6"/>
+<text class="t" x="230" y="1074"><tspan class="s-add">+ </tspan>test/helpers/candidates.mjs</text>
+<text class="l" x="230" y="1092">후보 표 파서</text>
+<rect class="add" x="489.24" y="1054" width="324" height="53" rx="6"/>
+<text class="t" x="501.24" y="1074"><tspan class="s-add">+ </tspan>generator-swift · kotlin 테스트</text>
+<text class="l" x="501.24" y="1092">test/expected/PPTokens.swift · .kt 전체 일치</text>
+<rect class="add" x="218" y="1135" width="242" height="53" rx="6"/>
+<text class="t" x="230" y="1155"><tspan class="s-add">+ </tspan>test/unify.test.mjs</text>
+<text class="l" x="230" y="1173">두 출력 = 앱 세트, 웹 값 없음(R15)</text>
+<rect class="add" x="488" y="1135" width="243.24" height="53" rx="6"/>
+<text class="t" x="500" y="1155"><tspan class="s-add">+ </tspan>test/generator-css.test.mjs</text>
+<text class="l" x="500" y="1173">5개 · 기대 출력 전체 일치</text>
+<rect class="add" x="218" y="1216" width="250.8" height="53" rx="6"/>
+<text class="t" x="230" y="1236"><tspan class="s-add">+ </tspan>test/generator-json.test.mjs</text>
+<text class="l" x="230" y="1254">5개 · 이름이 생성 파일에 있는지 대조</text>
+<rect class="add" x="496.8" y="1216" width="222" height="53" rx="6"/>
+<text class="t" x="508.8" y="1236"><tspan class="s-add">+ </tspan>generate · check 테스트</text>
+<text class="l" x="508.8" y="1254">임시 폴더에서 실제 명령 6개 경우</text>
+<rect class="add" x="218" y="1297" width="228.12" height="53" rx="6"/>
+<text class="t" x="230" y="1317"><tspan class="s-add">+ </tspan>test/docs-tables.test.mjs</text>
+<text class="l" x="230" y="1335">4개 · README · STATUS 표 검사</text>
+<rect class="add" x="474.12" y="1297" width="281.04" height="53" rx="6"/>
+<text class="t" x="486.12" y="1317"><tspan class="s-add">+ </tspan>generator-react-native · rn-eval</text>
+<text class="l" x="486.12" y="1335">기대 출력 일치 · unify에 RN 값</text>
+<rect class="add" x="218" y="1386" width="281.04" height="70" rx="6"/>
+<text class="t" x="230" y="1406"><tspan class="s-add">+ </tspan>package.json · package-lock.json</text>
+<text class="l" x="230" y="1424">0.1.0 · test · generate · check</text>
+<text class="l" x="230" y="1441">vitest 3.2.4 · yaml 2.8.1</text>
+<rect class="add" x="527.04" y="1386" width="182.76000000000002" height="53" rx="6"/>
+<text class="t" x="539.04" y="1406"><tspan class="s-add">+ </tspan>.nvmrc · .gitignore</text>
+<text class="l" x="539.04" y="1424">Node 24</text>
+<rect class="alb" x="478.2" y="407" width="29.6" height="13" rx="3"/><text class="al" x="482.2" y="418">모델</text>
+<rect class="alb" x="172.4" y="618.25" width="29.6" height="15" rx="3"/><text class="al" x="176.4" y="629.25">읽음</text>
+<rect class="alb" x="160.4" y="720.25" width="29.6" height="15" rx="3"/><text class="al" x="164.4" y="731.25">검사</text>
+<rect class="alb" x="120.5" y="716" width="57.5" height="15" rx="3"/><text class="al" x="124.5" y="727">원천 읽음</text>
+<rect class="alb" x="462.28000000000003" y="1033" width="74.60000000000001" height="15" rx="3"/><text class="al" x="466.28000000000003" y="1044">후보 표 읽음</text>
+<rect class="alb" x="136.4" y="984.25" width="29.6" height="15" rx="3"/><text class="al" x="140.4" y="995.25">파싱</text>
+<rect class="alb" x="124.4" y="663" width="29.6" height="15" rx="3"/><text class="al" x="128.4" y="674">읽음</text>
+<rect class="alb" x="415.7" y="505" width="74.60000000000001" height="13" rx="3"/><text class="al" x="419.7" y="516">앱 세트 묶음</text>
+<rect class="alb" x="349.5" y="578" width="74.60000000000001" height="15" rx="3"/><text class="al" x="353.5" y="589">앱 세트 묶음</text>
+<rect class="alb" x="490.25" y="497" width="52.1" height="15" rx="3"/><text class="al" x="494.25" y="508">resolve</text>
+<rect class="alb" x="112.4" y="805.5" width="29.6" height="15" rx="3"/><text class="al" x="116.4" y="816.5">검사</text>
+<rect class="alb" x="100.4" y="886.5" width="29.6" height="15" rx="3"/><text class="al" x="104.4" y="897.5">검사</text>
+<rect class="alb" x="65.9" y="533.25" width="52.1" height="15" rx="3"/><text class="al" x="69.9" y="544.25">resolve</text>
+<rect class="alb" x="76.4" y="886.5" width="29.6" height="15" rx="3"/><text class="al" x="80.4" y="897.5">검사</text>
+<rect class="alb" x="54.5" y="618.5" width="39.5" height="15" rx="3"/><text class="al" x="58.5" y="629.5">camel</text>
+<rect class="alb" x="29.9" y="573.75" width="52.1" height="15" rx="3"/><text class="al" x="33.9" y="584.75">resolve</text>
+<rect class="alb" x="40.4" y="967.5" width="29.6" height="15" rx="3"/><text class="al" x="44.4" y="978.5">검사</text>
+<rect class="alb" x="446.95" y="326" width="52.1" height="13" rx="3"/><text class="al" x="450.95" y="337">build()</text>
+<rect class="alb" x="28.4" y="448" width="29.6" height="15" rx="3"/><text class="al" x="32.4" y="459">호출</text>
+<rect class="alb" x="16.4" y="529" width="29.6" height="15" rx="3"/><text class="al" x="20.4" y="540">호출</text>
+<rect class="alb" x="335.5" y="314" width="54.800000000000004" height="15" rx="3"/><text class="al" x="339.5" y="325">씀 · 4개</text>
+<rect class="alb" x="4.399999999999999" y="797" width="29.6" height="15" rx="3"/><text class="al" x="8.399999999999999" y="808">실행</text>
+<rect class="alb" x="-7.600000000000001" y="793" width="29.6" height="15" rx="3"/><text class="al" x="-3.6000000000000014" y="804">검사</text>
+<rect class="alb" x="-19.6" y="793" width="29.6" height="15" rx="3"/><text class="al" x="-15.600000000000001" y="804">검사</text>
+<rect class="alb" x="-76.60000000000001" y="618.5" width="74.60000000000001" height="15" rx="3"/><text class="al" x="-72.60000000000001" y="629.5">앱 세트 묶음</text>
+<rect class="alb" x="-43.6" y="529" width="29.6" height="15" rx="3"/><text class="al" x="-39.6" y="540">호출</text>
+<rect class="alb" x="-55.6" y="1008" width="29.6" height="15" rx="3"/><text class="al" x="-51.6" y="1019">검사</text>
+<text class="lay" x="18" y="1500">범례</text>
+<rect class="add" x="82" y="1488" width="18" height="14" rx="3"/>
+<text class="l" x="106" y="1500">+ 추가</text>
+<rect class="mod" x="166" y="1488" width="18" height="14" rx="3"/>
+<text class="l" x="190" y="1500">~ 변경</text>
+<rect class="del" x="250" y="1488" width="18" height="14" rx="3"/>
+<text class="l" x="274" y="1500">- 삭제</text>
+<rect class="same" x="334" y="1488" width="18" height="14" rx="3"/>
+<text class="l" x="358" y="1500">그대로 씀</text>
+<text class="l" x="435" y="1500">화살표: 부르는 방향 · 채택 · 주입</text>
+</svg>

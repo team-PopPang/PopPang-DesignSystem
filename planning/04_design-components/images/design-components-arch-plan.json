@@ -1,0 +1,78 @@
+{
+  "title": "Poppang Design 4차 컴포넌트 아키텍처 (안)",
+  "plan": true,
+  "layers": [
+    { "name": "CI · 배포 대상", "boxes": [
+      { "id": "release", "kind": "mod", "name": ".github/workflows/release.yml", "lines": ["npm 루프에 react · swift job에 앱 Swift typecheck (6단계)"] },
+      { "id": "pkgyml", "kind": "mod", "name": ".github/workflows/packages.yml", "lines": ["snippets:check(tsc) · :snippets 컴파일 (5단계)"] },
+      { "id": "gpr", "kind": "mod", "name": "GitHub Packages npm", "lines": ["+ poppang-design-react 0.5.0 (8단계)"] }
+    ] },
+    { "name": "문서 사이트", "boxes": [
+      { "id": "pages", "kind": "add", "name": "content/components/{button,chip}.mdx · meta.json", "lines": ["지원 · 미리보기 · 설치 · 예제 · 사양 · Props (4단계)"] },
+      { "id": "cex", "kind": "add", "name": "ComponentExample.astro · DemoCard.astro", "lines": ["미리보기/코드 탭 · 플랫폼 탭 · 복사"] },
+      { "id": "island", "kind": "add", "name": "ExamplePreview.tsx", "lines": ["client:visible · inert"] },
+      { "id": "code", "kind": "add", "name": "PlatformCode.astro · widgets.ts", "lines": ["Shiki 빌드 하이라이트 · data-widget"] },
+      { "id": "specblock", "kind": "add", "name": "ComponentSpecBlock · ComponentPlatforms", "lines": ["앱 · 웹 사양 표 · 지원 플랫폼"] },
+      { "id": "exlib", "kind": "add", "name": "docs/lib/examples.ts · components.ts", "lines": ["import.meta.glob ?raw · components.json"] },
+      { "id": "examples", "kind": "add", "name": "docs/examples · docs/registry", "lines": ["웹 예제(4단계) · 앱 예제 · 복사 코드(5단계)"] },
+      { "id": "install", "kind": "mod", "name": "installation.mdx · InstallSnippet.astro", "lines": ["웹 절 아래 React (7단계)"] }
+    ] },
+    { "name": "npm 패키지", "boxes": [
+      { "id": "react", "kind": "add", "name": "packages/react", "lines": ["@team-poppang/poppang-design-react · Button · Chip (3단계)"] },
+      { "id": "web", "kind": "mod", "name": "packages/web · scripts/prepare-packages.mjs", "lines": ["+ poppang-components.css · react tsc"] }
+    ] },
+    { "name": "Android 프로젝트", "boxes": [
+      { "id": "snip", "kind": "add", "name": "android/snippets", "lines": ["배포 안 함 · Compose 코드 컴파일 (5단계)"] },
+      { "id": "tokmod", "kind": "same", "name": "android/tokens", "lines": ["PPTokens.kt 그대로"] }
+    ] },
+    { "name": "Swift 패키지", "boxes": [] },
+    { "name": "저장소 루트 · 스크립트", "boxes": [
+      { "id": "bump", "kind": "mod", "name": "scripts/bump-version.mjs", "lines": ["packages/react · web peer 범위 (6단계)"] },
+      { "id": "chk", "kind": "add", "name": "scripts/check-snippets.mjs", "lines": ["tsc 웹 · RN (Swift는 따로 typecheck) (5단계)"] },
+      { "id": "rootdocs", "kind": "mod", "name": "CHANGELOG · STATUS · README", "lines": ["0.5.0 · 컴포넌트 행 · 로드맵 (7단계)"] }
+    ] },
+    { "name": "테스트", "boxes": [
+      { "id": "tspec", "kind": "add", "name": "component-spec · component-candidates-sync", "lines": ["오류 코드 · 후보 표 같음 · 판정 상태 (1단계)"] },
+      { "id": "tgen", "kind": "add", "name": "generator-components · temp-root", "lines": ["expected 대조 · components 복사 (2단계)"] },
+      { "id": "treact", "kind": "add", "name": "react-components · snippets", "lines": ["SSR 마크업 · hex 없음 · 값 대조 (3 · 5단계)"] },
+      { "id": "tcheck", "kind": "add", "name": "docs/checks/components.check.mjs", "lines": ["island · 탭 · 복사 · 사양 행 (4단계)"] }
+    ] },
+    { "name": "생성기", "boxes": [
+      { "id": "gen", "kind": "mod", "name": "scripts/generate.mjs", "lines": ["파일 6 → 8개 (2단계)"] },
+      { "id": "genjson", "kind": "add", "name": "src/generators/components-json.mjs", "lines": ["세트별 참조 + resolved 값"] },
+      { "id": "gencss", "kind": "add", "name": "src/generators/component-css.mjs", "lines": ["seed recipe식 클래스 · px→rem"] }
+    ] },
+    { "name": "dist", "boxes": [
+      { "id": "cjson", "kind": "add", "name": "dist/json/components.json", "lines": ["사양 표 · 5차 MCP가 읽음"] },
+      { "id": "ccss", "kind": "add", "name": "dist/web/poppang-components.css", "lines": [".pp-button · .pp-chip"] },
+      { "id": "ptok", "kind": "same", "name": "dist 토큰 6파일", "lines": ["앱 코드가 PPTokens · ppTokens로 씀"] }
+    ] },
+    { "name": "원천", "boxes": [
+      { "id": "spec", "kind": "add", "name": "components/{app,web}/{button,chip}.yaml", "lines": ["kind: ComponentSpec (1단계)"] },
+      { "id": "model", "kind": "add", "name": "src/model/component.mjs", "lines": ["읽기 · $토큰 참조 검사"] },
+      { "id": "tok", "kind": "same", "name": "tokens/app · tokens/web", "lines": ["참조 대상"] }
+    ] },
+    { "name": "분석", "boxes": [
+      { "id": "cand", "kind": "add", "name": "analysis/component-candidates.md", "lines": ["AI 후보 → 사람 판정 (1단계)"] }
+    ] }
+  ],
+  "arrows": [
+    { "from": "cand", "to": "spec", "label": "채택 · 수정 행" },
+    { "from": "model", "to": "tok", "label": "참조 검사" },
+    { "from": "gen", "to": "genjson", "label": "호출" },
+    { "from": "gen", "to": "gencss", "label": "호출" },
+    { "from": "genjson", "to": "cjson", "label": "씀" },
+    { "from": "gencss", "to": "ccss", "label": "씀" },
+    { "from": "web", "to": "react", "label": "tsc" },
+    { "from": "pages", "to": "cex", "label": "import" },
+    { "from": "cex", "to": "island", "label": "client:visible" },
+    { "from": "cex", "to": "code", "label": "코드 패널" },
+    { "from": "cex", "to": "ccss", "label": "CSS import" },
+    { "from": "island", "to": "react", "label": "alias src" },
+    { "from": "code", "to": "exlib", "label": "?raw" },
+    { "from": "specblock", "to": "cjson", "label": "읽기" },
+    { "from": "snip", "to": "examples", "label": "srcDir" },
+    { "from": "pkgyml", "to": "snip", "label": "compile" },
+    { "from": "release", "to": "bump", "label": "버전 올리기" }
+  ]
+}

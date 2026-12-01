@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="② 구조: 값은 후보 표 → 앱 스펙 → components.json → CSS 변수 한 줄기로만 흘러요" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">값이 흐르는 길 (한 줄기)</text>
+<rect x="20" y="48" width="230" height="40" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="34" y="73">~ component-candidates.md</text>
+<line class="ln" x1="135" y1="88" x2="135" y2="106" marker-end="url(#ov-arrow)"/>
+<rect x="20" y="110" width="230" height="40" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="34" y="135">+ components/app/*.yaml</text>
+<text class="m" x="145" y="165">platforms: [ios]</text>
+<line class="ln" x1="135" y1="150" x2="135" y2="168" marker-end="url(#ov-arrow)"/>
+<rect x="20" y="172" width="230" height="40" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="34" y="197">npm run generate</text>
+<line class="ln" x1="135" y1="212" x2="135" y2="230" marker-end="url(#ov-arrow)"/>
+<rect x="20" y="234" width="230" height="40" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="34" y="259">~ components.json</text>
+<line class="ln" x1="250" y1="254" x2="290" y2="254" marker-end="url(#ov-arrow)"/>
+<rect x="295" y="234" width="205" height="40" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="309" y="259">+ --pp-app-* 변수</text>
+<rect x="295" y="48" width="205" height="102" rx="8" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2" stroke-dasharray="6 4"/>
+<text class="t" x="309" y="76">그대로</text>
+<text class="t" x="309" y="100">토큰 83개 · tokens/</text>
+<text class="t" x="309" y="124">dist/web · packages/</text>
+<text class="m" x="20" y="318">기준: R1~R4 · D-6 · D-7 · D-15</text>
+</svg>

@@ -14,7 +14,7 @@ describe('readme-docs', () => {
 
   it('기획 링크가 단계 폴더 경로(02_process) 대신 기능 이름으로 가리켜요', () => {
     expect(readme).not.toContain('02_process');
-    expect(readme).toContain('design-system/01_design-system-tokens');
-    expect(readme).toContain('design-system/02_design-docs-site');
+    expect(readme).toContain('planning/01_design-system-tokens');
+    expect(readme).toContain('planning/02_design-docs-site');
   });
 });

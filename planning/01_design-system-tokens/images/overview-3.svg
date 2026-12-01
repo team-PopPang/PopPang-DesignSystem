@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="③ 1차 구조: 원천 → 검사 → 생성기 4 → dist 4개" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">원천 → 검사 → 생성기 4 → dist 4개</text>
+<rect x="20" y="50" width="150" height="34" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="71.5">tokens/app/*.yaml 7</text>
+<rect x="20" y="92" width="150" height="34" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="32" y="113.5">tokens/web/*.yaml</text>
+<line class="ln" x1="170" y1="88" x2="205" y2="88" marker-end="url(#ov-arrow)"/>
+<rect x="210" y="70" width="90" height="36" rx="8" fill="var(--ov-purple, #7c4dd8)"/><text class="w" x="222" y="92.5">validate</text>
+<line class="ln" x1="300" y1="88" x2="335" y2="88" marker-end="url(#ov-arrow)"/>
+<rect x="340" y="70" width="100" height="36" rx="8" fill="var(--ov-purple, #7c4dd8)"/><text class="w" x="352" y="92.5">생성기 4</text>
+<rect x="20" y="150" width="230" height="32" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="170.5">PPTokens.swift</text>
+<rect x="20" y="190" width="230" height="32" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="210.5">PPTokens.kt</text>
+<rect x="270" y="150" width="230" height="32" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="282" y="170.5">poppang-tokens.css</text>
+<rect x="270" y="190" width="230" height="32" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="282" y="210.5">tokens.json</text>
+<text class="t" x="20" y="255">analysis/candidates.md에서 고른 행만 원천으로 · check · 태그 v0.1.0</text>
+<text class="t" x="20" y="280">앱 세트: 팔레트 13 · 역할 14 · 간격 9 · 반경 3 · 글자 11</text>
+<text class="m" x="20" y="318">기준: 구현 설계 · 체크리스트</text>
+</svg>

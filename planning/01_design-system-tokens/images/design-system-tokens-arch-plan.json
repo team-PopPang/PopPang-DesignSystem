@@ -1,0 +1,453 @@
+{
+  "title": "Poppang Design 로드맵과 1차(토큰 원천 · 통일 규칙 · 생성기) 아키텍처 (안)",
+  "plan": true,
+  "layers": [
+    {
+      "name": "소비자",
+      "sub": "앱 · 웹 · 에이전트",
+      "boxes": [
+        {
+          "id": "c-ios",
+          "kind": "same",
+          "name": "PopPang-iOS",
+          "lines": [
+            "앱 내부는 다루지 않음(D-15)"
+          ]
+        },
+        {
+          "id": "c-aos",
+          "kind": "same",
+          "name": "PopPang-AOS",
+          "lines": [
+            "iOS 값을 따름(D-14)"
+          ]
+        },
+        {
+          "id": "c-rn",
+          "kind": "same",
+          "name": "PopPang-RN",
+          "lines": [
+            "앱 세트를 따름(D-32)"
+          ]
+        },
+        {
+          "id": "c-web",
+          "kind": "same",
+          "name": "PopPang-FE",
+          "lines": [
+            "웹 세트를 씀(D-29)"
+          ]
+        },
+        {
+          "id": "c-ai",
+          "kind": "same",
+          "name": "AI 에이전트",
+          "lines": [
+            "4차부터 MCP · Skill"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AI 연동",
+      "sub": "4차",
+      "boxes": [
+        {
+          "id": "mcp",
+          "kind": "add",
+          "name": "문서 MCP",
+          "lines": [
+            "(4차) tool 5개 · stdio",
+            "데이터는 패키지에 넣음(D-27)"
+          ]
+        },
+        {
+          "id": "skill",
+          "kind": "add",
+          "name": "poppang-design Skill",
+          "lines": [
+            "(4차) 탐색 · 판정 절차"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "문서 사이트",
+      "sub": "2차 · Astro + Fumadocs",
+      "boxes": [
+        {
+          "id": "docs",
+          "kind": "add",
+          "name": "Foundations 쪽",
+          "lines": [
+            "(2차) 스와치 · 토큰 표 · 타이포 견본",
+            "통일 규칙 · 지원 표"
+          ]
+        },
+        {
+          "id": "llms",
+          "kind": "add",
+          "name": "llms.txt 라우트",
+          "lines": [
+            "(4차) 인덱스 · 쪽별 · full"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "플랫폼 패키지",
+      "sub": "3차 · 조직 안 배포",
+      "boxes": [
+        {
+          "id": "pkg-ios",
+          "kind": "add",
+          "name": "Package.swift",
+          "lines": [
+            "(3차) SPM · git 태그"
+          ]
+        },
+        {
+          "id": "pkg-aos",
+          "kind": "add",
+          "name": "Android 라이브러리",
+          "lines": [
+            "(3차) GitHub Packages Maven"
+          ]
+        },
+        {
+          "id": "pkg-npm",
+          "kind": "add",
+          "name": "npm 토큰 패키지",
+          "lines": [
+            "(3차) CSS · Tailwind v4 · JSON"
+          ]
+        },
+        {
+          "id": "pkg-rn",
+          "kind": "add",
+          "name": "RN 토큰 패키지",
+          "lines": [
+            "(3차) GitHub Packages npm"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dist · 문서",
+      "sub": "1차",
+      "boxes": [
+        {
+          "id": "d-swift",
+          "kind": "add",
+          "name": "dist/ios/PPTokens.swift",
+          "lines": [
+            "앱 세트 · DSKit 의존 없음"
+          ]
+        },
+        {
+          "id": "d-kt",
+          "kind": "add",
+          "name": "dist/android/PPTokens.kt",
+          "lines": [
+            "앱 세트 · com.poppang.design.tokens"
+          ]
+        },
+        {
+          "id": "d-rn",
+          "kind": "add",
+          "name": "dist/react-native/tokens.ts",
+          "lines": [
+            "(8단계) 앱 세트 · as const"
+          ]
+        },
+        {
+          "id": "d-css",
+          "kind": "add",
+          "name": "dist/web/poppang-tokens.css",
+          "lines": [
+            "웹 세트 · --pp-* · rem"
+          ]
+        },
+        {
+          "id": "d-json",
+          "kind": "add",
+          "name": "dist/json/tokens.json",
+          "lines": [
+            "두 세트 · alias · 지원 플랫폼 · 세 이름"
+          ]
+        },
+        {
+          "id": "d-readme",
+          "kind": "add",
+          "name": "README.md",
+          "lines": [
+            "통일 표"
+          ]
+        },
+        {
+          "id": "d-status",
+          "kind": "add",
+          "name": "STATUS.md",
+          "lines": [
+            "iOS · AOS · 웹 지원 상태 표"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "생성기",
+      "sub": "1차 · Node 24",
+      "boxes": [
+        {
+          "id": "s-gen",
+          "kind": "add",
+          "name": "scripts/generate",
+          "lines": [
+            "검사 실패 시 dist 안 씀"
+          ]
+        },
+        {
+          "id": "s-check",
+          "kind": "add",
+          "name": "scripts/check",
+          "lines": [
+            "다시 만든 결과와 dist 4개 비교"
+          ]
+        },
+        {
+          "id": "g-swift",
+          "kind": "add",
+          "name": "src/generators/swift",
+          "lines": [
+            "앱 세트만"
+          ]
+        },
+        {
+          "id": "g-kt",
+          "kind": "add",
+          "name": "src/generators/kotlin",
+          "lines": [
+            "앱 세트만 · 통일 검사(R15)"
+          ]
+        },
+        {
+          "id": "g-rn",
+          "kind": "add",
+          "name": "src/generators/react-native",
+          "lines": [
+            "(8단계) 앱 세트만"
+          ]
+        },
+        {
+          "id": "g-css",
+          "kind": "add",
+          "name": "src/generators/css",
+          "lines": [
+            "웹 세트 · px → rem"
+          ]
+        },
+        {
+          "id": "g-json",
+          "kind": "add",
+          "name": "src/generators/json",
+          "lines": [
+            "두 세트 · $generated"
+          ]
+        },
+        {
+          "id": "m-valid",
+          "kind": "add",
+          "name": "src/model/load · validate",
+          "lines": [
+            "alias · 모드 · 이름 · 지원 플랫폼 검사"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "토큰 원천",
+      "sub": "1차 · Rootage 형식 YAML",
+      "boxes": [
+        {
+          "id": "t-app",
+          "kind": "add",
+          "name": "tokens/app/",
+          "lines": [
+            "iOS · AOS 공통 · iOS 코드 기준으로 고른 값",
+            "출발 후보: 팔레트 13 · 역할 14 · 간격 9 · 반경 3 · 글자 11"
+          ]
+        },
+        {
+          "id": "t-web",
+          "kind": "add",
+          "name": "tokens/web/",
+          "lines": [
+            "웹 코드 기준으로 고른 값",
+            "출발 후보: 색 12 · 반경 1 · Pretendard"
+          ]
+        },
+        {
+          "id": "cand",
+          "kind": "add",
+          "name": "analysis/candidates.md",
+          "lines": [
+            "AI 코드 분석 후보 · 사람 판정",
+            "채택 · 수정 행만 원천으로(D-30)"
+          ]
+        }
+      ]
+    }
+  ],
+  "arrows": [
+    {
+      "from": "c-ios",
+      "to": "pkg-ios",
+      "label": "설치(3차)"
+    },
+    {
+      "from": "c-aos",
+      "to": "pkg-aos",
+      "label": "설치(3차)"
+    },
+    {
+      "from": "c-web",
+      "to": "pkg-npm",
+      "label": "설치(3차)"
+    },
+    {
+      "from": "c-ai",
+      "to": "mcp",
+      "label": "tool 호출"
+    },
+    {
+      "from": "c-ai",
+      "to": "skill",
+      "label": "읽음"
+    },
+    {
+      "from": "skill",
+      "to": "llms",
+      "label": "문서 탐색"
+    },
+    {
+      "from": "mcp",
+      "to": "d-json",
+      "label": "번들"
+    },
+    {
+      "from": "docs",
+      "to": "d-json",
+      "label": "읽음"
+    },
+    {
+      "from": "llms",
+      "to": "docs",
+      "label": "쪽에서 생성"
+    },
+    {
+      "from": "pkg-ios",
+      "to": "d-swift",
+      "label": "포함"
+    },
+    {
+      "from": "pkg-aos",
+      "to": "d-kt",
+      "label": "포함"
+    },
+    {
+      "from": "pkg-npm",
+      "to": "d-css",
+      "label": "포함 · tokens.json"
+    },
+    {
+      "from": "s-check",
+      "to": "s-gen",
+      "label": "다시 만듦"
+    },
+    {
+      "from": "s-gen",
+      "to": "g-swift",
+      "label": "호출"
+    },
+    {
+      "from": "s-gen",
+      "to": "g-kt",
+      "label": "호출"
+    },
+    {
+      "from": "s-gen",
+      "to": "g-css",
+      "label": "호출"
+    },
+    {
+      "from": "s-gen",
+      "to": "g-json",
+      "label": "호출"
+    },
+    {
+      "from": "s-gen",
+      "to": "m-valid",
+      "label": "읽고 검사"
+    },
+    {
+      "from": "g-swift",
+      "to": "d-swift",
+      "label": "씀"
+    },
+    {
+      "from": "g-kt",
+      "to": "d-kt",
+      "label": "씀"
+    },
+    {
+      "from": "g-css",
+      "to": "d-css",
+      "label": "씀"
+    },
+    {
+      "from": "g-json",
+      "to": "d-json",
+      "label": "씀"
+    },
+    {
+      "from": "m-valid",
+      "to": "t-app",
+      "label": "읽음"
+    },
+    {
+      "from": "m-valid",
+      "to": "t-web",
+      "label": "읽음"
+    },
+    {
+      "from": "t-app",
+      "to": "cand",
+      "label": "채택 · 수정 행"
+    },
+    {
+      "from": "t-web",
+      "to": "cand",
+      "label": "채택 · 수정 행"
+    },
+    {
+      "from": "c-rn",
+      "to": "pkg-rn",
+      "label": "설치(3차)"
+    },
+    {
+      "from": "pkg-rn",
+      "to": "d-rn",
+      "label": "포함"
+    },
+    {
+      "from": "g-rn",
+      "to": "d-rn",
+      "label": "씀"
+    },
+    {
+      "from": "s-gen",
+      "to": "g-rn",
+      "label": "호출"
+    }
+  ]
+}
