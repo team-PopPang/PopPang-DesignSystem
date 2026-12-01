@@ -1,4 +1,4 @@
-// 홈 화면 컴포넌트 쪽 미리보기 예(6차 R13). AppComponentPreview.astro가 id로 꺼내 정적으로 그려요.
+// 앱 세트 컴포넌트 쪽 미리보기 예(6차 R13). AppComponentPreview.astro와 전체 보기(갤러리)가 id로 꺼내 정적으로 그려요.
 // 이름 · 닉네임은 iOS 홈 미리보기 목 데이터(HomePopupClient.swift)를 따르고, 날짜 기준일은 2026-12-01이에요(D-9 기획).
 import type { ReactNode } from 'react';
 import { BestPopupCell } from './BestPopupCell';

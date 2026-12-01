@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { readOut } from './out.mjs';
 
-// 홈 화면 컴포넌트 쪽(6차 R13, D-12): 앱 세트만 있는 컴포넌트마다 쪽이 있고, 정적 미리보기 · 앱 세트 사양 표 · iOS 지원만 그려요.
+// 앱 세트만 있는 컴포넌트 쪽(6차 R13, D-12 · D-23): 앱 세트만 있는 컴포넌트마다 쪽이 있고, 정적 미리보기 · 앱 세트 사양 표 · iOS 지원만 그려요.
 const components = JSON.parse(readFileSync(new URL('../../dist/json/components.json', import.meta.url), 'utf8')).components;
 const appOnly = components.filter((c) => c.sets.app && !c.sets.web);
 const leafCount = (definitions) =>
@@ -18,7 +18,7 @@ describe('app-components', () => {
 });
 
 describe.each(appOnly.map((c) => [c.id, c]))('app-components: %s', (id, c) => {
-  const html = () => readOut(`components/home/${id}/index.html`);
+  const html = () => readOut(`components/${id}/index.html`);
 
   it('정적 미리보기에 pp-app-<id>를 그려요', () => {
     expect(html()).toContain(`class="pp-app-${id}`);

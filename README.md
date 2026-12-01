@@ -59,7 +59,7 @@ dist/json/components.json 컴포넌트 · 세트별 platforms · schema · 정�
 dist/web/poppang-components.css 웹 컴포넌트 CSS(.pp-button · .pp-chip)
 planning/                기획과 결정(차수별 tech-spec.md · tech-spec.html)
 docs/                    문서 사이트(npm workspace, Astro + Fumadocs)
-docs/content/            쪽 MDX와 meta.json(사이드바 순서), 홈 화면 컴포넌트 쪽은 components/home/
+docs/content/            쪽 MDX와 meta.json(사이드바 순서, 컴포넌트는 종류별 묶음 docs/lib/component-kinds.ts)
 docs/src/components/     토큰 표 · 스와치 · 타이포 견본 · 플랫폼 지원 표 · 컴포넌트 예제 카드
 docs/examples/           컴포넌트 예제(web · ios · android · react-native)
 docs/registry/           앱 컴포넌트 소스(ios · android · react-native). 패키지 소스이자 직접 코딩 원문
@@ -204,7 +204,7 @@ PopPang-AOS `26831e2` 기준이에요. 앱 UI는 사람이 이 저장소와 앱 
 | 3차 | 라이브러리: iOS SPM · Android Maven · React Native npm · 웹 npm · Tailwind 테마 (조직 안 배포) | 이 저장소 `v0.4.0`부터, 설치 안내 쪽 |
 | 4차 | 컴포넌트: Button · Chip 스펙, 웹 React 패키지, 문서 라이브 미리보기 · 플랫폼 코드 탭, 앱 구현 코드 | 이 저장소 `v0.5.0`부터 |
 | 5차 | 앱 컴포넌트 패키지: SPM product · Android artifact · RN npm, 문서 설치 절 패키지로 쓰기 · 직접 코딩 | 이 저장소 `v0.6.0`부터 |
-| 6차 | 홈 화면 컴포넌트: iOS 홈 10개 앱 세트 스펙(`platforms: [ios]`), 문서 정적 미리보기 쪽 · 컴포넌트 개요 쪽 | 이 저장소 `v0.7.0` 예정 |
+| 6차 | iOS 홈 화면 컴포넌트 10개 앱 세트 스펙(`platforms: [ios]`), 문서 컴포넌트 쪽 · 종류별 사이드바 · 전체 보기(갤러리) 쪽 | 이 저장소 `v0.7.0` 예정 |
 | 7차 | llms.txt · 문서 MCP · Skill | 다음 |
 | 8차 이후 | 컴포넌트 더하기(토스트 · 시트 · 다이얼로그 등) | 다음 |
 
