@@ -66,8 +66,9 @@ describe('app-preview-controls: 내용', () => {
     expect(html(RegionButton)).toContain('지역');
   });
 
-  it('SF Symbol은 이름을 적은 자리표시로 그려요', () => {
-    expect(html(HomeNavigationBar, { admin: true })).toContain('data-sf-symbol="tray.full"');
-    expect(html(RegionButton)).toContain('data-sf-symbol="chevron.down"');
+  it('SF Symbol은 같은 뜻의 선 아이콘(svg)으로 대신 그려요(D-26)', () => {
+    expect(html(HomeNavigationBar, { admin: true })).toMatch(/<svg[^>]*data-sf-symbol="tray.full"/);
+    expect(html(HomeNavigationBar)).toMatch(/<svg[^>]*data-sf-symbol="square.and.pencil"/);
+    expect(html(RegionButton)).toMatch(/<svg[^>]*data-sf-symbol="chevron.down"/);
   });
 });

@@ -14,6 +14,8 @@ interface Props {
 }
 
 const { title, description, url, toc } = Astro.props;
+// 목차(h2 · h3)가 없는 쪽(전체 보기 등)은 오른쪽 칸을 빼고 본문을 넓혀요(6차 D-27).
+const hasToc = toc.some((item) => item.depth >= 2 && item.depth <= 3);
 const tree = await getPageTree();
 const pageTitle = title === 'Poppang Design' ? title : `${title} · Poppang Design`;
 ---
@@ -28,7 +30,7 @@ const pageTitle = title === 'Poppang Design' ? title : `${title} · Poppang Desi
   </head>
   <body>
     <SiteHeader />
-    <div class="docs">
+    <div class:list={['docs', { 'docs--no-toc': !hasToc }]}>
       <Sidebar tree={tree} current={url} />
       <main class="docs-main">
         <article class="docs-article">

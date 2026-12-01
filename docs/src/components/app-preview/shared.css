@@ -3,11 +3,10 @@
   box-sizing: border-box;
   font-family: system-ui, sans-serif;
 }
-.pp-app-sf {
-  display: inline-block;
+/* SF Symbol 대신 그린 선 아이콘(sf-icons.tsx). */
+.pp-app-sf-icon {
+  display: block;
   flex: none;
-  outline: thin dashed currentColor;
-  opacity: 0.5;
 }
 .pp-app-button {
   display: inline-flex;
