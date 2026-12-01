@@ -9,10 +9,10 @@
         {
           "id": "overview",
           "kind": "add",
-          "name": "ComponentOverview · GalleryView",
+          "name": "ComponentOverview · OverviewCards",
           "lines": [
-            "전체 보기 · 종류별 절 · 실제 크기 · 변형",
-            "gallery-examples · component-kinds.ts"
+            "전체 보기 · Seed 목록 배치 · 3열 카드 · 이름순",
+            "overview-tiles.tsx"
           ]
         },
         {
