@@ -1,0 +1,55 @@
+.pp-app-best-popup-cell {
+  position: relative;
+  flex: none;
+  width: var(--pp-app-root-width);
+  height: var(--pp-app-root-height);
+  overflow: hidden;
+}
+.pp-app-best-popup-cell__image {
+  position: absolute;
+  inset: 0;
+  background: var(--pp-app-image-placeholder-color);
+}
+.pp-app-best-popup-cell__overlay {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--pp-app-overlay-height);
+  background: var(--pp-app-overlay-gradient);
+}
+.pp-app-best-popup-cell__content {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--pp-app-content-padding);
+}
+.pp-app-best-popup-cell__title {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--pp-app-title-color);
+  font-size: var(--pp-app-title-font-size);
+  font-weight: var(--pp-app-title-font-weight);
+  line-height: var(--pp-app-title-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pp-app-best-popup-cell__address {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pp-app-address-gap);
+  color: var(--pp-app-address-color);
+  font-size: var(--pp-app-address-font-size);
+  font-weight: var(--pp-app-address-font-weight);
+  line-height: var(--pp-app-address-line-height);
+}
+/* iOS는 template 렌더링으로 색을 입혀요. 웹은 PNG를 mask로 쓰고 배경색을 칠해요. */
+.pp-app-best-popup-cell__address-icon {
+  flex: none;
+  width: var(--pp-app-address-icon-size);
+  height: var(--pp-app-address-icon-size);
+  background: var(--pp-app-address-icon-color);
+  mask: url('./icons/Address.png') center / contain no-repeat;
+}
