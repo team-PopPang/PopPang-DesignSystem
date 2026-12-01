@@ -13,7 +13,7 @@
 <text class="h" x="270" y="30">대신 그리는 것</text>
 <rect x="270" y="45" width="230" height="50" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="282" y="75">S-Core Dream → system-ui</text>
 <text class="m" x="270" y="110">약관에서 웹 임베드 확인 전까지</text>
-<rect x="270" y="122" width="230" height="40" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="282" y="147">SF Symbol 3 → 자리표시</text>
+<rect x="270" y="122" width="230" height="40" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="282" y="147">SF Symbol 3 → 선 아이콘</text>
 <rect x="270" y="175" width="230" height="40" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="282" y="200">팝업 이미지 → 자리표시</text>
 <text class="t" x="20" y="250">iOS PNG 7개는 복사해 mask로 색을 입혀요 (Q4)</text>
 <text class="m" x="20" y="318">기준: R16 · D-3 · D-5 · Q4 · Q5</text>
