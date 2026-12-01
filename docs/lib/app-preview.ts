@@ -48,7 +48,8 @@ function cssValue(prop: string, value: unknown): string {
 
 function slotVars(slot: string, props: Record<string, unknown>, suffix = ''): AppVars {
   const out: AppVars = {};
-  const name = (prop: string) => `--pp-app-${slot}-${kebab(prop)}${suffix}`;
+  const s = kebab(slot);
+  const name = (prop: string) => `--pp-app-${s}-${kebab(prop)}${suffix}`;
   const hasShadow = SHADOW.every((p) => p in props);
   const hasGradient = GRADIENT.every((p) => p in props);
   for (const [prop, value] of Object.entries(props)) {
@@ -58,12 +59,12 @@ function slotVars(slot: string, props: Record<string, unknown>, suffix = ''): Ap
   }
   if (hasShadow) {
     const color = rgba(String(props.shadowColor), Number(props.shadowOpacity));
-    out[`--pp-app-${slot}-shadow${suffix}`] = `${props.shadowX} ${props.shadowY} ${props.shadowBlur} ${color}`;
+    out[`--pp-app-${s}-shadow${suffix}`] = `${props.shadowX} ${props.shadowY} ${props.shadowBlur} ${color}`;
   }
   if (hasGradient) {
     const c = String(props.color);
     const pct = (n: unknown) => `${Math.round(Number(n) * 100)}%`;
-    out[`--pp-app-${slot}-gradient${suffix}`] =
+    out[`--pp-app-${s}-gradient${suffix}`] =
       `linear-gradient(to bottom, ${rgba(c, Number(props.startOpacity))} 0%, ` +
       `${rgba(c, Number(props.midOpacity))} ${pct(props.midPosition)}, ` +
       `${rgba(c, Number(props.endOpacity))} ${pct(props.endPosition)})`;

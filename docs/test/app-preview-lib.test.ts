@@ -26,6 +26,12 @@ describe('app-preview-lib', () => {
     expect(v['--pp-app-name-max-lines']).toBe('1');
   });
 
+  it('슬롯 이름도 kebab-case로 바꿔요(searchIcon → search-icon)', () => {
+    expect(appVars('home-navigation-bar')['--pp-app-search-icon-size']).toBe('25px');
+    expect(appVars('best-popup-cell')['--pp-app-address-icon-size']).toBe('15px');
+    expect(appVars('home-filter-header')['--pp-app-region-button-margin-start']).toBe('-10px');
+  });
+
   it('굵기는 파일 번호 × 100이에요', () => {
     expect(appVars('home-navigation-bar')['--pp-app-title-font-weight']).toBe('900');
     expect(appVars('best-popup-cell')['--pp-app-title-font-weight']).toBe('600');
