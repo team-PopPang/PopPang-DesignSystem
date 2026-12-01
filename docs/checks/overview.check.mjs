@@ -24,6 +24,10 @@ describe('overview(카드 격자)', () => {
     }
   });
 
+  it('모든 칸은 같은 흰 받침(pp-overview-panel) 위에 컴포넌트를 올려요(D-30)', () => {
+    for (const [, id, body] of cards()) expect((body.match(/class="pp-overview-panel/g) ?? []).length, id).toBe(1);
+  });
+
   it('카드 링크가 빌드된 상세 쪽을 가리켜요', () => {
     for (const [tag, id] of cards()) {
       const href = /href="([^"]+)"/.exec(tag)?.[1] ?? '';
