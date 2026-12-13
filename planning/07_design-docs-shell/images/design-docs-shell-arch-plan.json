@@ -1,0 +1,90 @@
+{
+  "title": "7차 문서 사이트 틀 · 한 저장소 배포 (안)",
+  "plan": true,
+  "layers": [
+    { "name": "페이지 라우트", "sub": "docs/src/pages", "boxes": [
+      { "id": "slug", "kind": "mod", "name": "[...slug].astro", "lines": ["Content components: h2 · h3"] },
+      { "id": "p404", "kind": "add", "name": "404.astro", "lines": ["쪽을 찾을 수 없어요 · 홈으로"] },
+      { "id": "searchjson", "kind": "same", "name": "api/search.json.ts", "lines": ["정적 색인 그대로"] }
+    ] },
+    { "name": "레이아웃", "sub": "docs/src/layouts", "boxes": [
+      { "id": "layout", "kind": "mod", "name": "DocsLayout.astro", "lines": ["섹션 라벨 · 이전 · 다음 · 마지막 수정 · 푸터", "사이드바 없는 변형(404)"] }
+    ] },
+    { "name": "셸 컴포넌트", "sub": "docs/src/components/shell", "boxes": [
+      { "id": "header", "kind": "mod", "name": "SiteHeader.astro", "lines": ["탭 · 테마 · ☰ 버튼", "테마 초기화 inline"] },
+      { "id": "tabs", "kind": "add", "name": "SectionTabs.astro", "lines": ["시작하기 · 기초 · 컴포넌트 · 플랫폼"] },
+      { "id": "theme", "kind": "add", "name": "ThemeButton.astro", "lines": ["theme.ts · pp-theme"] },
+      { "id": "sidebar", "kind": "mod", "name": "Sidebar.astro", "lines": ["현재 섹션만 · drawer.ts 서랍"] },
+      { "id": "toc", "kind": "mod", "name": "Toc.astro", "lines": ["toc-spy.ts · 세로 트랙"] },
+      { "id": "prevnext", "kind": "add", "name": "PrevNext.astro · LastUpdated.astro", "lines": ["이전 쪽 · 다음 쪽 · 마지막 수정"] },
+      { "id": "footer", "kind": "add", "name": "SiteFooter.astro", "lines": ["문서 · 더 보기 링크"] }
+    ] },
+    { "name": "island", "sub": "docs/src/components/search", "boxes": [
+      { "id": "search", "kind": "mod", "name": "SearchDialog.tsx", "lines": ["돋보기 + ⌘K 모달(dialog)", "묶음 · 최근 방문 · 키보드"] }
+    ] },
+    { "name": "MDX 블록", "sub": "docs/src/components", "boxes": [
+      { "id": "callout", "kind": "add", "name": "Callout.astro", "lines": ["info · tip · warning · danger"] },
+      { "id": "heading", "kind": "add", "name": "Heading.astro", "lines": ["h2 · h3 앵커 복사(제목 밖 버튼)"] },
+      { "id": "install", "kind": "mod", "name": "InstallSnippet.astro", "lines": ["복사 버튼"] },
+      { "id": "platformcode", "kind": "mod", "name": "PlatformCode.astro", "lines": ["Shiki 라이트 · 다크"] },
+      { "id": "widgets", "kind": "same", "name": "CopyButton · widgets.ts", "lines": ["copy 위젯 그대로 씀"] }
+    ] },
+    { "name": "콘텐츠 원천", "sub": "docs/content", "boxes": [
+      { "id": "meta", "kind": "mod", "name": "meta.json", "lines": ["설치 · 변경 기록 · 통일 규칙 순서만"] },
+      { "id": "mdx", "kind": "mod", "name": "platforms.mdx · installation.mdx", "lines": ["Callout 1곳 · 공개 문구"] },
+      { "id": "source", "kind": "same", "name": "source.ts", "lines": ["getPageTree · 검색 색인"] }
+    ] },
+    { "name": "스타일", "sub": "docs/src/styles", "boxes": [
+      { "id": "global", "kind": "mod", "name": "global.css", "lines": ["@import만 남김"] },
+      { "id": "styles", "kind": "add", "name": "영역별 CSS 7개", "lines": ["base · layout · header · sidebar", "search · toc · article"] }
+    ] },
+    { "name": "데이터 함수", "sub": "docs/lib", "boxes": [
+      { "id": "sections", "kind": "add", "name": "sections.ts", "lines": ["sectionOf(url) · 섹션 4개"] },
+      { "id": "order", "kind": "add", "name": "page-order.ts · last-modified.ts", "lines": ["이전 · 다음 · git 날짜"] },
+      { "id": "sgroups", "kind": "add", "name": "search-groups.ts · recent-pages.ts", "lines": ["컴포넌트 6 · 토큰 8 · 문서 12 · 최근 6"] },
+      { "id": "tocactive", "kind": "add", "name": "toc-active.ts", "lines": ["읽는 절 고르기"] }
+    ] },
+    { "name": "검사 · 테스트", "sub": "docs/checks · docs/test · test", "boxes": [
+      { "id": "checksmod", "kind": "mod", "name": "shell · sidebar · mobile · installation · out.mjs", "lines": ["섹션 사이드바 · 40rem · BASE"] },
+      { "id": "checksadd", "kind": "add", "name": "새 check 8개", "lines": ["header · search · toc · article", "footer · notfound · mdx · dark"] },
+      { "id": "tests", "kind": "add", "name": "docs/test 6개 · generator-css", "lines": ["순수 함수 · 다크 블록"] }
+    ] },
+    { "name": "CI · 설정", "sub": ".github/workflows · docs", "boxes": [
+      { "id": "ci", "kind": "mod", "name": "docs.yml", "lines": ["deploy-pages · fetch-depth 0", "- SSH deploy key · force push"] },
+      { "id": "astro", "kind": "mod", "name": "astro.config.mjs", "lines": ["base /PopPang-DesignSystem"] },
+      { "id": "release", "kind": "same", "name": "release.yml", "lines": ["docs redeploy 그대로"] }
+    ] },
+    { "name": "토큰 원천", "sub": "tokens/web · src/generators · dist/web", "boxes": [
+      { "id": "tokens", "kind": "mod", "name": "collections.yaml · color.yaml", "lines": ["theme-dark 모드 · 12색"] },
+      { "id": "css", "kind": "mod", "name": "css.mjs", "lines": [":root[data-theme=dark] 블록"] },
+      { "id": "dist", "kind": "mod", "name": "poppang-tokens.css", "lines": ["npm run generate로만"] }
+    ] }
+  ],
+  "arrows": [
+    { "from": "slug", "to": "layout", "label": "레이아웃" },
+    { "from": "slug", "to": "heading", "label": "components" },
+    { "from": "p404", "to": "layout", "label": "사이드바 없음" },
+    { "from": "layout", "to": "header", "label": "머리" },
+    { "from": "layout", "to": "sidebar", "label": "사이드바" },
+    { "from": "layout", "to": "toc", "label": "목차" },
+    { "from": "layout", "to": "prevnext", "label": "본문 끝" },
+    { "from": "layout", "to": "footer", "label": "푸터" },
+    { "from": "header", "to": "tabs", "label": "탭" },
+    { "from": "header", "to": "theme", "label": "테마" },
+    { "from": "header", "to": "search", "label": "client:idle" },
+    { "from": "tabs", "to": "sections", "label": "sectionOf" },
+    { "from": "sidebar", "to": "sections", "label": "sectionOf" },
+    { "from": "sidebar", "to": "source", "label": "getPageTree" },
+    { "from": "prevnext", "to": "order", "label": "순서 · 날짜" },
+    { "from": "search", "to": "sgroups", "label": "묶음 · 최근" },
+    { "from": "search", "to": "searchjson", "label": "fetch" },
+    { "from": "toc", "to": "tocactive", "label": "활성 절" },
+    { "from": "mdx", "to": "callout", "label": "import" },
+    { "from": "install", "to": "widgets", "label": "copy" },
+    { "from": "global", "to": "styles", "label": "@import" },
+    { "from": "styles", "to": "dist", "label": "--pp-*" },
+    { "from": "css", "to": "tokens", "label": "읽기" },
+    { "from": "css", "to": "dist", "label": "generate" },
+    { "from": "release", "to": "ci", "label": "workflow_dispatch" }
+  ]
+}

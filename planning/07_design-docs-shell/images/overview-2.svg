@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="② 동작: 섹션 탭과 사이드바" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="28">헤더 섹션 탭 (23쪽)</text>
+<rect x="20" y="40" width="112" height="30" rx="15" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="34" y="60">시작하기 3</text>
+<rect x="140" y="40" width="96" height="30" rx="15" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="160" y="60">기초 6</text>
+<rect x="244" y="40" width="130" height="30" rx="15" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="260" y="60">컴포넌트 13</text>
+<rect x="382" y="40" width="118" height="30" rx="15" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="400" y="60">플랫폼 1</text>
+<line class="ln" x1="309" y1="72" x2="309" y2="96" marker-end="url(#ov-arrow)"/>
+<text class="t" x="20" y="116">사이드바: 전체 보기 · 버튼 · 칩 · 카드 · 헤더 · 내비게이션</text>
+<rect x="20" y="138" width="150" height="40" rx="8" fill="var(--ov-purple, #7c4dd8)"/><text class="w" x="34" y="163">돋보기 · ⌘K</text>
+<line class="ln" x1="172" y1="158" x2="208" y2="158" marker-end="url(#ov-arrow)"/>
+<text class="t" x="216" y="154">모달: 컴포넌트 6 · 토큰 8 · 문서 12</text>
+<text class="m" x="216" y="172">빈 입력이면 최근 방문 6</text>
+<rect x="20" y="200" width="150" height="40" rx="8" fill="var(--ov-teal, #0e7490)"/><text class="w" x="34" y="225">64rem 이하</text>
+<line class="ln" x1="172" y1="220" x2="208" y2="220" marker-end="url(#ov-arrow)"/>
+<text class="t" x="216" y="216">☰ 서랍</text>
+<text class="m" x="216" y="234">탭 + 현재 섹션 목록</text>
+<text class="m" x="20" y="318">기준: meta.json 23쪽 · seed nav-items.ts · search.tsx</text>
+</svg>

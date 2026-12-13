@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="④ 경계: 배포와 공개" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<rect x="20" y="18" width="120" height="34" rx="8" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="34" y="40">PR</text>
+<line class="ln" x1="142" y1="35" x2="186" y2="35" marker-end="url(#ov-arrow)"/><text class="t" x="194" y="40">빌드 · 검사만 (배포 없음)</text>
+<rect x="20" y="62" width="160" height="46" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="32" y="81">main push</text><text class="w" x="32" y="99">workflow_dispatch</text>
+<line class="ln" x1="182" y1="85" x2="214" y2="85" marker-end="url(#ov-arrow)"/>
+<text class="t" x="222" y="81">upload-pages-artifact</text><text class="t" x="222" y="99">→ deploy-pages</text>
+<text class="h" x="20" y="136">새 주소</text><text class="t" x="80" y="136">team-poppang.github.io/PopPang-DesignSystem/</text>
+<rect x="20" y="150" width="160" height="34" rx="8" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="32" y="172">/poppang-design/…</text>
+<line class="ln" x1="182" y1="167" x2="214" y2="167" marker-end="url(#ov-arrow)"/><text class="t" x="222" y="172">경로마다 새 주소로 넘김</text>
+<rect x="20" y="198" width="200" height="30" rx="6" fill="var(--ov-red, #c8372b)"/><text class="w" x="32" y="218">- PAGES_DEPLOY_KEY</text>
+<text class="t" x="20" y="252">공개: git 이력 · 후보 표 · Actions 로그 · Maven 2</text>
+<text class="t" x="20" y="274">npm 5는 비공개</text>
+<text class="m" x="20" y="318">기준: docs.yml:49-80 · GitHub Pages · Packages 문서(2026-12-13)</text>
+</svg>
