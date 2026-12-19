@@ -16,7 +16,7 @@ describe('changelog-lib', () => {
     expect(() => parseChangelog('## 1.0.0\n')).toThrow();
   });
 
-  it('저장소 CHANGELOG.md는 0.8.0부터 0.1.0까지예요', () => {
-    expect(getChangelog().map((e) => e.version)).toEqual(['0.8.0', '0.7.0', '0.6.0', '0.5.0', '0.4.0', '0.3.0', '0.2.0', '0.1.0']);
+  it('저장소 CHANGELOG.md는 0.9.0부터 0.1.0까지예요', () => {
+    expect(getChangelog().map((e) => e.version)).toEqual(['0.9.0', '0.8.0', '0.7.0', '0.6.0', '0.5.0', '0.4.0', '0.3.0', '0.2.0', '0.1.0']);
   });
 });
