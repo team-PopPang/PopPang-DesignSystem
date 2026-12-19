@@ -1,6 +1,6 @@
 {
   "name": "poppang-design-system",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "description": "Poppang Design 토큰 원천과 생성기",
   "type": "module",
