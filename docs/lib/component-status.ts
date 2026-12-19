@@ -9,10 +9,9 @@ export const STATUS_PLATFORMS = [
   { id: 'android', label: 'Android' },
   { id: 'react-native', label: 'React Native' },
   { id: 'web', label: '웹' },
-  { id: 'typescript', label: 'TypeScript' },
 ] as const;
 
-/** `code` 구현 코드가 있음, `spec` 스펙 값만 있음, `none` 없음. 웹 코드는 React 패키지(웹 세트가 있는 컴포넌트)예요. */
+/** `code` 구현 코드가 있음, `spec` 스펙 값만 있음, `none` 없음. 웹 코드는 docs/registry/web이나 React 패키지(웹 세트가 있는 Button · Chip)예요. */
 export function componentStatus(id: string): { platform: string; state: StatusState }[] {
   const supported = new Set(componentPlatforms(id).map((p) => p.platform));
   const code = new Set<string>(registrySources(id).map((s) => s.platform));

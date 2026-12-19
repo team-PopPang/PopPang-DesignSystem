@@ -39,11 +39,19 @@
   gap: 0.875rem;
   padding: 0.75rem 0.9375rem 0;
 }
-.home-showcase-best,
-.home-showcase-grid {
+.home-showcase-best {
   display: flex;
   gap: 0.75rem;
   overflow: hidden;
+}
+/* iOS 두 줄 격자: 칸 사이 15, 칸 폭 172.5. */
+.home-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9375rem;
+}
+.home-showcase-cell {
+  width: 10.78rem;
 }
 /* 추천 카드 줄은 앱처럼 화면 오른쪽 끝까지 이어져요. */
 .home-showcase-best {

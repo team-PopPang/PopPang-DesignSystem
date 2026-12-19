@@ -48,11 +48,6 @@ describe('overview(카드 격자)', () => {
     expect(html()).not.toMatch(/<aside[^>]*class="toc/);
   });
 
-  it('미리보기에 점선 자리표시가 없고 SF Symbol은 그린 아이콘이에요(D-26)', () => {
-    expect(html()).not.toContain('pp-app-sf ');
-    expect((html().match(/<svg[^>]*data-sf-symbol=/g) ?? []).length).toBeGreaterThan(0);
-  });
-
   it('카드 격자 하나만 있고 종류별 절 · 출처 묶음이 없어요', () => {
     expect((html().match(/data-overview-grid/g) ?? []).length).toBe(1);
     expect(html()).not.toContain('data-gallery-kind');

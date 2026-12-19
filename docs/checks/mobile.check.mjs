@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 // 모바일 폭(6차 D-28, 원본 CSS를 봐요): 본문 열이 넓은 내용 때문에 화면 밖으로 늘어나지 않고, 사이트 헤더가 좁은 화면에 들어가요.
 const css = () => {
-  return readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8') + readFileSync(new URL('../src/components/app-preview/AppExamples.css', import.meta.url), 'utf8');
+  return readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8') + readFileSync(new URL('../src/components/example/ComponentExample.astro', import.meta.url), 'utf8');
 };
 
 describe('mobile', () => {
@@ -27,6 +27,6 @@ describe('mobile', () => {
   });
 
   it('화면 폭 미리보기 틀은 390을 넘지 않고 좁은 화면에서는 줄어요', () => {
-    expect(css()).toMatch(/\.pp-app-demo-screen\s*\{[^}]*width:\s*min\(24\.375rem, 100%\)/);
+    expect(css()).toMatch(/\.pp-example-frame\)\s*\{[^}]*width:\s*min\(24\.375rem, 100%\)/);
   });
 });
