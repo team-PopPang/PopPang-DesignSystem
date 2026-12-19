@@ -1,19 +1,20 @@
 import { describe, expect, it, beforeAll } from 'vitest';
-import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { sourceVersion } from './helpers/app-model.mjs';
 import { evalReactNative } from './helpers/rn-eval.mjs';
+import { FOUR } from './helpers/home-components.mjs';
 
 // npm 패키지 5개(D-61 · D-77 · D-86 · D-107)를 임시 폴더에 만들어 봐요. npm test가 packages:build보다 먼저 돌아도 돼요(D-63).
 const root = new URL('../', import.meta.url).pathname;
 const PACKAGES = {
-  web: { name: '@team-poppang/poppang-design-web', files: ['poppang-components.css', 'poppang-tokens.css', 'tokens.json'] },
+  web: { name: '@team-poppang/poppang-design-web', files: ['app-tokens.d.mts', 'app-tokens.mjs', 'poppang-components.css', 'poppang-tokens.css', 'tokens.json'] },
   'tailwind4-theme': { name: '@team-poppang/poppang-design-tailwind4-theme', files: ['index.css'] },
   'react-native': { name: '@team-poppang/poppang-design-react-native', files: ['lib/tokens.d.ts', 'lib/tokens.js'] },
-  react: { name: '@team-poppang/poppang-design-react', files: ['lib/Button.d.ts', 'lib/Button.js', 'lib/Chip.d.ts', 'lib/Chip.js', 'lib/index.d.ts', 'lib/index.js'] },
+  react: { name: '@team-poppang/poppang-design-react', files: ['lib/Button.d.ts', 'lib/Button.js', 'lib/Chip.d.ts', 'lib/Chip.js', 'lib/index.d.ts', 'lib/index.js', 'lib/app/PopPangTabBar.d.ts', 'lib/app/PopPangTabBar.js', 'lib/app/index.d.ts', 'lib/app/index.js'] },
   'react-native-components': {
     name: '@team-poppang/poppang-design-react-native-components',
     files: ['lib/PopPangButton.d.ts', 'lib/PopPangButton.js', 'lib/PopPangChip.d.ts', 'lib/PopPangChip.js', 'lib/index.d.ts', 'lib/index.js'],
@@ -56,6 +57,7 @@ describe('packages', () => {
     const pkg = readJson(`${root}packages/react/package.json`);
     expect(pkg.type).toBe('module');
     expect(pkg.exports?.['.']).toEqual({ types: './lib/index.d.ts', default: './lib/index.js' });
+    expect(pkg.exports?.['./app']).toEqual({ types: './lib/app/index.d.ts', default: './lib/app/index.js' });
     expect(pkg.types).toBe('lib/index.d.ts');
     expect(pkg.sideEffects).toBe(false);
     expect(pkg.files).toEqual(['lib']);
@@ -85,6 +87,23 @@ describe('packages', () => {
     for (const name of ['PopPangButton', 'PopPangChip', 'PopPangButtonVariant', 'PopPangButtonSize']) expect(dts).toContain(name);
     const index = readFileSync(`${out}/react-native-components/lib/index.js`, 'utf8');
     expect(index).toContain('require("./PopPangButton")');
+  });
+
+  it('React 패키지의 ./app은 컴포넌트 18개를 내보내고, 상대 경로에 확장자가 있고, 값은 웹 패키지에서 불러와요(9차)', () => {
+    const dir = `${out}/react/lib/app`;
+    const index = readFileSync(`${dir}/index.js`, 'utf8');
+    for (const id of FOUR) expect(index, id).toContain(`./PopPang${id.split('-').map((x) => x[0].toUpperCase() + x.slice(1)).join('')}.js`);
+    for (const f of readdirSync(dir)) {
+      const text = readFileSync(`${dir}/${f}`, 'utf8');
+      expect(text, f).not.toMatch(/from ['"]\.\/[^'"]*(?<!\.js)['"]/);
+      expect(text, f).not.toContain('react-native');
+    }
+    expect(readFileSync(`${dir}/PopPangTag.js`, 'utf8')).toContain("from '@team-poppang/poppang-design-web/app-tokens.mjs'");
+  });
+
+  it('웹 패키지의 app-tokens.mjs는 앱 세트 값 객체와 같아요(9차)', async () => {
+    const { ppTokens } = await import(`${out}/web/app-tokens.mjs`);
+    expect(ppTokens).toEqual(await evalReactNative(readFileSync(`${root}dist/react-native/tokens.ts`, 'utf8')));
   });
 
   it('npm pack에 정해진 파일이 모두 들어가요', () => {
