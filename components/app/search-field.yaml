@@ -1,0 +1,54 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: search-field
+  name: SearchField
+  set: app
+  platforms: [ios, android]
+  description: 검색어를 쓰는 입력창이에요. 오른쪽에 돋보기가 있어요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          height: { type: dimension }
+          paddingX: { type: dimension }
+          cornerRadius: { type: dimension }
+          color: { type: color }
+      text:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+      placeholder:
+        properties:
+          color: { type: color }
+          fontWeight: { type: number }
+      cursor:
+        properties:
+          color: { type: color }
+      icon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          height: 45px
+          paddingX: 16px
+          cornerRadius: $radius.small
+          color: $color.role.background-secondary
+        text:
+          color: $color.role.text-strong
+          fontSize: $font-size.caption1
+          fontWeight: $font-weight.medium
+        placeholder:
+          color: $color.role.text-secondary
+          fontWeight: $font-weight.regular
+        cursor:
+          color: $color.role.text-primary
+        icon:
+          size: 17px
+          color: $color.role.text-secondary

@@ -1,0 +1,56 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: tab-bar
+  name: TabBar
+  set: app
+  platforms: [ios, android]
+  description: 화면 맨 아래에서 앱의 큰 화면 다섯 개를 오가는 탭바예요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          height: { type: dimension }
+          color: { type: color }
+          shadowHeight: { type: dimension }
+          shadowColor: { type: color }
+          shadowOpacity: { type: number }
+      icon:
+        properties:
+          size: { type: dimension }
+          centerY: { type: dimension }
+          offsetX: { type: dimension }
+          color: { type: color }
+      label:
+        properties:
+          centerY: { type: dimension }
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          height: 49px
+          color: $color.role.background
+          shadowHeight: $dimension.s8
+          shadowColor: $color.role.text-strong
+          shadowOpacity: 0.07
+        icon:
+          size: 24px
+          centerY: 18.84px
+          offsetX: -0.5px
+          color: $color.role.text-tertiary
+        label:
+          centerY: 41.84px
+          color: $color.role.text-secondary
+          fontSize: $font-size.caption2
+          fontWeight: $font-weight.light
+      selected:
+        icon:
+          color: $color.role.tab-selected
+        label:
+          color: $color.role.tab-selected
+          fontWeight: $font-weight.bold

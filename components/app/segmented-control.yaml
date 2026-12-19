@@ -1,0 +1,52 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: segmented-control
+  name: SegmentedControl
+  set: app
+  platforms: [ios, android]
+  description: 한 화면 안에서 같은 자리의 내용을 바꾸는 밑줄 탭이에요.
+data:
+  schema:
+    slots:
+      item:
+        properties:
+          paddingY: { type: dimension }
+      label:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: number }
+      track:
+        properties:
+          height: { type: dimension }
+          color: { type: color }
+      indicator:
+        properties:
+          height: { type: dimension }
+          color: { type: color }
+          duration: { type: duration }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        item:
+          paddingY: $dimension.s10
+        label:
+          color: $color.palette.main-gray3
+          fontSize: $font-size.body4
+          fontWeight: $font-weight.medium
+          lineHeight: 1.551
+          letterSpacing: $letter-spacing.ratio
+        track:
+          height: 2px
+          color: $color.role.divider
+        indicator:
+          height: $dimension.s4
+          color: $color.role.brand
+          duration: 250ms
+      selected:
+        label:
+          color: $color.role.brand
