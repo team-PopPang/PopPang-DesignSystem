@@ -1,0 +1,37 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: tag
+  name: Tag
+  set: app
+  platforms: [ios, android]
+  description: 팝업의 분류를 알려 주는 작은 꼬리표예요. 누를 수 없어요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          paddingY: { type: dimension }
+          paddingX: { type: dimension }
+          cornerRadius: { type: dimension }
+          color: { type: color }
+      label:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          paddingY: $dimension.s5
+          paddingX: $dimension.s10
+          cornerRadius: $radius.medium
+          color: $color.role.brand-subtle
+        label:
+          color: $color.role.brand
+          fontSize: $font-size.caption1
+          fontWeight: $font-weight.regular
+          lineHeight: $line-height.ratio

@@ -1,0 +1,43 @@
+---
+title: SegmentedControl
+description: 한 화면 안에서 같은 자리의 내용을 바꾸는 밑줄 탭이에요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="segmented-control" />
+
+<ComponentExample name="segmented-control/preview" frame="inset" />
+
+## 언제 쓰나요
+
+- 같은 정보를 다르게 보여 줄 때 써요. 다른 화면으로 가는 것은 [TabBar](../tab-bar/)나 화면 이동으로 해요.
+
+## 구현 코드
+
+위 미리보기는 TypeScript 코드로 그려요. iOS · Android 코드는 같은 값을 쓰고, 컴포넌트 패키지의 소스와 같아요(0.8.0부터).
+
+<ComponentInstall id="segmented-control" way="source" />
+
+## Props
+
+TypeScript 기준이에요. iOS · Android는 이름만 플랫폼에 맞게 달라요.
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `segments` | `string[]` |  | 칸 글자 |
+| `selected` | `number` |  | 고른 자리(0부터) |
+| `onSelect` | `(index) => void` |  | 칸을 누를 때 |
+
+## 사양
+
+iOS `SegmentedControlView`(`DSKit/Component/View/SegmentedControlView.swift`)예요. 찜 화면의 리스트 · 캘린더 전환에 써요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+- 내용을 옆으로 밀어 넘기는 동작은 넣지 않았어요. 고른 자리를 보고 아래 내용을 바꿔요.
+
+### 앱 세트
+
+<ComponentSpecBlock id="segmented-control" set="app" />

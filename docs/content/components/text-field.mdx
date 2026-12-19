@@ -1,0 +1,43 @@
+---
+title: TextField
+description: 짧은 글을 쓰는 입력창이에요. 확인 결과를 테두리 색과 아이콘으로 알려요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="text-field" />
+
+<ComponentExample name="text-field/preview" frame="inset" />
+
+## 언제 쓰나요
+
+- `success`와 `error`는 값을 확인한 뒤에만 켜요.
+- `error`일 때는 입력창 아래에 이유를 글로 함께 적어요. 색만으로 알리지 않아요.
+
+## 구현 코드
+
+위 미리보기는 TypeScript 코드로 그려요. iOS · Android 코드는 같은 값을 쓰고, 컴포넌트 패키지의 소스와 같아요(0.8.0부터).
+
+<ComponentInstall id="text-field" way="source" />
+
+## Props
+
+TypeScript 기준이에요. iOS · Android는 이름만 플랫폼에 맞게 달라요.
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `value` | `string` |  | 쓴 글 |
+| `onChange` | `(value) => void` |  | 글이 바뀔 때 |
+| `placeholder` | `string` |  | 비었을 때 안내 글. 화면 읽기 이름도 돼요 |
+| `status` | `'none' \| 'success' \| 'error'` | `'none'` | 확인 결과 |
+
+## 사양
+
+iOS `RoundedTextField`(`DSKit/Component/TextField/RoundedTextField.swift`)예요. 회원가입과 프로필 설정의 닉네임 입력이 써요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+### 앱 세트
+
+<ComponentSpecBlock id="text-field" set="app" />

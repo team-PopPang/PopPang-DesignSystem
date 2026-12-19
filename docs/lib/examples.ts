@@ -5,6 +5,8 @@ export const PLATFORMS = [
   { id: 'android', label: 'Compose', ext: 'kt', lang: 'kotlin' },
   { id: 'react-native', label: 'React Native', ext: 'tsx', lang: 'tsx' },
   { id: 'web', label: '웹', ext: 'tsx', lang: 'tsx' },
+  // 문서 미리보기를 그리는 React 코드예요. 값은 앱 세트(ppTokens)라 앱과 같은 모습이에요(8차).
+  { id: 'typescript', label: 'TypeScript', ext: 'tsx', lang: 'tsx' },
 ] as const;
 
 export type PlatformId = (typeof PLATFORMS)[number]['id'];
@@ -31,6 +33,11 @@ export function hasWebExample(name: string): boolean {
   return FILES.some((f) => f.platform === 'web' && f.name === name);
 }
 
+/** 브라우저에서 그릴 수 있는 예제인지. 웹(React 패키지)이나 TypeScript 예제가 있으면 돼요. */
+export function hasPreview(name: string): boolean {
+  return hasWebExample(name) || FILES.some((f) => f.platform === 'typescript' && f.name === name);
+}
+
 /** 컴포넌트의 웹 예제 이름(사전순). */
 export function exampleNames(component: string): string[] {
   return FILES.filter((f) => f.platform === 'web' && f.name.startsWith(`${component}/`))
@@ -40,7 +47,7 @@ export function exampleNames(component: string): string[] {
 
 /** 설치 절의 구현 코드. `PopPang<컴포넌트>`로 시작하는 registry 파일을 앱 플랫폼 순서로. */
 export function registrySources(component: string): ExampleSource[] {
-  const prefix = `PopPang${component.charAt(0).toUpperCase()}${component.slice(1)}`;
+  const prefix = `PopPang${component.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('')}`;
   return PLATFORMS.flatMap((p) =>
     Object.entries(REGISTRY)
       .filter(([path]) => path.startsWith(`../registry/${p.id}/${prefix}`) && path.endsWith(`.${p.ext}`))
@@ -48,10 +55,13 @@ export function registrySources(component: string): ExampleSource[] {
   );
 }
 
-/** 코드 탭 원문. 그 예제 파일이 있는 플랫폼만 SwiftUI · Compose · React Native · 웹 순서로. */
+/** 저장소 안 경로로 불러온 구현 코드를, 앱에 복사한 파일처럼 보여요. */
+const shown = (code: string) => code.replace(/\n+$/, '').replaceAll("'../../../registry/typescript/", "'./");
+
+/** 코드 탭 원문. 그 예제 파일이 있는 플랫폼만 SwiftUI · Compose · React Native · 웹 · TypeScript 순서로. */
 export function exampleSources(name: string): ExampleSource[] {
   return PLATFORMS.flatMap((p) => {
     const f = FILES.find((x) => x.platform === p.id && x.name === name && x.file.endsWith(`.${p.ext}`));
-    return f ? [{ platform: p.id, label: p.label, lang: p.lang, file: f.file, code: f.code.replace(/\n+$/, '') }] : [];
+    return f ? [{ platform: p.id, label: p.label, lang: p.lang, file: f.file, code: shown(f.code) }] : [];
   });
 }

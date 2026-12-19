@@ -1,0 +1,45 @@
+---
+title: NavigationBar
+description: 뒤로 가기 버튼과 가운데 제목이 있는 화면 위쪽 바예요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="navigation-bar" />
+
+<ComponentExample name="navigation-bar/preview" frame="bar" />
+
+## 언제 쓰나요
+
+- 다른 화면에서 들어온 화면에 써요. 탭 첫 화면의 머리는 [HomeNavigationBar](../home-navigation-bar/)처럼 따로 만들어요.
+- 구분선은 아래 내용이 스크롤될 때 켜요.
+
+## 구현 코드
+
+위 미리보기는 TypeScript 코드로 그려요. iOS · Android 코드는 같은 값을 쓰고, 컴포넌트 패키지의 소스와 같아요(0.8.0부터).
+
+<ComponentInstall id="navigation-bar" way="source" />
+
+## Props
+
+TypeScript 기준이에요. iOS · Android는 이름만 플랫폼에 맞게 달라요.
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `title` | `string` |  | 가운데 제목 |
+| `onBack` | `() => void` |  | 뒤로 가기를 누를 때 |
+| `trailing` | `ReactNode` |  | 오른쪽에 둘 동작 |
+| `separator` | `boolean` | `false` | 아래 구분선 |
+
+## 사양
+
+iOS `ppBackNavigationBar`(`DSKit/Component/Navigation/CustomNavigationBar.swift`)예요. 앱은 시스템 내비게이션 바에 이 값을 입혀요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+- 구분선은 앱이 시스템 구분선을 써서 코드에 값이 없어요. 구분선 역할 색으로 정했어요.
+
+### 앱 세트
+
+<ComponentSpecBlock id="navigation-bar" set="app" />

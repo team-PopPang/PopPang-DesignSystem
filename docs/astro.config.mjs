@@ -20,6 +20,8 @@ export default defineConfig({
     resolve: {
       alias: {
         '@team-poppang/poppang-design-react': fileURLToPath(new URL('../packages/react/src/index.ts', import.meta.url)),
+        // TypeScript 구현 코드(docs/registry/typescript)의 앱 세트 값 객체예요. 빌드본 대신 생성 파일을 바로 읽어요.
+        '@team-poppang/poppang-design-react-native': fileURLToPath(new URL('../dist/react-native/tokens.ts', import.meta.url)),
       },
     },
   },

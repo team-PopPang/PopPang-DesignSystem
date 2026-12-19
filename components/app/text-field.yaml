@@ -1,0 +1,70 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: text-field
+  name: TextField
+  set: app
+  platforms: [ios, android]
+  description: 짧은 글을 쓰는 입력창이에요. 확인 결과를 테두리 색과 아이콘으로 알려요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          height: { type: dimension }
+          paddingX: { type: dimension }
+          cornerRadius: { type: dimension }
+          strokeWidth: { type: dimension }
+          duration: { type: duration }
+          strokeColor: { type: color }
+      text:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+      placeholder:
+        properties:
+          color: { type: color }
+      statusIcon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+    variants:
+      status:
+        values:
+          none: { description: 확인 전이거나 확인하는 중이에요 }
+          success: { description: 쓸 수 있는 값이에요 }
+          error: { description: 쓸 수 없는 값이에요 }
+  definitions:
+    base:
+      enabled:
+        root:
+          height: 48px
+          paddingX: 16px
+          cornerRadius: 8px
+          strokeWidth: 0.8px
+          duration: 150ms
+        text:
+          color: $color.role.text-primary
+          fontSize: $font-size.body4
+          fontWeight: $font-weight.medium
+        placeholder:
+          color: $color.role.text-tertiary
+        statusIcon:
+          size: 15px
+    status=none:
+      enabled:
+        root:
+          strokeColor: $color.role.border
+    status=success:
+      enabled:
+        root:
+          strokeColor: $color.role.success
+        statusIcon:
+          color: $color.role.success
+    status=error:
+      enabled:
+        root:
+          strokeColor: $color.role.error
+        statusIcon:
+          color: $color.role.error

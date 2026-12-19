@@ -6,9 +6,10 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 // 문서 코드 탭의 앱 · 웹 코드가 컴파일되는지 봐요(R14 · R16, D-94).
-//   node scripts/check-snippets.mjs          → 웹 · RN tsc (npm run snippets:check, CI ubuntu)
+//   node scripts/check-snippets.mjs          → 웹 · TypeScript · RN tsc (npm run snippets:check, CI ubuntu)
 //   node scripts/check-snippets.mjs --swift  → SwiftUI typecheck (macOS 전용, 로컬 · release.yml swift job)
 //   - 웹 예제(docs/examples/web): React 패키지 원본(packages/react/src)으로 풀어요.
+//   - TypeScript 구현 · 예제(docs/registry/typescript · docs/examples/typescript): 문서 미리보기를 그리는 React 코드예요(앱 세트 값).
 //   - React Native 구현 · 예제(docs/registry/react-native · docs/examples/react-native): react-native 0.86 타입,
 //     ppTokens는 dist/react-native/tokens.ts로, 예제의 컴포넌트 패키지 이름은 docs/registry/react-native/index.ts로 풀어요(D-113 · D-114).
 // --swift: dist/ios/PPTokens.swift를 PopPangDesign 모듈로, docs/registry/ios를 PopPangDesignComponents 모듈로 먼저 만들고
@@ -39,6 +40,15 @@ const PROJECTS = {
       paths: { '@team-poppang/poppang-design-react': [r('packages/react/src/index.ts')] },
     },
     include: [r('docs/examples/web/**/*.tsx')],
+  },
+  typescript: {
+    compilerOptions: {
+      ...common,
+      lib: ['es2022', 'dom'],
+      types: [],
+      paths: { '@team-poppang/poppang-design-react-native': [r('dist/react-native/tokens.ts')] },
+    },
+    include: [r('docs/registry/typescript/**/*.tsx'), r('docs/examples/typescript/**/*.tsx')],
   },
   'react-native': {
     compilerOptions: {

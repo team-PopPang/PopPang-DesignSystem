@@ -4,24 +4,41 @@
 // React를 그리는 .astro라서 frontmatter에서 await하지 않아요. 코드 하이라이트는 PlatformCode가 따로 해요.
 // 없는 예제 이름이면 빌드가 실패해요.
 import '../../../../dist/web/poppang-components.css';
-import { exampleSources, hasWebExample } from '../../../lib/examples';
+import { exampleSources, hasPreview } from '../../../lib/examples';
 import DemoCard from './DemoCard.astro';
-import { ExamplePreview } from './ExamplePreview';
+import { ExamplePreview, type ExampleFrame } from './ExamplePreview';
 import PlatformCode from './PlatformCode.astro';
 
 interface Props {
-  /** `<컴포넌트>/<이름>`. docs/examples/web/<컴포넌트>/<이름>.tsx가 있어야 해요. */
+  /** `<컴포넌트>/<이름>`. docs/examples/web이나 docs/examples/typescript에 `<컴포넌트>/<이름>.tsx`가 있어야 해요. */
   name: string;
+  /** 화면 폭 컴포넌트면 흰 틀에 그려요. */
+  frame?: ExampleFrame;
 }
 
-const { name } = Astro.props;
-if (!hasWebExample(name)) throw new Error(`ComponentExample: docs/examples/web/${name}.tsx가 없어요.`);
+const { name, frame } = Astro.props;
+if (!hasPreview(name)) throw new Error(`ComponentExample: docs/examples/{web,typescript}/${name}.tsx가 없어요.`);
 const tabsId = `ex-${name.replace(/[^a-z0-9]+/gi, '-')}`;
 ---
 
 <DemoCard tabsId={tabsId}>
   <div slot="preview" inert data-example-gate>
-    <ExamplePreview client:visible name={name} />
+    <ExamplePreview client:visible name={name} frame={frame} />
   </div>
   <PlatformCode sources={exampleSources(name)} tabsId={tabsId} />
 </DemoCard>
+
+<style>
+  /* 화면 폭 390 = 24.375rem, iOS 좌우 여백 15 = 0.9375rem. 앱 화면 조각처럼 흰 판에 놓아요(AppExamples와 같은 모양). */
+  div :global(.pp-example-frame) {
+    box-sizing: border-box;
+    width: min(24.375rem, 100%);
+    padding-block: 0.75rem;
+    border-radius: 1rem;
+    background: var(--docs-bg);
+    box-shadow: 0 0.25rem 1.25rem color-mix(in srgb, var(--docs-fg) 8%, transparent);
+  }
+  div :global(.pp-example-frame--inset) {
+    padding: 1.25rem 0.9375rem;
+  }
+</style>

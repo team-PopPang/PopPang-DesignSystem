@@ -1,0 +1,33 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: skeleton
+  name: Skeleton
+  set: app
+  platforms: [ios, android]
+  description: 내용을 불러오는 동안 그 자리에 두는 회색 블록이에요. 묶음 위로 빛이 지나가요.
+data:
+  schema:
+    slots:
+      block:
+        properties:
+          color: { type: color }
+          cornerRadius: { type: dimension }
+      shimmer:
+        properties:
+          color: { type: color }
+          opacity: { type: number }
+          widthRatio: { type: number }
+          duration: { type: duration }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        block:
+          color: $color.role.divider
+          cornerRadius: $radius.small
+        shimmer:
+          color: $color.role.background
+          opacity: 0.7
+          widthRatio: 0.6
+          duration: 1300ms

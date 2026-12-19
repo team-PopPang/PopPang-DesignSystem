@@ -354,3 +354,168 @@ iOS `GridPopupCell`(`HomeFeatureV2/.../UI/Cell/GridPopupCell.swift`)이에요. �
 | `grid-popup-cell` | app | `base:enabled` | `period.lineHeight` | ppStyleFontFixedSpacing 1.4 (`GridPopupCell.swift:124`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(Spec `tokens/README.md:67`) |
 | `grid-popup-cell` | app | `base:enabled` | `period.letterSpacing` | −1pt 고정 (`GridPopupCell.swift:124`) | — | — | — | `-1px` | 채택 | SDUI v0는 자간 없음(근거 5) |
 | `grid-popup-cell` | app | `base:enabled` | `period.marginTop` | top 5 (`GridPopupCell.swift:126`) | — | — | — | `$dimension.s5` | 채택 |  |
+
+## 공용 컴포넌트 · 앱 세트 (iOS · AOS, 8차)
+
+PopPang-iOS `origin/main` `36c5d09`의 공용 UI(`Projects/Shared/DSKit/Sources/Component/`) 중 실제 화면이 쓰는 8개예요. 값은 iOS 기준이고(1차 D-14), 화면이 바뀌어도 쓸 수 있게 색은 역할 토큰을 가리켜요. AOS 코드의 지금 값은 비교하지 않아서 AOS · RN · FE 열은 비워요. 판정은 AI 제안이고 사용자 확인 전이에요(2026-12-19).
+
+### TabBar (`tab-bar`)
+
+iOS `PopPangTabBar`(`DSKit/Component/TabBar/PopPangTabBar.swift`)의 `classic` 모양이에요. 탭은 홈 · 캘린더 · 팝팡지도 · 팝팡 · 마이(`MainTabFeature`의 `MainTab`)예요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `tab-bar` | app | `base:enabled` | `root.height` | 49 (`PopPangTabBar.swift:13`) | — | — | — | `49px` | 채택 | 하단 안전 영역은 빼고 |
+| `tab-bar` | app | `base:enabled` | `root.color` | `subWhite` #FFFFFF (`PopPangTabBar.swift:124`) | — | — | — | `$color.role.background` | 채택 |  |
+| `tab-bar` | app | `base:enabled` | `root.shadowHeight` | 8 (`PopPangTabBar.swift:20`) | — | — | — | `$dimension.s8` | 채택 | 윗변 바로 위에 그리는 그림자 띠 |
+| `tab-bar` | app | `base:enabled` | `root.shadowColor` | 검정 (`PopPangTabBar.swift:129`) | — | — | — | `$color.role.text-strong` | 채택 |  |
+| `tab-bar` | app | `base:enabled` | `root.shadowOpacity` | 0.07 (`PopPangTabBar.swift:129`) | — | — | — | `0.07` | 채택 | 위 0에서 아래 0.07로 |
+| `tab-bar` | app | `base:enabled` | `icon.size` | 에셋 72px @3x = 24 (`tab_home.imageset`) | — | — | — | `24px` | 채택 | 에셋 원래 크기로 그려요 |
+| `tab-bar` | app | `base:enabled` | `icon.centerY` | 18.84 (`PopPangTabBar.swift:17`) | — | — | — | `18.84px` | 채택 | 탭바 윗변 기준 |
+| `tab-bar` | app | `base:enabled` | `icon.offsetX` | -0.5 (`PopPangTabBar.swift:18`) | — | — | — | `-0.5px` | 채택 |  |
+| `tab-bar` | app | `base:enabled` | `icon.color` | 에셋 색 #9A9A9A (`PopPangTabBar.swift:149`) | — | — | — | `$color.role.text-tertiary` | 수정 | #9A9A9A는 토큰에 없어 가장 가까운 #AAAAAA |
+| `tab-bar` | app | `base:enabled` | `label.centerY` | 41.84 (`PopPangTabBar.swift:19`) | — | — | — | `41.84px` | 채택 | 탭바 윗변 기준 |
+| `tab-bar` | app | `base:enabled` | `label.color` | 시스템 회색 #808080 (`PopPangTabBar.swift:160`) | — | — | — | `$color.role.text-secondary` | 수정 | #808080은 토큰에 없어 가장 가까운 #777777 |
+| `tab-bar` | app | `base:enabled` | `label.fontSize` | 10 (`PopPangTabBar.swift:159`) | — | — | — | `$font-size.caption2` | 채택 |  |
+| `tab-bar` | app | `base:enabled` | `label.fontWeight` | `.light` (`PopPangTabBar.swift:159`) | — | — | — | `$font-weight.light` | 채택 |  |
+| `tab-bar` | app | `base:selected` | `icon.color` | `PPColor.tabSelected` #A3172B (`PopPangTabBar.swift:154`) | — | — | — | `$color.role.tab-selected` | 채택 |  |
+| `tab-bar` | app | `base:selected` | `label.color` | `PPColor.tabSelected` #A3172B (`PopPangTabBar.swift:160`) | — | — | — | `$color.role.tab-selected` | 채택 |  |
+| `tab-bar` | app | `base:selected` | `label.fontWeight` | `.bold` (`PopPangTabBar.swift:159`) | — | — | — | `$font-weight.bold` | 채택 |  |
+
+### NavigationBar (`navigation-bar`)
+
+iOS `ppBackNavigationBar`와 `BackNavigationButton`(`DSKit/Component/Navigation/CustomNavigationBar.swift`)이에요. 제목 글꼴은 `UINavigationBar+DSKit.swift`가 정해요. 탭 첫 화면의 머리(`CustomNavigationBar`)는 다른 것이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `navigation-bar` | app | `base:enabled` | `root.height` | 44 (`CustomNavigationBar.swift:63, :175`) | — | — | — | `44px` | 채택 | 시스템 내비게이션 바 높이와 같아요 |
+| `navigation-bar` | app | `base:enabled` | `root.paddingX` | `.contentPadding` 15 (`CustomNavigationBar.swift:16`) | — | — | — | `$dimension.screen-horizontal` | 채택 |  |
+| `navigation-bar` | app | `base:enabled` | `root.color` | `subWhite` #FFFFFF (`CustomNavigationBar.swift:84, :189`) | — | — | — | `$color.role.background` | 채택 |  |
+| `navigation-bar` | app | `base:enabled` | `title.color` | `mainBlack` #333333 (`UINavigationBar+DSKit.swift:24`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `navigation-bar` | app | `base:enabled` | `title.fontSize` | 17 (`UINavigationBar+DSKit.swift:23`) | — | — | — | `$font-size.title3` | 채택 |  |
+| `navigation-bar` | app | `base:enabled` | `title.fontWeight` | `.medium` (`UINavigationBar+DSKit.swift:23`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `navigation-bar` | app | `base:enabled` | `backButton.width` | 32 (`CustomNavigationBar.swift:175`) | — | — | — | `32px` | 채택 | 누르는 영역. 그림은 왼쪽에 붙어요 |
+| `navigation-bar` | app | `base:enabled` | `backButton.height` | 44 (`CustomNavigationBar.swift:175`) | — | — | — | `44px` | 채택 |  |
+| `navigation-bar` | app | `base:enabled` | `backIcon.size` | 18 (`CustomNavigationBar.swift:173`) | — | — | — | `18px` | 채택 |  |
+| `navigation-bar` | app | `base:enabled` | `backIcon.color` | `subBlack` #000000 (`CustomNavigationBar.swift:174`) | — | — | — | `$color.role.text-strong` | 채택 |  |
+| `navigation-bar` | app | `base:enabled` | `separator.height` | `Divider()` (`CustomNavigationBar.swift:81, :201`) | — | — | — | `1px` | 수정 | 시스템 구분선이라 코드에 값이 없어요. 1로 둬요 |
+| `navigation-bar` | app | `base:enabled` | `separator.color` | `Divider()` (`CustomNavigationBar.swift:81, :201`) | — | — | — | `$color.role.divider` | 수정 | 시스템 구분선 색이라 코드에 값이 없어요. 구분선 역할 색으로 둬요 |
+
+### SegmentedControl (`segmented-control`)
+
+iOS `SegmentedControlView`(`DSKit/Component/View/SegmentedControlView.swift`)예요. 색은 쓰는 곳인 찜 화면(`FavoritesFeatureView.swift`)이 넘기는 값이에요. 내용을 옆으로 넘기는 동작은 넣지 않았어요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `segmented-control` | app | `base:enabled` | `item.paddingY` | 10 (`SegmentedControlView.swift:42`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `segmented-control` | app | `base:enabled` | `label.color` | `mainGray3` #CCCCCC (`FavoritesFeatureView.swift:68`) | — | — | — | `$color.palette.main-gray3` | 채택 |  |
+| `segmented-control` | app | `base:enabled` | `label.fontSize` | 12 (`SegmentedControlView.swift:19`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `segmented-control` | app | `base:enabled` | `label.fontWeight` | `.medium` (`SegmentedControlView.swift:19`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `segmented-control` | app | `base:enabled` | `label.lineHeight` | ppStyleFont 기본 1.4 (`SegmentedControlView.swift:39`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(6차 D-9) |
+| `segmented-control` | app | `base:enabled` | `label.letterSpacing` | ppStyleFont 기본 0.02em (`SegmentedControlView.swift:39`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `segmented-control` | app | `base:enabled` | `track.height` | 2 (`SegmentedControlView.swift:50`) | — | — | — | `2px` | 채택 |  |
+| `segmented-control` | app | `base:enabled` | `track.color` | `mainGray5` #EEEEEE (`SegmentedControlView.swift:50`) | — | — | — | `$color.role.divider` | 채택 |  |
+| `segmented-control` | app | `base:enabled` | `indicator.height` | 4 (`SegmentedControlView.swift:18`) | — | — | — | `$dimension.s4` | 채택 | 양 끝이 둥근 막대 |
+| `segmented-control` | app | `base:enabled` | `indicator.color` | `mainOrange` #FF7A00 (`FavoritesFeatureView.swift:69`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `segmented-control` | app | `base:enabled` | `indicator.duration` | easeInOut 0.25초 (`SegmentedControlView.swift:34, :55`) | — | — | — | `250ms` | 채택 |  |
+| `segmented-control` | app | `base:selected` | `label.color` | `mainOrange` #FF7A00 (`FavoritesFeatureView.swift:69`) | — | — | — | `$color.role.brand` | 채택 |  |
+
+### SearchField (`search-field`)
+
+iOS `SearchTextField`(`DSKit/Component/TextField/SearchTextField.swift`)예요. 검색 화면이 써요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `search-field` | app | `base:enabled` | `root.height` | 45 (`SearchTextField.swift:17`) | — | — | — | `45px` | 채택 |  |
+| `search-field` | app | `base:enabled` | `root.paddingX` | 16 (`SearchTextField.swift:19, :33`) | — | — | — | `16px` | 채택 | 간격 토큰에 16이 없어요 |
+| `search-field` | app | `base:enabled` | `root.cornerRadius` | 5 (`SearchTextField.swift:22`) | — | — | — | `$radius.small` | 채택 |  |
+| `search-field` | app | `base:enabled` | `root.color` | `mainGray4` #F8F8F8 (`SearchTextField.swift:21`) | — | — | — | `$color.role.background-secondary` | 채택 |  |
+| `search-field` | app | `base:enabled` | `text.color` | 지정 없음 = 시스템 글자색 (`SearchTextField.swift:15`) | — | — | — | `$color.role.text-strong` | 수정 | 코드에 값이 없어요. 라이트 시스템 글자색인 검정으로 둬요 |
+| `search-field` | app | `base:enabled` | `text.fontSize` | 11 (`SearchTextField.swift:16`) | — | — | — | `$font-size.caption1` | 채택 |  |
+| `search-field` | app | `base:enabled` | `text.fontWeight` | `.medium` (`SearchTextField.swift:16`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `search-field` | app | `base:enabled` | `placeholder.color` | `mainGray` #777777 (`SearchTextField.swift:42`) | — | — | — | `$color.role.text-secondary` | 채택 |  |
+| `search-field` | app | `base:enabled` | `placeholder.fontWeight` | `.regular` (`SearchTextField.swift:41`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `search-field` | app | `base:enabled` | `cursor.color` | `mainBlack` #333333 (`SearchTextField.swift:20`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `search-field` | app | `base:enabled` | `icon.size` | 17 (`SearchTextField.swift:32`) | — | — | — | `17px` | 채택 |  |
+| `search-field` | app | `base:enabled` | `icon.color` | `mainGray` #777777 (`SearchTextField.swift:31`) | — | — | — | `$color.role.text-secondary` | 채택 |  |
+
+### TextField (`text-field`)
+
+iOS `RoundedTextField`(`DSKit/Component/TextField/RoundedTextField.swift`)예요. 회원가입과 프로필 설정의 닉네임 입력이 써요. `status`의 `error`는 iOS의 `duplicate` · `invalidSpace` · `tooShort`예요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `text-field` | app | `base:enabled` | `root.height` | 48 (`RoundedTextField.swift:70`) | — | — | — | `48px` | 채택 |  |
+| `text-field` | app | `base:enabled` | `root.paddingX` | 16 (`RoundedTextField.swift:49, :58, :66`) | — | — | — | `16px` | 채택 | 간격 토큰에 16이 없어요 |
+| `text-field` | app | `base:enabled` | `root.cornerRadius` | 테두리 8 (`RoundedTextField.swift:73`) | — | — | — | `8px` | 채택 | 내용은 5로 자르지만(:71) 보이는 테두리는 8이에요 |
+| `text-field` | app | `base:enabled` | `root.strokeWidth` | 0.8 (`RoundedTextField.swift:74`) | — | — | — | `0.8px` | 채택 |  |
+| `text-field` | app | `base:enabled` | `root.duration` | easeInOut 0.15초 (`RoundedTextField.swift:76`) | — | — | — | `150ms` | 채택 | 테두리 색이 바뀌는 시간 |
+| `text-field` | app | `base:enabled` | `text.color` | `mainBlack` #333333 (`RoundedTextField.swift:56`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `text-field` | app | `base:enabled` | `text.fontSize` | 12 (`RoundedTextField.swift:55`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `text-field` | app | `base:enabled` | `text.fontWeight` | `.medium` (`RoundedTextField.swift:55`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `text-field` | app | `base:enabled` | `placeholder.color` | `mainGray2` #AAAAAA (`RoundedTextField.swift:48`) | — | — | — | `$color.role.text-tertiary` | 채택 |  |
+| `text-field` | app | `base:enabled` | `statusIcon.size` | 15 (`RoundedTextField.swift:65`) | — | — | — | `15px` | 채택 |  |
+| `text-field` | app | `status=none:enabled` | `root.strokeColor` | `mainGray3` #CCCCCC (`RoundedTextField.swift:12`) | — | — | — | `$color.role.border` | 채택 |  |
+| `text-field` | app | `status=success:enabled` | `root.strokeColor` | `mainGreen` #006813 (`RoundedTextField.swift:14`) | — | — | — | `$color.role.success` | 채택 |  |
+| `text-field` | app | `status=success:enabled` | `statusIcon.color` | 에셋 `Success` #006813 (`Success.imageset`) | — | — | — | `$color.role.success` | 채택 |  |
+| `text-field` | app | `status=error:enabled` | `root.strokeColor` | `mainRed` #DD0000 (`RoundedTextField.swift:16`) | — | — | — | `$color.role.error` | 채택 |  |
+| `text-field` | app | `status=error:enabled` | `statusIcon.color` | 에셋 `Fail` #DD0000 (`Fail.imageset`) | — | — | — | `$color.role.error` | 채택 |  |
+
+### Tag (`tag`)
+
+iOS `PopupCategoryTag`(`DSKit/Component/Tag/PopupCategoryTag.swift`)예요. 팝업 상세 화면이 써요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `tag` | app | `base:enabled` | `root.paddingY` | 5 (`PopupCategoryTag.swift:17`) | — | — | — | `$dimension.s5` | 채택 |  |
+| `tag` | app | `base:enabled` | `root.paddingX` | 10 (`PopupCategoryTag.swift:18`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `tag` | app | `base:enabled` | `root.cornerRadius` | 10 (`PopupCategoryTag.swift:20`) | — | — | — | `$radius.medium` | 채택 |  |
+| `tag` | app | `base:enabled` | `root.color` | `subOrange2` #FFF6ED (`PopupCategoryTag.swift:19`) | — | — | — | `$color.role.brand-subtle` | 채택 |  |
+| `tag` | app | `base:enabled` | `label.color` | `subOrange` #DE5C00 (`PopupCategoryTag.swift:16`) | — | — | — | `$color.role.brand` | 수정 | #DE5C00은 토큰에 없어 가장 가까운 #FF7A00. 옅은 배경에서 글자가 더 흐려져요. 진한 주황 토큰을 더할지 정해야 해요 |
+| `tag` | app | `base:enabled` | `label.fontSize` | 11 (`PopupCategoryTag.swift:13`) | — | — | — | `$font-size.caption1` | 채택 |  |
+| `tag` | app | `base:enabled` | `label.fontWeight` | `.regular` (`PopupCategoryTag.swift:13`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `tag` | app | `base:enabled` | `label.lineHeight` | 15.4pt (`PopupCategoryTag.swift:14`) | — | — | — | `$line-height.ratio` | 채택 | 15.4 ÷ 11 = 1.4 |
+
+### Skeleton (`skeleton`)
+
+iOS `PPSkeletonBlock`과 `ppSkeletonShimmer()`(`DSKit/Component/Skeleton/PPSkeleton.swift`)예요. 팝업 상세 화면이 써요. "동작 줄이기"를 켜면 빛이 멈춰요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `skeleton` | app | `base:enabled` | `block.color` | `PPColor.divider` #EEEEEE (`PPSkeleton.swift:20`) | — | — | — | `$color.role.divider` | 채택 |  |
+| `skeleton` | app | `base:enabled` | `block.cornerRadius` | `PPRadius.small` 5 (`PPSkeleton.swift:12`) | — | — | — | `$radius.small` | 채택 | 기본값. 블록마다 바꿀 수 있어요 |
+| `skeleton` | app | `base:enabled` | `shimmer.color` | `PPColor.background` #FFFFFF (`PPSkeleton.swift:56`) | — | — | — | `$color.role.background` | 채택 |  |
+| `skeleton` | app | `base:enabled` | `shimmer.opacity` | 0.7 (`PPSkeleton.swift:56`) | — | — | — | `0.7` | 채택 | 띠 가운데. 양 끝은 0 |
+| `skeleton` | app | `base:enabled` | `shimmer.widthRatio` | 0.6 (`PPSkeleton.swift:40`) | — | — | — | `0.6` | 채택 | 묶음 폭에 대한 띠의 폭 |
+| `skeleton` | app | `base:enabled` | `shimmer.duration` | 1.3초 (`PPSkeleton.swift:42`) | — | — | — | `1300ms` | 채택 | 한 번 지나가는 시간 |
+
+### SelectSheet (`select-sheet`)
+
+iOS `SortButtonSheet`(`DSKit/Component/Button/SortButton.swift:66-122`)예요. 홈과 캘린더의 정렬 시트예요. 시트를 올리고 내리는 일은 부르는 쪽이 하고, 이 컴포넌트는 시트 안의 내용이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `select-sheet` | app | `base:enabled` | `root.paddingTop` | 28 (`SortButton.swift:118`) | — | — | — | `28px` | 채택 | 간격 토큰에 28이 없어요 |
+| `select-sheet` | app | `base:enabled` | `root.paddingX` | 28 (`SortButton.swift:119`) | — | — | — | `28px` | 채택 | 간격 토큰에 28이 없어요 |
+| `select-sheet` | app | `base:enabled` | `root.color` | `PPColor.background` #FFFFFF (`PPSystemSheetStyle.swift:9`) | — | — | — | `$color.role.background` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `root.cornerRadius` | 시스템 시트 = 지정 없음, 지도 시트 30 (`PPBottomSheetStyle.swift:16`) | — | — | — | `30px` | 수정 | 정렬 시트는 시스템 모서리를 써요. 코드에 값이 있는 지도 시트의 30을 Android · TypeScript에 써요 |
+| `select-sheet` | app | `base:enabled` | `title.color` | `mainBlack` #333333 (`SortButton.swift:80`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `title.fontSize` | 17 (`SortButton.swift:81`) | — | — | — | `$font-size.title3` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `title.fontWeight` | `.bold` (`SortButton.swift:81`) | — | — | — | `$font-weight.bold` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `closeIcon.size` | 시스템 글꼴 17 bold (`SortButton.swift:70`) | — | — | — | `17px` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `closeIcon.color` | `.black` #000000 (`SortButton.swift:87`) | — | — | — | `$color.role.text-strong` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `list.marginTop` | 28 (`SortButton.swift:114`) | — | — | — | `28px` | 채택 | 간격 토큰에 28이 없어요 |
+| `select-sheet` | app | `base:enabled` | `list.gap` | 10 (`SortButton.swift:93`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `option.height` | 40 (`SortButton.swift:109`) | — | — | — | `40px` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `option.gap` | 15 (`SortButton.swift:99`) | — | — | — | `$dimension.s15` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `optionLabel.color` | `mainBlack` #333333 (`SortButton.swift:105`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `optionLabel.fontSize` | 15 (`SortButton.swift:106`) | — | — | — | `$font-size.body1` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `optionLabel.fontWeight` | `.regular` (`SortButton.swift:106`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `radio.size` | 15 (`SortButton.swift:102`) | — | — | — | `15px` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `radio.strokeColor` | 에셋 `circle` 테두리 (`circle.imageset`) | — | — | — | `$color.role.border` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `radio.strokeWidth` | 에셋 `circle` 테두리 두께 (`circle.imageset`) | — | — | — | `0.75px` | 수정 | 에셋 그림에서 잰 비율(폭의 5%) |
+| `select-sheet` | app | `base:enabled` | `radio.dotColor` | 에셋 `circle` 가운데 점 (`circle.imageset`) | — | — | — | `$color.role.divider` | 채택 |  |
+| `select-sheet` | app | `base:enabled` | `radio.dotSize` | 에셋 `circle` 가운데 점 (`circle.imageset`) | — | — | — | `6.75px` | 수정 | 에셋 그림에서 잰 비율(폭의 45%) |
+| `select-sheet` | app | `base:selected` | `radio.strokeColor` | 에셋 `circle_filled` (`circle_filled.imageset`) | — | — | — | `$color.role.brand` | 채택 | 고르면 원 전체를 채우고 가운데만 비워요 |
+| `select-sheet` | app | `base:selected` | `radio.color` | 에셋 `circle_filled` (`circle_filled.imageset`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `select-sheet` | app | `base:selected` | `radio.dotColor` | 에셋 `circle_filled` 가운데 (`circle_filled.imageset`) | — | — | — | `$color.role.background` | 채택 |  |

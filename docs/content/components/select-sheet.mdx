@@ -1,0 +1,47 @@
+---
+title: SelectSheet
+description: 아래에서 올라와 여러 값 중 하나를 고르는 시트예요. 고르면 바로 닫아요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="select-sheet" />
+
+<ComponentExample name="select-sheet/preview" frame="bar" />
+
+## 언제 쓰나요
+
+- 하나만 고르고 바로 적용할 때 써요.
+- 누르는 버튼은 [SortButton](../sort-button/)처럼 지금 고른 값을 보여 줘요.
+
+## 구현 코드
+
+위 미리보기는 TypeScript 코드로 그려요. iOS · Android 코드는 같은 값을 쓰고, 컴포넌트 패키지의 소스와 같아요(0.8.0부터).
+
+<ComponentInstall id="select-sheet" way="source" />
+
+## Props
+
+TypeScript 기준이에요. iOS · Android는 이름만 플랫폼에 맞게 달라요.
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `title` | `string` |  | 시트 제목 |
+| `options` | `{ value, label }[]` |  | 고를 값 |
+| `selected` | `string` |  | 고른 값 |
+| `onSelect` | `(value) => void` |  | 값을 고를 때 |
+| `onClose` | `() => void` |  | 고른 뒤와 닫기를 누를 때 |
+
+## 사양
+
+iOS `SortButtonSheet`(`DSKit/Component/Button/SortButton.swift`)예요. 홈과 캘린더의 정렬 시트예요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+- 시트를 올리고 내리는 일은 부르는 쪽이 해요. iOS는 `.sheet` 안에 넣고, 미리보기는 시트 안의 내용만 그려요.
+- 위쪽 모서리는 iOS에서 시스템 모양을 따르고, Android와 TypeScript는 지도 시트의 값을 써요.
+
+### 앱 세트
+
+<ComponentSpecBlock id="select-sheet" set="app" />

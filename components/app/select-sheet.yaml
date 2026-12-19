@@ -1,0 +1,84 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: select-sheet
+  name: SelectSheet
+  set: app
+  platforms: [ios, android]
+  description: 아래에서 올라와 여러 값 중 하나를 고르는 시트예요. 고르면 바로 닫아요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          paddingTop: { type: dimension }
+          paddingX: { type: dimension }
+          color: { type: color }
+          cornerRadius: { type: dimension }
+      title:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+      closeIcon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+      list:
+        properties:
+          marginTop: { type: dimension }
+          gap: { type: dimension }
+      option:
+        properties:
+          height: { type: dimension }
+          gap: { type: dimension }
+      optionLabel:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+      radio:
+        properties:
+          size: { type: dimension }
+          strokeColor: { type: color }
+          strokeWidth: { type: dimension }
+          dotColor: { type: color }
+          dotSize: { type: dimension }
+          color: { type: color }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          paddingTop: 28px
+          paddingX: 28px
+          color: $color.role.background
+          cornerRadius: 30px
+        title:
+          color: $color.role.text-primary
+          fontSize: $font-size.title3
+          fontWeight: $font-weight.bold
+        closeIcon:
+          size: 17px
+          color: $color.role.text-strong
+        list:
+          marginTop: 28px
+          gap: $dimension.s10
+        option:
+          height: 40px
+          gap: $dimension.s15
+        optionLabel:
+          color: $color.role.text-primary
+          fontSize: $font-size.body1
+          fontWeight: $font-weight.regular
+        radio:
+          size: 15px
+          strokeColor: $color.role.border
+          strokeWidth: 0.75px
+          dotColor: $color.role.divider
+          dotSize: 6.75px
+      selected:
+        radio:
+          strokeColor: $color.role.brand
+          color: $color.role.brand
+          dotColor: $color.role.background

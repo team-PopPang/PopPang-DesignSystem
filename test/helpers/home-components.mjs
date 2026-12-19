@@ -11,3 +11,6 @@ export const HOME = [
   'region-button',
   'sort-button',
 ];
+
+// 8차 공용 컴포넌트 id(iOS DSKit 공용 UI). 앱 세트 스펙(ios · android)과 iOS · Android · TypeScript 구현 코드가 있어요.
+export const SHARED = ['navigation-bar', 'search-field', 'segmented-control', 'select-sheet', 'skeleton', 'tab-bar', 'tag', 'text-field'];

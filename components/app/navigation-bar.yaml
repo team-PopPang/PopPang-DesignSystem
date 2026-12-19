@@ -1,0 +1,54 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: navigation-bar
+  name: NavigationBar
+  set: app
+  platforms: [ios, android]
+  description: 뒤로 가기 버튼과 가운데 제목이 있는 화면 위쪽 바예요. 오른쪽에 동작 하나를 더 둘 수 있어요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          height: { type: dimension }
+          paddingX: { type: dimension }
+          color: { type: color }
+      title:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+      backButton:
+        properties:
+          width: { type: dimension }
+          height: { type: dimension }
+      backIcon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+      separator:
+        properties:
+          height: { type: dimension }
+          color: { type: color }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          height: 44px
+          paddingX: $dimension.screen-horizontal
+          color: $color.role.background
+        title:
+          color: $color.role.text-primary
+          fontSize: $font-size.title3
+          fontWeight: $font-weight.medium
+        backButton:
+          width: 32px
+          height: 44px
+        backIcon:
+          size: 18px
+          color: $color.role.text-strong
+        separator:
+          height: 1px
+          color: $color.role.divider
