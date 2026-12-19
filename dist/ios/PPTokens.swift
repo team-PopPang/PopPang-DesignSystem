@@ -1,12 +1,12 @@
 // 생성 파일. 직접 고치지 않는다. PopPang-DesignSystem의 tokens/app/에서 만든다.
-// 원천 버전 0.7.0
+// 원천 버전 0.8.0
 
 import SwiftUI
 
 /// Poppang Design 앱 세트 토큰(iOS · Android 공통)
 public enum PPTokens {
     /// 원천 버전
-    public static let sourceVersion = "0.7.0"
+    public static let sourceVersion = "0.8.0"
 
     /// 팔레트: 역할 색이 가리키는 원래 색
     public enum Palette {

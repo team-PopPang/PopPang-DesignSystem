@@ -1,6 +1,6 @@
 {
   "name": "@team-poppang/poppang-design-react",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Poppang Design 웹 React 컴포넌트. `.`은 Button · Chip(웹 세트, 스타일은 @team-poppang/poppang-design-web의 CSS), `./app`은 앱과 같은 모습의 컴포넌트 18개예요",
   "type": "module",
   "main": "lib/index.js",
@@ -25,7 +25,7 @@
     "lib"
   ],
   "peerDependencies": {
-    "@team-poppang/poppang-design-web": "^0.7.0",
+    "@team-poppang/poppang-design-web": "^0.8.0",
     "react": "^19"
   },
   "publishConfig": {
