@@ -31,7 +31,7 @@ export const OVERVIEW_TILES: Record<string, OverviewTile> = {
   'home-top-anchor-button': { node: <HomeTopAnchorButton />, scale: 1.5 },
   'best-popup-cell': { node: <BestPopupCell />, scale: 0.56 },
   'coming-popup-cell': { node: <ComingPopupCell />, scale: 0.95 },
-  'grid-popup-cell': { node: <div className="pp-overview-row">{[<GridPopupCell key="a" />, <GridPopupCell key="b" favorited />]}</div>, scale: 0.55 },
+  'grid-popup-cell': { node: <div className="pp-overview-row">{[<GridPopupCell key="a" />, <GridPopupCell key="b" name="잠실 캐릭터 굿즈 페어" address="서울 송파구 잠실동" art="character" favorited />]}</div>, scale: 0.55 },
   'home-best-header': { node: <HomeBestHeader nickname="홍길동" />, screen: true, scale: 0.72 },
   'home-coming-header': { node: <HomeComingHeader />, screen: true, scale: 0.72 },
   'home-filter-header': { node: <HomeFilterHeader region="서울" district="성동구" />, screen: true, scale: 0.72 },

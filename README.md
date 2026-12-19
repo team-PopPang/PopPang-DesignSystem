@@ -61,6 +61,7 @@ planning/                기획과 결정(차수별 tech-spec.md · tech-spec.ht
 docs/                    문서 사이트(npm workspace, Astro + Fumadocs)
 docs/content/            쪽 MDX와 meta.json(사이드바 순서, 컴포넌트는 종류별 묶음 docs/lib/component-kinds.ts)
 docs/src/components/     토큰 표 · 스와치 · 타이포 견본 · 플랫폼 지원 표 · 컴포넌트 예제 카드
+docs/src/fonts/pretendard/  문서 글꼴 Pretendard 1.3.9(나눈 woff2 92개 · SIL OFL 1.1 LICENSE.txt)
 docs/examples/           컴포넌트 예제(web · ios · android · react-native)
 docs/registry/           앱 컴포넌트 소스(ios · android · react-native). 패키지 소스이자 직접 코딩 원문
 docs/lib/                tokens.json · components.json · STATUS.md · 예제를 읽는 함수

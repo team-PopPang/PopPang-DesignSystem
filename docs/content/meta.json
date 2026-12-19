@@ -2,12 +2,17 @@
   "title": "Poppang Design",
   "pages": [
     "index",
+    "---시작하기---",
+    "get-started/installation",
+    "platforms",
+    "get-started/changelog",
     "---기초---",
     "foundations/color",
     "foundations/typography",
     "foundations/spacing",
     "foundations/radius",
     "foundations/tokens",
+    "foundations/unification",
     "---컴포넌트---",
     "components/overview",
     "---버튼 · 칩---",
@@ -25,11 +30,6 @@
     "components/home-coming-header",
     "components/home-filter-header",
     "---내비게이션---",
-    "components/home-navigation-bar",
-    "---규칙과 지원---",
-    "foundations/unification",
-    "platforms",
-    "get-started/installation",
-    "get-started/changelog"
+    "components/home-navigation-bar"
   ]
 }

@@ -97,11 +97,14 @@ const cell = (name: string | null) => name ?? '—';
     white-space: normal;
     min-width: 10rem;
   }
+  .token-table td {
+    vertical-align: middle;
+  }
   .token-table tr[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: calc(var(--docs-header-height) + 1rem);
   }
   .token-table tr:target {
-    background: var(--pp-color-role-surface-muted);
+    background: var(--docs-fill-strong);
   }
   .token-table a {
     color: inherit;

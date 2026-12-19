@@ -7,17 +7,19 @@
 <style>
   .pp-copy {
     margin-left: auto;
-    padding: 0.25rem 0.625rem;
-    border: 1px solid var(--pp-color-role-border-soft);
-    border-radius: 999px;
-    background: var(--pp-color-role-surface);
-    color: var(--pp-color-role-text-muted);
+    padding: 0.3125rem 0.75rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--docs-fg-muted);
     font: inherit;
     font-size: 0.8125rem;
+    white-space: nowrap;
     cursor: pointer;
   }
   .pp-copy:hover {
-    color: var(--pp-color-role-brand-strong);
+    background: var(--docs-fill-strong);
+    color: var(--docs-fg);
   }
   .pp-copy[data-copied] {
     color: var(--pp-color-role-state-open);

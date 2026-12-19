@@ -37,40 +37,46 @@ const tail = (id: string) => id.split('.').pop();
 <style>
   .swatch-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-    gap: 0.75rem;
-    margin: 1rem 0 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: 1.75rem 1rem;
+    margin: 1.5rem 0 2rem;
   }
   .swatch {
     margin: 0;
-    overflow: hidden;
-    border: 1px solid var(--pp-color-role-border-soft);
-    border-radius: 0.5rem;
-    background: var(--pp-color-role-surface);
   }
   .swatch-color {
     display: block;
-    height: 3.5rem;
-    border-bottom: 1px solid var(--pp-color-role-border-soft);
+    height: 6rem;
+    border-radius: 0.75rem;
+    /* 흰색 · 옅은 색도 흰 쪽에서 자리가 보이게 안쪽에 가는 선을 둬요. */
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--docs-fg) 8%, transparent);
   }
   figcaption {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
-    padding: 0.5rem 0.625rem;
+    padding: 0.625rem 0.125rem 0;
     font-size: 0.8125rem;
+    line-height: 1.55;
   }
   .swatch-name {
-    font-weight: 600;
+    font-size: 0.875rem;
+    font-weight: 500;
     color: inherit;
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-  .swatch-alias {
-    color: var(--pp-color-role-text-muted);
+  .swatch-name:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
-  .swatch-hex {
+  .swatch-alias {
+    color: var(--docs-fg-muted);
+  }
+  .swatch figcaption .swatch-hex {
     align-self: flex-start;
+    padding: 0;
+    background: none;
+    color: var(--docs-fg-subtle);
     font-size: 0.75rem;
   }
 </style>

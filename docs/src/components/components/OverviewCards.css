@@ -1,22 +1,10 @@
-/* 컴포넌트 전체 보기 카드 격자(Seed Design 목록 배치, 6차 D-25 · D-27). 문서 셸(웹 세트) 색을 써요. */
-/* 쪽 제목을 Seed 목록처럼 크게 그려요. 이 격자가 있는 쪽에만 걸려요. */
-.docs-article:has(.pp-overview-grid) > h1 {
-  margin-bottom: 0.5rem;
-  font-size: clamp(2.5rem, 5vw, 3.75rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-.docs-article:has(.pp-overview-grid) > .docs-description {
-  font-size: 1.0625rem;
-}
+/* 컴포넌트 전체 보기 카드 격자(Seed Design 목록 배치, 6차 D-25 · D-27). 문서 틀 색(global.css --docs-*)을 써요. */
 .pp-overview-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.25rem 1.5rem;
-  margin-top: 2.5rem;
+  gap: 2.5rem 1.5rem;
 }
-@media (max-width: 64rem) {
+@media (max-width: 68rem) {
   .pp-overview-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -29,8 +17,8 @@
 .pp-overview-card {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
-  color: var(--pp-color-role-text-strong);
+  gap: 1rem;
+  color: var(--docs-fg);
   text-decoration: none;
 }
 .pp-overview-tile {
@@ -39,15 +27,14 @@
   justify-content: center;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: calc(var(--pp-radius-card) / 2);
-  /* Seed 목록처럼 중립 회색 칸. 문서 글자색을 흰색에 조금 섞어 만들어요. */
-  background: color-mix(in srgb, var(--pp-color-role-text-strong) 6%, var(--pp-color-role-surface));
+  border-radius: calc(var(--docs-radius) * 0.75);
+  background: var(--docs-fill-strong);
   pointer-events: none;
-  transition: filter 0.15s ease;
+  transition: background-color 0.2s ease;
 }
 .pp-overview-card:hover .pp-overview-tile,
 .pp-overview-card:focus-visible .pp-overview-tile {
-  filter: brightness(0.97);
+  background: var(--docs-border);
 }
 .pp-overview-tile-inner {
   zoom: var(--pp-overview-scale);
@@ -58,8 +45,8 @@
   width: 24.375rem;
   padding: 0.75rem 0.9375rem;
   border-radius: 1rem;
-  background: var(--pp-color-role-surface);
-  box-shadow: 0 0.25rem 1.25rem color-mix(in srgb, var(--pp-color-role-text-strong) 8%, transparent);
+  background: var(--docs-bg);
+  box-shadow: 0 0.25rem 1.25rem color-mix(in srgb, var(--docs-fg) 8%, transparent);
 }
 .pp-overview-stack {
   display: flex;
@@ -73,11 +60,7 @@
   gap: 0.75rem;
 }
 .pp-overview-name {
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.pp-overview-card:hover .pp-overview-name,
-.pp-overview-card:focus-visible .pp-overview-name {
-  text-decoration: underline;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }

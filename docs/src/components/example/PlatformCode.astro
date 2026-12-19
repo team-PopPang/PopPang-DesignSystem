@@ -53,40 +53,50 @@ const last = sources.length - 1;
 </div>
 
 <style>
+  .pp-code-card {
+    overflow: hidden;
+    border-radius: var(--docs-radius);
+    background: var(--docs-fill);
+  }
   .pp-code-head {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
-    border-bottom: 1px solid var(--pp-color-role-border-soft);
+    padding: 0.625rem 0.75rem 0;
   }
   .pp-code-tabs {
     display: flex;
-    gap: 0.25rem;
+    gap: 0.125rem;
     flex-wrap: wrap;
   }
   .pp-code-tabs [role='tab'] {
-    padding: 0.25rem 0.625rem;
+    padding: 0.3125rem 0.75rem;
     border: 0;
-    border-radius: 999px;
+    border-radius: 0.5rem;
     background: transparent;
-    color: var(--pp-color-role-text-muted);
+    color: var(--docs-fg-muted);
     font: inherit;
     font-size: 0.8125rem;
     cursor: pointer;
   }
+  .pp-code-tabs [role='tab']:hover {
+    color: var(--docs-fg);
+  }
   .pp-code-tabs [role='tab'][aria-selected='true'] {
-    background: var(--pp-color-role-surface-muted);
-    color: var(--pp-color-role-text-strong);
-    font-weight: 600;
+    background: var(--docs-bg);
+    color: var(--docs-fg);
+    font-weight: 500;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--docs-fg) 12%, transparent);
   }
   .pp-code-panel :global(pre.shiki) {
     margin: 0;
-    padding: 1rem;
-    overflow-x: auto;
+    /* 구현 코드는 길어서 카드 안에서 넘겨 봐요. */
+    max-height: 30rem;
+    padding: 1rem 1.25rem 1.25rem;
+    overflow: auto;
     font-size: 0.8125rem;
-    line-height: 1.6;
-    background: var(--pp-color-role-surface) !important;
+    line-height: 1.7;
+    background: none !important;
   }
   /* 셸의 인라인 code 모양(.docs-article code)이 코드 줄마다 칠해지지 않게 해요. */
   .pp-code-panel :global(pre.shiki code) {
@@ -97,8 +107,8 @@ const last = sources.length - 1;
   }
   .pp-code-file {
     margin: 0;
-    padding: 0.5rem 1rem 0;
-    color: var(--pp-color-role-text-muted);
+    padding: 0.75rem 1.25rem 0;
+    color: var(--docs-fg-subtle);
     font-size: 0.8125rem;
   }
   .pp-code-panel[hidden] {

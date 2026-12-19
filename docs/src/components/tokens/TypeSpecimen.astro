@@ -1,6 +1,6 @@
 ---
 // 앱 세트 글자 스타일 11개 견본(R10). 크기 · 기본 굵기 · 행간 · 자간을 실제로 칠해요.
-// 글꼴 파일은 넣지 않고 "<이름>", system-ui로 둬요(D-42). 굵기 번호 n은 CSS n×100으로 칠해요(D-43).
+// 앱 글꼴 S-CoreDream 파일은 넣지 않고 "<이름>", system-ui로 둬요(D-42). 굵기 번호 n은 CSS n×100으로 칠해요(D-43).
 import { displayValue, getToken, typographyStyles } from '../../../lib/tokens';
 
 const family = displayValue(getToken('app', '$font-family.base')!);
@@ -70,7 +70,8 @@ const SAMPLE = '팝업 스토어를 찾아요 Poppang 123';
     font-size: 0.875rem;
   }
   .type-specimen th[scope='row'] {
-    font-weight: 600;
+    color: var(--docs-fg-muted);
+    font-weight: 400;
   }
   .type-sample {
     display: block;
@@ -82,9 +83,14 @@ const SAMPLE = '팝업 스토어를 찾아요 Poppang 123';
     vertical-align: middle;
   }
   .type-names {
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
+    color: var(--docs-fg-muted);
+  }
+  .type-specimen .type-names code {
+    display: block;
     font-size: 0.75rem;
+    line-height: 1.7;
+  }
+  .type-specimen tbody :is(td, th) {
+    padding-block: 1.25rem;
   }
 </style>

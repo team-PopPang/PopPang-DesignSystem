@@ -1,11 +1,37 @@
 ---
+// 사이트 머리: 이름 · 절 메뉴(가운데) · 검색. 좁은 화면에서는 절 메뉴 대신 메뉴 버튼이 사이드바 popover를 열어요.
 import SearchDialog from '../search/SearchDialog';
 import { sourceVersion } from '../../../lib/tokens';
-import { withBase } from '../../url';
+import { sectionPages, type Nav, type NavSection } from '../../../lib/nav';
+import { withBase, withSlash } from '../../url';
+
+interface Props {
+  nav: Nav;
+  section?: NavSection;
+}
+
+const { nav, section } = Astro.props;
+const version = sourceVersion();
 ---
 
 <header class="site-header">
-  <a class="site-title" href={withBase('/')}>Poppang Design</a>
-  <span class="site-version">원천 버전 {sourceVersion()}</span>
+  <div class="site-brand">
+    <a class="site-title" href={withBase('/')}>Poppang <span>Design</span></a>
+    <a class="site-version" href={withBase('/get-started/changelog/')} aria-label={`원천 버전 ${version}, 변경 기록 보기`}>{version}</a>
+  </div>
+  <nav class="site-nav" aria-label="절">
+    {
+      nav.sections.map((s) => (
+        <a href={withSlash(sectionPages(s)[0].url)} aria-current={s === section ? 'true' : undefined}>
+          {s.title}
+        </a>
+      ))
+    }
+  </nav>
   <SearchDialog client:idle from={withBase('/api/search.json')} />
+  <button type="button" class="site-menu" popovertarget="site-nav" aria-label="문서 목차 열기">
+    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <path d="M3.5 6.5h13M3.5 13.5h13"></path>
+    </svg>
+  </button>
 </header>
