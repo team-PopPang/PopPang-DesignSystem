@@ -1,0 +1,63 @@
+---
+// 홈 머리: 한 줄 소개 · 시작 링크 · 컴포넌트 모음. 링크는 다른 안내 링크처럼 상대 경로예요.
+import { HomeShowcase } from './HomeShowcase';
+---
+
+<section class="hero">
+  <h1>팝팡의 화면을 만드는<br />하나의 기준</h1>
+  <p>iOS · Android · React Native와 웹이 함께 쓰는 색, 글자, 간격, 컴포넌트예요.</p>
+  <div class="hero-links">
+    <a class="hero-link hero-link--main" href="components/overview/">컴포넌트 보기</a>
+    <a class="hero-link" href="get-started/installation/">설치 안내</a>
+  </div>
+</section>
+<HomeShowcase />
+
+<style>
+  .hero {
+    padding: 3rem 0 4rem;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 1.2rem + 4.4vw, 4.5rem);
+    letter-spacing: -0.045em;
+  }
+  .hero p {
+    margin: 1.5rem auto 0;
+    color: var(--docs-fg-muted);
+    font-size: 1.125rem;
+    text-wrap: balance;
+  }
+  .hero-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+  .hero-link {
+    padding: 0.75rem 1.375rem;
+    border-radius: 0.75rem;
+    background: var(--docs-fill-strong);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  .hero-link:hover {
+    background: var(--docs-border);
+  }
+  .hero-link--main {
+    background: var(--docs-fg);
+    color: var(--docs-bg);
+  }
+  .hero-link--main:hover {
+    background: var(--docs-fg-muted);
+  }
+  @media (max-width: 40rem) {
+    .hero {
+      padding: 1.5rem 0 2.5rem;
+    }
+    .hero p {
+      font-size: 1rem;
+    }
+  }
+</style>

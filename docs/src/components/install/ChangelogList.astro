@@ -35,19 +35,37 @@ const parts = (text: string) => text.split('`').map((t, i) => ({ t, code: i % 2 
 </div>
 
 <style>
+  .changelog {
+    max-width: 56.25rem;
+    margin-top: 3rem;
+  }
+  section + section {
+    margin-top: 3.5rem;
+  }
+  .changelog h2 {
+    margin-top: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  li {
+    margin-block: 0.5rem;
+  }
   .tag {
     margin-left: 0.5rem;
-    padding: 0.0625rem 0.5rem;
-    border-radius: 999px;
+    padding: 0.1875rem 0.5rem;
+    border-radius: 0.375rem;
+    background: var(--docs-fill-strong);
+    color: var(--docs-fg-muted);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 500;
+    letter-spacing: 0;
     vertical-align: middle;
-    border: 1px solid var(--pp-color-role-border-soft);
-    color: var(--pp-color-role-text-muted);
   }
   .tag-current {
-    background: var(--pp-color-role-state-open);
-    border-color: var(--pp-color-role-state-open);
-    color: var(--pp-color-role-surface);
+    background: color-mix(in srgb, var(--pp-color-role-state-open) 12%, var(--docs-bg));
+    color: var(--pp-color-role-state-open);
   }
 </style>

@@ -44,6 +44,10 @@ export default function SearchDialog({ from }: Props) {
 
   return (
     <div className="search" ref={box}>
+      <svg className="search-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+        <circle cx="7" cy="7" r="4.75" />
+        <path d="m10.5 10.5 3.25 3.25" />
+      </svg>
       <input
         type="search"
         className="search-input"

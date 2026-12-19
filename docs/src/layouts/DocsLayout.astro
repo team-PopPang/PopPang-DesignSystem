@@ -1,10 +1,14 @@
 ---
 import '../styles/global.css';
 import type { TOCItemType } from 'fumadocs-core/toc';
-import SiteHeader from '../components/shell/SiteHeader.astro';
+import PrevNext from '../components/shell/PrevNext.astro';
 import Sidebar from '../components/shell/Sidebar.astro';
+import SiteFooter from '../components/shell/SiteFooter.astro';
+import SiteHeader from '../components/shell/SiteHeader.astro';
 import Toc from '../components/shell/Toc.astro';
+import { buildNav, sameUrl, sectionOf } from '../../lib/nav';
 import { getPageTree } from '../content/source';
+import { withBase } from '../url';
 
 interface Props {
   title: string;
@@ -14,10 +18,13 @@ interface Props {
 }
 
 const { title, description, url, toc } = Astro.props;
+const nav = buildNav(await getPageTree());
+const section = sectionOf(nav, url);
+// 홈은 제목 · 사이드바 · 목차 없이 본문(index.mdx)이 쪽 전체를 그려요.
+const isHome = sameUrl(url, withBase('/'));
 // 목차(h2 · h3)가 없는 쪽(전체 보기 등)은 오른쪽 칸을 빼고 본문을 넓혀요(6차 D-27).
-const hasToc = toc.some((item) => item.depth >= 2 && item.depth <= 3);
-const tree = await getPageTree();
-const pageTitle = title === 'Poppang Design' ? title : `${title} · Poppang Design`;
+const hasToc = !isHome && toc.some((item) => item.depth >= 2 && item.depth <= 3);
+const pageTitle = isHome ? title : `${title} · Poppang Design`;
 ---
 
 <!doctype html>
@@ -29,17 +36,26 @@ const pageTitle = title === 'Poppang Design' ? title : `${title} · Poppang Desi
     {description && <meta name="description" content={description} />}
   </head>
   <body>
-    <SiteHeader />
-    <div class:list={['docs', { 'docs--no-toc': !hasToc }]}>
-      <Sidebar tree={tree} current={url} />
+    <SiteHeader nav={nav} section={section} />
+    <div class:list={['docs', { 'docs--no-toc': !hasToc, 'docs--home': isHome }]}>
+      <Sidebar nav={nav} section={section} current={url} />
       <main class="docs-main">
         <article class="docs-article">
-          <h1>{title}</h1>
-          {description && <p class="docs-description">{description}</p>}
+          {
+            !isHome && (
+              <header class="docs-header">
+                {section && <p class="docs-eyebrow">{section.title}</p>}
+                <h1>{title}</h1>
+                {description && <p class="docs-description">{description}</p>}
+              </header>
+            )
+          }
           <slot />
+          {!isHome && <PrevNext nav={nav} current={url} />}
         </article>
+        <SiteFooter nav={nav} />
       </main>
-      <Toc toc={toc} />
+      {hasToc && <Toc toc={toc} />}
     </div>
   </body>
 </html>

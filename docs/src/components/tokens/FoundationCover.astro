@@ -1,0 +1,93 @@
+---
+// 기초 쪽 머리 그림과 홈 카드 그림이에요. 색 · 크기 · 반경을 토큰 값에서 꺼내 그려서 원천이 바뀌면 그림도 바뀌어요.
+import { displayValue, getToken, getTokens } from '../../../lib/tokens';
+
+interface Props {
+  kind: 'color' | 'typography' | 'spacing' | 'radius';
+}
+
+const { kind } = Astro.props;
+const palette = (name: string) => displayValue(getToken('app', `$color.palette.${name}`)!);
+const orange = palette('main-orange');
+const cream = palette('sub-orange2');
+const ink = palette('main-black');
+const white = palette('sub-white');
+const green = palette('main-green');
+const gray = palette('main-gray3');
+const mist = palette('main-gray5');
+const px = (value: string) => parseFloat(value);
+
+// 간격: 이름이 값인 토큰(s4 ~ s24)을 막대로. 너비 = 값 × 24.
+const bars = getTokens({ set: 'app', kind: 'dimension' })
+  .filter((t) => t.aliasChain.length < 2)
+  .map((t) => px(displayValue(t)));
+const barHeight = 24;
+const barGap = 12;
+const barsTop = (450 - bars.length * (barHeight + barGap) + barGap) / 2;
+
+// 반경: 작은 · 중간 · 큰 반경 상자. 상자와 모서리를 같은 배수(× 5)로 키워요.
+const radii = getTokens({ set: 'app', kind: 'radius' }).map((t) => px(displayValue(t)) * 5);
+---
+
+<div class="cover" data-cover={kind} aria-hidden="true">
+  <svg viewBox="0 0 900 450" preserveAspectRatio="xMidYMid slice">
+    {
+      kind === 'color' && (
+        <>
+          <rect width="900" height="450" fill={ink} />
+          <path d="M210 225a120 120 0 0 1 240 0z" fill={orange} />
+          <path d="M210 225a120 120 0 0 0 240 0z" fill={cream} />
+          <rect x="450" y="105" width="120" height="240" rx="60" fill={green} />
+          <circle cx="630" cy="165" r="60" fill={gray} />
+          <path d="M570 345V225h120a120 120 0 0 1-120 120z" fill={orange} />
+        </>
+      )
+    }
+    {
+      kind === 'typography' && (
+        <>
+          <rect width="900" height="450" fill={cream} />
+          <path d="M0 120.5h900M0 330.5h900" stroke={orange} stroke-opacity="0.45" />
+          <text x="450" y="318" text-anchor="middle" font-size="248" font-weight="600" letter-spacing="-10" fill={ink}>가나Aa</text>
+        </>
+      )
+    }
+    {
+      kind === 'spacing' && (
+        <>
+          <rect width="900" height="450" fill={orange} />
+          {bars.map((value, i) => (
+            <rect x={450 - value * 12} y={barsTop + i * (barHeight + barGap)} width={value * 24} height={barHeight} rx="4" fill={i % 2 ? white : cream} />
+          ))}
+        </>
+      )
+    }
+    {
+      kind === 'radius' && (
+        <>
+          <rect width="900" height="450" fill={mist} />
+          {radii.map((r, i) => (
+            <rect x={150 + i * 210} y="135" width="180" height="180" rx={r} fill={[ink, orange, white][i % 3]} />
+          ))}
+        </>
+      )
+    }
+  </svg>
+</div>
+
+<style>
+  .cover {
+    overflow: hidden;
+    aspect-ratio: 2 / 1;
+    margin-bottom: 3rem;
+    border-radius: var(--docs-radius);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  text {
+    font-family: var(--pp-font-family-base), system-ui, sans-serif;
+  }
+</style>

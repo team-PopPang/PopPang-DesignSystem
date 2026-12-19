@@ -1,0 +1,66 @@
+---
+// 본문 아래 앞뒤 쪽 링크예요. 한쪽만 있어도 자리를 지켜요.
+import { neighbours, type Nav } from '../../../lib/nav';
+import { withSlash } from '../../url';
+
+interface Props {
+  nav: Nav;
+  current: string;
+}
+
+const { prev, next } = neighbours(Astro.props.nav, Astro.props.current);
+---
+
+{
+  (prev || next) && (
+    <nav class="prev-next" aria-label="앞뒤 쪽">
+      {prev && (
+        <a class="prev" href={withSlash(prev.url)} rel="prev">
+          <span>이전</span>
+          {prev.name}
+        </a>
+      )}
+      {next && (
+        <a class="next" href={withSlash(next.url)} rel="next">
+          <span>다음</span>
+          {next.name}
+        </a>
+      )}
+    </nav>
+  )
+}
+
+<style>
+  .prev-next {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 5rem;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    background: var(--docs-fill);
+    color: var(--docs-fg);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  a:hover {
+    background: var(--docs-fill-strong);
+  }
+  a > span {
+    color: var(--docs-fg-muted);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+  .next {
+    grid-column: 2;
+    text-align: right;
+  }
+</style>

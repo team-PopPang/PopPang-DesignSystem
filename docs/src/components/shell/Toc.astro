@@ -20,7 +20,7 @@ const items = Astro.props.toc.filter((item) => item.depth >= 2 && item.depth <= 
 {
   items.length > 0 && (
     <aside class="toc" aria-label="이 쪽 목차">
-      <p class="toc-title">이 쪽에서</p>
+      <p class="toc-title">목차</p>
       <ul>
         {items.map((item) => (
           <li class={`toc-depth-${item.depth}`}>
@@ -31,3 +31,11 @@ const items = Astro.props.toc.filter((item) => item.depth >= 2 && item.depth <= 
     </aside>
   )
 }
+
+{/* 지금 읽는 절 표시. :target-current를 아는 브라우저에서만 보이고 JS는 없어요(2차 D-34). CSS 압축기가 아직 모르는 선택자라 그대로 내보내요. */}
+<style is:inline>
+  .toc a:target-current {
+    border-left-color: var(--docs-fg);
+    color: var(--docs-fg);
+  }
+</style>

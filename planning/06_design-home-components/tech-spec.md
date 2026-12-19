@@ -1,13 +1,13 @@
 # Poppang Design 6차: 홈 화면 컴포넌트 · 컴포넌트 개요
 
 - 프로젝트: design-system (PopPang-DesignSystem)
-- 브랜치: PopPang-DesignSystem `feature/design-home-components` (main `e46c970`에서 땀, PR #6 merge `76db438`), 이어서 `feature/design-component-gallery` (PR #7 merge `a12f390`), `feature/design-overview-grid` (PR #8 merge `34a1d97`), `feature/design-overview-polish` (PR #10 merge `1cc73d9`), `fix/docs-mobile-width` (PR #11 merge `6290c8b`), `fix/overview-tile-panel` (PR #12 merge `2e38cb3`), `fix/overview-no-panel` (main `2e38cb3`에서 땀)
-- 상태: 구현 중 (단계 13/14, 0.7.0 배포됨 `5efd6f8` 태그 `v0.7.0`, 8단계 iOS 시뮬레이터 눈 확인만 남음) 2026-12-02
+- 브랜치: PopPang-DesignSystem `feature/design-home-components` (main `e46c970`에서 땀, PR #6 merge `76db438`), 이어서 `feature/design-component-gallery` (PR #7 merge `a12f390`), `feature/design-overview-grid` (PR #8 merge `34a1d97`), `feature/design-overview-polish` (PR #10 merge `1cc73d9`), `fix/docs-mobile-width` (PR #11 merge `6290c8b`), `fix/overview-tile-panel` (PR #12 merge `2e38cb3`), `fix/overview-no-panel` (PR #13 merge `6e7f1ce`), `feature/design-docs-seed-look` (main `6e7f1ce`에서 땀)
+- 상태: 구현 중 (단계 15/16, `9d95069`, 0.7.0 배포됨 `5efd6f8` 태그 `v0.7.0`, 8단계 iOS 시뮬레이터 눈 확인만 남음) 2026-12-19
 - 작성일: 2026-12-01
-- 출처: 사용자 요청(2026-12-01) "현재 ios기준 팝팡 홈화면에서 사용하는 컴포넌트들 웹에추가하고싶고, seed design처럼 여러 컴포넌트 한눈에 보고싶어", "popoang designsystem이야 착각이야", "응 디자인시스템에서 다시 기획해", "승인 진행해", "second brain이 아니라 poppang-designsystem에서 폴더만들어서 추가해 기획 거기에 모을거야", "기획대로 진행해 한브랜치에서", "이해안가는게 컴포넌트아니니 왜 홈화면이라는섹션으로 들어가니? 그리고 seed design처럼 여러컴포넌트를 한눈에 볼수있는화면도있으면좋겠다고했지만 지금은 각 섹션에서 각 UI만있잖아", "전체보기부분 seed design처럼 배치하고싶어", "왜 지역옆에 점선네모박스니", "https://seed-design.io/components 이거처럼 우리도컴포넌트 전체보기 좀 이쁘게보이고싶", "region, sortbutton은 왜 그림자없니 … 모바일로보면 헤더 양옆에 여백이너무없어", "탭바는 그림자 넣었으면서버튼은왜어안넣었니", "2로해", "흰바탕에 그림자는 굳이 라고 생각해서 고민이네 다시 복구하는거어떄", "머지까지", "기존 그림자 받침있던 헤더바같은건 유지해야지 즉 머지전으로복귀하는거야"
+- 출처: 사용자 요청(2026-12-01) "현재 ios기준 팝팡 홈화면에서 사용하는 컴포넌트들 웹에추가하고싶고, seed design처럼 여러 컴포넌트 한눈에 보고싶어", "popoang designsystem이야 착각이야", "응 디자인시스템에서 다시 기획해", "승인 진행해", "second brain이 아니라 poppang-designsystem에서 폴더만들어서 추가해 기획 거기에 모을거야", "기획대로 진행해 한브랜치에서", "이해안가는게 컴포넌트아니니 왜 홈화면이라는섹션으로 들어가니? 그리고 seed design처럼 여러컴포넌트를 한눈에 볼수있는화면도있으면좋겠다고했지만 지금은 각 섹션에서 각 UI만있잖아", "전체보기부분 seed design처럼 배치하고싶어", "왜 지역옆에 점선네모박스니", "https://seed-design.io/components 이거처럼 우리도컴포넌트 전체보기 좀 이쁘게보이고싶", "region, sortbutton은 왜 그림자없니 … 모바일로보면 헤더 양옆에 여백이너무없어", "탭바는 그림자 넣었으면서버튼은왜어안넣었니", "2로해", "흰바탕에 그림자는 굳이 라고 생각해서 고민이네 다시 복구하는거어떄", "머지까지", "기존 그림자 받침있던 헤더바같은건 유지해야지 즉 머지전으로복귀하는거야", (2026-12-19) "당근 참고해서 우리도 비슷하게 할건데 아직 어색한부분이 많아 … 당근처럼 고급스럽게 하고싶어", "Pretendard 싣고 PR까지 올려줘"
 - 같은 내용: `tech-spec.html`
 
-PopPang-iOS(`origin/main` `36c5d09`) 홈 화면이 쓰는 컴포넌트 10개(내비게이션 바 1, 섹션 헤더 3, 카드 3, 버튼 3)를 PopPang-DesignSystem에 넣는 기능이에요. 값은 앱 세트 후보 표 → `components/app/*.yaml` → `dist/json/components.json` 한 줄기로 들어가요. 문서 사이트는 이 값으로 iOS 모양 그대로 미리보기를 그려요. 사이드바 컴포넌트는 출처가 아니라 종류(버튼 · 칩, 카드, 헤더, 내비게이션)로 묶고, Seed Design 컴포넌트 목록처럼 12개(Button · Chip 포함)를 미리보기 칸과 이름의 카드 격자로 한눈에 보는 전체 보기 쪽 `components/overview`도 더해요. 웹 React 패키지와 앱 패키지는 바꾸지 않아요.
+PopPang-iOS(`origin/main` `36c5d09`) 홈 화면이 쓰는 컴포넌트 10개(내비게이션 바 1, 섹션 헤더 3, 카드 3, 버튼 3)를 PopPang-DesignSystem에 넣는 기능이에요. 값은 앱 세트 후보 표 → `components/app/*.yaml` → `dist/json/components.json` 한 줄기로 들어가요. 문서 사이트는 이 값으로 iOS 모양 그대로 미리보기를 그려요. 사이드바 컴포넌트는 출처가 아니라 종류(버튼 · 칩, 카드, 헤더, 내비게이션)로 묶고, Seed Design 컴포넌트 목록처럼 12개(Button · Chip 포함)를 미리보기 칸과 이름의 카드 격자로 한눈에 보는 전체 보기 쪽 `components/overview`도 더해요. 문서 사이트의 틀 · 홈 · 글꼴(Pretendard)도 Seed Design 문서 사이트를 참고해 맞춰요. 웹 React 패키지와 앱 패키지는 바꾸지 않아요.
 
 ## 한눈에 보기: 목표 · 구조 · 개요 · 경계
 
@@ -72,7 +72,7 @@ components/overview = 전체 보기 (Seed Design 컴포넌트 목록 배치)
 그리지 않는 것                      대신 그리는 것
 - 지역 · 정렬 시트 2개              S-Core Dream → system-ui (약관에서 웹 임베드 확인 전까지)
 - HomeNativeAdGridCell(광고)        SF Symbol 3 → 선 아이콘
-- 홈 전체 스크롤 · 헤더 고정        팝업 이미지 → 자리표시
+- 홈 전체 스크롤 · 헤더 고정        팝업 이미지 → 자리표시 그림
 - 찜 · 지역 · 정렬 API
 - 로딩 · 빈 · 오류 · 다크
 - packages/ 변경 · 새 토큰
@@ -84,14 +84,14 @@ iOS PNG 7개는 복사해 mask로 색을 입혀요 (Q4)
 
 ## 요약
 
-iOS 홈 컴포넌트 10개를 앱 세트 스펙으로 넣고, 문서 사이트에 미리보기 쪽 10개와 컴포넌트 개요 쪽 하나를 더해요. 구현은 2026-12-01에 승인을 받았어요.
+iOS 홈 컴포넌트 10개를 앱 세트 스펙으로 넣고, 문서 사이트에 미리보기 쪽 10개와 컴포넌트 개요 쪽 하나를 더해요. 문서 사이트 틀 · 홈 · 자리표시 그림을 다듬고 문서 글꼴 Pretendard를 실어요. 구현은 2026-12-01에 승인을 받았어요.
 
 ### 범위
 
 | 구분 | 내용 |
 | --- | --- |
-| 한다 | 후보 표 행과 `components/app/<id>.yaml` 10개(`platforms: [ios]`), `components.json` 2 → 12, 미리보기 함수 · 컴포넌트, 홈 컴포넌트 쪽 10개, 개요 쪽, 사이드바 · 첫 쪽 · README · STATUS 메모 · CHANGELOG |
-| 안 한다 | 웹 React 패키지 export, iOS · Android · RN 패키지와 `docs/registry`, 지역 · 정렬 시트, 광고 셀, 홈 전체 화면 조립(스크롤 · 헤더 고정 · 페이징), 찜 · 지역 · 정렬 API, 로딩 · 빈 · 오류 · 다크, S-Core Dream 파일 · `@font-face`, 새 토큰, README:18 1~5차 문구 정리 |
+| 한다 | 후보 표 행과 `components/app/<id>.yaml` 10개(`platforms: [ios]`), `components.json` 2 → 12, 미리보기 함수 · 컴포넌트, 홈 컴포넌트 쪽 10개, 개요 쪽, 사이드바 · 첫 쪽 · README · STATUS 메모 · CHANGELOG, 문서 틀(절 메뉴 · 모바일 메뉴 · 목차 현재 위치 · 앞뒤 쪽 · 바닥글) · 홈 · 자리표시 그림, 문서 글꼴 Pretendard |
+| 안 한다 | 웹 React 패키지 export, iOS · Android · RN 패키지와 `docs/registry`, 지역 · 정렬 시트, 광고 셀, 홈 전체 화면 조립(스크롤 · 헤더 고정 · 페이징), 찜 · 지역 · 정렬 API, 로딩 · 빈 · 오류 · 다크, S-Core Dream 파일과 그 `@font-face`, 문서 사이트 다크 모드 · 검색 모달 · 배포 구조(7차 기획 PR #14), 새 토큰, README:18 1~5차 문구 정리 |
 | 정하지 않은 것 | Android · RN 홈 값과 앱 플랫폼 구현, 웹 제품(PopPang-FE)이 쓸지, 0.7.0 릴리스 시점, 약관 확인 뒤 S-Core Dream으로 바꾸는 방법 |
 
 ### 남은 결정
@@ -104,7 +104,7 @@ iOS 홈 컴포넌트 10개를 앱 세트 스펙으로 넣고, 문서 사이트�
 | Q2 | 홈 컴포넌트를 문서 사이트 미리보기로만 두고 React 패키지에는 넣지 않을까요? | 네 |
 | Q3 | 홈 10개 후보 표 판정을 AI 제안 그대로 승인할까요? | 네 |
 | Q4 | iOS PNG 7개는 복사해 쓰고, SF Symbol 3개는 자리표시로 둘까요? | 네 (공개 사이트라 디자이너 확인 한 번) |
-| Q5 | 팝업 이미지는 `main-gray4` 자리표시로 그릴까요? | 네 |
+| Q5 | 팝업 이미지는 `main-gray4` 자리표시로 그릴까요?(그림은 D-35) | 네 |
 | Q6 | 대체 글꼴은 `system-ui, sans-serif`로 할까요? | 네 |
 | Q7 | 홈 스펙 색은 팔레트 토큰을 참조할까요? | 네 |
 | Q8 | 미리보기 폭을 390으로 할까요? | 네 |
@@ -128,6 +128,7 @@ iOS 홈 컴포넌트 10개를 앱 세트 스펙으로 넣고, 문서 사이트�
 | SwiftUI `HStack` 기본 간격 | iOS 코드에 값이 없어요 | D-21, R6, R7 | 시뮬레이터 캡처에서 간격을 재요 |
 | 미리보기가 iOS 홈 화면과 같은지(나란히 비교) | 이번에는 문서 쪽 브라우저 캡처만 봤어요 | 8단계 눈 확인 | iOS 시뮬레이터 390 캡처와 대조 |
 | 줄 높이 1.551 · 1.151이 실제 iOS 화면과 같은지 | Spec 문서 값만 봤어요 | D-9 | 8단계 시뮬레이터 캡처 비교 |
+| Safari · Firefox에서 모바일 메뉴(`popover`)와 목차 현재 위치(`:target-current`)가 어떻게 보이는지 | Chrome에서만 봤어요 | R17, D-33 | 두 브라우저에서 Button 쪽을 열어요 |
 | Android 홈 값 | 조사 범위 밖이에요 | D-7(`platforms: [ios]`) | PopPang-AOS 홈 조사 |
 | Seed Design 개요 쪽 모양 | `/react/components`가 404였어요. 저장소 `docs`(Gatsby · Storybook)와 지금 사이트 구성이 다를 수 있어요 | R14(모양은 이 기획이 정해요) | 브라우저로 seed-design.io 확인 |
 | README:18 경로와 second-brain 폴더(`03_release/01~05`)가 다름 | 저장소 밖 구조가 바뀌었어요 | Q11 | second-brain README와 대조 |
@@ -167,11 +168,14 @@ iOS 홈 컴포넌트 10개를 앱 세트 스펙으로 넣고, 문서 사이트�
 | R9  | Best 카드 미리보기            | 194×271, 직각이에요. 아래 높이 100 그라데이션(`main-black` 0 → 0.5 → 1, 위치 0 / 0.52 / 0.83), 안쪽 11, 제목 Bold 15 `sub-white` 한 줄 말줄임, `Address` 15 + 주소 Medium 12 `main-gray5`(간격 2)                                                                            | 예는 기본과 긴 제목                                                            | D-8, D-11         |
 | R10 | Coming 카드 미리보기          | 283×138, 반경 5, `sub-white`, 테두리 `main-gray3` 0.05, 그림자 `main-gray3` 0.2 · 0/0 · blur 13이에요. 이미지 94.4×118(반경 5, 바깥 10), 글자 간격 5 · 위아래 15로 D-day Bold 11 `main-orange`, 이름 Medium 13(줄 제한 없음), 주소 Regular 11 `main-gray`                          | D-day는 남은 일수 1 이상이면 "오픈 D-N", 아니면 "오늘 오픈"(지난 날짜 포함). 예는 D-3과 오늘 오픈     | D-10, D-11        |
 | R11 | Grid 카드 미리보기            | 폭 172.5, 이미지 높이 217이에요. 찜 25×25(바깥 10), 켬 `favorite_fill` `main-orange` · 끔 `favorite` `sub-white`, 그림자 `main-black` 0.25 · 0/1 · blur 3. 주소 Regular 12 `main-black`(위 10), 이름 Medium 14 한 줄(위 5), 기간 Regular 12 `main-gray` 자간 −1(위 5)         | 기간은 "yy.MM.dd - yy.MM.dd". 찜 켬은 `base:selected`                        | D-11, Q8          |
-| R12 | 아이콘 · 이미지 · 글꼴          | PNG 7개(Address, favorite, favorite_fill, TopAnchor, navigationButton, SearchDark, Bell)는 복사해 mask로 색을 입혀요. SF Symbol 3개(`square.and.pencil`, `tray.full`, `chevron.down`)는 같은 크기 자리표시, 팝업 이미지는 `main-gray4` 자리표시, 글꼴은 `system-ui, sans-serif`예요 | `circle` · `circle_filled`는 시트를 빼서 쓰지 않아요. 문서가 공개 사이트라 아이콘도 공개돼요       | D-3, Q4, Q5, Q6   |
+| R12 | 아이콘 · 이미지 · 글꼴          | PNG 7개(Address, favorite, favorite_fill, TopAnchor, navigationButton, SearchDark, Bell)는 복사해 mask로 색을 입혀요. SF Symbol 3개(`square.and.pencil`, `tray.full`, `chevron.down`)는 같은 크기 자리표시, 팝업 이미지는 앱 팔레트 색으로 직접 그린 자리표시 그림 4종(`PopupArt.tsx`), 글꼴은 `system-ui, sans-serif`예요 | `circle` · `circle_filled`는 시트를 빼서 쓰지 않아요. 문서가 공개 사이트라 아이콘도 공개돼요       | D-3, D-35, Q4, Q5, Q6   |
 | R13 | 홈 컴포넌트 쪽 10개            | `docs/content/components/<id>.mdx`(`/components/<id>/`)가 `ComponentPlatforms`, `AppComponentPreview`(코드 탭 없음), `ComponentSpecBlock set="app"`, iOS 원본 위치 문장으로 이루어져요                                                                                             | MDX에 hex · px 없음. 쪽 머리 플랫폼은 iOS 하나                                     | D-12              |
 | R14 | 전체 보기 쪽 | `components/overview`가 Seed Design 컴포넌트 목록처럼 `components.json`의 모든 컴포넌트를 이름순 카드 격자(3열, 좁으면 2 · 1열)로 그려요. 카드는 16:9 미리보기 칸(대표 모습, 정적 · inert)과 이름이고, 누르면 `/components/<id>/`예요 | 미리보기가 없는 id가 있으면 빌드가 실패해요. Button · Chip 미리보기는 웹 세트 React 컴포넌트예요 | D-25, D-17 |
 | R15 | 사이드바와 안내 | `meta.json`의 컴포넌트 아래에 "전체 보기"와 종류별 묶음(`---버튼 · 칩---` · `---카드---` · `---헤더---` · `---내비게이션---`)이 있고, `index.mdx`에 전체 보기 링크가 있어요. README 폴더 줄 · 로드맵 · `:18`, STATUS `컴포넌트` 행 메모, CHANGELOG `## 0.7.0` 절이 이 기능을 적어요 | 출처(홈 화면)로 묶지 않아요. 차수는 Q1, 기획 위치는 Q11, STATUS는 Q13, 릴리스는 Q12 | D-23, Q1, Q11, Q12, Q13 |
 | R16 | 경계                      | 토큰 83개, `packages/`, `dist/web/`, `docs/examples`, `docs/registry`는 바뀌지 않아요. 기존 `['button','chip']` 검사는 그대로 통과해요                                                                                                                                | 로딩 · 빈 · 오류 · 다크는 쪽에 "iOS 홈에 없음"으로 적어요                                 | D-5, D-14, D-15   |
+| R17 | 문서 쪽을 열면 | 머리 메뉴에 절 3개(시작하기 · 기초 · 컴포넌트)가 있고 사이드바는 지금 절의 쪽만 보여요. 좁은 화면에서는 메뉴 버튼이 쪽 23개를 모두 보여 줘요. 목차는 지금 읽는 절을 표시하고, 본문 끝에 앞뒤 쪽 링크와 바닥글이 있어요 | 셸에 JS를 더하지 않아요(`popover` · CSS `:target-current`). 색은 웹 세트 `--pp-*`를 섞은 `--docs-*`예요 | D-33 |
+| R18 | 홈을 열면 | 제목 · 소개 · 링크 2개(컴포넌트 보기 · 설치 안내) 아래에 홈 컴포넌트로 꾸민 앱 화면, 기초 카드, 토큰 세트 안내가 보여요. 색 · 타이포 · 간격 · 반경 쪽은 토큰 값으로 그린 표지로 시작해요 | 홈에는 사이드바와 목차가 없어요 | D-33, D-35 |
+| R19 | 글꼴이 깔리지 않은 기기에서 문서를 열면 | 문서 글자가 Pretendard로 보여요. 글꼴은 사이트 안의 나눈 woff2 92개 중 쓰는 글자의 조각만 받고, 오기 전에는 시스템 글꼴로 보여요(`font-display: swap`). 타이포 쪽에서 라이선스 원문을 열 수 있어요 | 앱 미리보기는 `system-ui`(Q6), S-CoreDream 파일은 싣지 않아요(D-3) | D-34 |
 
 ## 구현 설계
 
@@ -266,6 +270,9 @@ iOS·Android 패키지                바뀌지 않음
 | D-30 | 대체됨: D-31. 전체 보기의 모든 칸은 같은 흰 받침(둥근 흰 판 + 옅은 그림자) 위에 컴포넌트를 올려요. 받침은 문서의 보여 주는 틀이고 컴포넌트 값이 아니에요 | 사용자 질문 "탭바는 그림자 넣었으면서 버튼은 왜 안 넣었니"에 화면 폭 컴포넌트에만 받침을 깔았던 탓이라 답했고, 사용자가 "모든 칸에 같은 받침"(2번)을 골랐어요 | 사용자 · 2026-12-02 | R14, `10775ea` |
 | D-31 | 대체됨: D-32. 전체 보기 칸에는 받침 · 그림자를 두지 않아요. 버튼 · 칩 · 카드는 회색 칸 위에 컴포넌트만, 화면 폭 컴포넌트(헤더 · 내비게이션 바)만 iOS 홈 배경(`subWhite`) 흰 띠 위에 그려요(그림자 · 둥근 모서리 없음) | 사용자 "흰바탕에 그림자는 굳이". 세 안(PR #12 되돌리기 · 받침 모두 빼고 흰 띠 · 그림자만 빼기) 중 추천안(흰 띠)으로 "머지까지" 진행했어요. 흰 띠는 앱 홈 배경이라는 근거가 있어요 | 사용자 · 2026-12-02 | R14 |
 | D-32 | 전체 보기는 PR #12 머지 전(`6290c8b`) 모습으로 돌아가요. 화면 폭 컴포넌트(헤더 · 내비게이션 바)만 흰 판 · 그림자 위에, 버튼 · 칩 · 카드는 칸 위에 컴포넌트만 둬요 | 사용자 "기존 그림자 받침있던 헤더바같은건 유지해야지 즉 머지전으로복귀하는거야". D-31(흰 띠, 그림자 없음)은 머지 전에 멈췄어요 | 사용자 · 2026-12-02 | R14 |
+| D-33 | 문서 틀은 Seed Design 문서 사이트처럼 중립 색 · 넓은 여백 · 큰 제목으로 두고, 머리 메뉴가 절 3개를 골라 사이드바는 지금 절만 보여요. 모바일 메뉴는 HTML `popover`, 목차 현재 위치는 CSS만으로 해요. "규칙과 지원" 묶음의 쪽은 시작하기(플랫폼 지원 · 설치 · 변경 기록)와 기초(통일 규칙)로 나눠요 | 사용자 요청 "당근처럼 고급스럽게". 2차 결정 34(셸 JS는 검색 하나)와 35(셸 색은 `--pp-*`)를 지켜요. Seed의 그림 · 글은 가져오지 않아요 | 방향 사용자, 세부 메인 · 2026-12-19 | R17, R18, `529d4df` |
+| D-34 | 문서 글꼴 Pretendard 1.3.9의 나눈 woff2 92개와 라이선스 원문을 `docs/src/fonts/pretendard/`에 두고 사이트가 직접 내줘요. `@font-face` 이름은 웹 세트 토큰과 같은 `Pretendard`예요. 2차 결정 42(글꼴 파일 넣지 않음)를 Pretendard만 대체해요 | 패키지의 `LICENSE.txt`가 SIL OFL 1.1이라 원문과 함께 다시 배포할 수 있어요. CDN은 방문자마다 외부 요청이 생기고, npm 의존성은 풀면 98MB라 쓰지 않아요. 조각은 모두 3.1MB이고 확인한 쪽 4개는 255 ~ 333KB만 받아요 | 사용자 · 2026-12-19 ("Pretendard 싣고") | R19, `9d95069` |
+| D-35 | 팝업 이미지 자리에는 회색 면 대신 앱 팔레트 색으로 직접 그린 그림 4종(라이프스타일 · 디저트 · 패션 · 캐릭터)을 넣어요. 테두리가 옅은 RegionButton · SortButton은 흰 면 위에 놓아요 | 회색 무대 위의 회색 자리표시는 빈 칸처럼 보였어요. 운영 이미지를 올리지 않는 Q5의 이유는 그대로예요 | 메인 · 2026-12-19 | R12, R18, `529d4df` |
 | D-18 | 기획 문서는 PopPang-DesignSystem 저장소 `planning/` 폴더에 모아요. 이 기능은 `planning/06_design-home-components/`예요 | 사용자가 기획을 저장소 안에 모으기로 했어요. `docs/`는 Astro 사이트 루트라 쓰지 않아요. 번호 06은 1~5차 다음 차수예요 | 사용자 · 2026-12-01 | 이 폴더, `CLAUDE.md` `## global-planning` |
 
 ### 질문
@@ -276,8 +283,8 @@ iOS·Android 패키지                바뀌지 않음
 | Q2 | 홈 컴포넌트를 문서 사이트 미리보기로만 두고 React 패키지에는 넣지 않을까요(D-5, D-6)? | 네 | 웹 세트 독립 규칙을 지키고, 공개 API와 패키지 릴리스 부담이 없어요. 나중에 패키지로 내도 스펙은 다시 써요 | 승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01) |
 | Q3 | 홈 10개 후보 표 판정을 AI 제안 그대로 승인할까요? | 네. 5차처럼 "사용자 승인(날짜)"을 머리에 적어요 | `component-candidates.md:6` 선례가 있고 값이 iOS 코드 그대로예요 | 승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01) |
 | Q4 | iOS PNG 7개는 복사해 쓰고, SF Symbol 3개는 같은 크기 자리표시로 둘까요?(자리표시는 D-26으로 바뀜) | 네. 공개 사이트라 디자이너에게 한 번 확인받아요 | 저장소에 아이콘이 하나도 없고, SF Symbol 웹 사용 조건은 확인하지 못했어요 | 승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01) |
-| Q5 | 팝업 이미지는 `main-gray4` 자리표시로 그릴까요? | 네. 쪽에 "iOS Grid 로딩 자리표시는 `sub-white`"를 적어요 | 공개 문서에 운영 이미지를 올리지 않아요. iOS 로딩 자리표시 `sub-white`(`GridPopupCell.swift:85-89`)는 흰 배경에서 이미지 자리가 안 보여요. Spec `PPImage`도 같은 색이에요 | 승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01) |
-| Q6 | 대체 글꼴은 문서 셸과 같은 `system-ui, sans-serif`로 할까요? | 네 | Pretendard도 파일이 실려 있지 않아 결국 system-ui로 그려져요(`global.css:11`) | 승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01) |
+| Q5 | 팝업 이미지는 `main-gray4` 자리표시로 그릴까요?(회색 면은 D-35의 그림으로 바뀜) | 네. 쪽에 "iOS Grid 로딩 자리표시는 `sub-white`"를 적어요 | 공개 문서에 운영 이미지를 올리지 않아요. iOS 로딩 자리표시 `sub-white`(`GridPopupCell.swift:85-89`)는 흰 배경에서 이미지 자리가 안 보여요. Spec `PPImage`도 같은 색이에요 | 승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01) |
+| Q6 | 대체 글꼴은 문서 셸과 같은 `system-ui, sans-serif`로 할까요?(문서 셸은 D-34로 Pretendard를 실음. 앱 미리보기는 답 그대로) | 네 | Pretendard도 파일이 실려 있지 않아 결국 system-ui로 그려져요(`global.css:11`) | 승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01) |
 | Q7 | 홈 스펙 색은 역할이 아니라 팔레트 토큰을 참조할까요(D-8)? | 네 | iOS 홈 코드가 원색 이름을 써요 | 승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01) |
 | Q8 | 미리보기 기준 폭을 390으로 할까요? | 네 | Spec 스크린샷 촬영 폭이 390이고, Grid 카드 폭이 화면 폭으로 정해져요 | 승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01) |
 | Q9 | 컴포넌트 id를 iOS 타입 이름의 kebab-case(`grid-popup-cell` 등)로 할까요? | 네 | 토큰 이름 규칙(iOS 이름 kebab-case)과 같아서 iOS 원본을 바로 찾아요 | 승인 때 추천 채택 (사용자 "기획대로 진행해 한브랜치에서", 2026-12-01) |
@@ -487,6 +494,32 @@ iOS·Android 패키지                바뀌지 않음
 - [x] 검사 먼저: `overview.check`에 "화면 폭 4개만 흰 판 · 그림자, 받침 없음"을 더해요 — 확인: 실패 먼저 확인 안 함(코드를 `6290c8b`로 되돌린 뒤 검사를 더했어요), 통과 `npm run docs:check` 종료 코드 0
 - [x] 코드 3개 파일을 `6290c8b`와 같게 — 확인: `git diff --stat 6290c8b -- docs/src/components/components` 빈 출력, `npm run docs:build && npm run docs:check` 종료 코드 0, `npm test` 종료 코드 0, 눈 확인 데스크톱 캡처
 
+### 15. 문서 틀 · 홈 · 자리표시 그림 (R12, R17, R18)
+
+대상: 문서 사이트 `docs/src/styles/global.css`, `docs/src/layouts/DocsLayout.astro`, `docs/src/components/{shell, home, tokens, example, install, components, search, app-preview}`, `docs/lib/nav.ts`, `docs/test/nav.test.ts`, `docs/content/`
+
+건드리지 않을 것: `components/`, `tokens/`, `dist/`, `packages/`, `docs/registry`, `docs/examples`, 컴포넌트 값, 검색 동작
+
+완료 조건: `npm run docs:build && npm run docs:check` 종료 코드 0, `npm test` 종료 코드 0, `npm run check` 종료 코드 0
+
+눈 확인: 홈 · Button · 전체 보기 · 기초 쪽이 390 · 1024 · 1440에서 가로로 밀리지 않고, 모바일 메뉴 · 목차 표시 · 검색이 동작해요
+
+- [x] 검사 먼저: `nav.test.ts`에 절 나누기 · 앞뒤 쪽 · 절 밖 묶음 오류를 둬요 — 확인: 실패 먼저 확인 안 함(구현과 같이 썼어요), 통과 `npm test` 종료 코드 0 (`529d4df`)
+- [x] 틀 · 홈 · 기초 표지 · 자리표시 그림 — 확인: `npm run docs:build` 종료 코드 0(23쪽), `npm run docs:check` 종료 코드 0, `npm run check` 종료 코드 0, `npm run snippets:check` 종료 코드 0, 눈 확인 Chrome 390 · 1024 · 1440 · 1441에서 `scrollWidth`가 화면 폭과 같음, 모바일 메뉴 링크 23개 · Esc 닫힘, 검색 결과, 목차 현재 표시 (`529d4df`)
+
+### 16. 문서 글꼴 Pretendard (R19)
+
+대상: `docs/src/fonts/pretendard/`, `docs/src/styles/global.css`, `docs/content/foundations/typography.mdx`, `docs/src/components/tokens/TypeSpecimen.astro`(주석), `docs/checks/font.check.mjs`, `README.md`(폴더 줄)
+
+건드리지 않을 것: 글꼴 파일 내용, 웹 세트 토큰 `$font-family.base`, 앱 미리보기 글꼴(`app-preview/shared.css`), npm 의존성, 설치 안내의 "글꼴 파일은 패키지에 없음" 문장
+
+완료 조건: `npm run docs:build && npm run docs:check` 종료 코드 0, `npm test` 종료 코드 0
+
+눈 확인: 문서 글자가 사이트가 내준 Pretendard로 그려지고 외부 글꼴 요청이 없어요
+
+- [x] 검사 먼저: `font.check`에 글꼴 조각 92개 · 사이트 안 파일 · 라이선스 링크를 둬요 — 확인: 실패 `npm run docs:check -- font` 2건 실패 → 통과 종료 코드 0 (`9d95069`)
+- [x] 글꼴 파일 · 라이선스 · 불러오기 · 안내 문구 — 확인: `npm run docs:build && npm run docs:check` 종료 코드 0, `npm test` 종료 코드 0, 눈 확인 Chrome DevTools에서 제목 · 본문 · 버튼이 "Pretendard Variable"(웹 글꼴)로 그려짐, 홈 333KB · 타이포 325KB · Button 307KB · 전체 보기 255KB, 외부 요청 0 (`9d95069`)
+
 ## 근거 1. PopPang-DesignSystem (origin/main `e46c970`, 2026-12-01)
 
 | 항목 | 내용 | 근거 |
@@ -563,25 +596,29 @@ iOS·Android 패키지                바뀌지 않음
 
 ## 진행과 이력
 
-### 구현 기록 (`10775ea`, 2026-12-02)
+### 구현 기록 (`9d95069`, 2026-12-19)
 
-기준은 PopPang-DesignSystem `e46c970`이고, 브랜치 `feature/design-home-components`의 커밋 10개(PR #6, merge `76db438`)와 이어진 `feature/design-component-gallery`의 9단계 커밋 `2e62cd3`(PR #7, merge `a12f390`), `feature/design-overview-grid`의 10단계 커밋 `fa5bced`(PR #8, merge `34a1d97`), `feature/design-overview-polish`의 11단계 커밋 `21405a6`(PR #10, merge `1cc73d9`), `fix/docs-mobile-width`의 12단계 커밋 `0cef36a`(PR #11, merge `6290c8b`), `fix/overview-tile-panel`의 13단계 커밋 `10775ea`이에요. 첫 커밋 `3f54d57`은 1~6차 기획을 `planning/`으로 옮긴 문서 커밋이라, 파일 표 검사(`check-spec --base`)는 그 뒤(`3f54d57`)를 기준으로 해요. 구현 커밋은 `dda86dd` · `c306025` · `db46d6e` · `722045a` · `263b5d8` · `3841df3` · `1100137` · `25735cd` · `2e62cd3` · `fa5bced` · `21405a6` · `0cef36a` · `10775ea`예요. 기획 폴더와 `CLAUDE.md` 변경은 빼고 적어요.
+기준은 PopPang-DesignSystem `e46c970`이고, 브랜치 `feature/design-home-components`의 커밋 10개(PR #6, merge `76db438`)와 이어진 `feature/design-component-gallery`의 9단계 커밋 `2e62cd3`(PR #7, merge `a12f390`), `feature/design-overview-grid`의 10단계 커밋 `fa5bced`(PR #8, merge `34a1d97`), `feature/design-overview-polish`의 11단계 커밋 `21405a6`(PR #10, merge `1cc73d9`), `fix/docs-mobile-width`의 12단계 커밋 `0cef36a`(PR #11, merge `6290c8b`), `fix/overview-tile-panel`의 13단계 커밋 `10775ea`(PR #12, merge `2e38cb3`), `fix/overview-no-panel`의 14단계 커밋 `289d384`(PR #13, merge `6e7f1ce`), `feature/design-docs-seed-look`의 15단계 커밋 `529d4df` · 16단계 커밋 `9d95069`예요. 첫 커밋 `3f54d57`은 1~6차 기획을 `planning/`으로 옮긴 문서 커밋이라, 파일 표 검사(`check-spec --base`)는 그 뒤(`3f54d57`)를 기준으로 해요. 구현 커밋은 `dda86dd` · `c306025` · `db46d6e` · `722045a` · `263b5d8` · `3841df3` · `1100137` · `25735cd` · `2e62cd3` · `fa5bced` · `21405a6` · `0cef36a` · `10775ea` · `289d384` · `529d4df` · `9d95069`예요. 기획 폴더와 `CLAUDE.md` 변경은 빼고 적어요.
 
 ![홈 화면 컴포넌트 · 컴포넌트 개요 쪽 아키텍처 (구현)](images/design-home-components-arch.svg)
 
 ```text
 범례: + 추가   ~ 변경   - 삭제   (그대로) 바꾸지 않고 씀   지운 멤버는 [-…-]
 
-문서 사이트 docs/                 + ComponentOverview · OverviewCards  전체 보기 · Seed 목록 배치 · 3열 카드 · 이름순 · overview-tiles.tsx
+문서 사이트 docs/                 ~ DocsLayout · shell/*  절 메뉴 · 사이드바 · 목차 현재 위치 · global.css · + PrevNext · SiteFooter
+                                  + home/* · FoundationCover  HomeHero · HomeShowcase · 기초 카드 · 표지
+                                  + nav.ts  buildNav() · sectionOf() · neighbours()
+                                  + fonts/pretendard  나눈 woff2 92개 · pretendard.css · LICENSE.txt
+                                  + ComponentOverview · OverviewCards  전체 보기 · Seed 목록 배치 · 3열 카드 · 이름순 · overview-tiles.tsx
                                   + components/<id>.mdx  앱 세트 컴포넌트 쪽 10개
                                   + AppComponentPreview · AppExamples  examples.tsx · 정적 React · 코드 탭 없음
-                                  + app-preview/*  미리보기 10개 · format.ts · shared · 아이콘 PNG 7개(CSS url · mask)
+                                  + app-preview/*  미리보기 10개 · format.ts · shared · 자리표시 그림 PopupArt · 아이콘 PNG 7개
                                   + app-preview.ts  appVars() · appComponentIds()
                                   ~ components.ts  listComponents() 추가
                                   (그대로) ComponentSpecBlock · ComponentPlatforms  set="app" 사양 표 · iOS 지원
-                                  ~ meta.json · index.mdx  전체 보기 · 종류별 묶음 4개 · 첫 쪽 링크
-                                  + app-components · overview · sidebar-components.check  빌드 결과 검사
-                                  + app-preview-lib · controls · cards.test  + component-kinds.test · helpers/literals.ts · ~ content-literals · changelog-lib · installation
+                                  ~ meta.json · index.mdx  절 3개 순서 · 종류별 묶음 4개 · 홈 본문
+                                  + app-components · overview · sidebar-components · font.check  빌드 결과 검사
+                                  + app-preview-lib · controls · cards.test  + component-kinds · nav.test · helpers/literals.ts · ~ content-literals · changelog-lib · installation
 웹 React 소스 packages/react/src  (그대로) Button · Chip  개요 썸네일
 생성물 dist/                      ~ components.json  컴포넌트 2 → 12
 생성기·검사 src/ · test/          ~ generator-components · component-spec 테스트  홈은 app 세트 · ios만 · 기대 파일 · + helpers/home-components.mjs
@@ -593,7 +630,7 @@ iOS·Android 패키지                바뀌지 않음
 앱 구현 원문 docs/registry        바뀌지 않음
 iOS·Android 패키지                바뀌지 않음
 
-흐름: components/<id>.mdx → AppComponentPreview · AppExamples(미리보기), components/<id>.mdx → ComponentSpecBlock · ComponentPlatforms(사양 표), AppComponentPreview · AppExamples → app-preview/*(그림), ComponentOverview · OverviewCards → app-preview/*(썸네일), ComponentOverview · OverviewCards → Button · Chip(썸네일), ComponentOverview · OverviewCards → components.ts(listComponents), app-preview/* → app-preview.ts(appVars), app-preview.ts → components.json(해석값), components.ts → components.json(읽기), component.mjs · components-json.mjs → components/app/*.yaml(읽기 · 검사), component.mjs · components-json.mjs → components.json(npm run generate), components/app/*.yaml → tokens/app/($ 참조), components/app/*.yaml → component-candidates.md(candidates-sync)
+흐름: DocsLayout · shell/* → nav.ts(절 · 앞뒤 쪽), DocsLayout · shell/* → fonts/pretendard(@import), home/* · FoundationCover → app-preview/*(앱 화면), components/<id>.mdx → AppComponentPreview · AppExamples(미리보기), components/<id>.mdx → ComponentSpecBlock · ComponentPlatforms(사양 표), AppComponentPreview · AppExamples → app-preview/*(그림), ComponentOverview · OverviewCards → app-preview/*(썸네일), ComponentOverview · OverviewCards → Button · Chip(썸네일), ComponentOverview · OverviewCards → components.ts(listComponents), app-preview/* → app-preview.ts(appVars), app-preview.ts → components.json(해석값), components.ts → components.json(읽기), component.mjs · components-json.mjs → components/app/*.yaml(읽기 · 검사), component.mjs · components-json.mjs → components.json(npm run generate), components/app/*.yaml → tokens/app/($ 참조), components/app/*.yaml → component-candidates.md(candidates-sync)
 ```
 
 | 레이어 | 추가 | 변경 | 삭제 |
@@ -603,8 +640,11 @@ iOS·Android 패키지                바뀌지 않음
 | 생성물 | — | `dist/json/components.json` | — |
 | 생성기 · 검사 | `test/helpers/home-components.mjs` | `test/component-spec.test.mjs`, `test/generator-components.test.mjs`, `test/expected/components.json` | — |
 | 문서 사이트 | `docs/lib/app-preview.ts`, `docs/src/components/app-preview/AppExamples.css`, `docs/src/components/app-preview/AppExamples.tsx`, `docs/src/components/app-preview/BestPopupCell.css`, `docs/src/components/app-preview/BestPopupCell.tsx`, `docs/src/components/app-preview/ComingPopupCell.css`, `docs/src/components/app-preview/ComingPopupCell.tsx`, `docs/src/components/app-preview/examples.tsx`, `docs/src/components/app-preview/format.ts`, `docs/src/components/app-preview/GridPopupCell.css`, `docs/src/components/app-preview/GridPopupCell.tsx`, `docs/src/components/app-preview/HomeBestHeader.css`, `docs/src/components/app-preview/HomeBestHeader.tsx`, `docs/src/components/app-preview/HomeComingHeader.css`, `docs/src/components/app-preview/HomeComingHeader.tsx`, `docs/src/components/app-preview/HomeFilterHeader.css`, `docs/src/components/app-preview/HomeFilterHeader.tsx`, `docs/src/components/app-preview/HomeNavigationBar.css`, `docs/src/components/app-preview/HomeNavigationBar.tsx`, `docs/src/components/app-preview/HomeTopAnchorButton.css`, `docs/src/components/app-preview/HomeTopAnchorButton.tsx`, `docs/src/components/app-preview/RegionButton.css`, `docs/src/components/app-preview/RegionButton.tsx`, `docs/src/components/app-preview/shared.css`, `docs/src/components/app-preview/shared.tsx`, `docs/src/components/app-preview/sf-icons.tsx`, `docs/src/components/app-preview/SortButton.css`, `docs/src/components/app-preview/SortButton.tsx`, `docs/src/components/app-preview/icons/Address.png`, `docs/src/components/app-preview/icons/Bell.png`, `docs/src/components/app-preview/icons/favorite_fill.png`, `docs/src/components/app-preview/icons/favorite.png`, `docs/src/components/app-preview/icons/navigationButton.png`, `docs/src/components/app-preview/icons/SearchDark.png`, `docs/src/components/app-preview/icons/TopAnchor.png`, `docs/src/components/components/AppComponentPreview.astro`, `docs/src/components/components/ComponentOverview.astro`, `docs/src/components/components/OverviewCards.css`, `docs/src/components/components/OverviewCards.tsx`, `docs/src/components/components/overview-tiles.tsx`, `docs/lib/component-kinds.ts`, `docs/content/components/overview.mdx`, `docs/content/components/best-popup-cell.mdx`, `docs/content/components/coming-popup-cell.mdx`, `docs/content/components/grid-popup-cell.mdx`, `docs/content/components/home-best-header.mdx`, `docs/content/components/home-coming-header.mdx`, `docs/content/components/home-filter-header.mdx`, `docs/content/components/home-navigation-bar.mdx`, `docs/content/components/home-top-anchor-button.mdx`, `docs/content/components/region-button.mdx`, `docs/content/components/sort-button.mdx`, `docs/checks/app-components.check.mjs`, `docs/checks/overview.check.mjs`, `docs/checks/sidebar-components.check.mjs`, `docs/checks/mobile.check.mjs`, `docs/test/app-preview-cards.test.ts`, `docs/test/app-preview-controls.test.ts`, `docs/test/app-preview-lib.test.ts`, `docs/test/component-kinds.test.ts`, `docs/test/helpers/literals.ts` | `docs/lib/components.ts`, `docs/content/index.mdx`, `docs/content/meta.json`, `docs/checks/installation.check.mjs`, `docs/test/changelog-lib.test.ts`, `docs/test/content-literals.test.ts`, `docs/test/readme-docs.test.ts` | — |
-| 문서 셸 | — | `docs/src/layouts/DocsLayout.astro`, `docs/src/styles/global.css` | — |
+| 문서 셸 | `docs/lib/nav.ts`, `docs/src/components/shell/PrevNext.astro`, `docs/src/components/shell/SiteFooter.astro`, `docs/test/nav.test.ts` | `docs/src/layouts/DocsLayout.astro`, `docs/src/styles/global.css`, `docs/src/components/search/SearchDialog.tsx`, `docs/src/components/shell/Sidebar.astro`, `docs/src/components/shell/SiteHeader.astro`, `docs/src/components/shell/Toc.astro` | — |
+| 문서 홈 · 기초 쪽 · 부품(15단계) | `docs/src/components/app-preview/PopupArt.tsx`, `docs/src/components/home/FoundationCards.astro`, `docs/src/components/home/HomeHero.astro`, `docs/src/components/home/HomeShowcase.css`, `docs/src/components/home/HomeShowcase.tsx`, `docs/src/components/home/TokenSets.astro`, `docs/src/components/tokens/FoundationCover.astro` | `docs/content/foundations/color.mdx`, `docs/content/foundations/radius.mdx`, `docs/content/foundations/spacing.mdx`, `docs/content/foundations/typography.mdx`, `docs/src/components/components/ComponentPlatforms.astro`, `docs/src/components/components/ComponentSpecBlock.astro`, `docs/src/components/example/ComponentInstall.astro`, `docs/src/components/example/CopyButton.astro`, `docs/src/components/example/DemoCard.astro`, `docs/src/components/example/PlatformCode.astro`, `docs/src/components/install/ChangelogList.astro`, `docs/src/components/install/InstallSnippet.astro`, `docs/src/components/tokens/ColorSwatchGrid.astro`, `docs/src/components/tokens/PlatformStatusTable.astro`, `docs/src/components/tokens/TokenPreview.astro`, `docs/src/components/tokens/TokenTable.astro`, `docs/src/components/tokens/TypeSpecimen.astro` | — |
+| 문서 글꼴(16단계) | `docs/checks/font.check.mjs`, `docs/src/fonts/pretendard/LICENSE.txt`, `docs/src/fonts/pretendard/PretendardVariable.subset.0.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.1.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.10.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.11.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.12.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.13.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.14.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.15.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.16.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.17.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.18.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.19.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.2.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.20.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.21.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.22.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.23.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.24.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.25.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.26.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.27.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.28.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.29.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.3.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.30.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.31.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.32.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.33.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.34.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.35.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.36.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.37.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.38.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.39.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.4.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.40.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.41.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.42.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.43.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.44.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.45.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.46.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.47.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.48.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.49.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.5.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.50.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.51.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.52.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.53.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.54.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.55.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.56.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.57.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.58.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.59.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.6.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.60.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.61.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.62.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.63.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.64.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.65.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.66.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.67.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.68.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.69.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.7.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.70.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.71.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.72.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.73.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.74.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.75.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.76.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.77.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.78.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.79.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.8.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.80.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.81.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.82.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.83.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.84.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.85.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.86.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.87.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.88.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.89.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.9.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.90.woff2`, `docs/src/fonts/pretendard/PretendardVariable.subset.91.woff2`, `docs/src/fonts/pretendard/pretendard.css` | — | — |
 | 저장소 문서 | — | `README.md`, `STATUS.md`, `CHANGELOG.md`, `.gitignore` | — |
+| 다른 차수 기획(바뀐 결정 표시) | — | `planning/02_design-docs-site/tech-spec.md`, `planning/02_design-docs-site/tech-spec.html` | — |
 | 릴리스 0.7.0(`[REL] 0.7.0` `5efd6f8`, 릴리스 워크플로가 버전 숫자만 바꿈) | — | `dist/android/PPTokens.kt`, `dist/ios/PPTokens.swift`, `dist/json/tokens.json`, `dist/react-native/tokens.ts`, `dist/web/poppang-components.css`, `dist/web/poppang-tailwind4-theme.css`, `dist/web/poppang-tokens.css`, `package-lock.json`, `package.json`, `packages/react-native-components/package.json`, `packages/react-native/package.json`, `packages/react/package.json`, `packages/tailwind4-theme/package.json`, `packages/web/package.json`, `test/expected/PPTokens.kt`, `test/expected/PPTokens.swift`, `test/expected/poppang-components.css`, `test/expected/poppang-tailwind4-theme.css`, `test/expected/poppang-tokens.css`, `test/expected/tokens.json`, `test/expected/tokens.ts` | — |
 | 토큰 원천 · 웹 React 소스 · 앱 구현 원문 · iOS · Android 패키지 | 바뀌지 않음 | | |
 
@@ -618,6 +658,8 @@ iOS·Android 패키지                바뀌지 않음
 | `docs/lib/component-kinds.ts`, `docs/test/component-kinds.test.ts` | 9단계(사용자 피드백): 종류별 사이드바 묶음 | D-23 |
 | `docs/src/components/components/OverviewCards.tsx` · `OverviewCards.css` · `overview-tiles.tsx` | 10 · 13 · 14단계(사용자 피드백): Seed Design 목록 배치의 카드 격자, 받침 통일(D-30)을 PR #12 전 모습으로 되돌림 | D-25, D-30, D-32 |
 | `docs/src/layouts/DocsLayout.astro`, `docs/src/styles/global.css`, `docs/src/components/app-preview/sf-icons.tsx` | 11 · 12단계(사용자 피드백): 목차 없는 쪽 넓히기, SF Symbol 선 아이콘, 모바일 폭 | D-26, D-27, D-28 |
+| 문서 셸 행과 "문서 홈 · 기초 쪽 · 부품" 행의 파일 | 15단계(사용자 피드백): 문서 틀 · 홈 · 자리표시 그림을 Seed Design처럼 | D-33, D-35 |
+| 문서 글꼴 행의 파일 | 16단계(사용자 요청): Pretendard 싣기 | D-34 |
 | `docs/lib/components.ts` | 개요가 모든 컴포넌트를 읽도록 `listComponents()`를 더했어요 | D-13 |
 | `docs/checks/installation.check.mjs`, `docs/test/changelog-lib.test.ts` | CHANGELOG 0.7.0 절 때문에 고정 버전 목록을 고쳤어요 | D-22 |
 | `docs/test/readme-docs.test.ts`, `.gitignore` | 기획 위치를 `planning/`으로 옮기며 고쳤어요(`3f54d57`) | D-18 |
@@ -625,9 +667,9 @@ iOS·Android 패키지                바뀌지 않음
 
 - 바꾸지 않고 쓴 것: `component.mjs` · `components-json.mjs`(생성기), `ComponentSpecBlock` · `ComponentPlatforms`, React `Button` · `Chip`, 앱 세트 토큰 83개.
 - 연동한 것: PopPang-iOS `origin/main` `36c5d09`의 값과 DSKit 아이콘 PNG 7개(@2x · @3x 파일)를 복사했어요. 서버 · API 연동은 없어요.
-- 검증: `npm test` 종료 코드 0(테스트 161개), `npm run check` 0, `npm run docs:build` 0, `npm run docs:check` 0(81개), `npm run packages:build` 0, `npm run snippets:check` 0, `git diff --stat e46c970 -- packages/ dist/web/ tokens/ docs/registry/ docs/examples/` 빈 출력.
+- 검증(2026-12-19, `9d95069`): `npm test` 종료 코드 0(테스트 167개), `npm run check` 0, `npm run docs:build` 0(23쪽), `npm run docs:check` 0(92개), `npm run snippets:check` 0, `git diff --stat 6e7f1ce -- packages dist tokens components src android analysis docs/registry docs/examples` 빈 출력. `npm run packages:build`는 패키지 소스가 그대로라 따로 돌리지 않았어요.
 - 범위에서 뺀 것: 지역 · 정렬 시트, 광고 셀, 홈 전체 화면 조립, API, 로딩 · 빈 · 오류 · 다크(기획 그대로).
-- 안과 달라진 점: 사이드바는 "홈 화면 (iOS)" 묶음 대신 종류별 묶음이고 쪽 주소는 `/components/<id>/`(D-23), 전체 보기는 Seed Design 목록 배치의 카드 격자(D-25, 중간에 갤러리 D-24를 거침)와 넓은 쪽 · 큰 제목(D-27), SF Symbol은 직접 그린 선 아이콘(D-26), 미리보기 카드는 DemoCard 대신 `AppExamples`(D-19), 홈 `root` 슬롯 검사 나눔(D-20), HStack 기본 간격 근사(D-21), 버전 목록 검사 두 곳 수정(D-22).
+- 안과 달라진 점: 사이드바는 "홈 화면 (iOS)" 묶음 대신 종류별 묶음이고 쪽 주소는 `/components/<id>/`(D-23), 전체 보기는 Seed Design 목록 배치의 카드 격자(D-25, 중간에 갤러리 D-24를 거침)와 넓은 쪽 · 큰 제목(D-27), SF Symbol은 직접 그린 선 아이콘(D-26), 미리보기 카드는 DemoCard 대신 `AppExamples`(D-19), 홈 `root` 슬롯 검사 나눔(D-20), HStack 기본 간격 근사(D-21), 버전 목록 검사 두 곳 수정(D-22), 문서 틀 · 홈 · 글꼴 · 자리표시 그림(D-33 ~ D-35)은 처음 안에 없던 일이에요.
 
 ### 진행 기록
 
@@ -637,6 +679,7 @@ iOS·Android 패키지                바뀌지 않음
 - 2026-12-01: 사용자 답은 값 기준 iOS 앱 실제 값, 글꼴은 약관 확인 뒤 넣기예요. 이후 "승인 진행해"라고 해서 남은 질문은 추천을 임시로 적용했어요.
 - 2026-12-01: 계획(gp-plan)을 세웠어요. 검토: 어긋남 6건 중 6건 반영(`component-spec.test.mjs` 추가, `generator-components.test.mjs:20-26`, STATUS 행은 Q13, `package.json` 줄 번호, `README.md:16`, `color.yaml:25-27`), 애매 7건 중 7건 반영(상자 문구, Q5 이유, Q1 second-brain README, `findLiterals` 헬퍼, 확인된 3건 정리, base 경로, 이름 대응 개념).
 - 2026-12-01: 기획 폴더를 저장소 관례대로 second-brain `01_brief/06_design-home-components/`에 만들었어요.
+- 2026-12-19: 사용자가 문서 사이트가 아직 어색하다고 해서 Seed Design 문서 사이트(화면과 공개 저장소)를 보고 틀 · 홈 · 자리표시 그림을 다듬었어요(15단계, `529d4df`). 이어서 "Pretendard 싣고 PR까지"라고 해서 라이선스 원문을 확인하고 글꼴을 실었어요(16단계, `9d95069`). 열려 있는 7차 기획(PR #14)의 절 메뉴 · 모바일 메뉴 · 목차 현재 위치 · 앞뒤 쪽 · 바닥글과 겹쳐요. 7차는 승인 전이라 고치지 않았고, 구현 전에 남은 일(검색 모달 · 다크 모드 · MDX 블록 · 404 · 마지막 수정일 · 배포)로 다시 맞춰야 해요. 검토 에이전트 `gp-review`는 이 환경에 없어서 띄우지 못했고, 파일 표는 `check-spec --base 3f54d57`로 맞춰 봤어요.
 - 2026-12-02: 0.7.0 릴리스 성공(`[REL] 0.7.0` `5efd6f8`, 태그 `v0.7.0`, npm 5 · Maven 2 모두 0.7.0 확인). PR #12(받침 통일)를 릴리스 뒤 머지했어요(`2e38cb3`). 사용자가 흰 받침 그림자가 굳이 필요 없다고 해서 받침을 빼고 화면 폭만 흰 띠로 두는 안(D-31)을 PR #13에 올렸다가, 사용자가 "머지 전으로 복귀"를 뜻했다고 해서 머지 전에 멈추고 PR #12 전 모습으로 되돌렸어요(14단계, D-32).
 - 2026-12-02: PR #11(모바일 폭)을 머지하고(`6290c8b`) 0.7.0 실제 릴리스를 다시 띄웠어요(run `46681964310`). 그동안 사용자가 고른 대로 전체 보기 모든 칸에 같은 흰 받침을 깔았어요(`10775ea`, D-30). 이 PR은 릴리스가 main에 `[REL]` 커밋을 푸시한 뒤 머지해요.
 - 2026-12-02: 0.7.0 첫 dry run은 macOS 러너가 15분 동안 배정되지 않아 취소됐고, 다시 돌린 dry run은 `1cc73d9`에서 통과했어요. 실제 릴리스는 러너를 기다리는 동안 사용자가 모바일 여백을 지적해서, 시작 전에 취소하고(푸시 · 배포 없음) 12단계(D-28)를 먼저 고쳤어요(`0cef36a`).
@@ -663,3 +706,4 @@ iOS·Android 패키지                바뀌지 않음
 | 2026-12-02 | 13단계 전체 보기 칸 받침 통일(D-30) |
 | 2026-12-02 | 0.7.0 배포, 14단계 받침 빼기(D-31) |
 | 2026-12-02 | 14단계를 PR #12 전으로 되돌리기로 바꿈(D-32) |
+| 2026-12-19 | 15단계 문서 틀 · 홈 · 자리표시 그림(D-33 · D-35, R17 · R18), 16단계 Pretendard 싣기(D-34, R19) |

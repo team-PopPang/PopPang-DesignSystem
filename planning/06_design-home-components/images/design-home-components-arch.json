@@ -7,6 +7,39 @@
       "sub": "docs/",
       "boxes": [
         {
+          "id": "layout",
+          "kind": "mod",
+          "name": "DocsLayout · shell/*",
+          "lines": [
+            "절 메뉴 · 사이드바 · 목차 현재 위치 · global.css",
+            "+ PrevNext · SiteFooter"
+          ]
+        },
+        {
+          "id": "home",
+          "kind": "add",
+          "name": "home/* · FoundationCover",
+          "lines": [
+            "HomeHero · HomeShowcase · 기초 카드 · 표지"
+          ]
+        },
+        {
+          "id": "nav",
+          "kind": "add",
+          "name": "nav.ts",
+          "lines": [
+            "buildNav() · sectionOf() · neighbours()"
+          ]
+        },
+        {
+          "id": "font",
+          "kind": "add",
+          "name": "fonts/pretendard",
+          "lines": [
+            "나눈 woff2 92개 · pretendard.css · LICENSE.txt"
+          ]
+        },
+        {
           "id": "overview",
           "kind": "add",
           "name": "ComponentOverview · OverviewCards",
@@ -37,7 +70,7 @@
           "name": "app-preview/*",
           "lines": [
             "미리보기 10개 · format.ts · shared",
-            "아이콘 PNG 7개(CSS url · mask)"
+            "자리표시 그림 PopupArt · 아이콘 PNG 7개"
           ]
         },
         {
@@ -69,13 +102,13 @@
           "kind": "mod",
           "name": "meta.json · index.mdx",
           "lines": [
-            "전체 보기 · 종류별 묶음 4개 · 첫 쪽 링크"
+            "절 3개 순서 · 종류별 묶음 4개 · 홈 본문"
           ]
         },
         {
           "id": "checks",
           "kind": "add",
-          "name": "app-components · overview · sidebar-components.check",
+          "name": "app-components · overview · sidebar-components · font.check",
           "lines": [
             "빌드 결과 검사"
           ]
@@ -85,7 +118,7 @@
           "kind": "add",
           "name": "app-preview-lib · controls · cards.test",
           "lines": [
-            "+ component-kinds.test · helpers/literals.ts",
+            "+ component-kinds · nav.test · helpers/literals.ts",
             "~ content-literals · changelog-lib · installation"
           ]
         }
@@ -208,6 +241,21 @@
     }
   ],
   "arrows": [
+    {
+      "from": "layout",
+      "to": "nav",
+      "label": "절 · 앞뒤 쪽"
+    },
+    {
+      "from": "layout",
+      "to": "font",
+      "label": "@import"
+    },
+    {
+      "from": "home",
+      "to": "preview",
+      "label": "앱 화면"
+    },
     {
       "from": "homepages",
       "to": "appcp",

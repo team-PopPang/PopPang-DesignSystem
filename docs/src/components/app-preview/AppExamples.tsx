@@ -11,7 +11,7 @@ export function AppExamples({ id }: { id: string }) {
       {examples.map((ex) => (
         <figure key={ex.label} className="pp-app-demo-item">
           <div
-            className={['pp-app-demo-stage', ex.screen && 'pp-app-demo-screen', ex.screen === 'inset' && 'pp-app-demo-inset'].filter(Boolean).join(' ')}
+            className={['pp-app-demo-stage', ex.screen && 'pp-app-demo-screen', ex.screen === 'inset' && 'pp-app-demo-inset', ex.surface && 'pp-app-demo-surface'].filter(Boolean).join(' ')}
           >
             {ex.node}
           </div>

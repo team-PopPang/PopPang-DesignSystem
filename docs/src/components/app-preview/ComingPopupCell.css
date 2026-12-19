@@ -13,6 +13,7 @@
   width: var(--pp-app-image-width);
   height: var(--pp-app-image-height);
   margin: var(--pp-app-image-margin);
+  overflow: hidden;
   border-radius: var(--pp-app-image-corner-radius);
   background: var(--pp-app-image-placeholder-color);
 }
