@@ -1,26 +1,26 @@
 // 전체 보기 카드의 미리보기(6차 R14, D-25). Seed Design 목록처럼 칸 가운데에 대표 모습 하나를 둬요.
 // id마다 하나 있어야 하고, 빠지면 빌드가 멈춰요. scale은 칸(16:9, 넓은 쪽 3열에서 약 315×177)에 들어가게 맞춘 비율이에요.
-// Button · Chip은 웹 세트 React 패키지, 홈 화면 컴포넌트는 앱 세트 미리보기(iOS 값), 공용 컴포넌트(8차)는 TypeScript 예제 그대로예요.
+// Button · Chip은 웹 세트 React 패키지, 나머지는 앱과 같은 모습의 웹 코드(docs/registry/web)예요.
 import type { ReactNode } from 'react';
 import { Button, Chip } from '@team-poppang/poppang-design-react';
-import { BestPopupCell } from '../app-preview/BestPopupCell';
-import { ComingPopupCell } from '../app-preview/ComingPopupCell';
-import { GridPopupCell } from '../app-preview/GridPopupCell';
-import { HomeBestHeader } from '../app-preview/HomeBestHeader';
-import { HomeComingHeader } from '../app-preview/HomeComingHeader';
-import { HomeFilterHeader } from '../app-preview/HomeFilterHeader';
-import { HomeNavigationBar } from '../app-preview/HomeNavigationBar';
-import { HomeTopAnchorButton } from '../app-preview/HomeTopAnchorButton';
-import { RegionButton } from '../app-preview/RegionButton';
-import { SortButton } from '../app-preview/SortButton';
-import NavigationBarPreview from '../../../examples/typescript/navigation-bar/preview';
-import SearchFieldPreview from '../../../examples/typescript/search-field/preview';
-import SegmentedControlPreview from '../../../examples/typescript/segmented-control/preview';
-import SelectSheetPreview from '../../../examples/typescript/select-sheet/preview';
-import SkeletonPreview from '../../../examples/typescript/skeleton/preview';
-import TabBarPreview from '../../../examples/typescript/tab-bar/preview';
-import TagPreview from '../../../examples/typescript/tag/preview';
-import TextFieldPreview from '../../../examples/typescript/text-field/preview';
+import BestPopupCellPreview from '../../../examples/web/best-popup-cell/preview';
+import ComingPopupCellPreview from '../../../examples/web/coming-popup-cell/preview';
+import GridPopupCellPreview from '../../../examples/web/grid-popup-cell/preview';
+import HomeBestHeaderPreview from '../../../examples/web/home-best-header/preview';
+import HomeComingHeaderPreview from '../../../examples/web/home-coming-header/preview';
+import HomeFilterHeaderPreview from '../../../examples/web/home-filter-header/preview';
+import HomeNavigationBarPreview from '../../../examples/web/home-navigation-bar/preview';
+import HomeTopAnchorButtonPreview from '../../../examples/web/home-top-anchor-button/preview';
+import RegionButtonPreview from '../../../examples/web/region-button/preview';
+import SortButtonPreview from '../../../examples/web/sort-button/preview';
+import NavigationBarPreview from '../../../examples/web/navigation-bar/preview';
+import SearchFieldPreview from '../../../examples/web/search-field/preview';
+import SegmentedControlPreview from '../../../examples/web/segmented-control/preview';
+import SelectSheetPreview from '../../../examples/web/select-sheet/preview';
+import SkeletonPreview from '../../../examples/web/skeleton/preview';
+import TabBarPreview from '../../../examples/web/tab-bar/preview';
+import TagPreview from '../../../examples/web/tag/preview';
+import TextFieldPreview from '../../../examples/web/text-field/preview';
 
 export interface OverviewTile {
   node: ReactNode;
@@ -36,16 +36,16 @@ const stack = (...nodes: ReactNode[]) => <div className="pp-overview-stack">{nod
 export const OVERVIEW_TILES: Record<string, OverviewTile> = {
   button: { node: stack(<Button key="p">라벨</Button>, <Button key="o" variant="outline">라벨</Button>) },
   chip: { node: <div className="pp-overview-row">{[<Chip key="a">라벨</Chip>, <Chip key="b" selected>라벨</Chip>]}</div>, scale: 1.2 },
-  'region-button': { node: <RegionButton />, scale: 1.8 },
-  'sort-button': { node: stack(<SortButton key="n" />, <SortButton key="c" label="마감순" />), scale: 1.5 },
-  'home-top-anchor-button': { node: <HomeTopAnchorButton />, scale: 1.5 },
-  'best-popup-cell': { node: <BestPopupCell />, scale: 0.56 },
-  'coming-popup-cell': { node: <ComingPopupCell />, scale: 0.95 },
-  'grid-popup-cell': { node: <div className="pp-overview-row">{[<GridPopupCell key="a" />, <GridPopupCell key="b" name="잠실 캐릭터 굿즈 페어" address="서울 송파구 잠실동" art="character" favorited />]}</div>, scale: 0.55 },
-  'home-best-header': { node: <HomeBestHeader nickname="홍길동" />, screen: true, scale: 0.72 },
-  'home-coming-header': { node: <HomeComingHeader />, screen: true, scale: 0.72 },
-  'home-filter-header': { node: <HomeFilterHeader region="서울" district="성동구" />, screen: true, scale: 0.72 },
-  'home-navigation-bar': { node: <HomeNavigationBar />, screen: true, scale: 0.72 },
+  'region-button': { node: <RegionButtonPreview />, scale: 1.8 },
+  'sort-button': { node: <SortButtonPreview />, scale: 1.8 },
+  'home-top-anchor-button': { node: <HomeTopAnchorButtonPreview />, scale: 1.5 },
+  'best-popup-cell': { node: <BestPopupCellPreview />, scale: 0.56 },
+  'coming-popup-cell': { node: <ComingPopupCellPreview />, scale: 0.95 },
+  'grid-popup-cell': { node: <div className="pp-overview-grid-pair"><GridPopupCellPreview /></div>, scale: 0.55 },
+  'home-best-header': { node: <HomeBestHeaderPreview />, screen: true, scale: 0.72 },
+  'home-coming-header': { node: <HomeComingHeaderPreview />, screen: true, scale: 0.72 },
+  'home-filter-header': { node: <HomeFilterHeaderPreview />, screen: true, scale: 0.72 },
+  'home-navigation-bar': { node: <HomeNavigationBarPreview />, screen: true, bleed: true, scale: 0.72 },
   'tab-bar': { node: <TabBarPreview />, screen: true, bleed: true, scale: 0.72 },
   'navigation-bar': { node: <NavigationBarPreview />, screen: true, bleed: true, scale: 0.72 },
   'segmented-control': { node: <SegmentedControlPreview />, screen: true, scale: 0.72 },

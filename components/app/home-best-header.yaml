@@ -4,7 +4,7 @@ metadata:
   id: home-best-header
   name: HomeBestHeader
   set: app
-  platforms: [ios]
+  platforms: [ios, android, react-native, web]
   description: 추천 팝업 섹션 머리예요. 닉네임과 "님을 위한 팝업"이 한 줄로 이어져요.
 data:
   schema:

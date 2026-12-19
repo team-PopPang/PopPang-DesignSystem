@@ -1,5 +1,6 @@
 ---
-// 쪽 머리의 플랫폼 지원(R13). 스펙 metadata.platforms에서 나와요. 앱 3개는 앱 세트, 웹은 웹 세트 값을 써요(1차 D-29).
+// 쪽 머리의 플랫폼 지원(R13). 스펙 metadata.platforms에서 나와요.
+// Button · Chip은 앱 3개가 앱 세트, 웹이 웹 세트 값이라 어느 세트인지 함께 보여요(1차 D-29). 네 플랫폼이 같은 값이면 세트를 적지 않아요(9차).
 import { componentPlatforms } from '../../../lib/components';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 const { id } = Astro.props;
 const platforms = componentPlatforms(id);
 if (!platforms.length) throw new Error(`ComponentPlatforms: components.json에 ${id}가 없어요.`);
+const mixed = new Set(platforms.map((p) => p.set)).size > 1;
 const SET_LABEL = { app: '앱 세트', web: '웹 세트' } as const;
 ---
 
@@ -21,7 +23,7 @@ const SET_LABEL = { app: '앱 세트', web: '웹 세트' } as const;
           <path d="m5.5 9.25 2.4 2.4 4.6-4.9" fill="none" stroke="var(--docs-bg)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <strong>{p.label}</strong>
-        <span>{SET_LABEL[p.set]}</span>
+        {mixed && <span>{SET_LABEL[p.set]}</span>}
       </li>
     ))
   }

@@ -4,7 +4,7 @@ metadata:
   id: select-sheet
   name: SelectSheet
   set: app
-  platforms: [ios, android]
+  platforms: [ios, android, react-native, web]
   description: 아래에서 올라와 여러 값 중 하나를 고르는 시트예요. 고르면 바로 닫아요.
 data:
   schema:

@@ -5,8 +5,6 @@ export const PLATFORMS = [
   { id: 'android', label: 'Compose', ext: 'kt', lang: 'kotlin' },
   { id: 'react-native', label: 'React Native', ext: 'tsx', lang: 'tsx' },
   { id: 'web', label: '웹', ext: 'tsx', lang: 'tsx' },
-  // 문서 미리보기를 그리는 React 코드예요. 값은 앱 세트(ppTokens)라 앱과 같은 모습이에요(8차).
-  { id: 'typescript', label: 'TypeScript', ext: 'tsx', lang: 'tsx' },
 ] as const;
 
 export type PlatformId = (typeof PLATFORMS)[number]['id'];
@@ -20,7 +18,7 @@ export interface ExampleSource {
 }
 
 const RAW = import.meta.glob<string>('../examples/*/*/*.{tsx,swift,kt}', { query: '?raw', import: 'default', eager: true });
-// 앱이 복사해 두는 구현 코드(D-85). 설치 절의 플랫폼 탭에 보여요(D-106).
+// 복사해 쓰는 구현 코드(D-85). 설치 절의 플랫폼 탭에 보여요(D-106).
 const REGISTRY = import.meta.glob<string>('../registry/*/*.{tsx,swift,kt}', { query: '?raw', import: 'default', eager: true });
 
 // '../examples/web/button/preview.tsx' → { platform: 'web', name: 'button/preview' }
@@ -33,11 +31,6 @@ export function hasWebExample(name: string): boolean {
   return FILES.some((f) => f.platform === 'web' && f.name === name);
 }
 
-/** 브라우저에서 그릴 수 있는 예제인지. 웹(React 패키지)이나 TypeScript 예제가 있으면 돼요. */
-export function hasPreview(name: string): boolean {
-  return hasWebExample(name) || FILES.some((f) => f.platform === 'typescript' && f.name === name);
-}
-
 /** 컴포넌트의 웹 예제 이름(사전순). */
 export function exampleNames(component: string): string[] {
   return FILES.filter((f) => f.platform === 'web' && f.name.startsWith(`${component}/`))
@@ -45,7 +38,7 @@ export function exampleNames(component: string): string[] {
     .sort();
 }
 
-/** 설치 절의 구현 코드. `PopPang<컴포넌트>`로 시작하는 registry 파일을 앱 플랫폼 순서로. */
+/** 설치 절의 구현 코드. `PopPang<컴포넌트>`로 시작하는 registry 파일을 플랫폼 순서로. Button · Chip의 웹 코드는 React 패키지(packages/react)라 여기 없어요. */
 export function registrySources(component: string): ExampleSource[] {
   const prefix = `PopPang${component.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('')}`;
   return PLATFORMS.flatMap((p) =>
@@ -55,13 +48,10 @@ export function registrySources(component: string): ExampleSource[] {
   );
 }
 
-/** 저장소 안 경로로 불러온 구현 코드를, 앱에 복사한 파일처럼 보여요. */
-const shown = (code: string) => code.replace(/\n+$/, '').replaceAll("'../../../registry/typescript/", "'./");
-
-/** 코드 탭 원문. 그 예제 파일이 있는 플랫폼만 SwiftUI · Compose · React Native · 웹 · TypeScript 순서로. */
+/** 코드 탭 원문. 그 예제 파일이 있는 플랫폼만 SwiftUI · Compose · React Native · 웹 순서로. */
 export function exampleSources(name: string): ExampleSource[] {
   return PLATFORMS.flatMap((p) => {
     const f = FILES.find((x) => x.platform === p.id && x.name === name && x.file.endsWith(`.${p.ext}`));
-    return f ? [{ platform: p.id, label: p.label, lang: p.lang, file: f.file, code: shown(f.code) }] : [];
+    return f ? [{ platform: p.id, label: p.label, lang: p.lang, file: f.file, code: f.code.replace(/\n+$/, '') }] : [];
   });
 }

@@ -4,7 +4,7 @@ metadata:
   id: coming-popup-cell
   name: ComingPopupCell
   set: app
-  platforms: [ios]
+  platforms: [ios, android, react-native, web]
   description: 오픈 예정 팝업 카드예요. 왼쪽 이미지와 오른쪽 D-day · 팝업 이름 · 짧은 주소로 이루어져요.
 data:
   schema:

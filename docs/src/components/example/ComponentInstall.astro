@@ -2,7 +2,7 @@
 // 설치 절의 코드 카드(D-115). 두 방식을 카드 하나씩으로 보여요.
 //   way="package": 패키지로 쓰기. SwiftUI · Compose · React Native · 웹 탭에 설치 줄과 import.
 //   way="source":  직접 코딩. 구현 코드 원문(docs/registry = 패키지 소스, 원본 하나, D-108 · D-109). Button · Chip은 앱 3개(웹은 없어요, D-119),
-//                  공용 컴포넌트(8차)는 iOS · Android · TypeScript예요.
+//                  나머지는 iOS · Android · React Native · 웹 네 가지예요(9차).
 // 플랫폼 탭은 예제 카드와 같은 group이라 함께 바뀌어요. 카드마다 tabsId가 달라 탭 id가 겹치지 않아요.
 import { PLATFORMS, registrySources, type ExampleSource } from '../../../lib/examples';
 import { sourceVersion } from '../../../lib/tokens';
@@ -78,7 +78,7 @@ if (!sources.length) throw new Error(`ComponentInstall: docs/registry에 PopPang
 {
   way === 'source' && (
     <p class="pp-install-note">
-      토큰 패키지(<code>PopPangDesign</code> · <code>poppang-design-android</code> · <code>poppang-design-react-native</code>)만 받고 아래 파일을 앱에 복사해요. 예제의 컴포넌트 import 한 줄은 복사한 위치로 바꿔요. 한 앱에 패키지와 복사본을 섞지 않아요.
+      아래 파일을 앱에 복사하고 토큰 패키지만 받아요. 플랫폼마다 필요한 토큰 패키지는 파일 머리에 적어 뒀어요. 예제의 컴포넌트 import 한 줄은 복사한 위치로 바꿔요. 한 앱에 패키지와 복사본을 섞지 않아요.
     </p>
   )
 }

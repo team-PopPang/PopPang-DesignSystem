@@ -118,7 +118,7 @@ FE에는 선택형 칩이 없어요(Q4). 표시용 지역 태그(`popup-detail.t
 
 ## 홈 화면 컴포넌트 · 앱 세트 (iOS, 6차)
 
-PopPang-iOS `origin/main` `36c5d09`의 홈 화면(`Projects/Features/HomeFeatureV2/Sources/Presentation/Home/UI/`)과 DSKit(`Projects/Shared/DSKit/Sources/`)을 읽었어요. 홈 화면 코드는 원색 이름(`Color.mainOrange` 등)을 직접 써서 색은 팔레트 토큰을 가리켜요(6차 D-8). 스펙은 iOS 값만 있어 `platforms: [ios]`이고, AOS · RN · FE 열은 비워요. 판정은 사용자 승인(2026-12-01, 6차 Q3)이에요.
+PopPang-iOS `origin/main` `36c5d09`의 홈 화면(`Projects/Features/HomeFeatureV2/Sources/Presentation/Home/UI/`)과 DSKit(`Projects/Shared/DSKit/Sources/`)을 읽었어요. 홈 화면 코드는 원색 이름(`Color.mainOrange` 등)을 직접 써서 색은 팔레트 토큰을 가리켜요(6차 D-8). 값은 iOS 코드에서만 왔고 AOS · RN · FE 열은 비워요. 9차부터 네 플랫폼이 이 값을 같이 써서 스펙은 `platforms: [ios, android, react-native, web]`이에요. 판정은 사용자 승인(2026-12-01, 6차 Q3)이에요.
 
 줄 높이는 SwiftUI가 실제로 그리는 값이에요. `ppStyleFont` 계열은 1.551배, 줄 높이를 지정하지 않은 `.font(.scdream)`는 글꼴 기본 1.151배예요(6차 D-9). 그래서 판정이 `수정`이에요.
 

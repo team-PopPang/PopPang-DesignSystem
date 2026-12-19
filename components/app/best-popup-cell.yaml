@@ -4,7 +4,7 @@ metadata:
   id: best-popup-cell
   name: BestPopupCell
   set: app
-  platforms: [ios]
+  platforms: [ios, android, react-native, web]
   description: 추천 팝업 카드예요. 포스터 이미지 아래쪽 그라데이션 위에 팝업 이름과 짧은 주소를 얹어요.
 data:
   schema:

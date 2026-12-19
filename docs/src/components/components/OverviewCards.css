@@ -51,6 +51,10 @@
 [data-bleed] > .pp-overview-tile-screen {
   padding-inline: 0;
 }
+/* 두 줄 격자는 화면 폭 390에서 좌우 여백을 뺀 폭(360 = 22.5rem)이에요. */
+.pp-overview-grid-pair {
+  width: 22.5rem;
+}
 .pp-overview-stack {
   display: flex;
   flex-direction: column;

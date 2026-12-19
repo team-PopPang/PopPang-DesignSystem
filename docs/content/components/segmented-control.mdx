@@ -18,13 +18,15 @@ import ComponentInstall from '../../src/components/example/ComponentInstall.astr
 
 ## 구현 코드
 
-위 미리보기는 TypeScript 코드로 그려요. iOS · Android 코드는 같은 값을 쓰고, 컴포넌트 패키지의 소스와 같아요(0.8.0부터).
+네 플랫폼이 같은 값을 써요. 위 미리보기는 웹 코드로 그려요.
+
+패키지로는 0.8.0부터 받아요: iOS `PopPangDesignComponents`, Android `poppang-design-android-components`, React Native `poppang-design-react-native-components`, 웹 `poppang-design-react/app`. 직접 코딩하려면 아래 코드를 복사해요.
 
 <ComponentInstall id="segmented-control" way="source" />
 
 ## Props
 
-TypeScript 기준이에요. iOS · Android는 이름만 플랫폼에 맞게 달라요.
+웹 기준이에요. iOS · Android는 이름만 플랫폼에 맞게 달라요.
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
@@ -37,7 +39,5 @@ TypeScript 기준이에요. iOS · Android는 이름만 플랫폼에 맞게 달�
 iOS `SegmentedControlView`(`DSKit/Component/View/SegmentedControlView.swift`)예요. 찜 화면의 리스트 · 캘린더 전환에 써요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
 
 - 내용을 옆으로 밀어 넘기는 동작은 넣지 않았어요. 고른 자리를 보고 아래 내용을 바꿔요.
-
-### 앱 세트
 
 <ComponentSpecBlock id="segmented-control" set="app" />

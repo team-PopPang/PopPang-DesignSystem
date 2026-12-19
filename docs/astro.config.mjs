@@ -19,9 +19,10 @@ export default defineConfig({
     // 웹 예제는 React 패키지를 빌드본(lib/) 대신 원본(src/)으로 읽어요(D-86). packages:build 없이도 문서가 빌드돼요.
     resolve: {
       alias: {
+        '@team-poppang/poppang-design-react/app': fileURLToPath(new URL('./registry/web/index.ts', import.meta.url)),
         '@team-poppang/poppang-design-react': fileURLToPath(new URL('../packages/react/src/index.ts', import.meta.url)),
-        // TypeScript 구현 코드(docs/registry/typescript)의 앱 세트 값 객체예요. 빌드본 대신 생성 파일을 바로 읽어요.
-        '@team-poppang/poppang-design-react-native': fileURLToPath(new URL('../dist/react-native/tokens.ts', import.meta.url)),
+        // 앱과 같은 모습의 웹 컴포넌트(docs/registry/web)와 그 값 객체예요. 빌드본 대신 원문과 생성 파일을 바로 읽어요.
+        '@team-poppang/poppang-design-web/app-tokens.mjs': fileURLToPath(new URL('../dist/react-native/tokens.ts', import.meta.url)),
       },
     },
   },

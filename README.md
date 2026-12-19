@@ -62,8 +62,8 @@ docs/                    문서 사이트(npm workspace, Astro + Fumadocs)
 docs/content/            쪽 MDX와 meta.json(사이드바 순서, 컴포넌트는 종류별 묶음 docs/lib/component-kinds.ts)
 docs/src/components/     토큰 표 · 스와치 · 타이포 견본 · 플랫폼 지원 표 · 컴포넌트 예제 카드
 docs/src/fonts/pretendard/  문서 글꼴 Pretendard 1.3.9(나눈 woff2 92개 · SIL OFL 1.1 LICENSE.txt)
-docs/examples/           컴포넌트 예제(web · ios · android · react-native · typescript)
-docs/registry/           컴포넌트 소스(ios · android · react-native · typescript). 앱 패키지 소스이자 직접 코딩 원문. typescript는 문서 미리보기를 그려요(패키지 아님)
+docs/examples/           컴포넌트 예제(web · ios · android · react-native)
+docs/registry/           컴포넌트 소스(ios · android · react-native · web). 패키지 소스이자 직접 코딩 원문. 문서 미리보기는 web 코드로 그려요
 docs/lib/                tokens.json · components.json · STATUS.md · 예제를 읽는 함수
 docs/checks/             빌드 결과 검사(npm run docs:check)
 Package.swift            SPM 패키지 PopPangDesign(타깃 소스 dist/ios)
@@ -207,7 +207,8 @@ PopPang-AOS `26831e2` 기준이에요. 앱 UI는 사람이 이 저장소와 앱 
 | 5차 | 앱 컴포넌트 패키지: SPM product · Android artifact · RN npm, 문서 설치 절 패키지로 쓰기 · 직접 코딩 | 이 저장소 `v0.6.0`부터 |
 | 6차 | iOS 홈 화면 컴포넌트 10개 앱 세트 스펙(`platforms: [ios]`), 문서 컴포넌트 쪽 · 종류별 사이드바 · 전체 보기(카드 격자) 쪽 | 이 저장소 `v0.7.0`부터 |
 | 7차 | llms.txt · 문서 MCP · Skill | 다음 |
-| 8차 | 공용 컴포넌트 8개: iOS · Android 패키지, TypeScript 코드로 그리는 문서 미리보기, 구현 현황 쪽 | `0.8.0` 릴리스 전 |
-| 9차 이후 | 컴포넌트 더하기(토스트 · 다이얼로그 등) | 다음 |
+| 8차 | 공용 컴포넌트 8개, 구현 현황 쪽 | `0.8.0` 릴리스 전 |
+| 9차 | 홈 · 공용 컴포넌트 18개를 iOS · Android · React Native · 웹 네 플랫폼 코드와 패키지로, 문서 미리보기는 웹 코드로 | `0.8.0` 릴리스 전 |
+| 10차 이후 | 컴포넌트 더하기(토스트 · 다이얼로그 등) | 다음 |
 
 플랫폼별 지원 상태는 [STATUS.md](STATUS.md)에 있어요.

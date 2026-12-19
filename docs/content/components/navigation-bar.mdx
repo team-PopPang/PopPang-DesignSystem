@@ -19,13 +19,15 @@ import ComponentInstall from '../../src/components/example/ComponentInstall.astr
 
 ## 구현 코드
 
-위 미리보기는 TypeScript 코드로 그려요. iOS · Android 코드는 같은 값을 쓰고, 컴포넌트 패키지의 소스와 같아요(0.8.0부터).
+네 플랫폼이 같은 값을 써요. 위 미리보기는 웹 코드로 그려요.
+
+패키지로는 0.8.0부터 받아요: iOS `PopPangDesignComponents`, Android `poppang-design-android-components`, React Native `poppang-design-react-native-components`, 웹 `poppang-design-react/app`. 직접 코딩하려면 아래 코드를 복사해요.
 
 <ComponentInstall id="navigation-bar" way="source" />
 
 ## Props
 
-TypeScript 기준이에요. iOS · Android는 이름만 플랫폼에 맞게 달라요.
+웹 기준이에요. iOS · Android는 이름만 플랫폼에 맞게 달라요.
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
@@ -39,7 +41,5 @@ TypeScript 기준이에요. iOS · Android는 이름만 플랫폼에 맞게 달�
 iOS `ppBackNavigationBar`(`DSKit/Component/Navigation/CustomNavigationBar.swift`)예요. 앱은 시스템 내비게이션 바에 이 값을 입혀요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
 
 - 구분선은 앱이 시스템 구분선을 써서 코드에 값이 없어요. 구분선 역할 색으로 정했어요.
-
-### 앱 세트
 
 <ComponentSpecBlock id="navigation-bar" set="app" />

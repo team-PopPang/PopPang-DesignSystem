@@ -11,7 +11,10 @@
       "sets": {
         "app": {
           "platforms": [
-            "ios"
+            "ios",
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -944,7 +947,10 @@
       "sets": {
         "app": {
           "platforms": [
-            "ios"
+            "ios",
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -1201,7 +1207,10 @@
       "sets": {
         "app": {
           "platforms": [
-            "ios"
+            "ios",
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -1452,7 +1461,10 @@
       "sets": {
         "app": {
           "platforms": [
-            "ios"
+            "ios",
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -1541,7 +1553,10 @@
       "sets": {
         "app": {
           "platforms": [
-            "ios"
+            "ios",
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -1654,7 +1669,10 @@
       "sets": {
         "app": {
           "platforms": [
-            "ios"
+            "ios",
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -1729,7 +1747,10 @@
       "sets": {
         "app": {
           "platforms": [
-            "ios"
+            "ios",
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -1908,7 +1929,10 @@
       "sets": {
         "app": {
           "platforms": [
-            "ios"
+            "ios",
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -2016,7 +2040,9 @@
         "app": {
           "platforms": [
             "ios",
-            "android"
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -2148,7 +2174,10 @@
       "sets": {
         "app": {
           "platforms": [
-            "ios"
+            "ios",
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -2283,7 +2312,9 @@
         "app": {
           "platforms": [
             "ios",
-            "android"
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -2418,7 +2449,9 @@
         "app": {
           "platforms": [
             "ios",
-            "android"
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -2548,7 +2581,9 @@
         "app": {
           "platforms": [
             "ios",
-            "android"
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -2771,7 +2806,9 @@
         "app": {
           "platforms": [
             "ios",
-            "android"
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -2845,7 +2882,10 @@
       "sets": {
         "app": {
           "platforms": [
-            "ios"
+            "ios",
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -2980,7 +3020,9 @@
         "app": {
           "platforms": [
             "ios",
-            "android"
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -3125,7 +3167,9 @@
         "app": {
           "platforms": [
             "ios",
-            "android"
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {
@@ -3217,7 +3261,9 @@
         "app": {
           "platforms": [
             "ios",
-            "android"
+            "android",
+            "react-native",
+            "web"
           ],
           "schema": {
             "slots": {

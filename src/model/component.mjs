@@ -9,7 +9,8 @@ import { isAlias, resolve } from './validate.mjs';
 // code: component-ref-unknown · component-ref-cross-set · component-color-literal
 //       component-slot-unknown · component-variant-unknown · component-platform-invalid
 export const SETS = ['app', 'web'];
-export const SET_PLATFORMS = { app: ['ios', 'android', 'react-native'], web: ['web'] };
+// 앱 세트의 web은 웹 스펙이 따로 없는 컴포넌트예요. 웹 코드도 앱 세트 값으로 그려서 네 플랫폼이 같은 모습이에요(9차).
+export const SET_PLATFORMS = { app: ['ios', 'android', 'react-native', 'web'], web: ['web'] };
 export const STATES = ['enabled', 'pressed', 'disabled', 'selected'];
 
 // dirs: 세트 → 컴포넌트 폴더. 없으면 <root>/components/<세트>/를 읽는다. 폴더가 없으면 그 세트는 비어 있다.
@@ -37,6 +38,12 @@ export function loadComponents(root, { dirs } = {}) {
       };
       components.push(component);
       errors.push(...validateComponent(component, meta.set, tokens));
+    }
+  }
+  // 웹 스펙이 있으면 웹 값은 거기서만 나와요. 두 곳이 다 web을 가지면 어느 값인지 알 수 없어요.
+  for (const c of components) {
+    if (c.set === 'app' && c.platforms.includes('web') && components.some((x) => x.set === 'web' && x.id === c.id)) {
+      errors.push({ code: 'component-platform-invalid', id: `${c.file} metadata.platforms`, message: `${c.id}는 웹 스펙이 따로 있어서 앱 세트에 web을 적을 수 없어요` });
     }
   }
   return { components, errors, tokens };

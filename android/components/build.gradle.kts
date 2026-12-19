@@ -1,4 +1,4 @@
-// Poppang Design Android 컴포넌트(Button · Chip · 공용 컴포넌트 8개). 문서의 직접 코딩 원문 docs/registry/android를 그대로 컴파일해 AAR로 내요(D-107 · D-108).
+// Poppang Design Android 컴포넌트(Button · Chip · 홈과 공용 컴포넌트 18개). 문서의 직접 코딩 원문 docs/registry/android를 그대로 컴파일해 AAR로 내요(D-107 · D-108).
 // 받는 앱은 com.poppang.design:poppang-design-android-components 하나로 토큰 artifact까지 받아요(api).
 import groovy.json.JsonSlurper
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget

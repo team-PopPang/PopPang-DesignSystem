@@ -3,7 +3,7 @@ import { generateComponentCss } from '../src/generators/component-css.mjs';
 import { generateComponentsJson } from '../src/generators/components-json.mjs';
 import { loadComponents } from '../src/model/component.mjs';
 import { expected, sourceVersion } from './helpers/app-model.mjs';
-import { HOME, SHARED } from './helpers/home-components.mjs';
+import { FOUR, FOUR_PLATFORMS } from './helpers/home-components.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const model = () => loadComponents(root);
@@ -19,25 +19,17 @@ describe('generator-components · components.json', () => {
 
   it('머리에 원천 버전이 있고 컴포넌트마다 세트별 platforms · schema · definitions가 있다', () => {
     expect(JSON.parse(generateComponentsJson(model(), { version: '9.9.9' })).$generated.sourceVersion).toBe('9.9.9');
-    expect(json.components.map((c) => c.id)).toEqual([...BASE, ...HOME, ...SHARED].sort());
+    expect(json.components.map((c) => c.id)).toEqual([...BASE, ...FOUR].sort());
     for (const c of json.components) {
-      if (SHARED.includes(c.id)) {
-        // 공용 컴포넌트는 iOS · Android가 같이 쓰는 앱 세트 스펙이에요(8차).
+      if (FOUR.includes(c.id)) {
+        // 홈 · 공용 컴포넌트는 네 플랫폼이 같이 쓰는 앱 세트 스펙이에요(9차).
         expect(Object.keys(c.sets)).toEqual(['app']);
-        expect(c.sets.app.platforms).toEqual(['ios', 'android']);
+        expect(c.sets.app.platforms).toEqual(FOUR_PLATFORMS);
         continue;
       }
-      if (HOME.includes(c.id)) {
-        // 홈 화면 컴포넌트는 iOS 값만 있는 앱 세트 스펙이에요(6차 D-7).
-        expect(Object.keys(c.sets)).toEqual(['app']);
-        expect(c.sets.app.platforms).toEqual(['ios']);
-        expect(Object.keys(c.sets.app.schema.slots).length).toBeGreaterThan(0);
-        continue;
-      } else {
-        expect(Object.keys(c.sets)).toEqual(['app', 'web']);
-        expect(c.sets.app.platforms).toEqual(['ios', 'android', 'react-native']);
-        expect(c.sets.web.platforms).toEqual(['web']);
-      }
+      expect(Object.keys(c.sets)).toEqual(['app', 'web']);
+      expect(c.sets.app.platforms).toEqual(['ios', 'android', 'react-native']);
+      expect(c.sets.web.platforms).toEqual(['web']);
       expect(c.sets.app.schema.slots.root).toBeDefined();
     }
   });

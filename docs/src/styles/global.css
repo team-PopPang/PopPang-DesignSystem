@@ -432,6 +432,11 @@ a {
   overflow-wrap: anywhere;
 }
 
+/* Props 절의 표에서 이름 · 타입은 낱말 가운데에서 끊지 않아요("strin g"). */
+.docs-article #props ~ table td code {
+  overflow-wrap: break-word;
+}
+
 /* 목차. 지금 읽는 절 표시는 Toc.astro에 있어요. */
 .toc {
   position: sticky;

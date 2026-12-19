@@ -8,7 +8,8 @@
     "resolveJsonModule": true,
     "paths": {
       "@team-poppang/poppang-design-react": ["../packages/react/src/index.ts"],
-      "@team-poppang/poppang-design-react-native": ["../dist/react-native/tokens.ts"]
+      "@team-poppang/poppang-design-react/app": ["./registry/web/index.ts"],
+      "@team-poppang/poppang-design-web/app-tokens.mjs": ["../dist/react-native/tokens.ts"]
     }
   }
 }

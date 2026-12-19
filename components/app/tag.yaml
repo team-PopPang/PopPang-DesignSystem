@@ -4,7 +4,7 @@ metadata:
   id: tag
   name: Tag
   set: app
-  platforms: [ios, android]
+  platforms: [ios, android, react-native, web]
   description: 팝업의 분류를 알려 주는 작은 꼬리표예요. 누를 수 없어요.
 data:
   schema:

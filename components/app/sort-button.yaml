@@ -4,7 +4,7 @@ metadata:
   id: sort-button
   name: SortButton
   set: app
-  platforms: [ios]
+  platforms: [ios, android, react-native, web]
   description: 홈 필터 머리의 정렬 버튼이에요. 고른 정렬(최신순 · 마감순 · 찜순 · 조회순)을 보여 주고, 누르면 정렬 시트를 열어요.
 data:
   schema:

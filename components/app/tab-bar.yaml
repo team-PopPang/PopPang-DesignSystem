@@ -4,7 +4,7 @@ metadata:
   id: tab-bar
   name: TabBar
   set: app
-  platforms: [ios, android]
+  platforms: [ios, android, react-native, web]
   description: 화면 맨 아래에서 앱의 큰 화면 다섯 개를 오가는 탭바예요.
 data:
   schema:

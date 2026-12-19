@@ -4,7 +4,7 @@ metadata:
   id: home-navigation-bar
   name: HomeNavigationBar
   set: app
-  platforms: [ios]
+  platforms: [ios, android, react-native, web]
   description: 홈 화면 맨 위 내비게이션 바예요. 왼쪽 "POP PANG" 글자와 오른쪽 검색 · 알림 · 제보 버튼이 있어요.
 data:
   schema:

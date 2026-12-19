@@ -4,7 +4,7 @@ metadata:
   id: search-field
   name: SearchField
   set: app
-  platforms: [ios, android]
+  platforms: [ios, android, react-native, web]
   description: 검색어를 쓰는 입력창이에요. 오른쪽에 돋보기가 있어요.
 data:
   schema:
