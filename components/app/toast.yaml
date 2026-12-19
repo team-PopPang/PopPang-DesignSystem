@@ -1,0 +1,43 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: toast
+  name: Toast
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 방금 한 일의 결과를 잠깐 알려 주는 짧은 글이에요. 화면 위에서 내려왔다가 저절로 사라져요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          minWidth: { type: dimension }
+          height: { type: dimension }
+          paddingX: { type: dimension }
+          cornerRadius: { type: dimension }
+          color: { type: color }
+          marginTop: { type: dimension }
+          duration: { type: duration }
+          visibleDuration: { type: duration }
+      label:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          minWidth: 200px
+          height: 30px
+          paddingX: $dimension.s15
+          cornerRadius: $radius.medium
+          color: $color.palette.main-white
+          marginTop: 16px
+          duration: 350ms
+          visibleDuration: 1500ms
+        label:
+          color: $color.role.text-primary
+          fontSize: $font-size.body3
+          fontWeight: $font-weight.regular

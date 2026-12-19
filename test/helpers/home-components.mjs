@@ -15,6 +15,9 @@ export const HOME = [
 // 8차 공용 컴포넌트 id(iOS DSKit 공용 UI). 값은 DSKit에서 왔어요.
 export const SHARED = ['navigation-bar', 'search-field', 'segmented-control', 'select-sheet', 'skeleton', 'tab-bar', 'tag', 'text-field'];
 
+// 10차 공용 컴포넌트 id(iOS 화면 파일과 DSKit에서 뽑은 부품).
+export const SCREEN = ['calendar', 'empty-state', 'icon-button', 'keyword-chip', 'list-item', 'list-popup-cell', 'page-indicator', 'progress-bar', 'switch', 'toast'];
+
 // 앱 세트 값 하나로 iOS · Android · React Native · 웹을 모두 그리는 컴포넌트(9차).
-export const FOUR = [...HOME, ...SHARED];
+export const FOUR = [...HOME, ...SHARED, ...SCREEN];
 export const FOUR_PLATFORMS = ['ios', 'android', 'react-native', 'web'];

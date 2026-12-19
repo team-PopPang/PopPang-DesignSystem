@@ -1,0 +1,65 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: empty-state
+  name: EmptyState
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 보여 줄 내용이 없을 때 빈 자리에 두는 안내예요. 할 수 있는 일이 있으면 버튼을 하나 둬요.
+data:
+  schema:
+    slots:
+      icon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+      title:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: number }
+          marginTop: { type: dimension }
+      action:
+        properties:
+          marginTop: { type: dimension }
+          height: { type: dimension }
+          paddingX: { type: dimension }
+          color: { type: color }
+          scale: { type: number }
+          opacity: { type: number }
+          duration: { type: duration }
+      actionLabel:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        icon:
+          size: 50px
+          color: $color.role.text-tertiary
+        title:
+          color: $color.role.text-primary
+          fontSize: $font-size.body2
+          fontWeight: $font-weight.medium
+          lineHeight: 1.551
+          letterSpacing: $letter-spacing.ratio
+          marginTop: $dimension.s10
+        action:
+          marginTop: 16px
+          height: 40px
+          paddingX: $dimension.s20
+          color: $color.role.brand
+        actionLabel:
+          color: $color.role.background
+          fontSize: $font-size.body2
+          fontWeight: $font-weight.medium
+      pressed:
+        action:
+          scale: 0.95
+          opacity: 0.85
+          duration: 100ms

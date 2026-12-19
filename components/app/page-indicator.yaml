@@ -1,0 +1,35 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: page-indicator
+  name: PageIndicator
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 옆으로 넘기는 화면에서 지금 몇 번째인지 알려 주는 점이에요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          gap: { type: dimension }
+      dot:
+        properties:
+          width: { type: dimension }
+          height: { type: dimension }
+          color: { type: color }
+          duration: { type: duration }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          gap: $dimension.s10
+        dot:
+          width: $dimension.s8
+          height: $dimension.s8
+          color: $color.role.border
+          duration: 500ms
+      selected:
+        dot:
+          width: 17px
+          color: $color.role.text-primary

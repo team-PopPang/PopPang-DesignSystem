@@ -519,3 +519,234 @@ iOS `SortButtonSheet`(`DSKit/Component/Button/SortButton.swift:66-122`)예요. �
 | `select-sheet` | app | `base:selected` | `radio.strokeColor` | 에셋 `circle_filled` (`circle_filled.imageset`) | — | — | — | `$color.role.brand` | 채택 | 고르면 원 전체를 채우고 가운데만 비워요 |
 | `select-sheet` | app | `base:selected` | `radio.color` | 에셋 `circle_filled` (`circle_filled.imageset`) | — | — | — | `$color.role.brand` | 채택 |  |
 | `select-sheet` | app | `base:selected` | `radio.dotColor` | 에셋 `circle_filled` 가운데 (`circle_filled.imageset`) | — | — | — | `$color.role.background` | 채택 |  |
+
+## 화면에서 뽑은 공용 컴포넌트 · 앱 세트 (iOS, 10차)
+
+PopPang-iOS `origin/main` `36c5d09`에서 두 화면 이상이 쓰거나 Seed Design에도 있는 화면 부품 10개예요. DSKit에 따로 있는 것(IconButton · Calendar · KeywordChip)과 화면 파일 안에 있는 것을 함께 뽑았어요. 값은 iOS 기준이고(1차 D-14), 색은 역할 토큰을 가리켜요. AOS · RN · FE의 지금 값은 비교하지 않아서 그 열은 비워요. 판정은 AI 제안이고 사용자 확인 전이에요(2026-12-20).
+
+### IconButton (`icon-button`)
+
+iOS `IconButton`(`DSKit/Component/Button/IconButton.swift`)이에요. 캘린더 · 찜 · 홈 · 마이페이지의 위쪽 바가 써요. 누를 때 모습은 `PressableButtonStyle`이 정해요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `icon-button` | app | `base:enabled` | `root.padding` | 10 (`IconButton.swift:28, :36`) | — | — | — | `$dimension.s10` | 채택 | 그림 바깥까지 누르는 영역이에요 |
+| `icon-button` | app | `base:enabled` | `root.cornerRadius` | 6 (`IconButton.swift:29, :37`) | — | — | — | `6px` | 채택 | 반경 토큰에 6이 없어요 |
+| `icon-button` | app | `base:enabled` | `icon.size` | 20 (`IconButton.swift:12`) | — | — | — | `$dimension.s20` | 채택 | 기본값. 검색 그림은 25로 넘겨요 |
+| `icon-button` | app | `base:enabled` | `icon.color` | 에셋 `Bell` 색 (`Bell.imageset`) | — | — | — | `$color.role.text-primary` | 채택 | 에셋 그림의 색은 #333333이에요 |
+| `icon-button` | app | `base:pressed` | `root.scale` | 0.95 (`PressableButtonStyle.swift:16`) | — | — | — | `0.95` | 채택 |  |
+| `icon-button` | app | `base:pressed` | `root.opacity` | 0.85 (`PressableButtonStyle.swift:17`) | — | — | — | `0.85` | 채택 |  |
+| `icon-button` | app | `base:pressed` | `root.duration` | easeInOut 0.1초 (`PressableButtonStyle.swift:18`) | — | — | — | `100ms` | 채택 |  |
+
+### ListItem (`list-item`)
+
+iOS 마이페이지의 `NavigationButton`(`ProfileFeatureView.swift:315-409`)과 키워드 알림 줄(`:55-76`)이에요. `size`의 `large`는 맨 위 닉네임 줄이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `list-item` | app | `base:enabled` | `root.paddingX` | 24 (`ProfileFeatureView.swift:49, :76, :81`) | — | — | — | `$dimension.s24` | 채택 |  |
+| `list-item` | app | `base:enabled` | `root.paddingY` | 줄 사이 20 (`ProfileFeatureView.swift:40`) | — | — | — | `$dimension.s10` | 수정 | 줄 사이 20을 위아래 10씩 나눠 누르는 영역에 넣었어요 |
+| `list-item` | app | `base:enabled` | `root.gap` | `HStack` 기본 간격 (`ProfileFeatureView.swift:370`) | — | — | — | `$dimension.s8` | 수정 | 코드에 값이 없어요. 글자가 길 때 오른쪽과 떨어지는 폭이에요 |
+| `list-item` | app | `base:enabled` | `title.color` | `subBlack` #000000 (`ProfileFeatureView.swift:336`) | — | — | — | `$color.role.text-strong` | 채택 |  |
+| `list-item` | app | `base:enabled` | `title.fontSize` | 12 (`ProfileFeatureView.swift:335`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `list-item` | app | `base:enabled` | `title.fontWeight` | `.regular` (`ProfileFeatureView.swift:334`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `list-item` | app | `base:enabled` | `title.lineHeight` | ppStyleFont 기본 1.4 (`ProfileFeatureView.swift:373`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(6차 D-9) |
+| `list-item` | app | `base:enabled` | `title.letterSpacing` | ppStyleFont 기본 0.02em (`ProfileFeatureView.swift:373`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `list-item` | app | `base:enabled` | `description.color` | `subBlack` #000000 (`ProfileFeatureView.swift:380`) | — | — | — | `$color.role.text-strong` | 채택 |  |
+| `list-item` | app | `base:enabled` | `description.fontSize` | 10 (`ProfileFeatureView.swift:60, :377`) | — | — | — | `$font-size.caption2` | 채택 |  |
+| `list-item` | app | `base:enabled` | `description.fontWeight` | `.light` (`ProfileFeatureView.swift:60, :377`) | — | — | — | `$font-weight.light` | 채택 |  |
+| `list-item` | app | `base:enabled` | `description.lineHeight` | ppStyleFont 기본 1.4 (`ProfileFeatureView.swift:60`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(6차 D-9) |
+| `list-item` | app | `base:enabled` | `description.letterSpacing` | ppStyleFont 기본 0.02em (`ProfileFeatureView.swift:60`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `list-item` | app | `base:enabled` | `arrowIcon.size` | 16 (`ProfileFeatureView.swift:388`) | — | — | — | `16px` | 채택 | 간격 토큰에 16이 없어요 |
+| `list-item` | app | `base:enabled` | `arrowIcon.color` | 에셋 `navigationButton` #AAAAAA (`navigationButton.imageset`) | — | — | — | `$color.role.text-tertiary` | 채택 |  |
+| `list-item` | app | `size=large:enabled` | `title.fontSize` | 15 (`ProfileFeatureView.swift:45`) | — | — | — | `$font-size.body1` | 채택 |  |
+| `list-item` | app | `size=large:enabled` | `title.fontWeight` | `.bold` (`ProfileFeatureView.swift:44`) | — | — | — | `$font-weight.bold` | 채택 |  |
+
+### Switch (`switch`)
+
+iOS 마이페이지 키워드 알림 줄의 시스템 `Toggle`(`ProfileFeatureView.swift:65-74`)이에요. 앱 코드에 있는 값은 켠 색뿐이라, 나머지는 iOS 18 시스템 스위치 크기를 옮긴 제안이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `switch` | app | `base:enabled` | `root.width` | 시스템 `Toggle` (`ProfileFeatureView.swift:65`) | — | — | — | `51px` | 수정 | 코드에 값이 없어요. iOS 18 시스템 스위치 크기예요 |
+| `switch` | app | `base:enabled` | `root.height` | 시스템 `Toggle` (`ProfileFeatureView.swift:65`) | — | — | — | `31px` | 수정 | 코드에 값이 없어요. iOS 18 시스템 스위치 크기예요 |
+| `switch` | app | `base:enabled` | `root.padding` | 시스템 `Toggle` (`ProfileFeatureView.swift:65`) | — | — | — | `2px` | 수정 | 손잡이와 가장자리 사이예요 |
+| `switch` | app | `base:enabled` | `root.color` | 시스템 `Toggle` (`ProfileFeatureView.swift:65`) | — | — | — | `$color.role.divider` | 수정 | 시스템 회색은 토큰에 없어 가장 가까운 #EEEEEE |
+| `switch` | app | `base:enabled` | `root.duration` | 시스템 `Toggle` (`ProfileFeatureView.swift:65`) | — | — | — | `200ms` | 수정 | 코드에 값이 없어요 |
+| `switch` | app | `base:enabled` | `thumb.size` | 시스템 `Toggle` (`ProfileFeatureView.swift:65`) | — | — | — | `27px` | 수정 | 높이 31에서 양쪽 2를 뺀 크기예요 |
+| `switch` | app | `base:enabled` | `thumb.color` | 시스템 `Toggle` (`ProfileFeatureView.swift:65`) | — | — | — | `$color.role.background` | 수정 | 시스템 흰색이에요 |
+| `switch` | app | `base:enabled` | `thumb.shadowColor` | 시스템 `Toggle` (`ProfileFeatureView.swift:65`) | — | — | — | `$color.role.text-strong` | 수정 |  |
+| `switch` | app | `base:enabled` | `thumb.shadowOpacity` | 시스템 `Toggle` (`ProfileFeatureView.swift:65`) | — | — | — | `0.15` | 수정 | 옅은 회색 위 흰 손잡이가 보이게 해요 |
+| `switch` | app | `base:enabled` | `thumb.shadowY` | 시스템 `Toggle` (`ProfileFeatureView.swift:65`) | — | — | — | `3px` | 수정 |  |
+| `switch` | app | `base:enabled` | `thumb.shadowBlur` | 시스템 `Toggle` (`ProfileFeatureView.swift:65`) | — | — | — | `$dimension.s8` | 수정 |  |
+| `switch` | app | `base:selected` | `root.color` | `mainOrange` #FF7A00 (`ProfileFeatureView.swift:73`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `switch` | app | `base:disabled` | `root.opacity` | 시스템 `Toggle` (`ProfileFeatureView.swift:74`) | — | — | — | `0.5` | 수정 | 코드에 값이 없어요 |
+
+### Calendar (`calendar`)
+
+iOS `CustomCalendar`(`DSKit/Component/Calendar/CustomCalendar.swift`)예요. 캘린더 화면과 찜 화면이 써요. 달을 넘기면 그 달에서 오늘과 같은 날을 골라요(그날이 없으면 마지막 날).
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `calendar` | app | `base:enabled` | `root.paddingX` | `.contentPadding` 15 (`CustomCalendar.swift:42`) | — | — | — | `$dimension.screen-horizontal` | 채택 |  |
+| `calendar` | app | `base:enabled` | `header.paddingX` | 10 (`CustomCalendar.swift:32`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `calendar` | app | `base:enabled` | `title.color` | `mainBlack` #333333 (`CustomCalendar.swift:83`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `calendar` | app | `base:enabled` | `title.fontSize` | 17 (`CustomCalendar.swift:82`) | — | — | — | `$font-size.title3` | 채택 |  |
+| `calendar` | app | `base:enabled` | `title.fontWeight` | `.medium` (`CustomCalendar.swift:82`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `calendar` | app | `base:enabled` | `title.lineHeight` | ppStyleFont 기본 1.4 (`CustomCalendar.swift:82`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(6차 D-9) |
+| `calendar` | app | `base:enabled` | `title.letterSpacing` | ppStyleFont 기본 0.02em (`CustomCalendar.swift:82`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `calendar` | app | `base:enabled` | `arrowIcon.size` | 시스템 글꼴 20 (`CustomCalendar.swift:75, :91`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `calendar` | app | `base:enabled` | `arrowIcon.color` | `mainBlack` #333333 (`CustomCalendar.swift:76, :92`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `calendar` | app | `base:enabled` | `weekday.marginTop` | 20 + `VStack` 기본 간격 8 (`CustomCalendar.swift:22, :34`) | — | — | — | `28px` | 수정 | 두 간격을 더했어요 |
+| `calendar` | app | `base:enabled` | `weekday.color` | `mainGray2` #AAAAAA (`CustomCalendar.swift:120`) | — | — | — | `$color.role.text-tertiary` | 채택 |  |
+| `calendar` | app | `base:enabled` | `weekday.fontSize` | 12 (`CustomCalendar.swift:119`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `calendar` | app | `base:enabled` | `weekday.fontWeight` | `.regular` (`CustomCalendar.swift:119`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `calendar` | app | `base:enabled` | `weekday.lineHeight` | ppStyleFont 기본 1.4 (`CustomCalendar.swift:119`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(6차 D-9) |
+| `calendar` | app | `base:enabled` | `weekday.letterSpacing` | ppStyleFont 기본 0.02em (`CustomCalendar.swift:119`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `calendar` | app | `base:enabled` | `grid.columns` | 7 (`CustomCalendar.swift:133`) | — | — | — | `7` | 채택 |  |
+| `calendar` | app | `base:enabled` | `grid.marginTop` | `VStack` 기본 간격 8 (`CustomCalendar.swift:22`) | — | — | — | `$dimension.s8` | 수정 | 코드에 값이 없어 SwiftUI 기본 간격을 적었어요 |
+| `calendar` | app | `base:enabled` | `grid.gap` | 15 (`CustomCalendar.swift:136`) | — | — | — | `$dimension.s15` | 채택 | 줄 사이 간격 |
+| `calendar` | app | `base:enabled` | `cell.height` | 43 (`CustomCalendar.swift:216`) | — | — | — | `43px` | 수정 | 원 28 · 간격 5 · 건수 10을 더한 높이예요. 43을 넘겨 위로 밀리던 아래 빈칸 10(:212)은 뺐어요 |
+| `calendar` | app | `base:enabled` | `cell.gap` | 5 (`CustomCalendar.swift:190`) | — | — | — | `$dimension.s5` | 채택 | 원과 건수 사이 |
+| `calendar` | app | `base:enabled` | `day.size` | 28 (`CustomCalendar.swift:195`) | — | — | — | `28px` | 채택 | 고른 날 원의 크기 |
+| `calendar` | app | `base:enabled` | `dayLabel.color` | `mainBlack` #333333 (`CustomCalendar.swift:199`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `calendar` | app | `base:enabled` | `dayLabel.fontSize` | 12 (`CustomCalendar.swift:198`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `calendar` | app | `base:enabled` | `dayLabel.fontWeight` | `.bold` (`CustomCalendar.swift:198`) | — | — | — | `$font-weight.bold` | 채택 |  |
+| `calendar` | app | `base:enabled` | `dayLabel.letterSpacing` | ppStyleFont 기본 0.02em (`CustomCalendar.swift:198`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `calendar` | app | `base:enabled` | `countLabel.color` | `mainOrange` #FF7A00 (`CustomCalendar.swift:205`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `calendar` | app | `base:enabled` | `countLabel.fontSize` | 8 (`CustomCalendar.swift:204`) | — | — | — | `8px` | 채택 | 글자 크기 토큰에 8이 없어요 |
+| `calendar` | app | `base:enabled` | `countLabel.fontWeight` | `.medium` (`CustomCalendar.swift:204`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `calendar` | app | `base:enabled` | `countLabel.letterSpacing` | ppStyleFont 기본 0.02em (`CustomCalendar.swift:204`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `calendar` | app | `base:enabled` | `countLabel.height` | 10 (`CustomCalendar.swift:206`) | — | — | — | `$dimension.s10` | 채택 | 건수가 없는 날도 자리를 비워 둬요 |
+| `calendar` | app | `base:selected` | `day.color` | `mainOrange` #FF7A00 (`CustomCalendar.swift:194`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `calendar` | app | `base:selected` | `dayLabel.color` | `mainWhite` #F1F1F1 (`CustomCalendar.swift:199`) | — | — | — | `$color.role.text-on-brand` | 채택 |  |
+
+### ListPopupCell (`list-popup-cell`)
+
+iOS `CalendarPopupCell`(`CalendarFeatureV2/Sources/Presentation/CalendarFeatureView.swift:233-306`)이에요. 찜 화면의 `FavoriteCalendarPopupCell`과 알림 화면의 `AlertPopupCell`이 같은 모습이에요(알림은 주소 위 여백이 10 더 있어요).
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `list-popup-cell` | app | `base:enabled` | `image.width` | 106 (`CalendarFeatureView.swift:249`) | — | — | — | `106px` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `image.height` | 133 (`CalendarFeatureView.swift:249`) | — | — | — | `133px` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `image.placeholderColor` | `mainGray3` #CCCCCC (`CalendarFeatureView.swift:244`) | — | — | — | `$color.palette.main-gray3` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `content.marginLeft` | 18 (`CalendarFeatureView.swift:299`) | — | — | — | `18px` | 채택 | 간격 토큰에 18이 없어요 |
+| `list-popup-cell` | app | `base:enabled` | `content.paddingY` | 10 (`CalendarFeatureView.swift:300`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `address.color` | `mainBlack` #333333 (`CalendarFeatureView.swift:255`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `address.fontSize` | 12 (`CalendarFeatureView.swift:254`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `address.fontWeight` | `.regular` (`CalendarFeatureView.swift:254`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `address.lineHeight` | 지정 없음 = 글꼴 기본 (`CalendarFeatureView.swift:254`) | — | — | — | `1.151` | 수정 | S-CoreDream 기본 줄 높이 1.151배(6차 D-9) |
+| `list-popup-cell` | app | `base:enabled` | `name.color` | `mainBlack` #333333 (`CalendarFeatureView.swift:259`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `name.fontSize` | 14 (`CalendarFeatureView.swift:258`) | — | — | — | `$font-size.body2` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `name.fontWeight` | `.medium` (`CalendarFeatureView.swift:258`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `name.lineHeight` | 지정 없음 = 글꼴 기본 (`CalendarFeatureView.swift:258`) | — | — | — | `1.151` | 수정 | S-CoreDream 기본 줄 높이 1.151배(6차 D-9) |
+| `list-popup-cell` | app | `base:enabled` | `name.maxLines` | 1 (`CalendarFeatureView.swift:260`) | — | — | — | `1` | 채택 | 넘치면 끝을 …로 줄여요 |
+| `list-popup-cell` | app | `base:enabled` | `name.marginTop` | 5 (`CalendarFeatureView.swift:262`) | — | — | — | `$dimension.s5` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `period.color` | `mainGray` #777777 (`CalendarFeatureView.swift:266`) | — | — | — | `$color.role.text-secondary` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `period.fontSize` | 12 (`CalendarFeatureView.swift:265`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `period.fontWeight` | `.regular` (`CalendarFeatureView.swift:265`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `period.lineHeight` | ppStyleFont 기본 1.4 (`CalendarFeatureView.swift:265`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(6차 D-9) |
+| `list-popup-cell` | app | `base:enabled` | `period.letterSpacing` | −1pt 고정 (`CalendarFeatureView.swift:265`) | — | — | — | `-1px` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `period.marginTop` | 5 (`CalendarFeatureView.swift:267`) | — | — | — | `$dimension.s5` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `stats.gap` | 5 (`CalendarFeatureView.swift:271, :285`) | — | — | — | `$dimension.s5` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `viewCount.iconSize` | 12 (`CalendarFeatureView.swift:277`) | — | — | — | `$dimension.s12` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `viewCount.iconColor` | 에셋 `viewCount` #666666 (`viewCount.imageset`) | — | — | — | `$color.role.text-secondary` | 수정 | #666666은 토큰에 없어 가장 가까운 #777777 |
+| `list-popup-cell` | app | `base:enabled` | `viewCount.color` | 지정 없음 = 시스템 글자색 (`CalendarFeatureView.swift:279`) | — | — | — | `$color.role.text-strong` | 수정 | 코드에 값이 없어요. 라이트 시스템 글자색인 검정으로 둬요 |
+| `list-popup-cell` | app | `base:enabled` | `viewCount.fontSize` | 9 (`CalendarFeatureView.swift:280`) | — | — | — | `$font-size.caption3` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `viewCount.fontWeight` | `.regular` (`CalendarFeatureView.swift:280`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `viewCount.lineHeight` | ppStyleFont 기본 1.4 (`CalendarFeatureView.swift:280`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(6차 D-9) |
+| `list-popup-cell` | app | `base:enabled` | `viewCount.letterSpacing` | ppStyleFont 기본 0.02em (`CalendarFeatureView.swift:280`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `favoriteCount.iconSize` | 12 (`CalendarFeatureView.swift:290`) | — | — | — | `$dimension.s12` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `favoriteCount.color` | `mainGray` #777777 (`CalendarFeatureView.swift:296`) | — | — | — | `$color.role.text-secondary` | 채택 | 그림과 숫자에 같은 색을 칠해요 |
+| `list-popup-cell` | app | `base:enabled` | `favoriteCount.fontSize` | 9 (`CalendarFeatureView.swift:293`) | — | — | — | `$font-size.caption3` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `favoriteCount.fontWeight` | `.regular` (`CalendarFeatureView.swift:293`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `list-popup-cell` | app | `base:enabled` | `favoriteCount.lineHeight` | ppStyleFont 기본 1.4 (`CalendarFeatureView.swift:293`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(6차 D-9) |
+| `list-popup-cell` | app | `base:enabled` | `favoriteCount.letterSpacing` | ppStyleFont 기본 0.02em (`CalendarFeatureView.swift:293`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `list-popup-cell` | app | `base:selected` | `favoriteCount.color` | `mainOrange` #FF7A00 (`CalendarFeatureView.swift:296`) | — | — | — | `$color.role.brand` | 채택 | 찜한 팝업 |
+
+### KeywordChip (`keyword-chip`)
+
+iOS `SearchFlowButton`(`DSKit/Component/Layout/SearchFlowLayout.swift:3-41`)이에요. 검색 화면과 알림 키워드 화면이 써요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `keyword-chip` | app | `base:enabled` | `root.paddingLeft` | 14 (`SearchFlowLayout.swift:33`) | — | — | — | `14px` | 채택 | 간격 토큰에 14가 없어요 |
+| `keyword-chip` | app | `base:enabled` | `root.gap` | 20 (`SearchFlowLayout.swift:20`) | — | — | — | `$dimension.s20` | 채택 | 글자와 지우기 버튼 사이 |
+| `keyword-chip` | app | `base:enabled` | `root.cornerRadius` | 20 (`SearchFlowLayout.swift:35`) | — | — | — | `20px` | 채택 | 반경 토큰에 20이 없어요 |
+| `keyword-chip` | app | `base:enabled` | `root.strokeWidth` | 1.5 (`SearchFlowLayout.swift:36`) | — | — | — | `1.5px` | 채택 |  |
+| `keyword-chip` | app | `base:enabled` | `root.strokeColor` | `mainGray5` #EEEEEE (`SearchFlowLayout.swift:37`) | — | — | — | `$color.role.divider` | 채택 |  |
+| `keyword-chip` | app | `base:enabled` | `label.color` | `mainBlack` #333333 (`SearchFlowLayout.swift:23`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `keyword-chip` | app | `base:enabled` | `label.fontSize` | 9 (`SearchFlowLayout.swift:22`) | — | — | — | `$font-size.caption3` | 채택 |  |
+| `keyword-chip` | app | `base:enabled` | `label.fontWeight` | `.regular` (`SearchFlowLayout.swift:22`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `keyword-chip` | app | `base:enabled` | `label.lineHeight` | 지정 없음 = 글꼴 기본 (`SearchFlowLayout.swift:22`) | — | — | — | `1.151` | 수정 | S-CoreDream 기본 줄 높이 1.151배(6차 D-9) |
+| `keyword-chip` | app | `base:enabled` | `removeButton.padding` | 5 (`SearchFlowLayout.swift:30`) | — | — | — | `$dimension.s5` | 채택 |  |
+| `keyword-chip` | app | `base:enabled` | `removeIcon.size` | 25 (`SearchFlowLayout.swift:28`) | — | — | — | `25px` | 채택 | 그림 파일에 여백이 있어 엑스는 7쯤으로 보여요 |
+| `keyword-chip` | app | `base:enabled` | `removeIcon.color` | `mainBlack` #333333 (`SearchFlowLayout.swift:29`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+
+### PageIndicator (`page-indicator`)
+
+iOS 온보딩의 `pageIndicator()`(`OnboardingFeatureV2/Sources/Presentation/OnboardingFeatureView.swift:62-71`)예요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `page-indicator` | app | `base:enabled` | `root.gap` | 10 (`OnboardingFeatureView.swift:63`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `page-indicator` | app | `base:enabled` | `dot.width` | 8 (`OnboardingFeatureView.swift:67`) | — | — | — | `$dimension.s8` | 채택 |  |
+| `page-indicator` | app | `base:enabled` | `dot.height` | 8 (`OnboardingFeatureView.swift:67`) | — | — | — | `$dimension.s8` | 채택 | 양 끝이 둥글어요 |
+| `page-indicator` | app | `base:enabled` | `dot.color` | `onboardingDot` #D9D9D9 (`OnboardingFeatureView.swift:66`) | — | — | — | `$color.role.border` | 수정 | #D9D9D9는 토큰에 없어 가장 가까운 #CCCCCC |
+| `page-indicator` | app | `base:enabled` | `dot.duration` | easeInOut 0.5초 (`OnboardingFeatureView.swift:70`) | — | — | — | `500ms` | 채택 |  |
+| `page-indicator` | app | `base:selected` | `dot.width` | 17 (`OnboardingFeatureView.swift:67`) | — | — | — | `17px` | 채택 |  |
+| `page-indicator` | app | `base:selected` | `dot.color` | `mainBlack` #333333 (`OnboardingFeatureView.swift:66`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+
+### ProgressBar (`progress-bar`)
+
+iOS 회원가입 머리의 `progressBar`(`AuthFeatureV2/Sources/Presentation/RegisterComponents.swift:176-187`)예요. 앱은 폭을 270으로 고정하지만, 여기서는 놓인 자리의 폭을 채워요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `progress-bar` | app | `base:enabled` | `track.height` | 4 (`RegisterComponents.swift:9`) | — | — | — | `$dimension.s4` | 채택 | 양 끝이 둥글어요 |
+| `progress-bar` | app | `base:enabled` | `track.color` | `registerTrack` #EDEDED (`RegisterComponents.swift:180`) | — | — | — | `$color.role.divider` | 수정 | #EDEDED는 토큰에 없어 가장 가까운 #EEEEEE |
+| `progress-bar` | app | `base:enabled` | `indicator.color` | `mainOrange` #FF7A00 (`RegisterComponents.swift:182`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `progress-bar` | app | `base:enabled` | `indicator.duration` | easeInOut 0.3초 (`RegisterComponents.swift:186`) | — | — | — | `300ms` | 채택 |  |
+
+### EmptyState (`empty-state`)
+
+iOS 검색 화면의 "검색결과가 없습니다."(`SearchFeatureView.swift:72-85`)예요. 버튼은 팝업 상세의 "팝업을 찾을 수 없어요"(`PopupDetailFeatureView.swift:186-212`)에서 왔어요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `empty-state` | app | `base:enabled` | `icon.size` | 50 (`SearchFeatureView.swift:77`) | — | — | — | `50px` | 채택 |  |
+| `empty-state` | app | `base:enabled` | `icon.color` | 에셋 `noResult` #AAAAAA (`noResult.imageset`) | — | — | — | `$color.role.text-tertiary` | 채택 |  |
+| `empty-state` | app | `base:enabled` | `title.color` | `mainBlack` #333333 (`SearchFeatureView.swift:81`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `empty-state` | app | `base:enabled` | `title.fontSize` | 14 (`SearchFeatureView.swift:80`) | — | — | — | `$font-size.body2` | 채택 |  |
+| `empty-state` | app | `base:enabled` | `title.fontWeight` | `.medium` (`SearchFeatureView.swift:80`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `empty-state` | app | `base:enabled` | `title.lineHeight` | ppStyleFont 기본 1.4 (`SearchFeatureView.swift:80`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(6차 D-9) |
+| `empty-state` | app | `base:enabled` | `title.letterSpacing` | ppStyleFont 기본 0.02em (`SearchFeatureView.swift:80`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `empty-state` | app | `base:enabled` | `title.marginTop` | 10 (`SearchFeatureView.swift:82`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `empty-state` | app | `base:enabled` | `action.marginTop` | 16 (`PopupDetailFeatureView.swift:187`) | — | — | — | `16px` | 채택 | 간격 토큰에 16이 없어요 |
+| `empty-state` | app | `base:enabled` | `action.height` | 40 (`PopupDetailFeatureView.swift:204`) | — | — | — | `40px` | 채택 | 양 끝이 둥글어요 |
+| `empty-state` | app | `base:enabled` | `action.paddingX` | 20 (`PopupDetailFeatureView.swift:203`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `empty-state` | app | `base:enabled` | `action.color` | `mainOrange` #FF7A00 (`PopupDetailFeatureView.swift:205`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `empty-state` | app | `base:enabled` | `actionLabel.color` | `subWhite` #FFFFFF (`PopupDetailFeatureView.swift:202`) | — | — | — | `$color.role.background` | 채택 |  |
+| `empty-state` | app | `base:enabled` | `actionLabel.fontSize` | 14 (`PopupDetailFeatureView.swift:201`) | — | — | — | `$font-size.body2` | 채택 |  |
+| `empty-state` | app | `base:enabled` | `actionLabel.fontWeight` | `.medium` (`PopupDetailFeatureView.swift:201`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `empty-state` | app | `base:pressed` | `action.scale` | 0.95 (`PressableButtonStyle.swift:16`) | — | — | — | `0.95` | 채택 |  |
+| `empty-state` | app | `base:pressed` | `action.opacity` | 0.85 (`PressableButtonStyle.swift:17`) | — | — | — | `0.85` | 채택 |  |
+| `empty-state` | app | `base:pressed` | `action.duration` | easeInOut 0.1초 (`PressableButtonStyle.swift:18`) | — | — | — | `100ms` | 채택 |  |
+
+### Toast (`toast`)
+
+iOS 팝업 상세에서 주소를 복사하면 나오는 "복사되었습니다."(`PopupDetailFeatureView.swift:82-99`)예요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `toast` | app | `base:enabled` | `root.minWidth` | 폭 200 고정 (`PopupDetailFeatureView.swift:85`) | — | — | — | `200px` | 수정 | 고정하면 긴 글이 잘려서 가장 좁은 폭으로 바꿨어요 |
+| `toast` | app | `base:enabled` | `root.height` | 30 (`PopupDetailFeatureView.swift:85`) | — | — | — | `30px` | 채택 |  |
+| `toast` | app | `base:enabled` | `root.paddingX` | 없음 (`PopupDetailFeatureView.swift:85`) | — | — | — | `$dimension.s15` | 수정 | 긴 글일 때 양옆 여백이에요 |
+| `toast` | app | `base:enabled` | `root.cornerRadius` | 10 (`PopupDetailFeatureView.swift:87`) | — | — | — | `$radius.medium` | 채택 |  |
+| `toast` | app | `base:enabled` | `root.color` | `mainWhite` #F1F1F1 (`PopupDetailFeatureView.swift:86`) | — | — | — | `$color.palette.main-white` | 채택 |  |
+| `toast` | app | `base:enabled` | `root.marginTop` | 16 (`PopupDetailFeatureView.swift:88`) | — | — | — | `16px` | 채택 | 화면 윗변에서 떨어지는 간격 |
+| `toast` | app | `base:enabled` | `root.duration` | `withAnimation` 기본 (`PopupDetailFeatureView.swift:95`) | — | — | — | `350ms` | 수정 | SwiftUI 기본 움직임 길이예요 |
+| `toast` | app | `base:enabled` | `root.visibleDuration` | 1.5초 (`PopupDetailFeatureView.swift:94`) | — | — | — | `1500ms` | 채택 | 보이는 시간 |
+| `toast` | app | `base:enabled` | `label.color` | 지정 없음 = 시스템 글자색 (`PopupDetailFeatureView.swift:84`) | — | — | — | `$color.role.text-primary` | 수정 | 코드에 값이 없어요. 본문 글자색으로 둬요 |
+| `toast` | app | `base:enabled` | `label.fontSize` | 지정 없음 = 시스템 17 (`PopupDetailFeatureView.swift:84`) | — | — | — | `$font-size.body3` | 수정 | 앱 글꼴이 아닌 시스템 글꼴이에요. 높이 30에 맞춰 13으로 둬요 |
+| `toast` | app | `base:enabled` | `label.fontWeight` | 지정 없음 (`PopupDetailFeatureView.swift:84`) | — | — | — | `$font-weight.regular` | 수정 | body3의 기본 굵기예요 |

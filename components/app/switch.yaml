@@ -1,0 +1,50 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: switch
+  name: Switch
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 바로 켜고 끄는 설정에 쓰는 스위치예요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          width: { type: dimension }
+          height: { type: dimension }
+          padding: { type: dimension }
+          color: { type: color }
+          duration: { type: duration }
+          opacity: { type: number }
+      thumb:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+          shadowColor: { type: color }
+          shadowOpacity: { type: number }
+          shadowY: { type: dimension }
+          shadowBlur: { type: dimension }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          width: 51px
+          height: 31px
+          padding: 2px
+          color: $color.role.divider
+          duration: 200ms
+        thumb:
+          size: 27px
+          color: $color.role.background
+          shadowColor: $color.role.text-strong
+          shadowOpacity: 0.15
+          shadowY: 3px
+          shadowBlur: $dimension.s8
+      selected:
+        root:
+          color: $color.role.brand
+      disabled:
+        root:
+          opacity: 0.5

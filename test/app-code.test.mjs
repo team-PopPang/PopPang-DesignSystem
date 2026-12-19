@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { loadComponents } from '../src/model/component.mjs';
 import { FOUR } from './helpers/home-components.mjs';
 
-// 홈 · 공용 컴포넌트 18개의 iOS · Android · React Native · 웹 구현 코드가 스펙 값을 따르는지 봐요(8차 · 9차). 컴파일은 snippets:check · --swift · Gradle이 봐요.
+// 홈 · 공용 컴포넌트 28개의 iOS · Android · React Native · 웹 구현 코드가 스펙 값을 따르는지 봐요(8차 · 9차 · 10차). 컴파일은 snippets:check · --swift · Gradle이 봐요.
 const root = new URL('../', import.meta.url).pathname;
 const EXT = { ios: 'swift', android: 'kt', 'react-native': 'tsx', web: 'tsx' };
 const { components } = loadComponents(root);
@@ -84,7 +84,7 @@ describe.each(FOUR)('app-code: %s', (id) => {
 });
 
 describe('app-code: 패키지 진입점', () => {
-  it('React Native와 웹 진입점이 18개를 모두 내보낸다', () => {
+  it('React Native와 웹 진입점이 28개를 모두 내보낸다', () => {
     for (const p of ['react-native', 'web']) {
       const index = readFileSync(`${root}docs/registry/${p}/index.ts`, 'utf8');
       for (const id of FOUR) expect(index, `${p} ${id}`).toContain(`from './PopPang${pascal(id)}'`);

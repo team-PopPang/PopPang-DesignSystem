@@ -43,7 +43,7 @@ Node 24 이상이 필요해요(`.nvmrc`).
 ```text
 analysis/candidates.md   AI 코드 분석 후보 표(판정: 채택 · 수정 · 제외)
 analysis/component-candidates.md 컴포넌트 후보 표(같은 판정)
-components/app/ · components/web/ 컴포넌트 스펙(seed ComponentSpec 형식, Button · Chip, 앱 세트에 홈 화면 10개 · 공용 8개)
+components/app/ · components/web/ 컴포넌트 스펙(seed ComponentSpec 형식, Button · Chip, 앱 세트에 홈 화면 10개 · 공용 18개)
 tokens/app/              앱 세트 원천(Rootage 형식 YAML 7개)
 tokens/web/              웹 세트 원천(YAML 4개)
 src/model/               원천 읽기 · 검사(alias · 모드 · 이름 · 지원 플랫폼)
@@ -209,6 +209,7 @@ PopPang-AOS `26831e2` 기준이에요. 앱 UI는 사람이 이 저장소와 앱 
 | 7차 | llms.txt · 문서 MCP · Skill | 다음 |
 | 8차 | 공용 컴포넌트 8개, 구현 현황 쪽 | 이 저장소 `v0.8.0`부터 |
 | 9차 | 홈 · 공용 컴포넌트 18개를 iOS · Android · React Native · 웹 네 플랫폼 코드와 패키지로, 문서 미리보기는 웹 코드로 | 이 저장소 `v0.8.0`부터 |
-| 10차 이후 | 컴포넌트 더하기(토스트 · 다이얼로그 등) | 다음 |
+| 10차 | 공용 컴포넌트 10개 더하기(IconButton · Switch · Calendar · Toast 등), 네 플랫폼 코드와 문서 쪽 | `main`에 있음, `v0.9.0`에 낼 예정 |
+| 11차 이후 | 컴포넌트 더하기(다이얼로그 · 소셜 로그인 버튼 등) | 다음 |
 
 플랫폼별 지원 상태는 [STATUS.md](STATUS.md)에 있어요.

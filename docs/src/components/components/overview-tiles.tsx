@@ -3,6 +3,7 @@
 // Button · Chip은 웹 세트 React 패키지, 나머지는 앱과 같은 모습의 웹 코드(docs/registry/web)예요.
 import type { ReactNode } from 'react';
 import { Button, Chip } from '@team-poppang/poppang-design-react';
+import { PopPangPageIndicator, PopPangProgressBar } from '@team-poppang/poppang-design-react/app';
 import BestPopupCellPreview from '../../../examples/web/best-popup-cell/preview';
 import ComingPopupCellPreview from '../../../examples/web/coming-popup-cell/preview';
 import GridPopupCellPreview from '../../../examples/web/grid-popup-cell/preview';
@@ -21,6 +22,14 @@ import SkeletonPreview from '../../../examples/web/skeleton/preview';
 import TabBarPreview from '../../../examples/web/tab-bar/preview';
 import TagPreview from '../../../examples/web/tag/preview';
 import TextFieldPreview from '../../../examples/web/text-field/preview';
+import CalendarPreview from '../../../examples/web/calendar/preview';
+import EmptyStatePreview from '../../../examples/web/empty-state/preview';
+import IconButtonPreview from '../../../examples/web/icon-button/preview';
+import KeywordChipPreview from '../../../examples/web/keyword-chip/preview';
+import ListItemPreview from '../../../examples/web/list-item/preview';
+import ListPopupCellPreview from '../../../examples/web/list-popup-cell/preview';
+import SwitchPreview from '../../../examples/web/switch/preview';
+import ToastPreview from '../../../examples/web/toast/preview';
 
 export interface OverviewTile {
   node: ReactNode;
@@ -54,6 +63,16 @@ export const OVERVIEW_TILES: Record<string, OverviewTile> = {
   'select-sheet': { node: <SelectSheetPreview />, screen: true, bleed: true, scale: 0.46 },
   tag: { node: <TagPreview />, scale: 1.5 },
   skeleton: { node: <SkeletonPreview />, screen: true, scale: 0.72 },
+  calendar: { node: <CalendarPreview />, screen: true, bleed: true, scale: 0.46 },
+  'empty-state': { node: <EmptyStatePreview />, scale: 1.1 },
+  'icon-button': { node: <IconButtonPreview />, scale: 1.5 },
+  'keyword-chip': { node: <KeywordChipPreview />, screen: true, scale: 0.72 },
+  'list-item': { node: <ListItemPreview />, screen: true, bleed: true, scale: 0.72 },
+  'list-popup-cell': { node: <ListPopupCellPreview />, screen: true, scale: 0.5 },
+  'page-indicator': { node: <PopPangPageIndicator count={3} current={0} />, scale: 1.8 },
+  'progress-bar': { node: <PopPangProgressBar label="가입 단계" value={1} total={3} />, screen: true, scale: 0.72 },
+  switch: { node: <SwitchPreview />, screen: true, scale: 0.72 },
+  toast: { node: <ToastPreview />, screen: true, scale: 0.72 },
 };
 
 export function overviewTile(id: string): OverviewTile {

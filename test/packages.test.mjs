@@ -90,7 +90,7 @@ describe('packages', () => {
     expect(index).toContain('require("./PopPangButton")');
   });
 
-  it('React 패키지의 ./app은 컴포넌트 18개를 내보내고, 상대 경로에 확장자가 있고, 값은 웹 패키지에서 불러와요(9차)', () => {
+  it('React 패키지의 ./app은 컴포넌트 28개를 내보내고, 상대 경로에 확장자가 있고, 값은 웹 패키지에서 불러와요(9차)', () => {
     const dir = `${out}/react/lib/app`;
     const index = readFileSync(`${dir}/index.js`, 'utf8');
     for (const id of FOUR) expect(index, id).toContain(`./PopPang${id.split('-').map((x) => x[0].toUpperCase() + x.slice(1)).join('')}.js`);

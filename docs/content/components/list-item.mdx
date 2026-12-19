@@ -1,0 +1,47 @@
+---
+title: ListItem
+description: 설정 화면처럼 세로로 쌓는 한 줄이에요. 누르면 다음 화면으로 가거나, 오른쪽에 스위치를 둬요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="list-item" />
+
+<ComponentExample name="list-item/preview" frame="bar" />
+
+## 언제 쓰나요
+
+- 설정 · 마이페이지처럼 같은 모양의 줄을 세로로 쌓을 때 써요.
+- 다음 화면으로 가는 줄은 `onClick`을 넘겨요. 오른쪽에 화살표가 보여요.
+- 켜고 끄는 줄은 `onClick` 없이 오른쪽(`trailing`)에 [Switch](../switch/)를 둬요.
+
+## 구현 코드
+
+네 플랫폼이 같은 값을 써요. 위 미리보기는 웹 코드로 그려요.
+
+패키지로는 0.9.0부터 받아요: iOS `PopPangDesignComponents`, Android `poppang-design-android-components`, React Native `poppang-design-react-native-components`, 웹 `poppang-design-react/app`. 직접 코딩하려면 아래 코드를 복사해요.
+
+<ComponentInstall id="list-item" way="source" />
+
+## Props
+
+웹 기준이에요. iOS · Android는 이름만 플랫폼에 맞게 달라요.
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `title` | `string` |  | 줄의 글자 |
+| `description` | `string` |  | 아래에 작게 붙는 설명 |
+| `size` | `'medium' \| 'large'` | `medium` | `large`는 맨 위 닉네임처럼 강조하는 줄 |
+| `onClick` | `() => void` |  | 누를 때. 넘기지 않으면 누를 수 없는 줄이에요 |
+| `trailing` | `ReactNode` |  | 화살표 대신 오른쪽에 둘 것 |
+
+## 사양
+
+iOS 마이페이지의 `NavigationButton`(`ProfileFeatureView.swift`)과 키워드 알림 줄이에요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+- 앱은 줄 사이를 20 띄워요. 여기서는 위아래 10씩으로 나눠 줄 전체가 눌리게 했어요.
+
+<ComponentSpecBlock id="list-item" set="app" />

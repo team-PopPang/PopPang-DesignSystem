@@ -1,0 +1,29 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: progress-bar
+  name: ProgressBar
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 여러 단계 중 어디까지 왔는지 보여 주는 가는 막대예요.
+data:
+  schema:
+    slots:
+      track:
+        properties:
+          height: { type: dimension }
+          color: { type: color }
+      indicator:
+        properties:
+          color: { type: color }
+          duration: { type: duration }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        track:
+          height: $dimension.s4
+          color: $color.role.divider
+        indicator:
+          color: $color.role.brand
+          duration: 300ms

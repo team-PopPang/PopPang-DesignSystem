@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { FOUR, FOUR_PLATFORMS } from '../../test/helpers/home-components.mjs';
 import { BASE, readOut } from './out.mjs';
 
-// 홈 · 공용 컴포넌트 쪽 18개(9차): 웹 코드가 미리보기를 그리고, 코드 탭이 SwiftUI · Compose · React Native · 웹이에요.
+// 홈 · 공용 컴포넌트 쪽 28개(9차 · 10차): 웹 코드가 미리보기를 그리고, 코드 탭이 SwiftUI · Compose · React Native · 웹이에요.
 const components = JSON.parse(readFileSync(new URL('../../dist/json/components.json', import.meta.url), 'utf8')).components;
 
 const leafCount = (definitions) =>

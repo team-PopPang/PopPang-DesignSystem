@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadComponents, resolveComponent } from '../src/model/component.mjs';
-import { FOUR, FOUR_PLATFORMS, HOME, SHARED } from './helpers/home-components.mjs';
+import { FOUR, FOUR_PLATFORMS, HOME, SCREEN, SHARED } from './helpers/home-components.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const fixture = (name) => new URL(`./fixtures/components/${name}/`, import.meta.url).pathname;
@@ -10,7 +10,7 @@ describe('component-spec', () => {
   it('원천 컴포넌트 스펙은 오류가 없다', () => {
     const { errors, components } = loadComponents(root);
     expect(errors).toEqual([]);
-    expect(components.map((c) => `${c.set}/${c.id}`).sort()).toEqual(['app/button', 'app/chip', ...HOME.map((id) => `app/${id}`), ...SHARED.map((id) => `app/${id}`), 'web/button', 'web/chip'].sort());
+    expect(components.map((c) => `${c.set}/${c.id}`).sort()).toEqual(['app/button', 'app/chip', ...FOUR.map((id) => `app/${id}`), 'web/button', 'web/chip'].sort());
   });
 
   it('앱 세트는 ios · android · react-native, 웹 세트는 web을 지원한다. 홈 · 공용 컴포넌트는 앱 세트 값으로 네 플랫폼을 모두 지원한다', () => {
@@ -22,7 +22,7 @@ describe('component-spec', () => {
 
   it('Button 상태는 enabled · pressed · disabled, Chip 상태는 enabled · pressed · selected다', () => {
     const states = (c) => [...new Set(Object.values(c.definitions).flatMap((d) => Object.keys(d)))].sort();
-    for (const c of loadComponents(root).components.filter((x) => !HOME.includes(x.id) && !SHARED.includes(x.id))) {
+    for (const c of loadComponents(root).components.filter((x) => !FOUR.includes(x.id))) {
       expect(states(c)).toEqual(c.id === 'button' ? ['disabled', 'enabled', 'pressed'] : ['enabled', 'pressed', 'selected']);
     }
   });
@@ -39,6 +39,21 @@ describe('component-spec', () => {
     const states = (c) => [...new Set(Object.values(c.definitions).flatMap((d) => Object.keys(d)))].sort();
     for (const c of loadComponents(root).components.filter((x) => SHARED.includes(x.id))) {
       expect(states(c), c.id).toEqual(['segmented-control', 'select-sheet', 'tab-bar'].includes(c.id) ? ['enabled', 'selected'] : ['enabled']);
+    }
+  });
+
+  it('화면에서 뽑은 컴포넌트 상태는 enabled를 가지고, 누르거나 고르거나 막는 것만 상태를 더 둔다', () => {
+    const states = (c) => [...new Set(Object.values(c.definitions).flatMap((d) => Object.keys(d)))].sort();
+    const want = {
+      'icon-button': ['enabled', 'pressed'],
+      'empty-state': ['enabled', 'pressed'],
+      switch: ['disabled', 'enabled', 'selected'],
+      calendar: ['enabled', 'selected'],
+      'list-popup-cell': ['enabled', 'selected'],
+      'page-indicator': ['enabled', 'selected'],
+    };
+    for (const c of loadComponents(root).components.filter((x) => SCREEN.includes(x.id))) {
+      expect(states(c), c.id).toEqual(want[c.id] ?? ['enabled']);
     }
   });
 

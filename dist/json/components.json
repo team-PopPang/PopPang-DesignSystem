@@ -679,6 +679,312 @@
       }
     },
     {
+      "id": "calendar",
+      "name": "Calendar",
+      "description": "한 달을 보여 주고 날짜 하나를 고르는 달력이에요. 날짜 아래에 그날 팝업 수를 적어요.",
+      "sets": {
+        "app": {
+          "platforms": [
+            "ios",
+            "android",
+            "react-native",
+            "web"
+          ],
+          "schema": {
+            "slots": {
+              "root": {
+                "properties": {
+                  "paddingX": {
+                    "type": "dimension"
+                  }
+                }
+              },
+              "header": {
+                "properties": {
+                  "paddingX": {
+                    "type": "dimension"
+                  }
+                }
+              },
+              "title": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  },
+                  "lineHeight": {
+                    "type": "number"
+                  },
+                  "letterSpacing": {
+                    "type": "number"
+                  }
+                }
+              },
+              "arrowIcon": {
+                "properties": {
+                  "size": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  }
+                }
+              },
+              "weekday": {
+                "properties": {
+                  "marginTop": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  },
+                  "lineHeight": {
+                    "type": "number"
+                  },
+                  "letterSpacing": {
+                    "type": "number"
+                  }
+                }
+              },
+              "grid": {
+                "properties": {
+                  "columns": {
+                    "type": "number"
+                  },
+                  "marginTop": {
+                    "type": "dimension"
+                  },
+                  "gap": {
+                    "type": "dimension"
+                  }
+                }
+              },
+              "cell": {
+                "properties": {
+                  "height": {
+                    "type": "dimension"
+                  },
+                  "gap": {
+                    "type": "dimension"
+                  }
+                }
+              },
+              "day": {
+                "properties": {
+                  "size": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  }
+                }
+              },
+              "dayLabel": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  },
+                  "letterSpacing": {
+                    "type": "number"
+                  }
+                }
+              },
+              "countLabel": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  },
+                  "letterSpacing": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "dimension"
+                  }
+                }
+              }
+            },
+            "variants": {}
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "root": {
+                  "paddingX": {
+                    "ref": "$dimension.screen-horizontal",
+                    "value": "15px"
+                  }
+                },
+                "header": {
+                  "paddingX": {
+                    "ref": "$dimension.s10",
+                    "value": "10px"
+                  }
+                },
+                "title": {
+                  "color": {
+                    "ref": "$color.role.text-primary",
+                    "value": "#333333"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.title3",
+                    "value": "17px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.medium",
+                    "value": 5
+                  },
+                  "lineHeight": {
+                    "value": 1.551
+                  },
+                  "letterSpacing": {
+                    "ref": "$letter-spacing.ratio",
+                    "value": 0.02
+                  }
+                },
+                "arrowIcon": {
+                  "size": {
+                    "ref": "$dimension.s20",
+                    "value": "20px"
+                  },
+                  "color": {
+                    "ref": "$color.role.text-primary",
+                    "value": "#333333"
+                  }
+                },
+                "weekday": {
+                  "marginTop": {
+                    "value": "28px"
+                  },
+                  "color": {
+                    "ref": "$color.role.text-tertiary",
+                    "value": "#AAAAAA"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.body4",
+                    "value": "12px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.regular",
+                    "value": 4
+                  },
+                  "lineHeight": {
+                    "value": 1.551
+                  },
+                  "letterSpacing": {
+                    "ref": "$letter-spacing.ratio",
+                    "value": 0.02
+                  }
+                },
+                "grid": {
+                  "columns": {
+                    "value": 7
+                  },
+                  "marginTop": {
+                    "ref": "$dimension.s8",
+                    "value": "8px"
+                  },
+                  "gap": {
+                    "ref": "$dimension.s15",
+                    "value": "15px"
+                  }
+                },
+                "cell": {
+                  "height": {
+                    "value": "43px"
+                  },
+                  "gap": {
+                    "ref": "$dimension.s5",
+                    "value": "5px"
+                  }
+                },
+                "day": {
+                  "size": {
+                    "value": "28px"
+                  }
+                },
+                "dayLabel": {
+                  "color": {
+                    "ref": "$color.role.text-primary",
+                    "value": "#333333"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.body4",
+                    "value": "12px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.bold",
+                    "value": 6
+                  },
+                  "letterSpacing": {
+                    "ref": "$letter-spacing.ratio",
+                    "value": 0.02
+                  }
+                },
+                "countLabel": {
+                  "color": {
+                    "ref": "$color.role.brand",
+                    "value": "#FF7A00"
+                  },
+                  "fontSize": {
+                    "value": "8px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.medium",
+                    "value": 5
+                  },
+                  "letterSpacing": {
+                    "ref": "$letter-spacing.ratio",
+                    "value": 0.02
+                  },
+                  "height": {
+                    "ref": "$dimension.s10",
+                    "value": "10px"
+                  }
+                }
+              },
+              "selected": {
+                "day": {
+                  "color": {
+                    "ref": "$color.role.brand",
+                    "value": "#FF7A00"
+                  }
+                },
+                "dayLabel": {
+                  "color": {
+                    "ref": "$color.role.text-on-brand",
+                    "value": "#F1F1F1"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "chip",
       "name": "Chip",
       "description": "눌러서 선택을 켜고 끄는 칩이에요.",
@@ -1192,6 +1498,179 @@
                   },
                   "lineHeight": {
                     "value": 1.151
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "empty-state",
+      "name": "EmptyState",
+      "description": "보여 줄 내용이 없을 때 빈 자리에 두는 안내예요. 할 수 있는 일이 있으면 버튼을 하나 둬요.",
+      "sets": {
+        "app": {
+          "platforms": [
+            "ios",
+            "android",
+            "react-native",
+            "web"
+          ],
+          "schema": {
+            "slots": {
+              "icon": {
+                "properties": {
+                  "size": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  }
+                }
+              },
+              "title": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  },
+                  "lineHeight": {
+                    "type": "number"
+                  },
+                  "letterSpacing": {
+                    "type": "number"
+                  },
+                  "marginTop": {
+                    "type": "dimension"
+                  }
+                }
+              },
+              "action": {
+                "properties": {
+                  "marginTop": {
+                    "type": "dimension"
+                  },
+                  "height": {
+                    "type": "dimension"
+                  },
+                  "paddingX": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  },
+                  "scale": {
+                    "type": "number"
+                  },
+                  "opacity": {
+                    "type": "number"
+                  },
+                  "duration": {
+                    "type": "duration"
+                  }
+                }
+              },
+              "actionLabel": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "variants": {}
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "icon": {
+                  "size": {
+                    "value": "50px"
+                  },
+                  "color": {
+                    "ref": "$color.role.text-tertiary",
+                    "value": "#AAAAAA"
+                  }
+                },
+                "title": {
+                  "color": {
+                    "ref": "$color.role.text-primary",
+                    "value": "#333333"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.body2",
+                    "value": "14px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.medium",
+                    "value": 5
+                  },
+                  "lineHeight": {
+                    "value": 1.551
+                  },
+                  "letterSpacing": {
+                    "ref": "$letter-spacing.ratio",
+                    "value": 0.02
+                  },
+                  "marginTop": {
+                    "ref": "$dimension.s10",
+                    "value": "10px"
+                  }
+                },
+                "action": {
+                  "marginTop": {
+                    "value": "16px"
+                  },
+                  "height": {
+                    "value": "40px"
+                  },
+                  "paddingX": {
+                    "ref": "$dimension.s20",
+                    "value": "20px"
+                  },
+                  "color": {
+                    "ref": "$color.role.brand",
+                    "value": "#FF7A00"
+                  }
+                },
+                "actionLabel": {
+                  "color": {
+                    "ref": "$color.role.background",
+                    "value": "#FFFFFF"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.body2",
+                    "value": "14px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.medium",
+                    "value": 5
+                  }
+                }
+              },
+              "pressed": {
+                "action": {
+                  "scale": {
+                    "value": 0.95
+                  },
+                  "opacity": {
+                    "value": 0.85
+                  },
+                  "duration": {
+                    "value": "100ms"
                   }
                 }
               }
@@ -2033,6 +2512,716 @@
       }
     },
     {
+      "id": "icon-button",
+      "name": "IconButton",
+      "description": "그림 하나로 된 버튼이에요. 화면 위쪽 바의 알림 · 검색 같은 동작에 써요.",
+      "sets": {
+        "app": {
+          "platforms": [
+            "ios",
+            "android",
+            "react-native",
+            "web"
+          ],
+          "schema": {
+            "slots": {
+              "root": {
+                "properties": {
+                  "padding": {
+                    "type": "dimension"
+                  },
+                  "cornerRadius": {
+                    "type": "dimension"
+                  },
+                  "scale": {
+                    "type": "number"
+                  },
+                  "opacity": {
+                    "type": "number"
+                  },
+                  "duration": {
+                    "type": "duration"
+                  }
+                }
+              },
+              "icon": {
+                "properties": {
+                  "size": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  }
+                }
+              }
+            },
+            "variants": {}
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "root": {
+                  "padding": {
+                    "ref": "$dimension.s10",
+                    "value": "10px"
+                  },
+                  "cornerRadius": {
+                    "value": "6px"
+                  }
+                },
+                "icon": {
+                  "size": {
+                    "ref": "$dimension.s20",
+                    "value": "20px"
+                  },
+                  "color": {
+                    "ref": "$color.role.text-primary",
+                    "value": "#333333"
+                  }
+                }
+              },
+              "pressed": {
+                "root": {
+                  "scale": {
+                    "value": 0.95
+                  },
+                  "opacity": {
+                    "value": 0.85
+                  },
+                  "duration": {
+                    "value": "100ms"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "keyword-chip",
+      "name": "KeywordChip",
+      "description": "최근 본 검색어처럼 지울 수 있는 낱말이에요. 글자를 누르면 다시 쓰고, 엑스를 누르면 지워요.",
+      "sets": {
+        "app": {
+          "platforms": [
+            "ios",
+            "android",
+            "react-native",
+            "web"
+          ],
+          "schema": {
+            "slots": {
+              "root": {
+                "properties": {
+                  "paddingLeft": {
+                    "type": "dimension"
+                  },
+                  "gap": {
+                    "type": "dimension"
+                  },
+                  "cornerRadius": {
+                    "type": "dimension"
+                  },
+                  "strokeWidth": {
+                    "type": "dimension"
+                  },
+                  "strokeColor": {
+                    "type": "color"
+                  }
+                }
+              },
+              "label": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  },
+                  "lineHeight": {
+                    "type": "number"
+                  }
+                }
+              },
+              "removeButton": {
+                "properties": {
+                  "padding": {
+                    "type": "dimension"
+                  }
+                }
+              },
+              "removeIcon": {
+                "properties": {
+                  "size": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  }
+                }
+              }
+            },
+            "variants": {}
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "root": {
+                  "paddingLeft": {
+                    "value": "14px"
+                  },
+                  "gap": {
+                    "ref": "$dimension.s20",
+                    "value": "20px"
+                  },
+                  "cornerRadius": {
+                    "value": "20px"
+                  },
+                  "strokeWidth": {
+                    "value": "1.5px"
+                  },
+                  "strokeColor": {
+                    "ref": "$color.role.divider",
+                    "value": "#EEEEEE"
+                  }
+                },
+                "label": {
+                  "color": {
+                    "ref": "$color.role.text-primary",
+                    "value": "#333333"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.caption3",
+                    "value": "9px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.regular",
+                    "value": 4
+                  },
+                  "lineHeight": {
+                    "value": 1.151
+                  }
+                },
+                "removeButton": {
+                  "padding": {
+                    "ref": "$dimension.s5",
+                    "value": "5px"
+                  }
+                },
+                "removeIcon": {
+                  "size": {
+                    "value": "25px"
+                  },
+                  "color": {
+                    "ref": "$color.role.text-primary",
+                    "value": "#333333"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "list-item",
+      "name": "ListItem",
+      "description": "설정 화면처럼 세로로 쌓는 한 줄이에요. 누르면 다음 화면으로 가거나, 오른쪽에 스위치를 둬요.",
+      "sets": {
+        "app": {
+          "platforms": [
+            "ios",
+            "android",
+            "react-native",
+            "web"
+          ],
+          "schema": {
+            "slots": {
+              "root": {
+                "properties": {
+                  "paddingX": {
+                    "type": "dimension"
+                  },
+                  "paddingY": {
+                    "type": "dimension"
+                  },
+                  "gap": {
+                    "type": "dimension"
+                  }
+                }
+              },
+              "title": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  },
+                  "lineHeight": {
+                    "type": "number"
+                  },
+                  "letterSpacing": {
+                    "type": "number"
+                  }
+                }
+              },
+              "description": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  },
+                  "lineHeight": {
+                    "type": "number"
+                  },
+                  "letterSpacing": {
+                    "type": "number"
+                  }
+                }
+              },
+              "arrowIcon": {
+                "properties": {
+                  "size": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  }
+                }
+              }
+            },
+            "variants": {
+              "size": {
+                "values": {
+                  "medium": {
+                    "description": "설정 항목 한 줄이에요"
+                  },
+                  "large": {
+                    "description": "맨 위 닉네임처럼 강조하는 줄이에요"
+                  }
+                }
+              }
+            }
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "root": {
+                  "paddingX": {
+                    "ref": "$dimension.s24",
+                    "value": "24px"
+                  },
+                  "paddingY": {
+                    "ref": "$dimension.s10",
+                    "value": "10px"
+                  },
+                  "gap": {
+                    "ref": "$dimension.s8",
+                    "value": "8px"
+                  }
+                },
+                "title": {
+                  "color": {
+                    "ref": "$color.role.text-strong",
+                    "value": "#000000"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.body4",
+                    "value": "12px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.regular",
+                    "value": 4
+                  },
+                  "lineHeight": {
+                    "value": 1.551
+                  },
+                  "letterSpacing": {
+                    "ref": "$letter-spacing.ratio",
+                    "value": 0.02
+                  }
+                },
+                "description": {
+                  "color": {
+                    "ref": "$color.role.text-strong",
+                    "value": "#000000"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.caption2",
+                    "value": "10px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.light",
+                    "value": 3
+                  },
+                  "lineHeight": {
+                    "value": 1.551
+                  },
+                  "letterSpacing": {
+                    "ref": "$letter-spacing.ratio",
+                    "value": 0.02
+                  }
+                },
+                "arrowIcon": {
+                  "size": {
+                    "value": "16px"
+                  },
+                  "color": {
+                    "ref": "$color.role.text-tertiary",
+                    "value": "#AAAAAA"
+                  }
+                }
+              }
+            },
+            "size=large": {
+              "enabled": {
+                "title": {
+                  "fontSize": {
+                    "ref": "$font-size.body1",
+                    "value": "15px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.bold",
+                    "value": 6
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "list-popup-cell",
+      "name": "ListPopupCell",
+      "description": "세로 목록의 팝업 카드예요. 왼쪽에 포스터, 오른쪽에 주소 · 이름 · 기간과 조회 · 찜 수가 있어요.",
+      "sets": {
+        "app": {
+          "platforms": [
+            "ios",
+            "android",
+            "react-native",
+            "web"
+          ],
+          "schema": {
+            "slots": {
+              "image": {
+                "properties": {
+                  "width": {
+                    "type": "dimension"
+                  },
+                  "height": {
+                    "type": "dimension"
+                  },
+                  "placeholderColor": {
+                    "type": "color"
+                  }
+                }
+              },
+              "content": {
+                "properties": {
+                  "marginLeft": {
+                    "type": "dimension"
+                  },
+                  "paddingY": {
+                    "type": "dimension"
+                  }
+                }
+              },
+              "address": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  },
+                  "lineHeight": {
+                    "type": "number"
+                  }
+                }
+              },
+              "name": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  },
+                  "lineHeight": {
+                    "type": "number"
+                  },
+                  "maxLines": {
+                    "type": "number"
+                  },
+                  "marginTop": {
+                    "type": "dimension"
+                  }
+                }
+              },
+              "period": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  },
+                  "lineHeight": {
+                    "type": "number"
+                  },
+                  "letterSpacing": {
+                    "type": "dimension"
+                  },
+                  "marginTop": {
+                    "type": "dimension"
+                  }
+                }
+              },
+              "stats": {
+                "properties": {
+                  "gap": {
+                    "type": "dimension"
+                  }
+                }
+              },
+              "viewCount": {
+                "properties": {
+                  "iconSize": {
+                    "type": "dimension"
+                  },
+                  "iconColor": {
+                    "type": "color"
+                  },
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  },
+                  "lineHeight": {
+                    "type": "number"
+                  },
+                  "letterSpacing": {
+                    "type": "number"
+                  }
+                }
+              },
+              "favoriteCount": {
+                "properties": {
+                  "iconSize": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  },
+                  "lineHeight": {
+                    "type": "number"
+                  },
+                  "letterSpacing": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "variants": {}
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "image": {
+                  "width": {
+                    "value": "106px"
+                  },
+                  "height": {
+                    "value": "133px"
+                  },
+                  "placeholderColor": {
+                    "ref": "$color.palette.main-gray3",
+                    "value": "#CCCCCC"
+                  }
+                },
+                "content": {
+                  "marginLeft": {
+                    "value": "18px"
+                  },
+                  "paddingY": {
+                    "ref": "$dimension.s10",
+                    "value": "10px"
+                  }
+                },
+                "address": {
+                  "color": {
+                    "ref": "$color.role.text-primary",
+                    "value": "#333333"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.body4",
+                    "value": "12px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.regular",
+                    "value": 4
+                  },
+                  "lineHeight": {
+                    "value": 1.151
+                  }
+                },
+                "name": {
+                  "color": {
+                    "ref": "$color.role.text-primary",
+                    "value": "#333333"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.body2",
+                    "value": "14px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.medium",
+                    "value": 5
+                  },
+                  "lineHeight": {
+                    "value": 1.151
+                  },
+                  "maxLines": {
+                    "value": 1
+                  },
+                  "marginTop": {
+                    "ref": "$dimension.s5",
+                    "value": "5px"
+                  }
+                },
+                "period": {
+                  "color": {
+                    "ref": "$color.role.text-secondary",
+                    "value": "#777777"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.body4",
+                    "value": "12px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.regular",
+                    "value": 4
+                  },
+                  "lineHeight": {
+                    "value": 1.551
+                  },
+                  "letterSpacing": {
+                    "value": "-1px"
+                  },
+                  "marginTop": {
+                    "ref": "$dimension.s5",
+                    "value": "5px"
+                  }
+                },
+                "stats": {
+                  "gap": {
+                    "ref": "$dimension.s5",
+                    "value": "5px"
+                  }
+                },
+                "viewCount": {
+                  "iconSize": {
+                    "ref": "$dimension.s12",
+                    "value": "12px"
+                  },
+                  "iconColor": {
+                    "ref": "$color.role.text-secondary",
+                    "value": "#777777"
+                  },
+                  "color": {
+                    "ref": "$color.role.text-strong",
+                    "value": "#000000"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.caption3",
+                    "value": "9px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.regular",
+                    "value": 4
+                  },
+                  "lineHeight": {
+                    "value": 1.551
+                  },
+                  "letterSpacing": {
+                    "ref": "$letter-spacing.ratio",
+                    "value": 0.02
+                  }
+                },
+                "favoriteCount": {
+                  "iconSize": {
+                    "ref": "$dimension.s12",
+                    "value": "12px"
+                  },
+                  "color": {
+                    "ref": "$color.role.text-secondary",
+                    "value": "#777777"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.caption3",
+                    "value": "9px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.regular",
+                    "value": 4
+                  },
+                  "lineHeight": {
+                    "value": 1.551
+                  },
+                  "letterSpacing": {
+                    "ref": "$letter-spacing.ratio",
+                    "value": 0.02
+                  }
+                }
+              },
+              "selected": {
+                "favoriteCount": {
+                  "color": {
+                    "ref": "$color.role.brand",
+                    "value": "#FF7A00"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "navigation-bar",
       "name": "NavigationBar",
       "description": "뒤로 가기 버튼과 가운데 제목이 있는 화면 위쪽 바예요. 오른쪽에 동작 하나를 더 둘 수 있어요.",
@@ -2159,6 +3348,154 @@
                   "color": {
                     "ref": "$color.role.divider",
                     "value": "#EEEEEE"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "page-indicator",
+      "name": "PageIndicator",
+      "description": "옆으로 넘기는 화면에서 지금 몇 번째인지 알려 주는 점이에요.",
+      "sets": {
+        "app": {
+          "platforms": [
+            "ios",
+            "android",
+            "react-native",
+            "web"
+          ],
+          "schema": {
+            "slots": {
+              "root": {
+                "properties": {
+                  "gap": {
+                    "type": "dimension"
+                  }
+                }
+              },
+              "dot": {
+                "properties": {
+                  "width": {
+                    "type": "dimension"
+                  },
+                  "height": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  },
+                  "duration": {
+                    "type": "duration"
+                  }
+                }
+              }
+            },
+            "variants": {}
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "root": {
+                  "gap": {
+                    "ref": "$dimension.s10",
+                    "value": "10px"
+                  }
+                },
+                "dot": {
+                  "width": {
+                    "ref": "$dimension.s8",
+                    "value": "8px"
+                  },
+                  "height": {
+                    "ref": "$dimension.s8",
+                    "value": "8px"
+                  },
+                  "color": {
+                    "ref": "$color.role.border",
+                    "value": "#CCCCCC"
+                  },
+                  "duration": {
+                    "value": "500ms"
+                  }
+                }
+              },
+              "selected": {
+                "dot": {
+                  "width": {
+                    "value": "17px"
+                  },
+                  "color": {
+                    "ref": "$color.role.text-primary",
+                    "value": "#333333"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "progress-bar",
+      "name": "ProgressBar",
+      "description": "여러 단계 중 어디까지 왔는지 보여 주는 가는 막대예요.",
+      "sets": {
+        "app": {
+          "platforms": [
+            "ios",
+            "android",
+            "react-native",
+            "web"
+          ],
+          "schema": {
+            "slots": {
+              "track": {
+                "properties": {
+                  "height": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  }
+                }
+              },
+              "indicator": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "duration": {
+                    "type": "duration"
+                  }
+                }
+              }
+            },
+            "variants": {}
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "track": {
+                  "height": {
+                    "ref": "$dimension.s4",
+                    "value": "4px"
+                  },
+                  "color": {
+                    "ref": "$color.role.divider",
+                    "value": "#EEEEEE"
+                  }
+                },
+                "indicator": {
+                  "color": {
+                    "ref": "$color.role.brand",
+                    "value": "#FF7A00"
+                  },
+                  "duration": {
+                    "value": "300ms"
                   }
                 }
               }
@@ -3013,6 +4350,132 @@
       }
     },
     {
+      "id": "switch",
+      "name": "Switch",
+      "description": "바로 켜고 끄는 설정에 쓰는 스위치예요.",
+      "sets": {
+        "app": {
+          "platforms": [
+            "ios",
+            "android",
+            "react-native",
+            "web"
+          ],
+          "schema": {
+            "slots": {
+              "root": {
+                "properties": {
+                  "width": {
+                    "type": "dimension"
+                  },
+                  "height": {
+                    "type": "dimension"
+                  },
+                  "padding": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  },
+                  "duration": {
+                    "type": "duration"
+                  },
+                  "opacity": {
+                    "type": "number"
+                  }
+                }
+              },
+              "thumb": {
+                "properties": {
+                  "size": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  },
+                  "shadowColor": {
+                    "type": "color"
+                  },
+                  "shadowOpacity": {
+                    "type": "number"
+                  },
+                  "shadowY": {
+                    "type": "dimension"
+                  },
+                  "shadowBlur": {
+                    "type": "dimension"
+                  }
+                }
+              }
+            },
+            "variants": {}
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "root": {
+                  "width": {
+                    "value": "51px"
+                  },
+                  "height": {
+                    "value": "31px"
+                  },
+                  "padding": {
+                    "value": "2px"
+                  },
+                  "color": {
+                    "ref": "$color.role.divider",
+                    "value": "#EEEEEE"
+                  },
+                  "duration": {
+                    "value": "200ms"
+                  }
+                },
+                "thumb": {
+                  "size": {
+                    "value": "27px"
+                  },
+                  "color": {
+                    "ref": "$color.role.background",
+                    "value": "#FFFFFF"
+                  },
+                  "shadowColor": {
+                    "ref": "$color.role.text-strong",
+                    "value": "#000000"
+                  },
+                  "shadowOpacity": {
+                    "value": 0.15
+                  },
+                  "shadowY": {
+                    "value": "3px"
+                  },
+                  "shadowBlur": {
+                    "ref": "$dimension.s8",
+                    "value": "8px"
+                  }
+                }
+              },
+              "selected": {
+                "root": {
+                  "color": {
+                    "ref": "$color.role.brand",
+                    "value": "#FF7A00"
+                  }
+                }
+              },
+              "disabled": {
+                "root": {
+                  "opacity": {
+                    "value": 0.5
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "tab-bar",
       "name": "TabBar",
       "description": "화면 맨 아래에서 앱의 큰 화면 다섯 개를 오가는 탭바예요.",
@@ -3421,6 +4884,116 @@
                   "color": {
                     "ref": "$color.role.error",
                     "value": "#DD0000"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "description": "방금 한 일의 결과를 잠깐 알려 주는 짧은 글이에요. 화면 위에서 내려왔다가 저절로 사라져요.",
+      "sets": {
+        "app": {
+          "platforms": [
+            "ios",
+            "android",
+            "react-native",
+            "web"
+          ],
+          "schema": {
+            "slots": {
+              "root": {
+                "properties": {
+                  "minWidth": {
+                    "type": "dimension"
+                  },
+                  "height": {
+                    "type": "dimension"
+                  },
+                  "paddingX": {
+                    "type": "dimension"
+                  },
+                  "cornerRadius": {
+                    "type": "dimension"
+                  },
+                  "color": {
+                    "type": "color"
+                  },
+                  "marginTop": {
+                    "type": "dimension"
+                  },
+                  "duration": {
+                    "type": "duration"
+                  },
+                  "visibleDuration": {
+                    "type": "duration"
+                  }
+                }
+              },
+              "label": {
+                "properties": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "fontSize": {
+                    "type": "dimension"
+                  },
+                  "fontWeight": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "variants": {}
+          },
+          "definitions": {
+            "base": {
+              "enabled": {
+                "root": {
+                  "minWidth": {
+                    "value": "200px"
+                  },
+                  "height": {
+                    "value": "30px"
+                  },
+                  "paddingX": {
+                    "ref": "$dimension.s15",
+                    "value": "15px"
+                  },
+                  "cornerRadius": {
+                    "ref": "$radius.medium",
+                    "value": "10px"
+                  },
+                  "color": {
+                    "ref": "$color.palette.main-white",
+                    "value": "#F1F1F1"
+                  },
+                  "marginTop": {
+                    "value": "16px"
+                  },
+                  "duration": {
+                    "value": "350ms"
+                  },
+                  "visibleDuration": {
+                    "value": "1500ms"
+                  }
+                },
+                "label": {
+                  "color": {
+                    "ref": "$color.role.text-primary",
+                    "value": "#333333"
+                  },
+                  "fontSize": {
+                    "ref": "$font-size.body3",
+                    "value": "13px"
+                  },
+                  "fontWeight": {
+                    "ref": "$font-weight.regular",
+                    "value": 4
                   }
                 }
               }

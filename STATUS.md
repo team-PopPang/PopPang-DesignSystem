@@ -12,5 +12,5 @@
 | React Native 패키지 | not-planned | not-planned | ready | not-planned | `@team-poppang/poppang-design-react-native` · `@team-poppang/poppang-design-react-native-components`(GitHub Packages npm) |
 | npm 패키지 | not-planned | not-planned | not-planned | ready | `@team-poppang/poppang-design-web` · `@team-poppang/poppang-design-tailwind4-theme` · `@team-poppang/poppang-design-react`(GitHub Packages npm) |
 | 문서 사이트 | ready | ready | ready | ready | 2차: https://team-poppang.github.io/poppang-design/ |
-| 컴포넌트 | ready | ready | ready | ready | Button · Chip(4차 · 5차). 웹은 `@team-poppang/poppang-design-react`, 앱은 플랫폼 컴포넌트 패키지로 쓰거나 문서의 소스를 복사해 직접 코딩해요. 홈 화면 컴포넌트 10개(6차)와 공용 컴포넌트 8개(8차)는 네 플랫폼 구현 코드가 있고, 패키지는 0.8.0부터예요(웹은 `@team-poppang/poppang-design-react/app`) |
+| 컴포넌트 | ready | ready | ready | ready | Button · Chip(4차 · 5차). 웹은 `@team-poppang/poppang-design-react`, 앱은 플랫폼 컴포넌트 패키지로 쓰거나 문서의 소스를 복사해 직접 코딩해요. 홈 화면 컴포넌트 10개(6차)와 공용 컴포넌트 18개(8차 · 10차)는 네 플랫폼 구현 코드가 있고, 패키지는 0.8.0부터(10차에 더한 10개는 0.9.0부터)예요(웹은 `@team-poppang/poppang-design-react/app`) |
 | MCP | not-ready | not-ready | not-ready | not-ready | 7차 |
