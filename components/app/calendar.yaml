@@ -1,0 +1,111 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: calendar
+  name: Calendar
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 한 달을 보여 주고 날짜 하나를 고르는 달력이에요. 날짜 아래에 그날 팝업 수를 적어요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          paddingX: { type: dimension }
+      header:
+        properties:
+          paddingX: { type: dimension }
+      title:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: number }
+      arrowIcon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+      weekday:
+        properties:
+          marginTop: { type: dimension }
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: number }
+      grid:
+        properties:
+          columns: { type: number }
+          marginTop: { type: dimension }
+          gap: { type: dimension }
+      cell:
+        properties:
+          height: { type: dimension }
+          gap: { type: dimension }
+      day:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+      dayLabel:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          letterSpacing: { type: number }
+      countLabel:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          letterSpacing: { type: number }
+          height: { type: dimension }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          paddingX: $dimension.screen-horizontal
+        header:
+          paddingX: $dimension.s10
+        title:
+          color: $color.role.text-primary
+          fontSize: $font-size.title3
+          fontWeight: $font-weight.medium
+          lineHeight: 1.551
+          letterSpacing: $letter-spacing.ratio
+        arrowIcon:
+          size: $dimension.s20
+          color: $color.role.text-primary
+        weekday:
+          marginTop: 28px
+          color: $color.role.text-tertiary
+          fontSize: $font-size.body4
+          fontWeight: $font-weight.regular
+          lineHeight: 1.551
+          letterSpacing: $letter-spacing.ratio
+        grid:
+          columns: 7
+          marginTop: $dimension.s8
+          gap: $dimension.s15
+        cell:
+          height: 43px
+          gap: $dimension.s5
+        day:
+          size: 28px
+        dayLabel:
+          color: $color.role.text-primary
+          fontSize: $font-size.body4
+          fontWeight: $font-weight.bold
+          letterSpacing: $letter-spacing.ratio
+        countLabel:
+          color: $color.role.brand
+          fontSize: 8px
+          fontWeight: $font-weight.medium
+          letterSpacing: $letter-spacing.ratio
+          height: $dimension.s10
+      selected:
+        day:
+          color: $color.role.brand
+        dayLabel:
+          color: $color.role.text-on-brand

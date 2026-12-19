@@ -1,0 +1,51 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: keyword-chip
+  name: KeywordChip
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 최근 본 검색어처럼 지울 수 있는 낱말이에요. 글자를 누르면 다시 쓰고, 엑스를 누르면 지워요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          paddingLeft: { type: dimension }
+          gap: { type: dimension }
+          cornerRadius: { type: dimension }
+          strokeWidth: { type: dimension }
+          strokeColor: { type: color }
+      label:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+      removeButton:
+        properties:
+          padding: { type: dimension }
+      removeIcon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          paddingLeft: 14px
+          gap: $dimension.s20
+          cornerRadius: 20px
+          strokeWidth: 1.5px
+          strokeColor: $color.role.divider
+        label:
+          color: $color.role.text-primary
+          fontSize: $font-size.caption3
+          fontWeight: $font-weight.regular
+          lineHeight: 1.151
+        removeButton:
+          padding: $dimension.s5
+        removeIcon:
+          size: 25px
+          color: $color.role.text-primary

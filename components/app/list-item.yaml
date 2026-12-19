@@ -1,0 +1,66 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: list-item
+  name: ListItem
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 설정 화면처럼 세로로 쌓는 한 줄이에요. 누르면 다음 화면으로 가거나, 오른쪽에 스위치를 둬요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          paddingX: { type: dimension }
+          paddingY: { type: dimension }
+          gap: { type: dimension }
+      title:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: number }
+      description:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: number }
+      arrowIcon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+    variants:
+      size:
+        values:
+          medium: { description: 설정 항목 한 줄이에요 }
+          large: { description: 맨 위 닉네임처럼 강조하는 줄이에요 }
+  definitions:
+    base:
+      enabled:
+        root:
+          paddingX: $dimension.s24
+          paddingY: $dimension.s10
+          gap: $dimension.s8
+        title:
+          color: $color.role.text-strong
+          fontSize: $font-size.body4
+          fontWeight: $font-weight.regular
+          lineHeight: 1.551
+          letterSpacing: $letter-spacing.ratio
+        description:
+          color: $color.role.text-strong
+          fontSize: $font-size.caption2
+          fontWeight: $font-weight.light
+          lineHeight: 1.551
+          letterSpacing: $letter-spacing.ratio
+        arrowIcon:
+          size: 16px
+          color: $color.role.text-tertiary
+    size=large:
+      enabled:
+        title:
+          fontSize: $font-size.body1
+          fontWeight: $font-weight.bold

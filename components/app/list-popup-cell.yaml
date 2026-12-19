@@ -1,0 +1,112 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: list-popup-cell
+  name: ListPopupCell
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 세로 목록의 팝업 카드예요. 왼쪽에 포스터, 오른쪽에 주소 · 이름 · 기간과 조회 · 찜 수가 있어요.
+data:
+  schema:
+    slots:
+      image:
+        properties:
+          width: { type: dimension }
+          height: { type: dimension }
+          placeholderColor: { type: color }
+      content:
+        properties:
+          marginLeft: { type: dimension }
+          paddingY: { type: dimension }
+      address:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+      name:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          maxLines: { type: number }
+          marginTop: { type: dimension }
+      period:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: dimension }
+          marginTop: { type: dimension }
+      stats:
+        properties:
+          gap: { type: dimension }
+      viewCount:
+        properties:
+          iconSize: { type: dimension }
+          iconColor: { type: color }
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: number }
+      favoriteCount:
+        properties:
+          iconSize: { type: dimension }
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: number }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        image:
+          width: 106px
+          height: 133px
+          placeholderColor: $color.palette.main-gray3
+        content:
+          marginLeft: 18px
+          paddingY: $dimension.s10
+        address:
+          color: $color.role.text-primary
+          fontSize: $font-size.body4
+          fontWeight: $font-weight.regular
+          lineHeight: 1.151
+        name:
+          color: $color.role.text-primary
+          fontSize: $font-size.body2
+          fontWeight: $font-weight.medium
+          lineHeight: 1.151
+          maxLines: 1
+          marginTop: $dimension.s5
+        period:
+          color: $color.role.text-secondary
+          fontSize: $font-size.body4
+          fontWeight: $font-weight.regular
+          lineHeight: 1.551
+          letterSpacing: -1px
+          marginTop: $dimension.s5
+        stats:
+          gap: $dimension.s5
+        viewCount:
+          iconSize: $dimension.s12
+          iconColor: $color.role.text-secondary
+          color: $color.role.text-strong
+          fontSize: $font-size.caption3
+          fontWeight: $font-weight.regular
+          lineHeight: 1.551
+          letterSpacing: $letter-spacing.ratio
+        favoriteCount:
+          iconSize: $dimension.s12
+          color: $color.role.text-secondary
+          fontSize: $font-size.caption3
+          fontWeight: $font-weight.regular
+          lineHeight: 1.551
+          letterSpacing: $letter-spacing.ratio
+      selected:
+        favoriteCount:
+          color: $color.role.brand
