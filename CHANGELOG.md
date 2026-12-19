@@ -4,9 +4,12 @@ Poppang Design의 버전별 변경이에요. 패키지 8개(iOS SPM · Android �
 
 ## 0.8.0
 
-- 공용 컴포넌트 8개(TabBar · NavigationBar · SegmentedControl · SearchField · TextField · SelectSheet · Tag · Skeleton)를 앱 세트 스펙(`platforms: [ios, android]`)으로 더했어요. 값은 PopPang-iOS 공용 UI(DSKit)에서 가져왔고, 토큰에 없는 색은 가장 가까운 토큰으로 바꿔 후보 표에 적었어요.
-- iOS `PopPangDesignComponents`와 Android `poppang-design-android-components`에 8개가 들어가요. Button · Chip과 토큰 값은 0.7.0과 같아요. 웹 · React Native 패키지에는 아직 없어요.
-- TypeScript(React) 구현 코드(`docs/registry/typescript`)를 더했어요. 공용 컴포넌트 쪽의 미리보기는 이 코드로 그려요. 패키지로는 내지 않고 문서에서 복사해 써요.
+- 공용 컴포넌트 8개(TabBar · NavigationBar · SegmentedControl · SearchField · TextField · SelectSheet · Tag · Skeleton)를 앱 세트 스펙으로 더했어요. 값은 PopPang-iOS 공용 UI(DSKit)에서 가져왔고, 토큰에 없는 색은 가장 가까운 토큰으로 바꿔 후보 표에 적었어요.
+- 홈 화면 컴포넌트 10개와 공용 컴포넌트 8개에 iOS · Android · React Native · 웹 구현 코드를 모두 더했어요. 네 플랫폼이 같은 값을 써요. 스펙의 `platforms`도 네 가지예요.
+- 패키지에 18개가 들어가요: iOS `PopPangDesignComponents`, Android `poppang-design-android-components`, React Native `poppang-design-react-native-components`, 웹 `poppang-design-react/app`. Button · Chip과 토큰 값은 0.7.0과 같아요.
+- 웹 패키지 `poppang-design-web`에 앱 세트 값 객체 `app-tokens.mjs`를 더했어요.
+- 문서의 컴포넌트 미리보기를 모두 웹 구현 코드로 그려요. 정렬 · 찜처럼 누르는 것은 문서에서 바로 눌러 볼 수 있어요.
+- 문서 미리보기의 간격을 앱에 맞췄어요: RegionButton · SortButton의 글자와 화살표 사이, BestPopupCell의 이름과 주소 사이가 8이에요(SwiftUI 기본 간격을 잰 값).
 - 문서 사이트에 구현 현황 쪽을 더했어요. 컴포넌트마다 어느 플랫폼까지 코드가 있는지 한 표로 봐요.
 
 ## 0.7.0
