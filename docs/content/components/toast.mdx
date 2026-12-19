@@ -1,0 +1,50 @@
+---
+title: Toast
+description: 방금 한 일의 결과를 잠깐 알려 주는 짧은 글이에요. 화면 위에서 내려왔다가 저절로 사라져요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="toast" />
+
+<ComponentExample name="toast/preview" frame="center" />
+
+## 언제 쓰나요
+
+- 주소 복사처럼 결과만 알려 주면 되는 일에 써요.
+- 사용자가 꼭 읽어야 하거나 골라야 하는 내용에는 쓰지 않아요. 1.5초 뒤에 사라져요.
+
+## 눌러서 보기
+
+버튼을 누르면 위에서 내려왔다가 1.5초 뒤에 사라져요.
+
+<ComponentExample name="toast/copy" frame="inset" />
+
+## 구현 코드
+
+네 플랫폼이 같은 값을 써요. 위 미리보기는 웹 코드로 그려요.
+
+패키지로는 0.9.0부터 받아요: iOS `PopPangDesignComponents`, Android `poppang-design-android-components`, React Native `poppang-design-react-native-components`, 웹 `poppang-design-react/app`. 직접 코딩하려면 아래 코드를 복사해요.
+
+<ComponentInstall id="toast" way="source" />
+
+## Props
+
+웹 기준이에요. React Native · Android도 같아요. iOS는 화면에 `.popPangToast("복사되었습니다.", isPresented: $isCopied)`를 붙여요.
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `message` | `string` |  | 알려 줄 글. 한 줄로 써요 |
+| `visible` | `boolean` |  | 보일지 |
+| `onHide` | `() => void` |  | 1.5초가 지났을 때. 넘기지 않으면 저절로 사라지지 않아요 |
+
+## 사양
+
+iOS 팝업 상세에서 주소를 복사하면 나오는 "복사되었습니다."(`PopupDetailFeatureView.swift`)예요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+- 앱은 폭을 200으로 고정하고 시스템 글꼴을 써요. 여기서는 글이 길면 넓어지고 앱 글꼴 13을 써요.
+
+<ComponentSpecBlock id="toast" set="app" />

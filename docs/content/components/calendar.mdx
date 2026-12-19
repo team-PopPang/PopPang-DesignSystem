@@ -1,0 +1,45 @@
+---
+title: Calendar
+description: 한 달을 보여 주고 날짜 하나를 고르는 달력이에요. 날짜 아래에 그날 팝업 수를 적어요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="calendar" />
+
+<ComponentExample name="calendar/preview" frame="bar" />
+
+## 언제 쓰나요
+
+- 날짜 하나를 고르면 아래 목록이 바뀌는 화면에 써요.
+- 날짜 아래에는 그날 열려 있는 팝업 수처럼 짧은 숫자만 적어요.
+
+## 구현 코드
+
+네 플랫폼이 같은 값을 써요. 위 미리보기는 웹 코드로 그려요.
+
+패키지로는 0.9.0부터 받아요: iOS `PopPangDesignComponents`, Android `poppang-design-android-components`, React Native `poppang-design-react-native-components`, 웹 `poppang-design-react/app`. 직접 코딩하려면 아래 코드를 복사해요.
+
+<ComponentInstall id="calendar" way="source" />
+
+## Props
+
+웹 기준이에요. React Native도 같아요. iOS는 `selection: Binding<Date>`, Android는 `LocalDate`를 써요.
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `selected` | `string` |  | 고른 날짜. `2025-12-15` 모양이에요 |
+| `onSelect` | `(date) => void` |  | 날짜를 고르거나 달을 넘길 때 |
+| `counts` | `Record<string, number>` | `{}` | 날짜별 건수. 없거나 0이면 적지 않아요 |
+
+## 사양
+
+iOS `CustomCalendar`(`DSKit/Component/Calendar/CustomCalendar.swift`)예요. 캘린더 화면과 찜 화면이 써요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+- 달을 넘기면 그 달에서 오늘과 같은 날을 골라요. 그날이 없으면 마지막 날이에요.
+- 한 주는 일요일부터예요.
+
+<ComponentSpecBlock id="calendar" set="app" />

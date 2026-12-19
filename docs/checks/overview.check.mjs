@@ -24,10 +24,11 @@ describe('overview(카드 격자)', () => {
     }
   });
 
-  it('화면 폭 컴포넌트(헤더 · 내비게이션 · 입력 · 시트)만 흰 판 · 그림자 위에, 나머지는 칸 위에 컴포넌트만 있어요(D-32)', () => {
+  it('화면 폭 컴포넌트(헤더 · 내비게이션 · 입력 · 시트 · 목록)만 흰 판 · 그림자 위에, 나머지는 칸 위에 컴포넌트만 있어요(D-32)', () => {
     const SCREEN = [
-      'home-best-header', 'home-coming-header', 'home-filter-header', 'home-navigation-bar',
-      'navigation-bar', 'search-field', 'segmented-control', 'select-sheet', 'skeleton', 'tab-bar', 'text-field',
+      'calendar', 'home-best-header', 'home-coming-header', 'home-filter-header', 'home-navigation-bar',
+      'keyword-chip', 'list-item', 'list-popup-cell', 'navigation-bar', 'progress-bar', 'search-field', 'segmented-control', 'select-sheet',
+      'skeleton', 'switch', 'tab-bar', 'text-field', 'toast',
     ];
     expect(html()).not.toContain('pp-overview-panel');
     for (const [, id, body] of cards()) {
