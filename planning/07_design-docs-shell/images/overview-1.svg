@@ -1,20 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="① 목표: Seed 틀 8가지와 저장소 하나" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="① 목표: 남은 틀 4가지와 저장소 하나" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
 <style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
 <defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
-<text class="h" x="20" y="28">Seed Design 문서 사이트(f3bbe9f)에서 가져올 것 8가지</text>
-<rect x="20" y="42" width="236" height="30" rx="6" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="62">+ 헤더 섹션 탭 · 검색 모달</text>
-<rect x="264" y="42" width="236" height="30" rx="6" fill="var(--ov-green, #2f8a12)"/><text class="w" x="276" y="62">+ 모바일 서랍</text>
-<rect x="20" y="78" width="236" height="30" rx="6" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="98">+ 목차 scroll-spy</text>
-<rect x="264" y="78" width="236" height="30" rx="6" fill="var(--ov-green, #2f8a12)"/><text class="w" x="276" y="98">+ 다크 모드</text>
-<rect x="20" y="114" width="236" height="30" rx="6" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="134">+ 본문 머리 · 끝</text>
-<rect x="264" y="114" width="236" height="30" rx="6" fill="var(--ov-green, #2f8a12)"/><text class="w" x="276" y="134">+ MDX 블록</text>
-<rect x="20" y="150" width="236" height="30" rx="6" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="170">+ 검색 결과 다듬기</text>
-<rect x="264" y="150" width="236" height="30" rx="6" fill="var(--ov-green, #2f8a12)"/><text class="w" x="276" y="170">+ 푸터 · 404</text>
-<text class="h" x="20" y="208">배포 저장소</text>
-<rect x="20" y="218" width="250" height="46" rx="8" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="32" y="237">저장소 2</text><text class="m" x="32" y="254">PopPang-DesignSystem + poppang-design</text>
-<line class="ln" x1="272" y1="241" x2="300" y2="241" marker-end="url(#ov-arrow)"/>
-<rect x="304" y="218" width="196" height="46" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="316" y="237">저장소 1</text><text class="w" x="316" y="255">PopPang-DesignSystem 공개</text>
-<text class="t" x="20" y="290">React island: 검색 1 (+ 예제 미리보기) · ClientRouter 없음</text>
-<text class="m" x="20" y="318">기준: seed-design f3bbe9f · PopPang-DesignSystem 6e7f1ce</text>
+<text class="h" x="20" y="28">6차에 있는 것 (PR #15)</text>
+<rect x="20" y="40" width="236" height="30" rx="6" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="32" y="60">머리 메뉴 · 절별 사이드바</text>
+<rect x="264" y="40" width="236" height="30" rx="6" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="276" y="60">모바일 메뉴</text>
+<rect x="20" y="76" width="236" height="30" rx="6" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="32" y="96">목차 현재 위치</text>
+<rect x="264" y="76" width="236" height="30" rx="6" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="276" y="96">섹션 라벨 · 앞뒤 쪽 · 푸터</text>
+<text class="h" x="20" y="134">7차에서 할 것</text>
+<rect x="20" y="146" width="236" height="30" rx="6" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="166">+ 검색 모달 · 결과 묶음</text>
+<rect x="264" y="146" width="236" height="30" rx="6" fill="var(--ov-green, #2f8a12)"/><text class="w" x="276" y="166">+ 다크 모드</text>
+<rect x="20" y="182" width="236" height="30" rx="6" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="202">+ MDX 블록</text>
+<rect x="264" y="182" width="236" height="30" rx="6" fill="var(--ov-green, #2f8a12)"/><text class="w" x="276" y="202">+ 마지막 수정일 · 404</text>
+<rect x="20" y="236" width="250" height="46" rx="8" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="32" y="255">저장소 2</text><text class="m" x="32" y="272">PopPang-DesignSystem + poppang-design</text>
+<line class="ln" x1="272" y1="259" x2="300" y2="259" marker-end="url(#ov-arrow)"/>
+<rect x="304" y="236" width="196" height="46" rx="8" fill="var(--ov-orange, #c2410c)"/><text class="w" x="316" y="255">저장소 1</text><text class="w" x="316" y="273">PopPang-DesignSystem 공개</text>
+<text class="m" x="20" y="318">기준: PopPang-DesignSystem 6630b28 · seed-design f3bbe9f</text>
 </svg>
