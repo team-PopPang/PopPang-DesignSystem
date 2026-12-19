@@ -1,0 +1,45 @@
+---
+title: TabBar
+description: 화면 맨 아래에서 앱의 큰 화면 다섯 개를 오가는 탭바예요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="tab-bar" />
+
+<ComponentExample name="tab-bar/preview" frame="bar" />
+
+## 언제 쓰나요
+
+- 탭은 앱에서 가장 큰 화면을 오갈 때만 써요. 한 화면 안의 내용을 바꿀 때는 [SegmentedControl](../segmented-control/)을 써요.
+- 고른 탭은 색과 굵기로 함께 구분해요.
+
+## 구현 코드
+
+위 미리보기는 TypeScript 코드로 그려요. iOS · Android 코드는 같은 값을 쓰고, 컴포넌트 패키지의 소스와 같아요(0.8.0부터).
+
+<ComponentInstall id="tab-bar" way="source" />
+
+## Props
+
+TypeScript 기준이에요. iOS · Android는 이름만 플랫폼에 맞게 달라요.
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `items` | `PopPangTabItem[]` |  | `key` · `title` · `icon` |
+| `selected` | `string` |  | 고른 탭의 `key` |
+| `onSelect` | `(key) => void` |  | 탭을 누를 때 |
+
+## 사양
+
+iOS `PopPangTabBar`(`DSKit/Component/TabBar/PopPangTabBar.swift`)예요. 앱은 시스템 탭바와 이 모양 중 하나를 골라 쓰고, 여기서는 직접 그리는 모양이에요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+- 아이콘은 예제용으로 그린 선 그림이에요. 앱은 자기 그림을 넘겨요.
+- 고르지 않은 아이콘과 글자의 회색은 토큰에 같은 값이 없어서 가장 가까운 토큰으로 바꿨어요.
+
+### 앱 세트
+
+<ComponentSpecBlock id="tab-bar" set="app" />

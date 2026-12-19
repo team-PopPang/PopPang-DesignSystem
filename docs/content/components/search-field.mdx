@@ -1,0 +1,43 @@
+---
+title: SearchField
+description: 검색어를 쓰는 입력창이에요. 오른쪽에 돋보기가 있어요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="search-field" />
+
+<ComponentExample name="search-field/preview" frame="inset" />
+
+## 언제 쓰나요
+
+- 안내 글에는 무엇으로 찾을 수 있는지 적어요.
+
+## 구현 코드
+
+위 미리보기는 TypeScript 코드로 그려요. iOS · Android 코드는 같은 값을 쓰고, 컴포넌트 패키지의 소스와 같아요(0.8.0부터).
+
+<ComponentInstall id="search-field" way="source" />
+
+## Props
+
+TypeScript 기준이에요. iOS · Android는 이름만 플랫폼에 맞게 달라요.
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `value` | `string` |  | 쓴 검색어 |
+| `onChange` | `(value) => void` |  | 검색어가 바뀔 때 |
+| `placeholder` | `string` |  | 비었을 때 안내 글. 화면 읽기 이름도 돼요 |
+
+## 사양
+
+iOS `SearchTextField`(`DSKit/Component/TextField/SearchTextField.swift`)예요. 검색 화면이 써요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+- 입력한 글자색은 앱 코드에 값이 없어서 시스템 기본인 검정으로 정했어요.
+
+### 앱 세트
+
+<ComponentSpecBlock id="search-field" set="app" />

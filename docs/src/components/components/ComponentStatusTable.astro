@@ -1,0 +1,92 @@
+---
+// 컴포넌트 구현 현황(8차). SEED의 Progress Board처럼 컴포넌트 × 플랫폼을 한 표로 보여요.
+// 손으로 적지 않고 스펙 platforms(components.json)와 구현 코드 파일(docs/registry · React 패키지)에서 계산해요.
+import { COMPONENT_KINDS } from '../../../lib/component-kinds';
+import { componentStatus, STATUS_PLATFORMS } from '../../../lib/component-status';
+import { getComponent } from '../../../lib/components';
+import { withBase } from '../../url';
+---
+
+<div class="pp-status" tabindex="0" role="region" aria-label="컴포넌트 구현 현황">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">컴포넌트</th>
+        {STATUS_PLATFORMS.map((p) => <th scope="col">{p.label}</th>)}
+      </tr>
+    </thead>
+    {
+      COMPONENT_KINDS.map((kind) => (
+        <tbody>
+          <tr class="pp-status-kind">
+            <th scope="rowgroup" colspan={STATUS_PLATFORMS.length + 1}>{kind.title}</th>
+          </tr>
+          {kind.ids.map((id) => (
+            <tr data-status-row={id}>
+              <th scope="row">
+                <a href={withBase(`/components/${id}/`)}>{getComponent(id)!.name}</a>
+              </th>
+              {componentStatus(id).map((s) => (
+                <td data-status-platform={s.platform} data-status={s.state}>
+                  {{ code: '코드', spec: '사양', none: '—' }[s.state]}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      ))
+    }
+  </table>
+</div>
+
+<style>
+  .pp-status {
+    overflow-x: auto;
+    margin: 1.5rem 0 2rem;
+  }
+  .pp-status table {
+    width: 100%;
+    min-width: 36rem;
+    margin: 0;
+    border-collapse: collapse;
+  }
+  .pp-status th,
+  .pp-status td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--docs-border);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .pp-status th:first-child {
+    padding-left: 0;
+    text-align: left;
+    font-weight: 500;
+  }
+  .pp-status thead th {
+    color: var(--docs-fg-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .pp-status-kind th {
+    padding-top: 1.75rem;
+    color: var(--docs-fg-subtle);
+    font-size: 0.8125rem;
+  }
+  .pp-status a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .pp-status a:hover {
+    text-decoration: underline;
+  }
+  [data-status='code'] {
+    color: var(--pp-color-role-state-open);
+    font-weight: 600;
+  }
+  [data-status='spec'] {
+    color: var(--docs-fg-muted);
+  }
+  [data-status='none'] {
+    color: var(--docs-fg-subtle);
+  }
+</style>

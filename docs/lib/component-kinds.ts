@@ -10,5 +10,8 @@ export const COMPONENT_KINDS: ComponentKind[] = [
   { key: 'button', title: '버튼 · 칩', ids: ['button', 'chip', 'region-button', 'sort-button', 'home-top-anchor-button'] },
   { key: 'card', title: '카드', ids: ['best-popup-cell', 'coming-popup-cell', 'grid-popup-cell'] },
   { key: 'header', title: '헤더', ids: ['home-best-header', 'home-coming-header', 'home-filter-header'] },
-  { key: 'navigation', title: '내비게이션', ids: ['home-navigation-bar'] },
+  { key: 'navigation', title: '내비게이션', ids: ['tab-bar', 'navigation-bar', 'segmented-control', 'home-navigation-bar'] },
+  { key: 'input', title: '입력', ids: ['search-field', 'text-field'] },
+  { key: 'sheet', title: '시트', ids: ['select-sheet'] },
+  { key: 'display', title: '표시', ids: ['tag', 'skeleton'] },
 ];

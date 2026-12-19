@@ -15,6 +15,7 @@
     "foundations/unification",
     "---컴포넌트---",
     "components/overview",
+    "components/status",
     "---버튼 · 칩---",
     "components/button",
     "components/chip",
@@ -30,6 +31,17 @@
     "components/home-coming-header",
     "components/home-filter-header",
     "---내비게이션---",
-    "components/home-navigation-bar"
+    "components/tab-bar",
+    "components/navigation-bar",
+    "components/segmented-control",
+    "components/home-navigation-bar",
+    "---입력---",
+    "components/search-field",
+    "components/text-field",
+    "---시트---",
+    "components/select-sheet",
+    "---표시---",
+    "components/tag",
+    "components/skeleton"
   ]
 }

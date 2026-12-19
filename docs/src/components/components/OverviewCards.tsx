@@ -18,7 +18,7 @@ export function OverviewCards({ cards }: { cards: OverviewCard[] }) {
         const tile = overviewTile(card.id);
         return (
           <a key={card.id} className="pp-overview-card" href={card.href} data-overview-card={card.id}>
-            <div className="pp-overview-tile" data-overview-tile inert aria-hidden="true">
+            <div className="pp-overview-tile" data-overview-tile data-bleed={tile.bleed || undefined} inert aria-hidden="true">
               <div
                 className={`pp-overview-tile-inner${tile.screen ? ' pp-overview-tile-screen' : ''}`}
                 style={{ '--pp-overview-scale': String(tile.scale ?? 1) } as CSSProperties}

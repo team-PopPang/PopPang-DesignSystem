@@ -1,6 +1,6 @@
 // 전체 보기 카드의 미리보기(6차 R14, D-25). Seed Design 목록처럼 칸 가운데에 대표 모습 하나를 둬요.
 // id마다 하나 있어야 하고, 빠지면 빌드가 멈춰요. scale은 칸(16:9, 넓은 쪽 3열에서 약 315×177)에 들어가게 맞춘 비율이에요.
-// Button · Chip은 웹 세트 React 패키지, 나머지는 앱 세트 미리보기(iOS 값)예요.
+// Button · Chip은 웹 세트 React 패키지, 홈 화면 컴포넌트는 앱 세트 미리보기(iOS 값), 공용 컴포넌트(8차)는 TypeScript 예제 그대로예요.
 import type { ReactNode } from 'react';
 import { Button, Chip } from '@team-poppang/poppang-design-react';
 import { BestPopupCell } from '../app-preview/BestPopupCell';
@@ -13,11 +13,21 @@ import { HomeNavigationBar } from '../app-preview/HomeNavigationBar';
 import { HomeTopAnchorButton } from '../app-preview/HomeTopAnchorButton';
 import { RegionButton } from '../app-preview/RegionButton';
 import { SortButton } from '../app-preview/SortButton';
+import NavigationBarPreview from '../../../examples/typescript/navigation-bar/preview';
+import SearchFieldPreview from '../../../examples/typescript/search-field/preview';
+import SegmentedControlPreview from '../../../examples/typescript/segmented-control/preview';
+import SelectSheetPreview from '../../../examples/typescript/select-sheet/preview';
+import SkeletonPreview from '../../../examples/typescript/skeleton/preview';
+import TabBarPreview from '../../../examples/typescript/tab-bar/preview';
+import TagPreview from '../../../examples/typescript/tag/preview';
+import TextFieldPreview from '../../../examples/typescript/text-field/preview';
 
 export interface OverviewTile {
   node: ReactNode;
   /** 화면 폭(390) 틀에 놓는 것(내비게이션 바 · 헤더). */
   screen?: boolean;
+  /** 화면 양 끝까지 닿는 바 · 시트. 틀의 좌우 여백을 없애요. */
+  bleed?: boolean;
   scale?: number;
 }
 
@@ -36,6 +46,14 @@ export const OVERVIEW_TILES: Record<string, OverviewTile> = {
   'home-coming-header': { node: <HomeComingHeader />, screen: true, scale: 0.72 },
   'home-filter-header': { node: <HomeFilterHeader region="서울" district="성동구" />, screen: true, scale: 0.72 },
   'home-navigation-bar': { node: <HomeNavigationBar />, screen: true, scale: 0.72 },
+  'tab-bar': { node: <TabBarPreview />, screen: true, bleed: true, scale: 0.72 },
+  'navigation-bar': { node: <NavigationBarPreview />, screen: true, bleed: true, scale: 0.72 },
+  'segmented-control': { node: <SegmentedControlPreview />, screen: true, scale: 0.72 },
+  'search-field': { node: <SearchFieldPreview />, screen: true, scale: 0.72 },
+  'text-field': { node: <TextFieldPreview />, screen: true, scale: 0.72 },
+  'select-sheet': { node: <SelectSheetPreview />, screen: true, bleed: true, scale: 0.46 },
+  tag: { node: <TagPreview />, scale: 1.5 },
+  skeleton: { node: <SkeletonPreview />, screen: true, scale: 0.72 },
 };
 
 export function overviewTile(id: string): OverviewTile {

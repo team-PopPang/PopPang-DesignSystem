@@ -11,11 +11,12 @@ describe('component-kinds', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('사이드바(meta.json)는 전체 보기 다음에 묶음마다 구분선과 쪽을 같은 순서로 둬요', () => {
+  it('사이드바(meta.json)는 전체 보기 · 구현 현황 다음에 묶음마다 구분선과 쪽을 같은 순서로 둬요', () => {
     const pages: string[] = JSON.parse(readFileSync(new URL('../content/meta.json', import.meta.url), 'utf8')).pages;
     const start = pages.indexOf('components/overview');
     expect(start).toBeGreaterThan(-1);
+    expect(pages[start + 1]).toBe('components/status');
     const want = COMPONENT_KINDS.flatMap((k) => [`---${k.title}---`, ...k.ids.map((id) => `components/${id}`)]);
-    expect(pages.slice(start + 1, start + 1 + want.length)).toEqual(want);
+    expect(pages.slice(start + 2, start + 2 + want.length)).toEqual(want);
   });
 });

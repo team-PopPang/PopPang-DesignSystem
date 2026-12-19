@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { appVars, appComponentIds } from '../lib/app-preview';
 
 describe('app-preview-lib', () => {
-  it('앱 세트만 있는 컴포넌트(홈 화면 10개)를 골라요', () => {
+  it('앱 세트만 있는 컴포넌트(홈 화면 10개 · 공용 8개)를 골라요', () => {
     expect(appComponentIds()).toEqual([
       'best-popup-cell',
       'coming-popup-cell',
@@ -13,8 +13,16 @@ describe('app-preview-lib', () => {
       'home-filter-header',
       'home-navigation-bar',
       'home-top-anchor-button',
+      'navigation-bar',
       'region-button',
+      'search-field',
+      'segmented-control',
+      'select-sheet',
+      'skeleton',
       'sort-button',
+      'tab-bar',
+      'tag',
+      'text-field',
     ]);
   });
 

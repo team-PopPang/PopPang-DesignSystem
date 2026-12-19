@@ -48,6 +48,9 @@
   background: var(--docs-bg);
   box-shadow: 0 0.25rem 1.25rem color-mix(in srgb, var(--docs-fg) 8%, transparent);
 }
+[data-bleed] > .pp-overview-tile-screen {
+  padding-inline: 0;
+}
 .pp-overview-stack {
   display: flex;
   flex-direction: column;

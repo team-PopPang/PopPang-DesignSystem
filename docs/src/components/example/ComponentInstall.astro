@@ -1,14 +1,15 @@
 ---
 // 설치 절의 코드 카드(D-115). 두 방식을 카드 하나씩으로 보여요.
 //   way="package": 패키지로 쓰기. SwiftUI · Compose · React Native · 웹 탭에 설치 줄과 import.
-//   way="source":  직접 코딩. 앱 3개 탭에 구현 코드 원문(docs/registry = 패키지 소스, 원본 하나, D-108 · D-109). 웹은 없어요(D-119).
+//   way="source":  직접 코딩. 구현 코드 원문(docs/registry = 패키지 소스, 원본 하나, D-108 · D-109). Button · Chip은 앱 3개(웹은 없어요, D-119),
+//                  공용 컴포넌트(8차)는 iOS · Android · TypeScript예요.
 // 플랫폼 탭은 예제 카드와 같은 group이라 함께 바뀌어요. 카드마다 tabsId가 달라 탭 id가 겹치지 않아요.
 import { PLATFORMS, registrySources, type ExampleSource } from '../../../lib/examples';
 import { sourceVersion } from '../../../lib/tokens';
 import PlatformCode from './PlatformCode.astro';
 
 interface Props {
-  /** 컴포넌트 id(button · chip). */
+  /** 컴포넌트 id. `package`는 button · chip만 돼요. */
   id: string;
   way: 'package' | 'source';
 }
@@ -22,8 +23,8 @@ const USAGE: Record<string, { swift: string; kotlin: string; rn: string }> = {
   button: { swift: 'Button("저장") {}.buttonStyle(PopPangButtonStyle())', kotlin: 'PopPangButton', rn: 'PopPangButton' },
   chip: { swift: 'PopPangChip("디저트", isSelected: selected) { selected.toggle() }', kotlin: 'PopPangChip', rn: 'PopPangChip' },
 };
-const use = USAGE[id];
-if (!use) throw new Error(`ComponentInstall: ${id}의 사용 예가 없어요.`);
+const use = USAGE[id] ?? { swift: '', kotlin: '', rn: '' };
+if (way === 'package' && !USAGE[id]) throw new Error(`ComponentInstall: ${id}의 사용 예가 없어요.`);
 
 const packageSources: ExampleSource[] = [
   {
