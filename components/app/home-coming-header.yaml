@@ -4,7 +4,7 @@ metadata:
   id: home-coming-header
   name: HomeComingHeader
   set: app
-  platforms: [ios]
+  platforms: [ios, android, react-native, web]
   description: 오픈 예정 팝업 섹션 머리예요. "COMING SOON"과 "오픈 예정 팝업" 두 줄과 오른쪽 더보기 화살표가 있어요.
 data:
   schema:

@@ -4,7 +4,7 @@ metadata:
   id: region-button
   name: RegionButton
   set: app
-  platforms: [ios]
+  platforms: [ios, android, react-native, web]
   description: 홈 필터 머리의 지역 버튼이에요. 누르면 지역 시트를 열어요(시트는 문서에 없어요).
 data:
   schema:

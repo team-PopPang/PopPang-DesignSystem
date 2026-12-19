@@ -4,7 +4,7 @@ metadata:
   id: skeleton
   name: Skeleton
   set: app
-  platforms: [ios, android]
+  platforms: [ios, android, react-native, web]
   description: 내용을 불러오는 동안 그 자리에 두는 회색 블록이에요. 묶음 위로 빛이 지나가요.
 data:
   schema:

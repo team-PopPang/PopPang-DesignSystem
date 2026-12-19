@@ -1,4 +1,4 @@
-// 6차 홈 화면 컴포넌트 id(iOS 값만 있는 앱 세트 스펙, D-7). 테스트가 같은 목록을 써요.
+// 홈 화면 컴포넌트 id(6차). 값은 PopPang-iOS 홈 화면에서 왔어요. 테스트가 같은 목록을 써요.
 export const HOME = [
   'best-popup-cell',
   'coming-popup-cell',
@@ -12,5 +12,9 @@ export const HOME = [
   'sort-button',
 ];
 
-// 8차 공용 컴포넌트 id(iOS DSKit 공용 UI). 앱 세트 스펙(ios · android)과 iOS · Android · TypeScript 구현 코드가 있어요.
+// 8차 공용 컴포넌트 id(iOS DSKit 공용 UI). 값은 DSKit에서 왔어요.
 export const SHARED = ['navigation-bar', 'search-field', 'segmented-control', 'select-sheet', 'skeleton', 'tab-bar', 'tag', 'text-field'];
+
+// 앱 세트 값 하나로 iOS · Android · React Native · 웹을 모두 그리는 컴포넌트(9차).
+export const FOUR = [...HOME, ...SHARED];
+export const FOUR_PLATFORMS = ['ios', 'android', 'react-native', 'web'];

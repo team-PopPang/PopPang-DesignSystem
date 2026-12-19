@@ -4,7 +4,7 @@ metadata:
   id: home-filter-header
   name: HomeFilterHeader
   set: app
-  platforms: [ios]
+  platforms: [ios, android, react-native, web]
   description: 필터 결과 섹션 머리예요. 선택한 지역 · 구 이름과 오른쪽 지역 · 정렬 버튼이 있어요.
 data:
   schema:

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadComponents, resolveComponent } from '../src/model/component.mjs';
-import { HOME, SHARED } from './helpers/home-components.mjs';
+import { FOUR, FOUR_PLATFORMS, HOME, SHARED } from './helpers/home-components.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const fixture = (name) => new URL(`./fixtures/components/${name}/`, import.meta.url).pathname;
@@ -13,10 +13,9 @@ describe('component-spec', () => {
     expect(components.map((c) => `${c.set}/${c.id}`).sort()).toEqual(['app/button', 'app/chip', ...HOME.map((id) => `app/${id}`), ...SHARED.map((id) => `app/${id}`), 'web/button', 'web/chip'].sort());
   });
 
-  it('앱 세트는 ios · android · react-native, 웹 세트는 web을 지원한다. 홈 화면 컴포넌트는 ios만, 공용 컴포넌트는 ios · android다', () => {
+  it('앱 세트는 ios · android · react-native, 웹 세트는 web을 지원한다. 홈 · 공용 컴포넌트는 앱 세트 값으로 네 플랫폼을 모두 지원한다', () => {
     for (const c of loadComponents(root).components) {
-      if (HOME.includes(c.id)) expect(c.platforms).toEqual(['ios']);
-      else if (SHARED.includes(c.id)) expect(c.platforms).toEqual(['ios', 'android']);
+      if (FOUR.includes(c.id)) expect(c.platforms).toEqual(FOUR_PLATFORMS);
       else expect(c.platforms).toEqual(c.set === 'app' ? ['ios', 'android', 'react-native'] : ['web']);
     }
   });

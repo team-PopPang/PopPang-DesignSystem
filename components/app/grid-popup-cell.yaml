@@ -4,7 +4,7 @@ metadata:
   id: grid-popup-cell
   name: GridPopupCell
   set: app
-  platforms: [ios]
+  platforms: [ios, android, react-native, web]
   description: 필터 결과 2열 그리드의 팝업 카드예요. 이미지 오른쪽 위 찜 하트와 아래 짧은 주소 · 이름 · 기간으로 이루어져요.
 data:
   schema:

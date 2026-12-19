@@ -4,7 +4,7 @@ metadata:
   id: navigation-bar
   name: NavigationBar
   set: app
-  platforms: [ios, android]
+  platforms: [ios, android, react-native, web]
   description: 뒤로 가기 버튼과 가운데 제목이 있는 화면 위쪽 바예요. 오른쪽에 동작 하나를 더 둘 수 있어요.
 data:
   schema:
