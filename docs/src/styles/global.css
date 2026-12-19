@@ -1,5 +1,20 @@
-/* 셸 테마는 웹 세트 CSS의 --pp-* 로 칠해요(D-35). 값은 여기에 쓰지 않아요. */
+/* 셸 테마는 웹 세트 CSS의 --pp-* 로 칠해요(2차 D-35). 색 값은 여기에 쓰지 않아요. */
 @import '../../../dist/web/poppang-tokens.css';
+
+/* 문서 틀 색. SEED 문서처럼 틀은 중립색만 쓰고, 브랜드 색은 보여 줄 컴포넌트와 견본에 남겨요.
+   웹 세트 글자색을 흰 면에 섞어 만들어서 원천 값이 바뀌면 함께 바뀌어요. */
+:root {
+  --docs-bg: var(--pp-color-role-surface);
+  --docs-fg: var(--pp-color-role-text-strong);
+  --docs-fg-muted: color-mix(in srgb, var(--docs-fg) 74%, var(--docs-bg));
+  --docs-fg-subtle: color-mix(in srgb, var(--docs-fg) 64%, var(--docs-bg));
+  --docs-fill: color-mix(in srgb, var(--docs-fg) 4%, var(--docs-bg));
+  --docs-fill-strong: color-mix(in srgb, var(--docs-fg) 7%, var(--docs-bg));
+  --docs-border: color-mix(in srgb, var(--docs-fg) 11%, var(--docs-bg));
+  --docs-radius: var(--pp-radius-card);
+  --docs-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --docs-header-height: 4.75rem;
+}
 
 *,
 *::before,
@@ -9,9 +24,11 @@
 
 html {
   font-family: var(--pp-font-family-base), system-ui, sans-serif;
-  color: var(--pp-color-role-text-strong);
-  background: var(--pp-color-role-page-background);
-  line-height: 1.6;
+  color: var(--docs-fg);
+  background: var(--docs-bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -19,122 +36,221 @@ body {
 }
 
 a {
-  color: var(--pp-color-role-brand-strong);
+  color: inherit;
 }
 
-a:focus-visible,
-input:focus-visible {
+:is(a, button, input):focus-visible {
   outline: 2px solid var(--pp-color-role-focus);
   outline-offset: 2px;
 }
 
+/* 머리 */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 1rem;
-  padding: 0.75rem 1.25rem;
-  background: var(--pp-color-role-surface);
-  border-bottom: 3px solid var(--pp-color-role-brand);
+  height: var(--docs-header-height);
+  padding-inline: 1.375rem;
+  background: color-mix(in srgb, var(--docs-bg) 88%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.site-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  white-space: nowrap;
 }
 
 .site-title {
+  font-size: 1.25rem;
   font-weight: 700;
-  font-size: 1.125rem;
-  color: var(--pp-color-role-brand);
+  letter-spacing: -0.03em;
   text-decoration: none;
 }
 
+.site-title span {
+  font-weight: 400;
+}
+
 .site-version {
-  font-size: 0.8125rem;
-  color: var(--pp-color-role-text-muted);
+  color: var(--docs-fg-subtle);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.site-version:hover {
+  color: var(--docs-fg);
+}
+
+.site-nav {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.site-nav a {
+  padding: 0.375rem 0.875rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current] {
+  background: var(--docs-fill);
+}
+
+.site-menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--docs-fill);
+  color: inherit;
+  cursor: pointer;
 }
 
 .search {
   position: relative;
-  margin-left: auto;
-  width: min(22rem, 50vw);
+  justify-self: end;
+  width: 15rem;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.875rem;
+  color: var(--docs-fg-subtle);
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 
 .search-input {
   width: 100%;
-  padding: 0.4rem 0.75rem;
+  height: 2.25rem;
+  padding: 0 0.875rem 0 2.375rem;
   font: inherit;
-  border: 1px solid var(--pp-color-role-border-soft);
-  border-radius: var(--pp-radius-card);
-  background: var(--pp-color-role-surface-muted);
+  font-size: 0.875rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--docs-fill);
   color: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.search-input:hover {
+  background: var(--docs-fill-strong);
+}
+
+.search-input::placeholder {
+  color: var(--docs-fg-subtle);
 }
 
 .search-results {
   position: absolute;
   right: 0;
-  left: 0;
-  top: calc(100% + 0.25rem);
+  top: calc(100% + 0.5rem);
+  width: max(100%, 24rem);
   max-height: 60vh;
   overflow: auto;
   margin: 0;
-  padding: 0.25rem;
+  padding: 0.5rem;
   list-style: none;
-  background: var(--pp-color-role-surface);
-  border: 1px solid var(--pp-color-role-border-soft);
-  border-radius: 0.5rem;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+  background: var(--docs-bg);
+  border-radius: var(--docs-radius);
+  box-shadow:
+    0 0 0 1px var(--docs-border),
+    0 1rem 3rem color-mix(in srgb, var(--docs-fg) 14%, transparent);
 }
 
 .search-row a {
   display: block;
-  padding: 0.375rem 0.5rem;
-  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
   color: inherit;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
-.search-row a:hover {
-  background: var(--pp-color-role-surface-muted);
+.search-row a:hover,
+.search-row a:focus-visible {
+  background: var(--docs-fill);
 }
 
 .search-row-page a {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .search-row-text a,
 .search-row-heading a {
-  padding-left: 1.25rem;
+  padding-left: 1.5rem;
   font-size: 0.875rem;
-  color: var(--pp-color-role-text-muted);
+  color: var(--docs-fg-muted);
 }
 
 .search-empty {
-  padding: 0.5rem;
-  color: var(--pp-color-role-text-muted);
+  padding: 0.5rem 0.75rem;
+  color: var(--docs-fg-muted);
 }
 
+/* 쪽 격자: 사이드바 240 · 본문 900 · 목차 200(SEED 문서와 같은 비율) */
 .docs {
   display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr) 12rem;
-  gap: 2rem;
-  max-width: 80rem;
+  grid-template-columns: 15rem minmax(0, 1fr) 12.5rem;
+  max-width: 97rem;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem;
+}
+
+/* 목차가 없는 쪽은 오른쪽 칸 없이 본문을 넓혀요(6차 D-27). */
+.docs:where(.docs--no-toc) {
+  grid-template-columns: 15rem minmax(0, 1fr);
 }
 
 /* 격자 칸 안의 본문은 기본 min-width: auto라 넓은 표만큼 늘어나요. 0으로 두어 표는 자기 상자 안에서 가로로 넘기게 해요(6차 D-28). */
 .docs-main {
   min-width: 0;
+  padding: 3.5rem 2rem 0;
 }
 
-/* 본문 안의 긴 코드 경로는 좁은 화면에서 줄을 바꿔요(6차 D-28). 코드 블록(pre)은 자기 상자에서 가로로 넘겨요. */
-.docs-article :not(pre) > code {
-  overflow-wrap: anywhere;
+.docs-article,
+.site-footer {
+  max-width: 56.25rem;
+  margin-inline: auto;
 }
 
-/* 목차가 없는 쪽은 오른쪽 칸 없이 본문을 넓혀요(6차 D-27). */
-.docs:where(.docs--no-toc) {
-  grid-template-columns: 14rem minmax(0, 1fr);
+.docs--no-toc :is(.docs-article, .site-footer) {
+  max-width: none;
+}
+
+/* 사이드바. popover 요소라 브라우저 기본 모양(가운데 상자)을 지워요. */
+.sidebar {
+  position: sticky;
+  inset: auto;
+  top: var(--docs-header-height);
+  display: block;
+  align-self: start;
+  width: auto;
+  height: auto;
+  max-height: calc(100dvh - var(--docs-header-height));
+  margin: 0;
+  padding: 1.25rem 0.75rem 4rem;
+  border: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: transparent;
+  color: inherit;
+  font-size: 0.875rem;
+  mask-image: linear-gradient(to bottom, black calc(100% - 4rem), transparent);
 }
 
 .sidebar ul,
@@ -145,92 +261,296 @@ input:focus-visible {
 }
 
 .sidebar a {
-  display: block;
-  padding: 0.3rem 0.5rem;
-  border-radius: 0.375rem;
-  color: inherit;
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  color: var(--docs-fg-muted);
   text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.sidebar li + li {
+  margin-top: 0.125rem;
 }
 
 .sidebar a:hover {
-  background: var(--pp-color-role-surface-muted);
+  background: var(--docs-fill);
 }
 
 .sidebar a[aria-current='page'] {
-  background: var(--pp-color-role-surface-muted);
-  color: var(--pp-color-role-brand-strong);
-  font-weight: 600;
+  background: var(--docs-fill-strong);
+  color: var(--docs-fg);
+  font-weight: 500;
 }
 
 .sidebar-separator {
-  margin: 1rem 0 0.25rem;
-  padding: 0 0.5rem;
+  margin: 1.75rem 0 0.375rem;
+  padding: 0 0.625rem;
   font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--pp-color-role-text-muted);
+  color: var(--docs-fg-subtle);
+}
+
+/* 넓은 화면에서는 머리 메뉴가 절을 고르므로 지금 절의 쪽만 보여요. */
+.sidebar-top,
+.sidebar-title,
+.sidebar-section:not([data-current]) {
+  display: none;
+}
+
+/* 본문 글 */
+.docs-header {
+  margin-bottom: 3rem;
+}
+
+.docs-eyebrow {
+  margin: 0 0 1.5rem;
+  color: var(--docs-fg-muted);
+  font-size: 0.875rem;
 }
 
 .docs-article h1 {
-  margin-top: 0;
-}
-
-/* 목차 링크로 간 제목이 고정 머리에 가리지 않게 해요(D-54). */
-.docs-article :is(h2, h3) {
-  scroll-margin-top: 5rem;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+  word-break: keep-all;
 }
 
 .docs-description {
-  color: var(--pp-color-role-text-muted);
+  margin: 1rem 0 0;
+  color: var(--docs-fg-muted);
+  text-wrap: pretty;
+  word-break: keep-all;
+}
+
+.docs-article :is(h2, h3) {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  /* 목차 링크로 간 제목이 고정 머리에 가리지 않게 해요(2차 D-54). */
+  scroll-margin-top: calc(var(--docs-header-height) + 1.5rem);
+}
+
+.docs-article h2 {
+  margin: 4rem 0 1rem;
+  font-size: 1.625rem;
+  line-height: 1.35;
+}
+
+.docs-article h3 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+
+/* 한글은 낱말 가운데서 줄이 바뀌지 않게 해요. */
+.docs-article :is(p, li) {
+  line-height: 1.75;
+  text-wrap: pretty;
+  word-break: keep-all;
+}
+
+.docs-article > :is(p, ul, ol) {
+  margin-block: 1rem;
+}
+
+.docs-article > :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+
+.docs-article > :is(ul, ol) > li {
+  margin-block: 0.375rem;
+}
+
+.docs-article > ul > li::marker {
+  color: var(--docs-fg-subtle);
+}
+
+.docs-article > :is(p, ul, ol) a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--docs-fg) 32%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.docs-article > :is(p, ul, ol) a:hover {
+  text-decoration-color: currentColor;
 }
 
 .docs-article table {
   border-collapse: collapse;
   width: 100%;
+  font-size: 0.9375rem;
 }
 
-.docs-article th,
-.docs-article td {
-  padding: 0.4rem 0.6rem;
-  border-bottom: 1px solid var(--pp-color-role-border-soft);
+.docs-article :is(th, td) {
+  padding: 0.8125rem 1rem 0.8125rem 0;
+  border-bottom: 1px solid var(--docs-border);
   text-align: left;
   vertical-align: top;
 }
 
-.docs-article code {
-  padding: 0.1em 0.3em;
-  border-radius: 0.25rem;
-  background: var(--pp-color-role-surface-muted);
+.docs-article thead th {
+  padding-block: 0.625rem;
+  color: var(--docs-fg-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
+.docs-article tbody th {
+  font-weight: 500;
+}
+
+.docs-article code {
+  padding: 0.1875em 0.375em;
+  border-radius: 0.375rem;
+  background: var(--docs-fill-strong);
+  font-family: var(--docs-mono);
+  font-size: 0.8125em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 표는 코드 이름이 많아서 칸마다 칠하면 얼룩져 보여요. 글꼴만 바꿔요. */
+.docs-article :is(td, th) code {
+  padding: 0;
+  background: none;
+  font-size: 0.8125rem;
+}
+
+/* 본문 안의 긴 코드 경로는 좁은 화면에서 줄을 바꿔요(6차 D-28). 코드 블록(pre)은 자기 상자에서 가로로 넘겨요. */
+.docs-article :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+/* 목차. 지금 읽는 절 표시는 Toc.astro에 있어요. */
 .toc {
   position: sticky;
-  top: 4.5rem;
+  top: var(--docs-header-height);
   align-self: start;
-  font-size: 0.875rem;
+  max-height: calc(100dvh - var(--docs-header-height));
+  padding: 3.5rem 1rem 2rem 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  font-size: 0.8125rem;
 }
 
 .toc-title {
-  margin: 0 0 0.5rem;
-  font-weight: 700;
+  margin: 0 0 0.75rem;
+  color: var(--docs-fg-subtle);
+}
+
+.toc ul {
+  border-left: 1px solid var(--docs-border);
+  scroll-target-group: auto;
 }
 
 .toc a {
   display: block;
-  padding: 0.15rem 0;
-  color: var(--pp-color-role-text-muted);
+  margin-left: -1px;
+  padding: 0.3125rem 0 0.3125rem 0.875rem;
+  border-left: 1px solid transparent;
+  color: var(--docs-fg-muted);
   text-decoration: none;
+  word-break: keep-all;
+}
+
+.toc a:hover {
+  color: var(--docs-fg);
 }
 
 .toc-depth-3 a {
-  padding-left: 0.75rem;
+  padding-left: 1.625rem;
 }
 
-@media (max-width: 64rem) {
+/* 홈: 사이드바 · 목차 없이 한 열이에요. */
+.docs--home.docs--home {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 80rem;
+}
+
+.docs--home .docs-article > h2 {
+  margin-top: 6rem;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 60.0625rem) {
+  .docs--home .sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 80rem) {
   .docs {
-    grid-template-columns: 12rem minmax(0, 1fr);
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+  .docs:where(.docs--no-toc) {
+    grid-template-columns: 13rem minmax(0, 1fr);
   }
   .toc {
     display: none;
+  }
+}
+
+/* 좁은 화면: 절 메뉴와 사이드바를 접고, 메뉴 버튼이 여는 오른쪽 판에 모든 절을 보여요. */
+@media (max-width: 60rem) {
+  :root {
+    --docs-header-height: 4rem;
+  }
+  .site-header {
+    display: flex;
+  }
+  .site-nav {
+    display: none;
+  }
+  .site-menu {
+    display: flex;
+  }
+  .search {
+    margin-left: auto;
+  }
+  .docs,
+  .docs:where(.docs--no-toc) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .docs-main {
+    padding: 2rem 1.5rem 0;
+  }
+  .sidebar:not(:popover-open) {
+    display: none;
+  }
+  .sidebar {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(20rem, 86vw);
+    max-height: none;
+    height: 100dvh;
+    padding: 1.5rem 0.75rem 3rem;
+    background: var(--docs-bg);
+    font-size: 1rem;
+    mask-image: none;
+  }
+  .sidebar::backdrop {
+    background: color-mix(in srgb, var(--docs-fg) 40%, transparent);
+  }
+  .sidebar-top,
+  .sidebar-title,
+  .sidebar-section:not([data-current]) {
+    display: block;
+  }
+  .sidebar-title {
+    margin: 1.75rem 0 0.5rem;
+    padding: 0 0.625rem;
+    font-size: 1.125rem;
+    font-weight: 600;
   }
 }
 
@@ -238,14 +558,26 @@ input:focus-visible {
   /* 1fr은 넓은 내용(표 · 390 미리보기)만큼 늘어나 쪽이 화면 밖으로 나가요. minmax(0, 1fr)로 화면 폭에 묶어요(6차 D-28). */
   .docs {
     grid-template-columns: minmax(0, 1fr);
-    padding-inline: 1rem;
+  }
+  .docs-main {
+    padding-inline: 1.25rem;
+  }
+  .docs-header {
+    margin-bottom: 2rem;
+  }
+  .docs-eyebrow {
+    margin-bottom: 0.75rem;
+  }
+  .docs-article h2 {
+    margin-top: 3rem;
+    font-size: 1.375rem;
   }
   .site-header {
-    gap: 0.75rem;
-    padding-inline: 1rem;
+    gap: 0.5rem;
+    padding-inline: 1.25rem;
   }
   .site-title {
-    white-space: nowrap;
+    font-size: 1.125rem;
   }
   .site-version {
     display: none;
@@ -254,5 +586,19 @@ input:focus-visible {
     flex: 1;
     width: auto;
     min-width: 0;
+    max-width: 10rem;
+  }
+  .search-results {
+    position: fixed;
+    inset: calc(var(--docs-header-height) + 0.25rem) 1rem auto;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }

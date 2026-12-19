@@ -1,38 +1,40 @@
 ---
-// page tree(meta.json 순서)를 그대로 그려요. JS 없이 정적이에요(D-34).
-import type { Node, Root } from 'fumadocs-core/page-tree';
+// 넓은 화면: 왼쪽에 지금 절만 보여요. 좁은 화면: 머리의 메뉴 버튼이 여는 popover로 모든 절을 보여요.
+// 여닫기는 HTML popover라 JS가 없어요(2차 D-34). 마크업은 하나고 무엇을 보일지는 CSS가 정해요.
+import { sameUrl, type Nav, type NavPage, type NavSection } from '../../../lib/nav';
 import { withSlash } from '../../url';
 
 interface Props {
-  tree: Root;
+  nav: Nav;
+  section?: NavSection;
   current: string;
 }
 
-const { tree, current } = Astro.props;
-const same = (a: string, b: string) => a.replace(/\/$/, '') === b.replace(/\/$/, '');
-
-function flatten(nodes: Node[]): Node[] {
-  return nodes.flatMap((node) =>
-    node.type === 'folder' ? [{ type: 'separator', name: node.name } as Node, ...(node.index ? [node.index] : []), ...flatten(node.children)] : [node],
-  );
-}
-const items = flatten(tree.children);
+const { nav, section, current } = Astro.props;
+const link = (page: NavPage) => ({ href: withSlash(page.url), 'aria-current': sameUrl(page.url, current) ? ('page' as const) : undefined });
 ---
 
-<nav class="sidebar" data-sidebar aria-label="문서 목차">
-  <ul>
-    {
-      items.map((node) =>
-        node.type === 'separator' ? (
-          <li class="sidebar-separator">{node.name}</li>
-        ) : node.type === 'page' ? (
-          <li>
-            <a href={node.external ? node.url : withSlash(node.url)} aria-current={same(node.url, current) ? 'page' : undefined}>
-              {node.name}
-            </a>
-          </li>
-        ) : null,
-      )
-    }
+<nav class="sidebar" id="site-nav" popover data-sidebar aria-label="문서 목차">
+  <ul class="sidebar-top">
+    {nav.top.map((page) => <li><a {...link(page)}>{page.name}</a></li>)}
   </ul>
+  {
+    nav.sections.map((s) => (
+      <div class="sidebar-section" data-current={s === section ? '' : undefined}>
+        <p class="sidebar-title">{s.title}</p>
+        {s.groups.map((g) => (
+          <>
+            {g.title && <p class="sidebar-separator">{g.title}</p>}
+            <ul>
+              {g.pages.map((page) => (
+                <li>
+                  <a {...link(page)}>{page.name}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))}
+      </div>
+    ))
+  }
 </nav>

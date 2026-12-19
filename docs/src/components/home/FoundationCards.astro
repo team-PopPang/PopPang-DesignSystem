@@ -1,0 +1,62 @@
+---
+// 홈의 기초 카드. 그림은 기초 쪽 머리 그림과 같아요.
+import FoundationCover from '../tokens/FoundationCover.astro';
+
+const CARDS = [
+  { kind: 'color', title: '색', text: '팔레트와 역할 색' },
+  { kind: 'typography', title: '타이포', text: '글자 크기와 굵기' },
+  { kind: 'spacing', title: '간격', text: '여백과 틈' },
+  { kind: 'radius', title: '반경', text: '모서리 둥글기' },
+] as const;
+---
+
+<div class="foundation-cards">
+  {
+    CARDS.map((card) => (
+      <a href={`foundations/${card.kind}/`}>
+        <FoundationCover kind={card.kind} />
+        <strong>{card.title}</strong>
+        <span>{card.text}</span>
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .foundation-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+    margin-top: 2rem;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
+  a :global(.cover) {
+    margin-bottom: 1.125rem;
+  }
+  a :global(.cover svg) {
+    transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1);
+  }
+  a:hover :global(.cover svg) {
+    transform: scale(1.025);
+  }
+  strong {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  span {
+    color: var(--docs-fg-muted);
+  }
+  @media (max-width: 40rem) {
+    .foundation-cards {
+      gap: 1.75rem 0.875rem;
+    }
+    span {
+      font-size: 0.875rem;
+    }
+  }
+</style>

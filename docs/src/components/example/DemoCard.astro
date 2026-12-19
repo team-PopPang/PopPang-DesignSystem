@@ -28,39 +28,39 @@ const { tabsId } = Astro.props;
 
 <style>
   .pp-demo {
-    margin: 1rem 0 1.5rem;
-    border: 1px solid var(--pp-color-role-border-soft);
-    border-radius: var(--pp-radius-card);
-    background: var(--pp-color-role-surface);
-    overflow: hidden;
+    margin: 1.25rem 0 2rem;
   }
   .pp-demo-tabs {
     display: flex;
-    gap: 0.25rem;
-    padding: 0.625rem 0.75rem;
-    border-bottom: 1px solid var(--pp-color-role-border-soft);
+    gap: 1.25rem;
+    margin-bottom: 0.75rem;
   }
   .pp-demo-tabs [role='tab'] {
-    padding: 0.3125rem 0.875rem;
-    border: 1px solid var(--pp-color-role-border-soft);
-    border-radius: 999px;
-    background: var(--pp-color-role-surface);
-    color: var(--pp-color-role-text-muted);
+    padding: 0.25rem 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--docs-fg-subtle);
     font: inherit;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     cursor: pointer;
   }
+  .pp-demo-tabs [role='tab']:hover {
+    color: var(--docs-fg);
+  }
   .pp-demo-tabs [role='tab'][aria-selected='true'] {
-    border-color: var(--pp-color-role-text-strong);
-    color: var(--pp-color-role-text-strong);
+    border-bottom-color: var(--docs-fg);
+    color: var(--docs-fg);
     font-weight: 600;
   }
   .pp-demo-preview {
     display: flex;
     align-items: center;
-    justify-content: center;
-    min-height: 10rem;
-    padding: 2rem 1.25rem;
+    justify-content: safe center;
+    min-height: 15rem;
+    padding: 2.5rem 1.5rem;
+    border-radius: var(--docs-radius);
+    background: var(--docs-fill-strong);
     overflow-x: auto;
   }
   .pp-demo [role='tabpanel'][hidden] {
