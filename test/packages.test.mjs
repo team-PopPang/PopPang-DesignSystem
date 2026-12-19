@@ -28,7 +28,8 @@ describe('packages', () => {
     out = mkdtempSync(path.join(os.tmpdir(), 'pp-pkg-'));
     const r = spawnSync(process.execPath, [`${root}scripts/prepare-packages.mjs`, '--out', out], { encoding: 'utf8' });
     expect(r.status, r.stderr).toBe(0);
-  });
+    // tsc를 다섯 번 돌려요. 느린 CI에서는 기본 제한 10초를 넘을 수 있어요.
+  }, 60_000);
 
   it('다섯 패키지의 이름 · 버전 · 레지스트리 · 저장소가 맞아요', () => {
     const version = sourceVersion();
