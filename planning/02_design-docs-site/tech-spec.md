@@ -7,7 +7,7 @@
 - 출처: 사용자 요청(2026-11-29) "1차정리후 2차 테크스킬 이어서", 이전 요청(2026-11-28) "seed design처럼 poppang design을 문서로 만들고 렌더링해서보여주는거 … seeddesign이 문서사이트, 또 라이브러리랑 mcp 등 어떤거 지원하는지 분석해서 기획에 보강해", "AI로 코드분석하고 문서사이트에 선택적으로추가하는느낌으로갈거야", 1차 테크 스펙 로드맵 2차 행(`design-system/01_design-system-tokens`)
 - 같은 내용: `tech-spec.html` · 아티팩트 https://claude.ai/artifact/L35J7A9d9fLvWnFrDMf8E7
 
-PopPang-DesignSystem 저장소 안에 `docs/` 정적 문서 사이트(Astro + Fumadocs)를 두는 기능이에요. 토큰 값은 커밋된 `dist/json/tokens.json`, 사이트 테마는 `dist/web/poppang-tokens.css`, 지원 상태는 `STATUS.md`에서 빌드 때 읽어요. 앱 세트 69개 · 웹 세트 14개 토큰을 스와치 · 표 · 견본으로 렌더링해 보여 주고, 빌드한 사이트는 별도 공개 저장소의 GitHub Pages로 게시해요.
+PopPang-DesignSystem 저장소 안에 `docs/` 정적 문서 사이트(Astro + Fumadocs)를 두는 기능이에요. 토큰 값은 커밋된 `dist/json/tokens.json`, 사이트 테마는 `dist/web/poppang-tokens.css`, 지원 상태는 `STATUS.md`에서 빌드 때 읽어요. 앱 세트 69개 · 웹 세트 14개 토큰을 스와치 · 표 · 견본으로 렌더링해 보여 주고, 빌드한 사이트는 이 저장소의 GitHub Pages로 게시해요.
 
 ## 한눈에 보기: 목표 · 동작 · 구조 · 경계
 
