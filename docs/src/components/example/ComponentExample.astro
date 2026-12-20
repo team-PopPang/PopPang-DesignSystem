@@ -46,4 +46,13 @@ const tabsId = `ex-${name.replace(/[^a-z0-9]+/gi, '-')}`;
     display: flex;
     justify-content: center;
   }
+  div :global(.pp-example-frame--fill) {
+    padding: 0;
+    overflow: hidden;
+  }
+  div :global(.pp-example-frame--card) {
+    padding: 0 0.9375rem;
+    background: none;
+    box-shadow: none;
+  }
 </style>

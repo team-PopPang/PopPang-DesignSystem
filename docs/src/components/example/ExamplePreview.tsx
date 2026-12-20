@@ -8,8 +8,8 @@ const EXAMPLES: Record<string, ComponentType> = Object.fromEntries(
   Object.entries(MODULES).map(([path, mod]) => [path.split('/').slice(-2).join('/').slice(0, -'.tsx'.length), mod.default]),
 );
 
-/** 화면 폭(390) 흰 틀에 그릴지. `bar`는 틀 끝까지, `inset`은 iOS 화면처럼 좌우 15를 띄워요. `center`는 inset 가운데에 놓아요. */
-export type ExampleFrame = 'bar' | 'inset' | 'center';
+/** 화면 폭(390) 흰 틀에 그릴지. `bar`는 틀 끝까지, `inset`은 iOS 화면처럼 좌우 15를 띄워요. `center`는 inset 가운데에 놓아요. `fill`은 화면을 덮는 창처럼 여백이 없고, `card`는 스스로 바탕이 있는 카드라 흰 틀 없이 폭만 맞춰요. */
+export type ExampleFrame = 'bar' | 'inset' | 'center' | 'fill' | 'card';
 
 export function ExamplePreview({ name, frame }: { name: string; frame?: ExampleFrame }) {
   const ref = useRef<HTMLDivElement>(null);
