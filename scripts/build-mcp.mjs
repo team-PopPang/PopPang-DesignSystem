@@ -1,5 +1,5 @@
 // MCP 서버(mcp/server.mjs)를 파일 하나로 묶어 docs/out/mcp.tgz로 만들어요. 문서 빌드 뒤에 돌아요(docs/package.json build).
-// 사용자는 `npx -y https://team-poppang.github.io/poppang-design/mcp.tgz`로 실행해요. 의존성을 안에 묶어서 더 내려받을 것이 없어요.
+// 사용자는 `npx -y https://team-poppang.github.io/PopPang-DesignSystem/mcp.tgz`로 실행해요. 의존성을 안에 묶어서 더 내려받을 것이 없어요.
 // npx는 주소가 같으면 전에 받은 것을 계속 써요. 그래서 바뀌는 내용은 서버가 아니라 mcp.json에 둬요.
 import { mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';

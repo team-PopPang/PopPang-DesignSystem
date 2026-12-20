@@ -74,7 +74,7 @@ describe('mcp', () => {
 
   it('안내 쪽에 적은 주소가 실제로 배포하는 파일이에요', () => {
     const html = readOut('get-started/mcp/index.html');
-    const addresses = new Set(html.match(/https:\/\/team-poppang\.github\.io\/poppang-design\/mcp\.\w+/g));
+    const addresses = new Set(html.match(/https:\/\/team-poppang\.github\.io\/PopPang-DesignSystem\/mcp\.\w+/g));
     expect([...addresses].sort().map((a) => path.basename(a))).toEqual(['mcp.json', 'mcp.tgz']);
     for (const a of addresses) expect(existsSync(path.join(OUT, path.basename(a))), a).toBe(true);
   });

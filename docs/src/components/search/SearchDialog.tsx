@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useStaticSearch, type SearchResultItem } from 'fumadocs-core/search/client';
 
 interface Props {
-  /** base가 붙은 정적 색인 주소. 예: /poppang-design/api/search.json */
+  /** base가 붙은 정적 색인 주소. 예: /PopPang-DesignSystem/api/search.json */
   from: string;
 }
 

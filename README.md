@@ -2,7 +2,7 @@
 
 팝팡의 iOS, Android, React Native, 웹 화면이 함께 쓰는 디자인 시스템이에요.
 
-이 저장소의 패키지를 설치하면 컴포넌트 30개와 디자인 토큰(색, 글자 크기, 간격에 붙인 이름)을 바로 쓸 수 있어요. 컴포넌트가 어떻게 생겼는지는 [문서 사이트](https://team-poppang.github.io/poppang-design/)에서 눌러 보며 확인하세요.
+이 저장소의 패키지를 설치하면 컴포넌트 30개와 디자인 토큰(색, 글자 크기, 간격에 붙인 이름)을 바로 쓸 수 있어요. 컴포넌트가 어떻게 생겼는지는 [문서 사이트](https://team-poppang.github.io/PopPang-DesignSystem/)에서 눌러 보며 확인하세요.
 
 ## 목차
 
@@ -34,10 +34,8 @@
 
 ### GitHub 권한 준비하기
 
-패키지는 team-PopPang 조직 안에서만 받을 수 있어요. 먼저 이 저장소를 볼 수 있는 GitHub 계정이 필요해요.
-
-- **iOS**: Xcode의 Settings › Accounts에 그 계정을 추가하세요.
-- **Android, React Native, 웹**: 패키지를 읽을 수 있는 GitHub 토큰을 만드세요. [GitHub CLI](https://cli.github.com)를 쓰면 명령 두 줄로 끝나요.
+- **iOS**: 준비할 것이 없어요. 바로 [설치](#ios)하세요.
+- **Android, React Native, 웹**: GitHub 토큰이 필요해요. team-PopPang 조직에 속한 GitHub 계정으로, 패키지를 읽을 수 있는 토큰을 만드세요. [GitHub CLI](https://cli.github.com)를 쓰면 명령 두 줄로 끝나요.
 
 ```bash
 gh auth refresh -h github.com -s read:packages
@@ -178,7 +176,7 @@ gh auth token
    }
    ```
 
-Tailwind CSS 4를 쓴다면 토큰을 클래스 이름으로 쓸 수 있어요. 방법은 [설치 안내의 Tailwind CSS 4](https://team-poppang.github.io/poppang-design/get-started/installation/)에 있어요.
+Tailwind CSS 4를 쓴다면 토큰을 클래스 이름으로 쓸 수 있어요. 방법은 [설치 안내의 Tailwind CSS 4](https://team-poppang.github.io/PopPang-DesignSystem/get-started/installation/)에 있어요.
 
 ## AI 도구에서 쓰기 (MCP)
 
@@ -191,13 +189,13 @@ MCP(Model Context Protocol)는 Claude Code나 Cursor 같은 AI 도구에 외부 
    **Claude Code**: 앱 저장소 폴더의 터미널에서 실행하세요.
 
    ```bash
-   claude mcp add poppang-design -- npx -y https://team-poppang.github.io/poppang-design/mcp.tgz
+   claude mcp add poppang-design -- npx -y https://team-poppang.github.io/PopPang-DesignSystem/mcp.tgz
    ```
 
    **Codex**: 터미널에서 실행하세요.
 
    ```bash
-   codex mcp add poppang-design -- npx -y https://team-poppang.github.io/poppang-design/mcp.tgz
+   codex mcp add poppang-design -- npx -y https://team-poppang.github.io/PopPang-DesignSystem/mcp.tgz
    ```
 
    **Cursor**: 앱 저장소의 `.cursor/mcp.json`에 넣으세요.
@@ -207,7 +205,7 @@ MCP(Model Context Protocol)는 Claude Code나 Cursor 같은 AI 도구에 외부 
      "mcpServers": {
        "poppang-design": {
          "command": "npx",
-         "args": ["-y", "https://team-poppang.github.io/poppang-design/mcp.tgz"]
+         "args": ["-y", "https://team-poppang.github.io/PopPang-DesignSystem/mcp.tgz"]
        }
      }
    }
@@ -219,13 +217,13 @@ MCP(Model Context Protocol)는 Claude Code나 Cursor 같은 AI 도구에 외부 
    Poppang Design으로 알림 설정 화면을 SwiftUI로 만들어 줘.
    ```
 
-팀이 함께 쓰는 설정, AI가 쓸 수 있는 도구, 연결이 안 될 때 확인할 것은 [AI 도구에서 쓰기](https://team-poppang.github.io/poppang-design/get-started/mcp/)에 있어요.
+팀이 함께 쓰는 설정, AI가 쓸 수 있는 도구, 연결이 안 될 때 확인할 것은 [AI 도구에서 쓰기](https://team-poppang.github.io/PopPang-DesignSystem/get-started/mcp/)에 있어요.
 
 ## 쓸 수 있는 컴포넌트와 토큰
 
 ### 컴포넌트
 
-30개 모두 네 플랫폼에서 쓸 수 있어요. 이름을 [전체 보기](https://team-poppang.github.io/poppang-design/components/overview/)에서 찾으면 미리보기, 코드, 속성이 나와요.
+30개 모두 네 플랫폼에서 쓸 수 있어요. 이름을 [전체 보기](https://team-poppang.github.io/PopPang-DesignSystem/components/overview/)에서 찾으면 미리보기, 코드, 속성이 나와요.
 
 | 종류 | 컴포넌트 |
 | --- | --- |
@@ -261,7 +259,7 @@ npm test
 npm run docs:dev
 ```
 
-마지막 명령을 실행하고 http://localhost:4321/poppang-design/ 을 열면 문서 사이트가 보여요.
+마지막 명령을 실행하고 http://localhost:4321/PopPang-DesignSystem/ 을 열면 문서 사이트가 보여요.
 
 값을 바꾸거나 컴포넌트를 더하고 릴리스하는 방법은 [기여 안내](CONTRIBUTING.md)에 있어요.
 
@@ -269,8 +267,8 @@ npm run docs:dev
 
 | 알고 싶은 것 | 문서 |
 | --- | --- |
-| 컴포넌트의 모습과 속성 | [문서 사이트](https://team-poppang.github.io/poppang-design/) |
-| 플랫폼별 자세한 설치 방법 | [설치 안내](https://team-poppang.github.io/poppang-design/get-started/installation/) |
+| 컴포넌트의 모습과 속성 | [문서 사이트](https://team-poppang.github.io/PopPang-DesignSystem/) |
+| 플랫폼별 자세한 설치 방법 | [설치 안내](https://team-poppang.github.io/PopPang-DesignSystem/get-started/installation/) |
 | 토큰의 값과 플랫폼별 이름 | [TOKENS.md](TOKENS.md) |
 | 버전마다 바뀐 점 | [CHANGELOG.md](CHANGELOG.md) |
 | 플랫폼별 지원 상태 | [STATUS.md](STATUS.md) |
