@@ -2,6 +2,12 @@
 
 Poppang Design의 버전별 변경이에요. 패키지 8개(iOS SPM · Android 토큰 · Android 컴포넌트 · 웹 · Tailwind 테마 · React · React Native 토큰 · React Native 컴포넌트)가 원천 버전 하나를 같이 써요. iOS SPM은 product 두 개(`PopPangDesign` · `PopPangDesignComponents`)를 내요. 릴리스 워크플로는 이 파일에 `## X.Y.Z` 절이 있어야 그 버전을 내요.
 
+## 0.10.0
+
+- 공용 컴포넌트 10개(FilterChip · DropdownMenu · FloatingButton · Badge · PopupPreviewCard · InfoList · RelatedPopupCell · BottomActionBar · StepHeader · Dialog)를 앱 세트 스펙과 iOS · Android · React Native · 웹 구현 코드로 더했어요. 값은 PopPang-iOS의 지도 · 팝업 상세 · 회원가입 화면에서 가져왔고, 앱 코드에 없거나 바꾼 값은 후보 표에 이유를 적었어요.
+- 패키지에 10개가 더 들어가요: iOS `PopPangDesignComponents`, Android `poppang-design-android-components`, React Native `poppang-design-react-native-components`, 웹 `poppang-design-react/app`. 토큰과 기존 컴포넌트의 값은 0.9.0과 같아요.
+- 문서 사이드바의 종류 "시트"를 "시트 · 창"으로 바꿨어요. SelectSheet · DropdownMenu · Dialog가 들어 있어요.
+
 ## 0.9.0
 
 - 공용 컴포넌트 10개(IconButton · KeywordChip · ListPopupCell · PageIndicator · Switch · Calendar · ListItem · Toast · EmptyState · ProgressBar)를 앱 세트 스펙과 iOS · Android · React Native · 웹 구현 코드로 더했어요. 값은 PopPang-iOS 화면에서 가져왔고, 앱 코드에 없거나 바꾼 값은 후보 표에 이유를 적었어요.

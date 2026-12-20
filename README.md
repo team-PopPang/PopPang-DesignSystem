@@ -2,7 +2,7 @@
 
 팝팡의 iOS, Android, React Native, 웹 화면이 함께 쓰는 디자인 시스템이에요.
 
-이 저장소의 패키지를 설치하면 컴포넌트 30개와 디자인 토큰(색, 글자 크기, 간격에 붙인 이름)을 바로 쓸 수 있어요. 컴포넌트가 어떻게 생겼는지는 [문서 사이트](https://team-poppang.github.io/PopPang-DesignSystem/)에서 눌러 보며 확인하세요.
+이 저장소의 패키지를 설치하면 컴포넌트 40개와 디자인 토큰(색, 글자 크기, 간격에 붙인 이름)을 바로 쓸 수 있어요. 컴포넌트가 어떻게 생겼는지는 [문서 사이트](https://team-poppang.github.io/PopPang-DesignSystem/)에서 눌러 보며 확인하세요.
 
 ## 목차
 
@@ -160,7 +160,7 @@ gh auth token
    import '@team-poppang/poppang-design-web/poppang-components.css';
    ```
 
-4. 화면에서 불러와 쓰세요. `Button`과 `Chip`은 웹 색으로 그려요. 이름이 `PopPang`으로 시작하는 나머지 28개는 앱과 같은 모습이고 `/app`에서 불러와요.
+4. 화면에서 불러와 쓰세요. `Button`과 `Chip`은 웹 색으로 그려요. 이름이 `PopPang`으로 시작하는 나머지 38개는 앱과 같은 모습이고 `/app`에서 불러와요.
 
    ```tsx
    import { Button } from '@team-poppang/poppang-design-react';
@@ -223,17 +223,17 @@ MCP(Model Context Protocol)는 Claude Code나 Cursor 같은 AI 도구에 외부 
 
 ### 컴포넌트
 
-30개 모두 네 플랫폼에서 쓸 수 있어요. 이름을 [전체 보기](https://team-poppang.github.io/PopPang-DesignSystem/components/overview/)에서 찾으면 미리보기, 코드, 속성이 나와요.
+40개 모두 네 플랫폼에서 쓸 수 있어요. 다만 FilterChip, FloatingButton, PopupPreviewCard, RelatedPopupCell, StepHeader, BottomActionBar, DropdownMenu, Dialog, Badge, InfoList는 다음 버전인 `0.10.0`부터 패키지에 들어가요. 그 전에는 코드를 복사해 쓰세요. 이름을 [전체 보기](https://team-poppang.github.io/PopPang-DesignSystem/components/overview/)에서 찾으면 미리보기, 코드, 속성이 나와요.
 
 | 종류 | 컴포넌트 |
 | --- | --- |
-| 버튼 · 칩 | Button, Chip, RegionButton, SortButton, HomeTopAnchorButton, IconButton, KeywordChip |
-| 카드 | BestPopupCell, ComingPopupCell, GridPopupCell, ListPopupCell |
-| 헤더 | HomeBestHeader, HomeComingHeader, HomeFilterHeader |
-| 내비게이션 | TabBar, NavigationBar, SegmentedControl, HomeNavigationBar, PageIndicator |
+| 버튼 · 칩 | Button, Chip, RegionButton, SortButton, HomeTopAnchorButton, IconButton, KeywordChip, FilterChip, FloatingButton |
+| 카드 | BestPopupCell, ComingPopupCell, GridPopupCell, ListPopupCell, PopupPreviewCard, RelatedPopupCell |
+| 헤더 | HomeBestHeader, HomeComingHeader, HomeFilterHeader, StepHeader |
+| 내비게이션 | TabBar, NavigationBar, SegmentedControl, HomeNavigationBar, PageIndicator, BottomActionBar |
 | 입력 | SearchField, TextField, Switch, Calendar |
-| 시트 | SelectSheet |
-| 표시 | ListItem, Tag, Skeleton |
+| 시트 · 창 | SelectSheet, DropdownMenu, Dialog |
+| 표시 | ListItem, Tag, Badge, Skeleton, InfoList |
 | 안내 | Toast, EmptyState, ProgressBar |
 
 패키지를 설치하지 않고 코드를 복사해 쓸 수도 있어요. 컴포넌트 문서의 "직접 코딩"에서 복사하세요. 한 앱에서 두 방법을 섞지는 마세요.
