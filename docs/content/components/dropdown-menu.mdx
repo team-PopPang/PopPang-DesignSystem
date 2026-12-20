@@ -1,0 +1,46 @@
+---
+title: DropdownMenu
+description: 칩 아래에 뜨는 메뉴예요. 여러 개를 고르고 적용을 눌러야 반영돼요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="dropdown-menu" />
+
+<ComponentExample name="dropdown-menu/preview" frame="inset" />
+
+## 언제 쓰나요
+
+- [FilterChip](../filter-chip/)을 눌렀을 때 칩에서 6 아래에 띄워요.
+- 여러 개를 고를 때 써요. 하나만 고르는 것은 [SelectSheet](../select-sheet/)예요.
+- 여섯 줄이 넘으면 메뉴 안에서 스크롤해요.
+
+## 구현 코드
+
+네 플랫폼이 같은 값을 써요. 위 미리보기는 웹 코드로 그려요.
+
+패키지로는 0.10.0부터 받아요: iOS `PopPangDesignComponents`, Android `poppang-design-android-components`, React Native `poppang-design-react-native-components`, 웹 `poppang-design-react/app`. 직접 코딩하려면 아래 코드를 복사해요.
+
+<ComponentInstall id="dropdown-menu" way="source" />
+
+## Props
+
+웹 기준이에요. React Native도 같아요. iOS · Android는 고른 값을 `Set`으로 주고받고, Android에는 `label`이 없어요.
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `label` | `string` |  | 화면 읽기 이름 |
+| `options` | `{ value, label }[]` |  | 고를 수 있는 것 |
+| `selected` | `Value[]` |  | 지금 적용된 값. 메뉴를 띄울 때 고른 채로 시작해요 |
+| `onApply` | `(values) => void` |  | 적용을 누를 때. 고른 값을 모두 넘겨요 |
+
+## 사양
+
+iOS 지도 화면의 `MapDropdownMenu`(`MapFeatureComponents.swift`)예요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+- 초기화는 고른 것을 모두 풀기만 해요. 적용을 눌러야 반영돼요.
+
+<ComponentSpecBlock id="dropdown-menu" set="app" />

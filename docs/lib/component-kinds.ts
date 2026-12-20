@@ -7,12 +7,12 @@ export interface ComponentKind {
 }
 
 export const COMPONENT_KINDS: ComponentKind[] = [
-  { key: 'button', title: '버튼 · 칩', ids: ['button', 'chip', 'region-button', 'sort-button', 'home-top-anchor-button', 'icon-button', 'keyword-chip'] },
-  { key: 'card', title: '카드', ids: ['best-popup-cell', 'coming-popup-cell', 'grid-popup-cell', 'list-popup-cell'] },
-  { key: 'header', title: '헤더', ids: ['home-best-header', 'home-coming-header', 'home-filter-header'] },
-  { key: 'navigation', title: '내비게이션', ids: ['tab-bar', 'navigation-bar', 'segmented-control', 'home-navigation-bar', 'page-indicator'] },
+  { key: 'button', title: '버튼 · 칩', ids: ['button', 'chip', 'region-button', 'sort-button', 'home-top-anchor-button', 'icon-button', 'keyword-chip', 'filter-chip', 'floating-button'] },
+  { key: 'card', title: '카드', ids: ['best-popup-cell', 'coming-popup-cell', 'grid-popup-cell', 'list-popup-cell', 'popup-preview-card', 'related-popup-cell'] },
+  { key: 'header', title: '헤더', ids: ['home-best-header', 'home-coming-header', 'home-filter-header', 'step-header'] },
+  { key: 'navigation', title: '내비게이션', ids: ['tab-bar', 'navigation-bar', 'segmented-control', 'home-navigation-bar', 'page-indicator', 'bottom-action-bar'] },
   { key: 'input', title: '입력', ids: ['search-field', 'text-field', 'switch', 'calendar'] },
-  { key: 'sheet', title: '시트', ids: ['select-sheet'] },
-  { key: 'display', title: '표시', ids: ['list-item', 'tag', 'skeleton'] },
+  { key: 'sheet', title: '시트 · 창', ids: ['select-sheet', 'dropdown-menu', 'dialog'] },
+  { key: 'display', title: '표시', ids: ['list-item', 'tag', 'badge', 'skeleton', 'info-list'] },
   { key: 'feedback', title: '안내', ids: ['toast', 'empty-state', 'progress-bar'] },
 ];

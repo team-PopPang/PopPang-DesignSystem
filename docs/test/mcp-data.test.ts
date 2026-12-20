@@ -58,7 +58,7 @@ describe('mcp-answers', () => {
   });
 
   it('없는 컴포넌트는 지어내지 않고 비슷한 것이나 전체 이름을 알려요', () => {
-    expect(() => answerComponent(data, { name: 'Dialog', platform: 'ios' })).toThrow(/없어요.*Toast/);
+    expect(() => answerComponent(data, { name: 'Carousel', platform: 'ios' })).toThrow(/없어요.*Toast/);
     expect(() => answerComponent(data, { name: 'popup cell', platform: 'ios' })).toThrow(/비슷한 컴포넌트: .*GridPopupCell/);
     expect(() => answerComponent(data, { name: '', platform: 'ios' })).toThrow(/없어요/);
   });

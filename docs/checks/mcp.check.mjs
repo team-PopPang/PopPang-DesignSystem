@@ -59,7 +59,7 @@ describe('mcp', () => {
     expect((await call('get_component', { name: 'Switch', platform: 'ios' })).text).toContain('PopPangSwitch("키워드 알림", isOn: $isKeywordOn)');
     expect((await call('get_tokens', { platform: 'android', query: 'brand' })).text).toContain('PPColor.brand');
     expect((await call('get_install_guide', { platform: 'web' })).text).toContain('.npmrc');
-    expect(await call('get_component', { name: 'Dialog', platform: 'ios' })).toMatchObject({ isError: true });
+    expect(await call('get_component', { name: 'Carousel', platform: 'ios' })).toMatchObject({ isError: true });
   });
 
   it('데이터 모양이 바뀌었으면 서버를 새로 받으라고 알려요', async () => {
