@@ -22,7 +22,7 @@ npm install
 npm run docs:dev
 ```
 
-http://localhost:4321/poppang-design/ 에서 문서 사이트를 볼 수 있어요.
+http://localhost:4321/PopPang-DesignSystem/ 에서 문서 사이트를 볼 수 있어요.
 
 ## 저장소가 동작하는 방식
 
@@ -103,7 +103,7 @@ Android 패키지를 앱에서 미리 써 보려면 아래 명령으로 `android
 
 한 번 배포한 버전은 다시 배포할 수 없어요. 배포하다 실패하면 다음 패치 버전으로 다시 내세요.
 
-문서 사이트는 `main`에 머지할 때도 자동으로 게시돼요. 이 저장소는 비공개라서, CI가 빌드 결과만 공개 저장소 `team-PopPang/poppang-design`에 올려요. 이때 secret `PAGES_DEPLOY_KEY`를 써요.
+문서 사이트는 `main`에 머지할 때도 자동으로 게시돼요. `docs.yml`이 빌드한 `docs/out`을 이 저장소의 GitHub Pages에 올려요.
 
 ## 폴더 찾아보기
 

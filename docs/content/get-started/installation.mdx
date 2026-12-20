@@ -1,11 +1,11 @@
 ---
 title: 설치 안내
-description: 플랫폼별 패키지를 받는 방법이에요. 모든 패키지는 조직 안(GitHub Packages · git 태그)에만 있어요.
+description: 플랫폼별 패키지를 받는 방법이에요. iOS는 바로 받고, Android · 웹 · React Native는 GitHub 토큰이 필요해요.
 ---
 
 import InstallSnippet from '../../src/components/install/InstallSnippet.astro';
 
-패키지 8개(SPM 1 · Maven 2 · npm 5)가 원천 버전 하나를 같이 써요. 아래 코드의 버전은 이 사이트의 원천 버전이에요. 패키지는 모두 비공개라서, team-PopPang 조직 저장소를 읽을 수 있는 GitHub 계정과 `read:packages` 권한이 있는 토큰이 필요해요.
+패키지 8개(SPM 1 · Maven 2 · npm 5)가 원천 버전 하나를 같이 써요. 아래 코드의 버전은 이 사이트의 원천 버전이에요. iOS 패키지는 공개 저장소라 인증 없이 받아요. Android · 웹 · React Native 패키지는 team-PopPang 조직에 속한 GitHub 계정으로 만든, `read:packages` 권한이 있는 토큰이 필요해요.
 
 | 플랫폼 | 패키지 | 받는 곳 |
 | --- | --- | --- |
@@ -18,11 +18,7 @@ import InstallSnippet from '../../src/components/install/InstallSnippet.astro';
 
 ## iOS
 
-### 1. 인증
-
-Xcode Settings › Accounts에 team-PopPang 저장소를 읽을 수 있는 GitHub 계정을 더해요. SPM은 이 계정으로 비공개 저장소를 받아요.
-
-### 2. 패키지 더하기
+### 1. 패키지 더하기
 
 Tuist를 쓰면 `Tuist/Package.swift`에 패키지를 더하고 `tuist install`을 돌려요. Xcode에서는 File › Add Package Dependencies에 같은 주소를 넣고 Exact Version을 골라요.
 
@@ -30,11 +26,11 @@ Tuist를 쓰면 `Tuist/Package.swift`에 패키지를 더하고 `tuist install`�
 
 <InstallSnippet kind="ios-target" />
 
-### 3. 쓰기
+### 2. 쓰기
 
 <InstallSnippet kind="ios-use" />
 
-### 4. 컴포넌트
+### 3. 컴포넌트
 
 Button · Chip과 홈 · 공용 컴포넌트 28개(18개는 0.8.0부터, 10개는 0.9.0부터)는 같은 패키지의 product `PopPangDesignComponents`로 받아요. 토큰 product는 따라와요. 패키지 대신 소스를 복사해 직접 코딩하려면 컴포넌트 쪽 설치 절의 "직접 코딩"을 봐요([Button](../../components/button/)).
 

@@ -60,21 +60,21 @@ site · base /poppang-design
 ```
 
 - fumadocs-ui 없이 정적 자체 셸이에요(D-34). 브라우저 JS는 검색 하나뿐이에요.
-- 하위 경로 `/poppang-design`은 공개 저장소 이름에 따라요(Q15).
+- 하위 경로 `/PopPang-DesignSystem`은 저장소 이름에 따라요(D-120).
 
-### ④ 경계: 보여 주기만 하고, 배포는 공개 저장소 Pages예요
+### ④ 경계: 보여 주기만 하고, 배포는 이 저장소의 Pages예요
 
-![④ 경계: 보여 주기만 하고, 배포는 공개 저장소 Pages예요](images/overview-4.svg)
+![④ 경계: 보여 주기만 하고, 배포는 이 저장소의 Pages예요](images/overview-4.svg)
 
 ```text
 × llms · MCP · Skill (4차)
 × 설치 안내 내용 (3차)
 × 컴포넌트 · 라이브 예제 (5차~)
 × 다크 토글 · Sanity · Storybook · 과거 버전 · 다국어
-→ 공개 저장소 GitHub Pages (소스는 비공개)
+→ 이 저장소의 GitHub Pages (소스도 공개)
 ```
 
-- team-PopPang은 Free 요금제라 비공개 저장소에서 Pages를 못 써요. CI가 `docs/out`만 공개 저장소에 올려요(D-36).
+- 저장소가 공개라서 무료 요금제로도 Pages를 써요. CI가 `docs/out`을 이 저장소의 Pages로 게시해요(D-120).
 - 4차 llms 라우트는 `docs/src/pages/llms.txt.ts` 등을 더하면 붙일 수 있는 구조예요.
 
 ## 요약
@@ -87,7 +87,7 @@ Poppang Design 문서 사이트를 PopPang-DesignSystem의 `docs/` 워크스페�
   - `docs/` 워크스페이스에 사이트 골격, 정적 셸(머리 · 사이드바 · 목차), 정적 검색을 만들어요(D-33 · D-34).
   - 9쪽: 홈, 색, 타이포, 간격, 반경, 토큰 레퍼런스, 통일 규칙, 플랫폼 지원, 설치 안내 자리.
   - `/tokens/tokens.json`을 게시해요.
-  - 빌드 결과 검사 `docs:check`와 CI 워크플로, 공개 저장소 GitHub Pages 배포를 둬요(D-36 · D-44).
+  - 빌드 결과 검사 `docs:check`와 CI 워크플로, 이 저장소의 GitHub Pages 배포를 둬요(D-120 · D-44).
   - README · STATUS를 갱신해요.
   - 1차 D-30을 문서에 적용해요: MDX에는 값을 쓰지 않고 컴포넌트가 tokens.json에서 꺼내요.
 - 안 한다
@@ -122,7 +122,7 @@ seed 문서 사이트에서 가져올 것 · 줄일 것 · 뺄 것이에요.
 | `api/search.json.ts` · `search/*` · `tokenizer.ts` | 줄여요: 쪽 + 토큰 색인, 작은 다이얼로그 | 문서 하나 | seed `search.json.ts:50-65` |
 | `ProgressBoardTable` · Sanity | 줄여요: `PlatformStatusTable.astro` + STATUS.md | 원격 CMS 불필요 | 근거 3 |
 | llms 라우트 · 룰 13개 | 빼요(4차) | 범위 | 근거 1 주제 8 |
-| prod/alpha Cloudflare 워크플로 · `docs-test.yml` | 줄여요: `docs.yml` 하나, 배포는 공개 저장소 Pages | D-36 | 근거 1 주제 6 · 7 |
+| prod/alpha Cloudflare 워크플로 · `docs-test.yml` | 줄여요: `docs.yml` 하나, 배포는 이 저장소의 Pages | D-120 | 근거 1 주제 6 · 7 |
 | (없음) 타이포 견본 · 간격 막대 · 반경 상자 | 더해요 | "렌더링해서 보여주는" 요청 | 1차 근거 5 |
 
 ### 남은 결정
@@ -154,7 +154,7 @@ seed 문서 사이트에서 가져올 것 · 줄일 것 · 뺄 것이에요.
 | content collection · meta.json · page tree | `pageLoader()` · `metaLoader()`(`@fumadocs/astro/loaders`) → `toFumadocsSource` → `loader`. meta.json `pages`가 순서예요 | 사이드바 순서와 쪽 목록이에요 | 근거 2 주제 1 |
 | island | 브라우저에서 hydrate되는 React 컴포넌트예요. 그 밖은 JS 없는 정적 HTML이에요 | 검색만 island예요(D-34) | 근거 1 주제 2 |
 | 정적 엔드포인트 | `docs/src/pages/<이름>.json.ts`의 `GET`이 빌드 때 파일 하나를 만들어요 | `/tokens/tokens.json` · `/api/search.json` | 근거 2 주제 2 |
-| site · base | 사이트 주소와 하위 경로예요. GitHub Pages 프로젝트 사이트는 `/<저장소 이름>/` 아래에 걸려요 | 공개 저장소 Pages(D-36)에서 링크가 맞아야 해요 | 근거 2 주제 4 |
+| site · base | 사이트 주소와 하위 경로예요. GitHub Pages 프로젝트 사이트는 `/<저장소 이름>/` 아래에 걸려요 | 이 저장소의 Pages(D-120)에서 링크가 맞아야 해요 | 근거 2 주제 4 |
 | 빌드 결과 검사 | `docs/out`의 HTML · JSON을 읽어 tokens.json과 개수 · 값 · 바이트를 대조해요 | 단계 완료 조건이에요(R18) | D-46 |
 
 ## 요구사항과 동작
@@ -179,10 +179,10 @@ seed 문서 사이트에서 가져올 것 · 줄일 것 · 뺄 것이에요.
 | R16 | MDX 쪽을 쓸 때 | 토큰 값(hex · px)을 MDX에 직접 쓰지 않아요. 후보 표의 제외 행 id와 "지금 코드 값"은 사이트에 나오지 않아요 | MDX에 hex · px 리터럴이 있으면 `npm test -- content-literals` 실패. 제외 행 검사는 id 정확 일치예요(`sub-orange`와 `sub-orange2`를 구분) | D-30, D-40 |
 | R17 | 후보 표 → 원천 → `npm run generate`로 값을 바꾼 뒤 | 사이트를 다시 빌드하기만 하면 쪽이 바뀌어요. MDX는 새 분류가 생길 때만 고쳐요 | | D-30, D-23 |
 | R18 | `npm run docs:check`(만들 명령, 이름 필터 가능) | `docs/out`을 읽어 쪽 9개, 토큰 83개 앵커, 스와치 칸 39개(칸마다 토큰 id와 resolved hex가 tokens.json과 같음), JSON 바이트, 검색 색인의 토큰 id를 확인해요 | 빌드 뒤에만 돌려요 | D-46 |
-| R19 | push · PR이 생기면 | CI가 `npm ci` → `npm test` → `npm run check` → `docs:build` → `docs:check` → `docs/out` 산출물 업로드를 해요. main push면 `docs/out`을 공개 저장소에 올려 GitHub Pages로 게시해요 | 공개 저장소 · 인증은 Q15 | D-44, D-36 |
+| R19 | push · PR이 생기면 | CI가 `npm ci` → `npm test` → `npm run check` → `docs:build` → `docs:check` → `docs/out` 산출물 업로드를 해요. main push면 `docs/out`을 이 저장소의 GitHub Pages로 게시해요 | `actions/deploy-pages` | D-44, D-120 |
 | R20 | README · STATUS를 열면 | README에 docs 명령 3개 · `docs/` 폴더 · 로드맵 2차 상태 · 사이트 주소 · 고친 기획 링크가 있고, STATUS의 "문서 사이트" 행이 갱신돼 있어요 | `docs-tables` 테스트는 그대로 통과 | D-36 |
 | R21 | 범위 밖 | llms · MCP · Skill, 설치 내용, 컴포넌트, 다크 토글, Sanity, Storybook, 과거 버전, 다국어 | 4차 llms 라우트를 막지 않는 구조 | D-21 |
-| R22 | 사이트가 하위 경로에 걸릴 때 | `site: "https://team-poppang.github.io"` · `base: "/poppang-design"`이고, 내부 링크 · 검색 결과 · `/tokens/tokens.json` 경로가 base를 붙여 동작해요 | 저장소 이름이 바뀌면 base도 바꿔요(Q15) | D-36 |
+| R22 | 사이트가 하위 경로에 걸릴 때 | `site: "https://team-poppang.github.io"` · `base: "/PopPang-DesignSystem"`이고, 내부 링크 · 검색 결과 · `/tokens/tokens.json` 경로가 base를 붙여 동작해요 | 저장소 이름이 바뀌면 base도 바꿔요 | D-120 |
 
 ## 구현 설계
 
@@ -300,7 +300,7 @@ dist                                 (그대로) dist/json/tokens.json  83개 ·
 | D-33 | 루트 `package.json`에 `"workspaces": ["docs"]`를 두고 사이트는 `docs/` 패키지로 둬요 | A 루트 단일 패키지에 astro 추가: 생성기와 사이트 의존성이 섞이고 3차 패키지를 더할 때 다시 나눠야 해요 / B workspaces `docs/`: lockfile 하나, seed와 같은 배치, 3차 패키지도 같은 방식 / C 별도 `docs/package.json`만: lockfile 둘, CI 설치 둘 | 사용자 · 2026-11-29 (승인 때 추천 채택, Q1) | R1, 2단계 |
 | D-34 | fumadocs-ui 없이 정적 자체 셸(Astro 컴포넌트) + fumadocs-core(source · page tree · search)로 만들고, island는 검색 하나만 둬요 | A fumadocs-ui island: 코드는 가장 적지만 fumadocs-ui · Tailwind 4 · 엄격한 peer가 붙고 셸 전체가 hydrate돼요 / B seed 자체 셸 전체: 9쪽에 비해 커요 / C 줄인 자체 셸: 1차 D-25와 맞고 JS는 검색만, 대신 scroll-spy · 클라이언트 라우팅 없음 | 사용자 · 2026-11-29 (Q2) | R7, 2단계 |
 | D-35 | 셸 색 · 글꼴은 `poppang-tokens.css`의 `--pp-*`로 칠하고 Tailwind는 2차에 쓰지 않아요 | A `--pp-*` + 일반 CSS: 웹 세트를 실제로 쓰고 의존성이 적어요 / B Tailwind v4: seed와 같지만 컴포넌트 10개 남짓이라 이득이 작고 3차 `@theme` 뒤에 써도 돼요 / C 중립 테마: 웹 세트를 쓰지 않아요 | 사용자 · 2026-11-29 (Q3) | R8, 2단계 |
-| D-36 | 사이트는 공개로 게시해요. team-PopPang은 Free 요금제라 비공개 저장소에서 Pages를 못 쓰니, CI가 빌드한 `docs/out`만 별도 공개 저장소에 올려 GitHub Pages로 게시해요. 소스 저장소는 비공개 그대로예요 | A 공개 저장소로 배포: 소스 · 후보 표는 비공개로 두고 사이트만 공개 / B 소스 저장소를 공개: 단순하지만 후보 표(지금 앱 코드 값)까지 공개 / C 기존 `team-PopPang.github.io` 하위 경로: 기존 사이트 저장소와 섞여요 / D Cloudflare Pages + Access: 사용자가 공개 Pages를 골랐어요 | 사용자 · 2026-11-29 (Q4, Free 요금제 확인 뒤 A) | R19, R20, R22, 7단계 |
+| D-36 | 대체됨: D-120. (처음: 사이트는 공개로 게시해요. team-PopPang은 Free 요금제라 비공개 저장소에서 Pages를 못 쓰니, CI가 빌드한 `docs/out`만 별도 공개 저장소에 올려 GitHub Pages로 게시해요. 소스 저장소는 비공개 그대로예요) | A 공개 저장소로 배포: 소스 · 후보 표는 비공개로 두고 사이트만 공개 / B 소스 저장소를 공개: 단순하지만 후보 표(지금 앱 코드 값)까지 공개 / C 기존 `team-PopPang.github.io` 하위 경로: 기존 사이트 저장소와 섞여요 / D Cloudflare Pages + Access: 사용자가 공개 Pages를 골랐어요 | 사용자 · 2026-11-29 (Q4, Free 요금제 확인 뒤 A) | R19, R20, R22, 7단계 |
 | D-37 | 커밋된 `dist/json/tokens.json`을 빌드 때 import하고, CI는 `npm run check`를 사이트 빌드보다 먼저 돌려요 | A import + check 먼저: 낡은 dist를 숨기지 않아요 / B 빌드 전 `npm run generate`: 커밋 상태와 어긋남을 숨겨요 / C YAML 직접 파싱: 1차 D-23에서 버린 중복 | 사용자 · 2026-11-29 (승인 때 추천 채택, Q5) | R3, R4, 7단계 |
 | D-38 | `@fumadocs/astro` 0.3.0 · `astro` 7.4.13 · `fumadocs-core`(설치 시점 16.19.x)를 정확 고정하고 셋을 함께 올려요 | A 세 개 정확 고정: 0.x이고 열흘에 5번 나왔고 peer가 엄격해요 / B 모두 캐럿: `npm install`로 바뀔 수 있어요 / C 전부 고정: react까지 묶을 이유가 없어요 | 사용자 · 2026-11-29 (승인 때 추천 채택, Q6) | R2 |
 | D-39 | 토큰 레퍼런스는 세트별 표 두 개로 두고, 이름이 같은 3개만 통일 규칙 쪽에서 나란히 비교해요 | A 한 표에 앱 값 · 웹 값 열(1차 로드맵 문구): id 80개 중 77개가 반쪽 빈 행 / B 세트별 표 + 같은 이름 비교: 1차 D-29 "값 독립"과 맞아요 / C 한 표 + 세트 열: 세트마다 열이 달라 빈칸이 많아요 | 사용자 · 2026-11-29 (승인 때 추천 채택, Q7) | R6, R11, R13 |
@@ -319,6 +319,7 @@ dist                                 (그대로) dist/json/tokens.json  83개 ·
 | D-52 | 셸 링크는 loader `baseUrl`에 base를 넣어 `page.url`에 base가 붙게 하고, 그 밖의 셸 링크는 `docs/src/url.ts`의 `withBase`로 붙여요. MDX 본문 링크는 상대 경로(`foundations/color`)로 써요 | Markdown 링크에는 Astro가 base를 붙이지 않아요. 상대 경로는 base가 바뀌어도 그대로예요 | 메인 · 2026-11-29 (2단계) | R22 |
 | D-53 | `trailingSlash: "always"`로 쪽 주소 끝에 `/`를 붙여요. fumadocs가 URL 끝 `/`를 지워서(`normalizeUrl`) 셸(Sidebar) · 검색 쪽 색인 · 토큰 색인 URL은 `withSlash`로 다시 붙이고, MDX 상대 링크도 끝을 `/`로 써요(D-52에 더함) | A trailingSlash always: Astro 표준 설정이라 dev와 배포본이 같게 풀려요 / B MDX 플러그인으로 base 붙이기: 동작 확인 못 함 / C 그대로: dev에서 홈 링크가 틀려요 | 사용자 · 2026-11-29 (Q16 A) | R22, shell.check |
 | D-54 | 쪽 안 제목 앵커로 가면 고정 머리가 제목을 가려요. 8단계에서 `global.css`에 제목 `scroll-margin-top`을 더해요(2단계 파일이라 4단계 범위 밖) | 4단계 눈 확인에서 찾았어요. 토큰 행은 3단계에서 `TokenTable` 안에서 이미 고쳤어요 | 메인 · 2026-11-29 (4단계) | R7, 8단계 |
+| D-120 | 저장소를 `PopPang-DesignSystem` 하나로 합쳐요. 이 저장소를 공개로 바꾸고, `docs.yml`이 `actions/deploy-pages`로 이 저장소의 GitHub Pages에 게시해요. 사이트 주소는 `https://team-poppang.github.io/PopPang-DesignSystem/`이고, `team-PopPang/poppang-design`과 secret `PAGES_DEPLOY_KEY`는 없애요 | A 저장소를 공개: 무료이고 저장소가 하나예요. 기획 문서 · 후보 표 · 커밋 기록도 공개돼요 / B GitHub Team 요금제: 비공개로 두지만 매달 비용이 들어요 / C Cloudflare Pages: 비공개로 두지만 새 계정이 필요해요 | 사용자 · 2026-12-20 | R19, R22 |
 
 ### 질문
 
@@ -338,7 +339,7 @@ dist                                 (그대로) dist/json/tokens.json  83개 ·
 | Q12 | 2차에 CI 워크플로(검사 · 빌드 · 빌드 결과 검사 · 산출물 · main 배포)를 더할까요? | 네 | D-44 | |
 | Q13 | 검색 색인에 쪽과 함께 토큰 83개를 넣어 토큰 id로 레퍼런스 행에 바로 가게 할까요? | 네 | D-45 | |
 | Q14 | 색 쪽 스와치를 세 줄(앱 팔레트 · 앱 역할 · 웹 역할)로 둘까요? | 네 | D-50. 웹에는 팔레트가 없어요 | |
-| Q15 | 공개 저장소 이름은 `team-PopPang/poppang-design`(사이트 `https://team-poppang.github.io/poppang-design/`)로 하고, CI는 공개 저장소 deploy key(쓰기 권한, 비밀 키는 소스 저장소 secret `PAGES_DEPLOY_KEY`)로 푸시할까요? | 네 | D-36. deploy key는 그 공개 저장소 하나에만 쓰기 권한이 있어요 | |
+| Q15 | 공개 저장소 이름은 `team-PopPang/poppang-design`(사이트 `https://team-poppang.github.io/poppang-design/`)로 하고, CI는 공개 저장소 deploy key(쓰기 권한, 비밀 키는 소스 저장소 secret `PAGES_DEPLOY_KEY`)로 푸시할까요? | 네 | D-36. deploy key는 그 공개 저장소 하나에만 쓰기 권한이 있어요 | 네 → 저장소를 하나로 합침 (사용자, 2026-12-20) → D-120 |
 | Q16 | dev 서버는 `/poppang-design/foundations/tokens`처럼 끝 `/`가 없는 주소도 그대로 열어요. 사이드바 링크(`page.url`)도 끝 `/`가 없어서, 홈 본문의 상대 링크(D-52)가 dev에서는 base를 빠뜨려요(배포본은 GitHub Pages가 `/`를 붙여 넘겨 줘서 맞아요). 어떻게 고칠까요? A `trailingSlash: "always"` + 셸 · 검색 URL 끝에 `/`(2단계 파일 `astro.config.mjs` · `source.ts` · `Sidebar.astro` 수정) / B MDX에 `/foundations/color`로 쓰고 플러그인이 base를 붙임(`astro.config.mjs` 수정, fumadocs `mdastPlugins`가 remark 플러그인을 받는지 확인 못 함) / C 그대로 둠 | A | Astro 표준 설정이라 dev와 배포본이 같게 풀려요. B는 동작을 확인 못 했어요 | A (사용자 · 2026-11-29) → D-53 |
 
 ## 개발 체크리스트
@@ -645,3 +646,4 @@ dist                           (그대로) dist/json/tokens.json  빌드 때 imp
 | 2026-11-29 | 8단계 완료(`52647c0`), PR #1 합침(`8eb0cd5`), 7단계 배포 확인, 구현 완료 |
 | 2026-11-29 | 배포: v0.3.0(`3f8f819`), `03_release/`로 옮김 |
 | 2026-12-19 | 6차에서 바뀐 결정 표시: 글꼴 Pretendard(D-42 · Q10), 목차 현재 위치(R7) |
+| 2026-12-20 | 저장소를 하나로 합친 결정 표시: 배포 위치와 주소(D-36 · Q15 → D-120) |

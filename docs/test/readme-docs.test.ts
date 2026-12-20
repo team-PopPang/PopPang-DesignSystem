@@ -10,7 +10,7 @@ const contributing = read('CONTRIBUTING.md');
 describe('readme-docs', () => {
   it('문서 사이트 명령과 주소가 있어요', () => {
     for (const cmd of ['npm run docs:dev', 'npm run docs:build', 'npm run docs:check']) expect(contributing).toContain(cmd);
-    expect(readme).toContain('https://team-poppang.github.io/poppang-design/');
+    expect(readme).toContain('https://team-poppang.github.io/PopPang-DesignSystem/');
     expect(contributing).toContain('docs/');
   });
 

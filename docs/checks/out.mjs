@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 export const OUT = fileURLToPath(new URL('../out/', import.meta.url));
-export const BASE = '/poppang-design';
+export const BASE = '/PopPang-DesignSystem';
 
 export function readOut(rel) {
   const file = path.join(OUT, rel);

@@ -8,7 +8,7 @@ import { displayValue, getTokens, sourceVersion } from './tokens';
 import { SCHEMA } from '../../mcp/answers.mjs';
 import installation from '../content/get-started/installation.mdx?raw';
 
-export const SITE = 'https://team-poppang.github.io/poppang-design';
+export const SITE = 'https://team-poppang.github.io/PopPang-DesignSystem';
 
 type ByPlatform<T> = Partial<Record<PlatformId, T>>;
 

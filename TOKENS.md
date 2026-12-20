@@ -2,7 +2,7 @@
 
 토큰은 색, 글자 크기, 간격 같은 값에 붙인 이름이에요. 코드에 값을 직접 쓰는 대신 토큰 이름을 쓰면, 값이 바뀌어도 패키지만 올리면 돼요.
 
-이 문서에서는 토큰의 값과 플랫폼별 이름을 찾을 수 있어요. 색과 글자를 눈으로 보려면 [문서 사이트의 색](https://team-poppang.github.io/poppang-design/foundations/color/)을 보세요.
+이 문서에서는 토큰의 값과 플랫폼별 이름을 찾을 수 있어요. 색과 글자를 눈으로 보려면 [문서 사이트의 색](https://team-poppang.github.io/PopPang-DesignSystem/foundations/color/)을 보세요.
 
 ## 목차
 

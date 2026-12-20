@@ -16,13 +16,13 @@ MCP(Model Context Protocol)는 AI 도구에 외부 정보를 연결하는 방식
 앱 저장소 폴더의 터미널에서 실행하세요.
 
 ```bash
-claude mcp add poppang-design -- npx -y https://team-poppang.github.io/poppang-design/mcp.tgz
+claude mcp add poppang-design -- npx -y https://team-poppang.github.io/PopPang-DesignSystem/mcp.tgz
 ```
 
 팀이 함께 쓰려면 `-s project`를 넣으세요. 저장소에 `.mcp.json`이 생기고, 이 파일을 커밋하면 팀원도 같은 설정을 써요.
 
 ```bash
-claude mcp add -s project poppang-design -- npx -y https://team-poppang.github.io/poppang-design/mcp.tgz
+claude mcp add -s project poppang-design -- npx -y https://team-poppang.github.io/PopPang-DesignSystem/mcp.tgz
 ```
 
 ### Cursor
@@ -34,7 +34,7 @@ claude mcp add -s project poppang-design -- npx -y https://team-poppang.github.i
   "mcpServers": {
     "poppang-design": {
       "command": "npx",
-      "args": ["-y", "https://team-poppang.github.io/poppang-design/mcp.tgz"]
+      "args": ["-y", "https://team-poppang.github.io/PopPang-DesignSystem/mcp.tgz"]
     }
   }
 }
@@ -45,7 +45,7 @@ claude mcp add -s project poppang-design -- npx -y https://team-poppang.github.i
 터미널에서 실행하세요.
 
 ```bash
-codex mcp add poppang-design -- npx -y https://team-poppang.github.io/poppang-design/mcp.tgz
+codex mcp add poppang-design -- npx -y https://team-poppang.github.io/PopPang-DesignSystem/mcp.tgz
 ```
 
 ## 써 보기
@@ -88,5 +88,5 @@ rm -rf ~/.npm/_npx
 ## 연결이 안 될 때
 
 1. `node -v`로 Node.js가 20 이상인지 확인하세요.
-2. [mcp.json](https://team-poppang.github.io/poppang-design/mcp.json)이 브라우저에서 열리는지 확인하세요. 서버는 이 파일을 읽어요.
+2. [mcp.json](https://team-poppang.github.io/PopPang-DesignSystem/mcp.json)이 브라우저에서 열리는지 확인하세요. 서버는 이 파일을 읽어요.
 3. Claude Code에서는 `/mcp`를 입력해 `poppang-design`이 연결됐는지 확인하세요.

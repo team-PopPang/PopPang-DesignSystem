@@ -8,6 +8,6 @@
 <text class="t" x="20" y="130">정적 .astro 토큰 컴포넌트 6개</text>
 <text class="t" x="20" y="155">검색 island 1개 (client:idle)</text>
 <text class="t" x="20" y="180">셸 테마 --pp-* (poppang-tokens.css)</text>
-<rect x="20" y="200" width="230" height="34" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="221.5">site · base /poppang-design</text>
+<rect x="20" y="200" width="230" height="34" rx="8" fill="var(--ov-green, #2f8a12)"/><text class="w" x="32" y="221.5">site · base /PopPang-DesignSystem</text>
 <text class="m" x="20" y="318">기준: D-33 · D-34 · D-35 · D-38</text>
 </svg>

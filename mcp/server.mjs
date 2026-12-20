@@ -7,7 +7,7 @@ import { AnswerError, getComponent, getInstallGuide, getTokens, listComponents, 
 
 /* global __VERSION__ */
 const version = typeof __VERSION__ === 'undefined' ? '0.0.0' : __VERSION__;
-const site = (process.env.POPPANG_DESIGN_URL ?? 'https://team-poppang.github.io/poppang-design').replace(/\/$/, '');
+const site = (process.env.POPPANG_DESIGN_URL ?? 'https://team-poppang.github.io/PopPang-DesignSystem').replace(/\/$/, '');
 
 let loading;
 /** 처음 한 번만 받아요. 실패하면 다음 호출에서 다시 받아요. */
