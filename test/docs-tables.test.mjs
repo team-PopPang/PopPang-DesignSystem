@@ -17,16 +17,37 @@ function statusTable(md) {
 }
 
 describe('docs-tables', () => {
-  it('README 통일 표가 앱 세트와 웹 세트 토큰을 모두 담는다', () => {
-    const readme = read('README.md');
-    for (const id of [...appModel().tokens.keys(), ...webModel().tokens.keys()]) expect(readme, id).toContain(`\`${id}\``);
+  it('TOKENS.md가 앱 세트와 웹 세트 토큰을 모두 담는다', () => {
+    const tokens = read('TOKENS.md');
+    for (const id of [...appModel().tokens.keys(), ...webModel().tokens.keys()]) expect(tokens, id).toContain(`\`${id}\``);
   });
 
-  it('README에 생성 파일 규칙과 AOS 차이 표가 있다', () => {
+  it('README 컴포넌트 표가 모든 컴포넌트를 한 번씩 담는다', () => {
     const readme = read('README.md');
-    expect(readme).toContain('생성 파일을 직접 고치지 않는다');
-    expect(readme).toContain('#E06B00');
-    expect(readme).toContain('mainGray1');
+    const table = readme.slice(readme.indexOf('| 종류 | 컴포넌트 |'), readme.indexOf('### 토큰'));
+    const names = table.split('\n').slice(2).filter((l) => l.startsWith('|')).flatMap((l) => l.split('|')[2].split(',').map((n) => n.trim()));
+    expect(names.sort()).toEqual(JSON.parse(read('dist/json/components.json')).components.map((c) => c.name).sort());
+  });
+
+  it('README · CONTRIBUTING · TOKENS의 목차와 문서 링크가 실제 제목 · 파일을 가리킨다', () => {
+    const files = ['README.md', 'CONTRIBUTING.md', 'TOKENS.md'];
+    const body = (f) => read(f).replace(/^ *```[\s\S]*?^ *```/gm, '');
+    const slug = (t) => t.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+    const ids = Object.fromEntries(files.map((f) => [f, [...body(f).matchAll(/^#{1,6} (.+)$/gm)].map((m) => slug(m[1]))]));
+    for (const f of files) {
+      for (const [, href] of body(f).matchAll(/\]\((?!https?:)([^)]+)\)/g)) {
+        const [file, hash] = href.split('#');
+        const target = file || f;
+        expect(existsSync(`${root}${target}`), `${f}: ${href}`).toBe(true);
+        if (hash) expect(ids[target], `${f}: ${href}`).toContain(hash);
+      }
+    }
+  });
+
+  it('CONTRIBUTING.md에 생성 파일 규칙이, TOKENS.md에 AOS 차이 표가 있다', () => {
+    expect(read('CONTRIBUTING.md')).toContain('생성 파일을 직접 고치지 않아요');
+    expect(read('TOKENS.md')).toContain('#E06B00');
+    expect(read('TOKENS.md')).toContain('mainGray1');
   });
 
   it('STATUS.md는 행마다 iOS · AOS · 웹 상태를 seed 상태 5개 안에서 가진다', () => {
