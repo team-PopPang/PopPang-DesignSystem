@@ -1,0 +1,47 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: step-header
+  name: StepHeader
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 회원가입처럼 여러 단계를 거치는 화면의 머리예요. 뒤로 가기, 진행 막대, 단계 숫자가 있어요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          height: { type: dimension }
+          paddingX: { type: dimension }
+      back:
+        properties:
+          width: { type: dimension }
+          iconSize: { type: dimension }
+          color: { type: color }
+      progress:
+        properties:
+          maxWidth: { type: dimension }
+      step:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          minWidth: { type: dimension }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          height: 37px
+          paddingX: $dimension.s20
+        back:
+          width: 29px
+          iconSize: $dimension.s20
+          color: $color.role.text-primary
+        progress:
+          maxWidth: 270px
+        step:
+          color: $color.role.text-secondary
+          fontSize: $font-size.body2
+          fontWeight: $font-weight.medium
+          minWidth: 29px

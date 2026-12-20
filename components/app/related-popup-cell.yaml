@@ -1,0 +1,57 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: related-popup-cell
+  name: RelatedPopupCell
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 상세 화면 아래에서 비슷한 팝업을 권하는 작은 카드예요. 가로로 늘어놓아요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          width: { type: dimension }
+      image:
+        properties:
+          height: { type: dimension }
+          placeholderColor: { type: color }
+      address:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          maxLines: { type: number }
+          marginTop: { type: dimension }
+      name:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          maxLines: { type: number }
+          marginTop: { type: dimension }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          width: 115px
+        image:
+          height: 115px
+          placeholderColor: $color.palette.main-gray3
+        address:
+          color: $color.role.text-primary
+          fontSize: $font-size.body4
+          fontWeight: $font-weight.regular
+          lineHeight: $line-height.ratio
+          maxLines: 1
+          marginTop: $dimension.s10
+        name:
+          color: $color.role.text-primary
+          fontSize: $font-size.body4
+          fontWeight: $font-weight.medium
+          lineHeight: $line-height.ratio
+          maxLines: 1
+          marginTop: $dimension.s5

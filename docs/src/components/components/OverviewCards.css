@@ -55,6 +55,12 @@
 .pp-overview-grid-pair {
   width: 22.5rem;
 }
+/* 화면을 덮는 창(Dialog)은 화면 폭 390 조각 전체에 그려요. */
+.pp-overview-fill {
+  width: 24.375rem;
+  overflow: hidden;
+  border-radius: 1rem;
+}
 .pp-overview-stack {
   display: flex;
   flex-direction: column;

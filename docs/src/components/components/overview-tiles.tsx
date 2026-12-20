@@ -3,7 +3,7 @@
 // Button · Chip은 웹 세트 React 패키지, 나머지는 앱과 같은 모습의 웹 코드(docs/registry/web)예요.
 import type { ReactNode } from 'react';
 import { Button, Chip } from '@team-poppang/poppang-design-react';
-import { PopPangPageIndicator, PopPangProgressBar } from '@team-poppang/poppang-design-react/app';
+import { PopPangBadge, PopPangPageIndicator, PopPangProgressBar } from '@team-poppang/poppang-design-react/app';
 import BestPopupCellPreview from '../../../examples/web/best-popup-cell/preview';
 import ComingPopupCellPreview from '../../../examples/web/coming-popup-cell/preview';
 import GridPopupCellPreview from '../../../examples/web/grid-popup-cell/preview';
@@ -30,6 +30,15 @@ import ListItemPreview from '../../../examples/web/list-item/preview';
 import ListPopupCellPreview from '../../../examples/web/list-popup-cell/preview';
 import SwitchPreview from '../../../examples/web/switch/preview';
 import ToastPreview from '../../../examples/web/toast/preview';
+import BottomActionBarPreview from '../../../examples/web/bottom-action-bar/preview';
+import DialogPreview from '../../../examples/web/dialog/preview';
+import DropdownMenuPreview from '../../../examples/web/dropdown-menu/preview';
+import FilterChipPreview from '../../../examples/web/filter-chip/preview';
+import FloatingButtonPreview from '../../../examples/web/floating-button/preview';
+import InfoListPreview from '../../../examples/web/info-list/preview';
+import PopupPreviewCardPreview from '../../../examples/web/popup-preview-card/preview';
+import RelatedPopupCellPreview from '../../../examples/web/related-popup-cell/preview';
+import StepHeaderPreview from '../../../examples/web/step-header/preview';
 
 export interface OverviewTile {
   node: ReactNode;
@@ -73,6 +82,16 @@ export const OVERVIEW_TILES: Record<string, OverviewTile> = {
   'progress-bar': { node: <PopPangProgressBar label="가입 단계" value={1} total={3} />, screen: true, scale: 0.72 },
   switch: { node: <SwitchPreview />, screen: true, scale: 0.72 },
   toast: { node: <ToastPreview />, screen: true, scale: 0.72 },
+  badge: { node: <PopPangBadge text="패션" />, scale: 2.4 },
+  'bottom-action-bar': { node: <BottomActionBarPreview />, screen: true, bleed: true, scale: 0.72 },
+  dialog: { node: <div className="pp-overview-fill"><DialogPreview /></div>, scale: 0.46 },
+  'dropdown-menu': { node: <DropdownMenuPreview />, scale: 0.5 },
+  'filter-chip': { node: <FilterChipPreview />, scale: 1.1 },
+  'floating-button': { node: <FloatingButtonPreview />, scale: 0.85 },
+  'info-list': { node: <InfoListPreview />, screen: true, scale: 0.72 },
+  'popup-preview-card': { node: <div className="pp-overview-grid-pair"><PopupPreviewCardPreview /></div>, scale: 0.72 },
+  'related-popup-cell': { node: <RelatedPopupCellPreview />, screen: true, scale: 0.66 },
+  'step-header': { node: <StepHeaderPreview />, screen: true, bleed: true, scale: 0.72 },
 };
 
 export function overviewTile(id: string): OverviewTile {

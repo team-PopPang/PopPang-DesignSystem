@@ -1,0 +1,135 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: popup-preview-card
+  name: PopupPreviewCard
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 지도에서 고른 팝업을 아래에 띄워 보여 주는 카드예요. 찜하거나 상세 화면으로 가요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          padding: { type: dimension }
+          gap: { type: dimension }
+          cornerRadius: { type: dimension }
+          color: { type: color }
+          shadowColor: { type: color }
+          shadowOpacity: { type: number }
+          shadowY: { type: dimension }
+          shadowBlur: { type: dimension }
+      image:
+        properties:
+          width: { type: dimension }
+          height: { type: dimension }
+          cornerRadius: { type: dimension }
+          placeholderColor: { type: color }
+      content:
+        properties:
+          marginX: { type: dimension }
+          gap: { type: dimension }
+      badges:
+        properties:
+          gap: { type: dimension }
+      name:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          maxLines: { type: number }
+      period:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+      close:
+        properties:
+          size: { type: dimension }
+      closeIcon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+      footer:
+        properties:
+          gap: { type: dimension }
+      favorite:
+        properties:
+          size: { type: dimension }
+          cornerRadius: { type: dimension }
+          strokeColor: { type: color }
+          strokeWidth: { type: dimension }
+          iconSize: { type: dimension }
+          color: { type: color }
+      action:
+        properties:
+          height: { type: dimension }
+          cornerRadius: { type: dimension }
+          color: { type: color }
+      actionLabel:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          padding: 16px
+          gap: 14px
+          cornerRadius: 18px
+          color: $color.role.background
+          shadowColor: $color.role.text-strong
+          shadowOpacity: 0.12
+          shadowY: $dimension.s4
+          shadowBlur: 28px
+        image:
+          width: 72px
+          height: 92px
+          cornerRadius: $dimension.s8
+          placeholderColor: $color.palette.main-gray3
+        content:
+          marginX: 14px
+          gap: $dimension.s8
+        badges:
+          gap: $dimension.s4
+        name:
+          color: $color.role.text-primary
+          fontSize: 16px
+          fontWeight: $font-weight.extra-bold
+          lineHeight: 1.151
+          maxLines: 2
+        period:
+          color: $color.role.text-secondary
+          fontSize: $font-size.body3
+          fontWeight: $font-weight.regular
+          lineHeight: 1.151
+        close:
+          size: $dimension.s24
+        closeIcon:
+          size: $dimension.s12
+          color: $color.role.text-secondary
+        footer:
+          gap: $dimension.s8
+        favorite:
+          size: 43px
+          cornerRadius: $radius.medium
+          strokeColor: $color.role.divider
+          strokeWidth: 1px
+          iconSize: $dimension.s20
+          color: $color.role.text-primary
+        action:
+          height: 43px
+          cornerRadius: $radius.medium
+          color: $color.role.brand
+        actionLabel:
+          color: $color.role.background
+          fontSize: $font-size.body1
+          fontWeight: $font-weight.bold
+      selected:
+        favorite:
+          strokeColor: $color.role.brand
+          color: $color.role.brand

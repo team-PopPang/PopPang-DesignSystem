@@ -1,0 +1,84 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: floating-button
+  name: FloatingButton
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 지도나 목록 위에 떠 있는 버튼이에요. 지도 보기와 목록 보기를 오갈 때 써요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          shadowColor: { type: color }
+          shadowOpacity: { type: number }
+          shadowY: { type: dimension }
+          height: { type: dimension }
+          paddingX: { type: dimension }
+          gap: { type: dimension }
+          cornerRadius: { type: dimension }
+          shadowBlur: { type: dimension }
+          size: { type: dimension }
+          color: { type: color }
+      label:
+        properties:
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          color: { type: color }
+      icon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+    variants:
+      tone:
+        values:
+          light: { description: 흰 바탕이에요. 지도 위에 둬요 }
+          dark: { description: 어두운 바탕이에요. 흰 목록 위에 둬요 }
+      layout:
+        values:
+          label: { description: 그림과 글자가 있어요 }
+          icon: { description: 그림만 있는 동그라미예요 }
+  definitions:
+    base:
+      enabled:
+        root:
+          shadowColor: $color.role.text-strong
+          shadowOpacity: 0.15
+          shadowY: 2px
+    layout=label:
+      enabled:
+        root:
+          height: 38px
+          paddingX: 18px
+          gap: 6px
+          cornerRadius: 9999px
+          shadowBlur: 16px
+        label:
+          fontSize: $font-size.body2
+          fontWeight: $font-weight.bold
+        icon:
+          size: 16px
+    layout=icon:
+      enabled:
+        root:
+          size: 42px
+          shadowBlur: $dimension.s12
+        icon:
+          size: $dimension.s24
+    tone=light:
+      enabled:
+        root:
+          color: $color.role.background
+        label:
+          color: $color.role.text-primary
+        icon:
+          color: $color.role.text-primary
+    tone=dark:
+      enabled:
+        root:
+          color: $color.palette.main-black
+        label:
+          color: $color.role.background
+        icon:
+          color: $color.role.background

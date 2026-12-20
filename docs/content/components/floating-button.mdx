@@ -1,0 +1,48 @@
+---
+title: FloatingButton
+description: 지도나 목록 위에 떠 있는 버튼이에요. 지도 보기와 목록 보기를 오갈 때 써요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="floating-button" />
+
+<ComponentExample name="floating-button/preview" frame="center" />
+
+## 언제 쓰나요
+
+- 화면 위에 겹쳐 두는 동작 하나에 써요. 화면 안에 자리가 있는 동작은 [Button](../button/)이에요.
+- 지도 위에는 흰 바탕(`light`), 흰 목록 위에는 어두운 바탕(`dark`)을 써요.
+- "내 위치"처럼 그림만으로 뜻이 통하면 `layout="icon"`을 써요. 이때도 `label`을 넘겨요.
+- 목록을 맨 위로 올리는 버튼은 [HomeTopAnchorButton](../home-top-anchor-button/)이에요.
+
+## 구현 코드
+
+네 플랫폼이 같은 값을 써요. 위 미리보기는 웹 코드로 그려요.
+
+패키지로는 0.10.0부터 받아요: iOS `PopPangDesignComponents`, Android `poppang-design-android-components`, React Native `poppang-design-react-native-components`, 웹 `poppang-design-react/app`. 직접 코딩하려면 아래 코드를 복사해요.
+
+<ComponentInstall id="floating-button" way="source" />
+
+## Props
+
+웹 기준이에요. React Native는 `icon={(color, size) => …}`로, iOS는 뷰로, Android는 `Painter`로 그림을 넘겨요.
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `label` | `string` |  | 버튼의 글자. `icon`에서는 화면 읽기 이름이에요 |
+| `layout` | `'label' \| 'icon'` | `label` | 그림과 글자를 함께 보일지, 그림만 보일지 |
+| `tone` | `'light' \| 'dark'` | `light` | 바탕색 |
+| `onClick` | `() => void` |  | 누를 때 |
+| `children` | `ReactNode` |  | 그림. 자리를 꽉 채우고 색은 `currentColor`를 써요 |
+
+## 사양
+
+iOS 지도 화면의 `MapFloatingPill`("목록 보기" · "지도 보기")과 `MapCircleButton`("내 위치")이에요(`MapFeatureComponents.swift`). 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+- 앱의 어두운 바탕색은 토큰에 없어요. 본문 글자와 같은 색으로 맞췄어요.
+
+<ComponentSpecBlock id="floating-button" set="app" />

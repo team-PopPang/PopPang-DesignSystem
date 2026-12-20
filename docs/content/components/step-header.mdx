@@ -1,0 +1,46 @@
+---
+title: StepHeader
+description: 회원가입처럼 여러 단계를 거치는 화면의 머리예요. 뒤로 가기, 진행 막대, 단계 숫자가 있어요.
+---
+
+import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
+import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import ComponentExample from '../../src/components/example/ComponentExample.astro';
+import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
+
+<ComponentPlatforms id="step-header" />
+
+<ComponentExample name="step-header/preview" frame="bar" />
+
+## 언제 쓰나요
+
+- 단계가 셋 안팎으로 정해진 흐름에 써요. 제목이 있는 보통 화면에는 [NavigationBar](../navigation-bar/)를 써요.
+- 첫 단계에서는 `onBack`을 넘기지 않아요. 화살표가 사라져도 막대는 가운데에 있어요.
+
+## 구현 코드
+
+네 플랫폼이 같은 값을 써요. 위 미리보기는 웹 코드로 그려요.
+
+패키지로는 0.10.0부터 받아요: iOS `PopPangDesignComponents`, Android `poppang-design-android-components`, React Native `poppang-design-react-native-components`, 웹 `poppang-design-react/app`. 직접 코딩하려면 아래 코드를 복사해요.
+
+<ComponentInstall id="step-header" way="source" />
+
+## Props
+
+웹 기준이에요. iOS · Android · React Native는 이름만 플랫폼에 맞게 달라요.
+
+| 이름 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `label` | `string` |  | 진행 막대의 화면 읽기 이름 |
+| `step` | `number` |  | 지금 단계. 1부터 세요 |
+| `total` | `number` |  | 모든 단계 수 |
+| `onBack` | `() => void` |  | 뒤로 갈 때. 넘기지 않으면 화살표가 없어요 |
+
+## 사양
+
+iOS 회원가입의 `RegisterHeader`(`RegisterComponents.swift`)예요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+
+- 가운데 막대는 [ProgressBar](../progress-bar/)예요. 직접 코딩할 때는 ProgressBar 파일도 함께 복사해요.
+- 앱은 막대 폭을 270으로 고정해요. 여기서는 좁은 화면에서 줄어들어요.
+
+<ComponentSpecBlock id="step-header" set="app" />

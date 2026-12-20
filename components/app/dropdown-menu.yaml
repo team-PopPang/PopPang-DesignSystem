@@ -1,0 +1,115 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: dropdown-menu
+  name: DropdownMenu
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 칩 아래에 뜨는 메뉴예요. 여러 개를 고르고 적용을 눌러야 반영돼요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          width: { type: dimension }
+          padding: { type: dimension }
+          cornerRadius: { type: dimension }
+          color: { type: color }
+          strokeColor: { type: color }
+          strokeWidth: { type: dimension }
+          shadowColor: { type: color }
+          shadowOpacity: { type: number }
+          shadowY: { type: dimension }
+          shadowBlur: { type: dimension }
+      list:
+        properties:
+          maxHeight: { type: dimension }
+      option:
+        properties:
+          height: { type: dimension }
+          paddingX: { type: dimension }
+      optionLabel:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+      footer:
+        properties:
+          marginTop: { type: dimension }
+          gap: { type: dimension }
+      reset:
+        properties:
+          width: { type: dimension }
+          height: { type: dimension }
+          cornerRadius: { type: dimension }
+          color: { type: color }
+      resetLabel:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+      apply:
+        properties:
+          height: { type: dimension }
+          cornerRadius: { type: dimension }
+          color: { type: color }
+      applyLabel:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+      checkIcon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          width: 220px
+          padding: $dimension.s8
+          cornerRadius: 14px
+          color: $color.role.background
+          strokeColor: $color.role.divider
+          strokeWidth: 1px
+          shadowColor: $color.role.text-strong
+          shadowOpacity: 0.12
+          shadowY: $dimension.s4
+          shadowBlur: $dimension.s24
+        list:
+          maxHeight: 252px
+        option:
+          height: 42px
+          paddingX: $dimension.s12
+        optionLabel:
+          color: $color.role.text-primary
+          fontSize: $font-size.body1
+          fontWeight: $font-weight.regular
+        footer:
+          marginTop: 6px
+          gap: 6px
+        reset:
+          width: 70px
+          height: 40px
+          cornerRadius: $radius.medium
+          color: $color.palette.main-white
+        resetLabel:
+          color: $color.role.text-primary
+          fontSize: $font-size.body2
+          fontWeight: $font-weight.medium
+        apply:
+          height: 40px
+          cornerRadius: $radius.medium
+          color: $color.role.brand
+        applyLabel:
+          color: $color.role.background
+          fontSize: $font-size.body2
+          fontWeight: $font-weight.bold
+      selected:
+        optionLabel:
+          color: $color.role.brand
+          fontWeight: $font-weight.medium
+        checkIcon:
+          size: $dimension.s12
+          color: $color.role.brand

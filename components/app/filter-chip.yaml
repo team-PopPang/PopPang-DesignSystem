@@ -1,0 +1,86 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: filter-chip
+  name: FilterChip
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 목록을 거르는 칩이에요. 누르면 고를 수 있는 메뉴나 필터 시트를 열어요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          height: { type: dimension }
+          cornerRadius: { type: dimension }
+          color: { type: color }
+          shadowColor: { type: color }
+          shadowOpacity: { type: number }
+          shadowY: { type: dimension }
+          shadowBlur: { type: dimension }
+          paddingX: { type: dimension }
+          gap: { type: dimension }
+          width: { type: dimension }
+          strokeColor: { type: color }
+          strokeWidth: { type: dimension }
+      label:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          maxLines: { type: number }
+      chevronIcon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+      filterIcon:
+        properties:
+          size: { type: dimension }
+          color: { type: color }
+    variants:
+      type:
+        values:
+          menu: { description: 글자와 화살표가 있어요 }
+          icon: { description: 필터 그림만 있어요 }
+  definitions:
+    base:
+      enabled:
+        root:
+          height: 30px
+          cornerRadius: 9999px
+          color: $color.role.background
+          shadowColor: $color.role.text-strong
+          shadowOpacity: 0.06
+          shadowY: 1px
+          shadowBlur: $dimension.s8
+        label:
+          color: $color.role.text-primary
+          fontSize: $font-size.body3
+          fontWeight: $font-weight.medium
+          maxLines: 1
+        chevronIcon:
+          size: $dimension.s10
+          color: $color.role.text-primary
+        filterIcon:
+          size: 16px
+          color: $color.role.text-primary
+      selected:
+        root:
+          color: $color.role.brand-subtle
+          strokeColor: $color.role.brand
+          strokeWidth: 1px
+        label:
+          color: $color.role.brand
+        chevronIcon:
+          color: $color.role.brand
+        filterIcon:
+          color: $color.role.brand
+    type=menu:
+      enabled:
+        root:
+          paddingX: $dimension.s12
+          gap: $dimension.s4
+    type=icon:
+      enabled:
+        root:
+          width: 35px

@@ -51,7 +51,7 @@ describe('examples-lib', () => {
     expect(registrySources('nothing')).toEqual([]);
   });
 
-  it('홈 · 공용 컴포넌트 28개는 예제와 구현 코드가 네 플랫폼 모두 있어요(9차)', () => {
+  it('홈 · 공용 컴포넌트 38개는 예제와 구현 코드가 네 플랫폼 모두 있어요(9차)', () => {
     for (const id of FOUR) {
       for (const name of exampleNames(id)) expect(exampleSources(name).map((s) => s.platform), name).toEqual(FOUR_PLATFORMS);
       expect(hasWebExample(`${id}/preview`), id).toBe(true);

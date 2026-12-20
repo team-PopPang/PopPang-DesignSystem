@@ -750,3 +750,300 @@ iOS 팝업 상세에서 주소를 복사하면 나오는 "복사되었습니다.
 | `toast` | app | `base:enabled` | `label.color` | 지정 없음 = 시스템 글자색 (`PopupDetailFeatureView.swift:84`) | — | — | — | `$color.role.text-primary` | 수정 | 코드에 값이 없어요. 본문 글자색으로 둬요 |
 | `toast` | app | `base:enabled` | `label.fontSize` | 지정 없음 = 시스템 17 (`PopupDetailFeatureView.swift:84`) | — | — | — | `$font-size.body3` | 수정 | 앱 글꼴이 아닌 시스템 글꼴이에요. 높이 30에 맞춰 13으로 둬요 |
 | `toast` | app | `base:enabled` | `label.fontWeight` | 지정 없음 (`PopupDetailFeatureView.swift:84`) | — | — | — | `$font-weight.regular` | 수정 | body3의 기본 굵기예요 |
+
+## 지도 · 상세 · 가입 화면의 공용 컴포넌트 · 앱 세트 (iOS, 11차)
+
+PopPang-iOS `origin/main` `36c5d09`의 지도, 팝업 상세, 회원가입 화면과 DSKit에서 뽑은 부품 10개예요. 값은 iOS 기준이고(1차 D-14), 색은 토큰을 가리켜요. 그림자의 흐림은 SwiftUI 반지름의 두 배로 적어요. AOS · RN · FE의 지금 값은 비교하지 않아서 그 열은 비워요. 판정은 AI 제안이고 사용자 확인 전이에요(2026-12-20).
+
+### FilterChip (`filter-chip`)
+
+iOS 지도 화면 검색창 아래의 `MapFilterChipRow`(`MapFeatureV2/Sources/Presentation/MapFeatureComponents.swift:100-153`)예요. `type`의 `menu`는 글자와 화살표, `icon`은 필터 그림만 있는 칩이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `filter-chip` | app | `base:enabled` | `root.height` | 30 (`MapFeatureComponents.swift:113, :140`) | — | — | — | `30px` | 채택 |  |
+| `filter-chip` | app | `base:enabled` | `root.cornerRadius` | `Capsule` (`MapFeatureComponents.swift:148`) | — | — | — | `9999px` | 채택 |  |
+| `filter-chip` | app | `base:enabled` | `root.color` | `.white` (`MapFeatureComponents.swift:149`) | — | — | — | `$color.role.background` | 채택 |  |
+| `filter-chip` | app | `base:enabled` | `root.shadowColor` | 검정 (`MapFeatureComponents.swift:151`) | — | — | — | `$color.role.text-strong` | 채택 |  |
+| `filter-chip` | app | `base:enabled` | `root.shadowOpacity` | 0.06 (`MapFeatureComponents.swift:151`) | — | — | — | `0.06` | 채택 |  |
+| `filter-chip` | app | `base:enabled` | `root.shadowY` | 1 (`MapFeatureComponents.swift:151`) | — | — | — | `1px` | 채택 |  |
+| `filter-chip` | app | `base:enabled` | `root.shadowBlur` | 반지름 4 (`MapFeatureComponents.swift:151`) | — | — | — | `$dimension.s8` | 채택 | 흐림 반지름 4의 두 배예요 |
+| `filter-chip` | app | `base:enabled` | `label.color` | `chipText` #333333 (`MapFeatureComponents.swift:16, :138`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `filter-chip` | app | `base:enabled` | `label.fontSize` | 13 (`MapFeatureComponents.swift:133`) | — | — | — | `$font-size.body3` | 채택 |  |
+| `filter-chip` | app | `base:enabled` | `label.fontWeight` | `.medium` (`MapFeatureComponents.swift:133`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `filter-chip` | app | `base:enabled` | `label.maxLines` | 1 (`MapFeatureComponents.swift:134`) | — | — | — | `1` | 채택 |  |
+| `filter-chip` | app | `base:enabled` | `chevronIcon.size` | SF 기호 `chevron.down` 10pt (`MapFeatureComponents.swift:136`) | — | — | — | `$dimension.s10` | 채택 | 열려 있으면 위를 봐요 |
+| `filter-chip` | app | `base:enabled` | `chevronIcon.color` | `chipText` #333333 (`MapFeatureComponents.swift:138`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `filter-chip` | app | `base:enabled` | `filterIcon.size` | SF 기호 `slider.horizontal.3` 14pt (`MapFeatureComponents.swift:111`) | — | — | — | `16px` | 채택 | 기호 14pt를 재면 그림이 14.2 × 13이에요. 16 칸에 그려요 |
+| `filter-chip` | app | `base:enabled` | `filterIcon.color` | `chipText` #333333 (`MapFeatureComponents.swift:112`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `filter-chip` | app | `type=menu:enabled` | `root.paddingX` | 12 (`MapFeatureComponents.swift:139`) | — | — | — | `$dimension.s12` | 채택 |  |
+| `filter-chip` | app | `type=menu:enabled` | `root.gap` | 4 (`MapFeatureComponents.swift:131`) | — | — | — | `$dimension.s4` | 채택 |  |
+| `filter-chip` | app | `type=icon:enabled` | `root.width` | 35 (`MapFeatureComponents.swift:113`) | — | — | — | `35px` | 채택 |  |
+| `filter-chip` | app | `base:selected` | `root.color` | `brandSubtle` #FFF6ED (`MapFeatureComponents.swift:149`) | — | — | — | `$color.role.brand-subtle` | 채택 |  |
+| `filter-chip` | app | `base:selected` | `root.strokeColor` | `brand` #FF7A00 (`MapFeatureComponents.swift:150`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `filter-chip` | app | `base:selected` | `root.strokeWidth` | 1 (`MapFeatureComponents.swift:150`) | — | — | — | `1px` | 채택 | 안쪽으로 그려요 |
+| `filter-chip` | app | `base:selected` | `label.color` | `brand` #FF7A00 (`MapFeatureComponents.swift:138`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `filter-chip` | app | `base:selected` | `chevronIcon.color` | `brand` #FF7A00 (`MapFeatureComponents.swift:138`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `filter-chip` | app | `base:selected` | `filterIcon.color` | `brand` #FF7A00 (`MapFeatureComponents.swift:112`) | — | — | — | `$color.role.brand` | 채택 |  |
+
+### DropdownMenu (`dropdown-menu`)
+
+iOS 지도 화면의 `MapDropdownMenu`(`MapFeatureComponents.swift:166-263`)예요. 카테고리 칩을 누르면 칩 아래 6 떨어져서 떠요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `dropdown-menu` | app | `base:enabled` | `root.width` | 220 (`MapFeatureComponents.swift:183`) | — | — | — | `220px` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `root.padding` | 8 (`MapFeatureComponents.swift:182`) | — | — | — | `$dimension.s8` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `root.cornerRadius` | 14 (`MapFeatureComponents.swift:184`) | — | — | — | `14px` | 채택 | 반경 토큰에 14가 없어요 |
+| `dropdown-menu` | app | `base:enabled` | `root.color` | `.white` (`MapFeatureComponents.swift:184`) | — | — | — | `$color.role.background` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `root.strokeColor` | `divider` #F0F0F0 (`MapFeatureComponents.swift:19, :185`) | — | — | — | `$color.role.divider` | 수정 | #F0F0F0은 토큰에 없어 가장 가까운 #EEEEEE |
+| `dropdown-menu` | app | `base:enabled` | `root.strokeWidth` | `strokeBorder` 기본 1 (`MapFeatureComponents.swift:185`) | — | — | — | `1px` | 채택 | 안쪽으로 그려요 |
+| `dropdown-menu` | app | `base:enabled` | `root.shadowColor` | 검정 (`MapFeatureComponents.swift:186`) | — | — | — | `$color.role.text-strong` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `root.shadowOpacity` | 0.12 (`MapFeatureComponents.swift:186`) | — | — | — | `0.12` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `root.shadowY` | 4 (`MapFeatureComponents.swift:186`) | — | — | — | `$dimension.s4` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `root.shadowBlur` | 반지름 12 (`MapFeatureComponents.swift:186`) | — | — | — | `$dimension.s24` | 채택 | 흐림 반지름 12의 두 배예요 |
+| `dropdown-menu` | app | `base:enabled` | `list.maxHeight` | 252 (`MapFeatureComponents.swift:207`) | — | — | — | `252px` | 채택 | 여섯 줄이에요. 더 많으면 안에서 스크롤해요 |
+| `dropdown-menu` | app | `base:enabled` | `option.height` | 42 (`MapFeatureComponents.swift:253`) | — | — | — | `42px` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `option.paddingX` | 12 (`MapFeatureComponents.swift:252`) | — | — | — | `$dimension.s12` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `optionLabel.color` | `MapColor.text` #191919 (`MapFeatureComponents.swift:244`) | — | — | — | `$color.role.text-primary` | 수정 | #191919는 토큰에 없어요. #333333과 #000000의 가운데라 역할이 같은 본문 글자색으로 둬요 |
+| `dropdown-menu` | app | `base:enabled` | `optionLabel.fontSize` | 15 (`MapFeatureComponents.swift:243`) | — | — | — | `$font-size.body1` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `optionLabel.fontWeight` | `.regular` (`MapFeatureComponents.swift:243`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `footer.marginTop` | 6 (`MapFeatureComponents.swift:235`) | — | — | — | `6px` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `footer.gap` | 6 (`MapFeatureComponents.swift:209`) | — | — | — | `6px` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `reset.width` | 70 (`MapFeatureComponents.swift:216`) | — | — | — | `70px` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `reset.height` | 40 (`MapFeatureComponents.swift:216`) | — | — | — | `40px` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `reset.cornerRadius` | 10 (`MapFeatureComponents.swift:217`) | — | — | — | `$radius.medium` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `reset.color` | `segment` #F4F4F4 (`MapFeatureComponents.swift:20, :217`) | — | — | — | `$color.palette.main-white` | 수정 | #F4F4F4는 토큰에 없어 가장 가까운 #F1F1F1 |
+| `dropdown-menu` | app | `base:enabled` | `resetLabel.color` | `chipText` #333333 (`MapFeatureComponents.swift:215`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `resetLabel.fontSize` | 14 (`MapFeatureComponents.swift:214`) | — | — | — | `$font-size.body2` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `resetLabel.fontWeight` | `.medium` (`MapFeatureComponents.swift:214`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `apply.height` | 40 (`MapFeatureComponents.swift:230`) | — | — | — | `40px` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `apply.cornerRadius` | 10 (`MapFeatureComponents.swift:231`) | — | — | — | `$radius.medium` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `apply.color` | `brand` #FF7A00 (`MapFeatureComponents.swift:231`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `applyLabel.color` | `.white` (`MapFeatureComponents.swift:228`) | — | — | — | `$color.role.background` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `applyLabel.fontSize` | 14 (`MapFeatureComponents.swift:227`) | — | — | — | `$font-size.body2` | 채택 |  |
+| `dropdown-menu` | app | `base:enabled` | `applyLabel.fontWeight` | `.bold` (`MapFeatureComponents.swift:227`) | — | — | — | `$font-weight.bold` | 채택 |  |
+| `dropdown-menu` | app | `base:selected` | `optionLabel.color` | `brand` #FF7A00 (`MapFeatureComponents.swift:244`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `dropdown-menu` | app | `base:selected` | `optionLabel.fontWeight` | `.medium` (`MapFeatureComponents.swift:243`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `dropdown-menu` | app | `base:selected` | `checkIcon.size` | SF 기호 `checkmark` 13pt (`MapFeatureComponents.swift:248`) | — | — | — | `$dimension.s12` | 채택 | 기호 13pt를 재면 그림이 11.2 × 12예요 |
+| `dropdown-menu` | app | `base:selected` | `checkIcon.color` | `brand` #FF7A00 (`MapFeatureComponents.swift:249`) | — | — | — | `$color.role.brand` | 채택 |  |
+
+### FloatingButton (`floating-button`)
+
+iOS 지도 화면의 `MapFloatingPill`(`MapFeatureComponents.swift:663-692`)과 `MapCircleButton`(`:694-714`)이에요. `layout`의 `label`이 앞의 것, `icon`이 뒤의 것이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `floating-button` | app | `base:enabled` | `root.shadowColor` | 검정 (`MapFeatureComponents.swift:688, :708`) | — | — | — | `$color.role.text-strong` | 채택 |  |
+| `floating-button` | app | `base:enabled` | `root.shadowOpacity` | 0.15 (`MapFeatureComponents.swift:688, :708`) | — | — | — | `0.15` | 채택 |  |
+| `floating-button` | app | `base:enabled` | `root.shadowY` | 2 (`MapFeatureComponents.swift:688, :708`) | — | — | — | `2px` | 채택 |  |
+| `floating-button` | app | `layout=label:enabled` | `root.height` | 38 (`MapFeatureComponents.swift:664`) | — | — | — | `38px` | 채택 |  |
+| `floating-button` | app | `layout=label:enabled` | `root.paddingX` | 18 (`MapFeatureComponents.swift:685`) | — | — | — | `18px` | 채택 |  |
+| `floating-button` | app | `layout=label:enabled` | `root.gap` | 6 (`MapFeatureComponents.swift:678`) | — | — | — | `6px` | 채택 |  |
+| `floating-button` | app | `layout=label:enabled` | `root.cornerRadius` | `Capsule` (`MapFeatureComponents.swift:687`) | — | — | — | `9999px` | 채택 |  |
+| `floating-button` | app | `layout=label:enabled` | `root.shadowBlur` | 반지름 8 (`MapFeatureComponents.swift:688`) | — | — | — | `16px` | 채택 | 흐림 반지름 8의 두 배예요 |
+| `floating-button` | app | `layout=label:enabled` | `label.fontSize` | 14 (`MapFeatureComponents.swift:682`) | — | — | — | `$font-size.body2` | 채택 |  |
+| `floating-button` | app | `layout=label:enabled` | `label.fontWeight` | `.bold` (`MapFeatureComponents.swift:682`) | — | — | — | `$font-weight.bold` | 채택 |  |
+| `floating-button` | app | `layout=label:enabled` | `icon.size` | SF 기호 `map` 13pt (`MapFeatureComponents.swift:680`) | — | — | — | `16px` | 채택 | 기호 13pt를 재면 그림이 13.2예요. 여백이 있는 24 격자 아이콘으로는 16이에요 |
+| `floating-button` | app | `layout=icon:enabled` | `root.size` | 42 (`MapFeatureComponents.swift:695`) | — | — | — | `42px` | 채택 |  |
+| `floating-button` | app | `layout=icon:enabled` | `root.shadowBlur` | 반지름 6 (`MapFeatureComponents.swift:708`) | — | — | — | `$dimension.s12` | 채택 | 흐림 반지름 6의 두 배예요 |
+| `floating-button` | app | `layout=icon:enabled` | `icon.size` | SF 기호 `scope` 17pt (`MapFeatureComponents.swift:704`) | — | — | — | `$dimension.s24` | 채택 | 기호 17pt를 재면 그림이 21.9예요. 여백이 있는 24 격자 아이콘으로는 24예요 |
+| `floating-button` | app | `tone=light:enabled` | `root.color` | `.white` (`MapFeatureComponents.swift:687, :707`) | — | — | — | `$color.role.background` | 채택 |  |
+| `floating-button` | app | `tone=light:enabled` | `label.color` | `MapColor.text` #191919 (`MapFeatureComponents.swift:684`) | — | — | — | `$color.role.text-primary` | 수정 | #191919는 토큰에 없어요. #333333과 #000000의 가운데라 역할이 같은 본문 글자색으로 둬요 |
+| `floating-button` | app | `tone=light:enabled` | `icon.color` | `MapColor.text` #191919 (`MapFeatureComponents.swift:684, :705`) | — | — | — | `$color.role.text-primary` | 수정 | #191919는 토큰에 없어요. #333333과 #000000의 가운데라 역할이 같은 본문 글자색으로 둬요 |
+| `floating-button` | app | `tone=dark:enabled` | `root.color` | `dark` #191919 (`MapFeatureComponents.swift:21, :687`) | — | — | — | `$color.palette.main-black` | 수정 | #191919는 토큰에 없어요. 본문 글자와 같은 #333333으로 맞춰요 |
+| `floating-button` | app | `tone=dark:enabled` | `label.color` | `.white` (`MapFeatureComponents.swift:684`) | — | — | — | `$color.role.background` | 채택 |  |
+| `floating-button` | app | `tone=dark:enabled` | `icon.color` | `.white` (`MapFeatureComponents.swift:684`) | — | — | — | `$color.role.background` | 채택 |  |
+
+### PopupPreviewCard (`popup-preview-card`)
+
+iOS 지도 화면의 `MapPreviewCard`(`MapFeatureComponents.swift:494-564`)예요. 분류 · 지역은 [Badge](#badge-badge)로 그려요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `popup-preview-card` | app | `base:enabled` | `root.padding` | 16 (`MapFeatureComponents.swift:560`) | — | — | — | `16px` | 채택 | 간격 토큰에 16이 없어요 |
+| `popup-preview-card` | app | `base:enabled` | `root.gap` | 14 (`MapFeatureComponents.swift:502`) | — | — | — | `14px` | 채택 | 내용과 아래 버튼 사이예요 |
+| `popup-preview-card` | app | `base:enabled` | `root.cornerRadius` | 18 (`MapFeatureComponents.swift:561`) | — | — | — | `18px` | 채택 | 반경 토큰에 18이 없어요 |
+| `popup-preview-card` | app | `base:enabled` | `root.color` | `.white` (`MapFeatureComponents.swift:561`) | — | — | — | `$color.role.background` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `root.shadowColor` | 검정 (`MapFeatureComponents.swift:562`) | — | — | — | `$color.role.text-strong` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `root.shadowOpacity` | 0.12 (`MapFeatureComponents.swift:562`) | — | — | — | `0.12` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `root.shadowY` | 4 (`MapFeatureComponents.swift:562`) | — | — | — | `$dimension.s4` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `root.shadowBlur` | 반지름 14 (`MapFeatureComponents.swift:562`) | — | — | — | `28px` | 채택 | 흐림 반지름 14의 두 배예요 |
+| `popup-preview-card` | app | `base:enabled` | `image.width` | 72 (`MapFeatureComponents.swift:504`) | — | — | — | `72px` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `image.height` | 92 (`MapFeatureComponents.swift:504`) | — | — | — | `92px` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `image.cornerRadius` | 8 (`MapFeatureComponents.swift:504`) | — | — | — | `$dimension.s8` | 채택 | 반경 토큰에 8이 없어 간격 토큰을 써요 |
+| `popup-preview-card` | app | `base:enabled` | `image.placeholderColor` | `mainGray3` #CCCCCC (`MapFeatureComponents.swift:482`) | — | — | — | `$color.palette.main-gray3` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `content.marginX` | 14 (`MapFeatureComponents.swift:503`) | — | — | — | `14px` | 채택 | 사진 · 닫기 버튼과의 사이예요 |
+| `popup-preview-card` | app | `base:enabled` | `content.gap` | 8 (`MapFeatureComponents.swift:506`) | — | — | — | `$dimension.s8` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `badges.gap` | 4 (`MapFeatureComponents.swift:571`) | — | — | — | `$dimension.s4` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `name.color` | `MapColor.text` #191919 (`MapFeatureComponents.swift:511`) | — | — | — | `$color.role.text-primary` | 수정 | #191919는 토큰에 없어요. #333333과 #000000의 가운데라 역할이 같은 본문 글자색으로 둬요 |
+| `popup-preview-card` | app | `base:enabled` | `name.fontSize` | 16 (`MapFeatureComponents.swift:510`) | — | — | — | `16px` | 채택 | 글자 크기 토큰에 16이 없어요 |
+| `popup-preview-card` | app | `base:enabled` | `name.fontWeight` | `.extraBold` (`MapFeatureComponents.swift:510`) | — | — | — | `$font-weight.extra-bold` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `name.lineHeight` | 지정 없음 = 글꼴 기본 (`MapFeatureComponents.swift:510`) | — | — | — | `1.151` | 수정 | S-CoreDream 기본 줄 높이 1.151배(6차 D-9) |
+| `popup-preview-card` | app | `base:enabled` | `name.maxLines` | 2 (`MapFeatureComponents.swift:512`) | — | — | — | `2` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `period.color` | `secondaryText` #8A8A8A (`MapFeatureComponents.swift:17, :518`) | — | — | — | `$color.role.text-secondary` | 수정 | #8A8A8A는 토큰에 없어 가장 가까운 #777777 |
+| `popup-preview-card` | app | `base:enabled` | `period.fontSize` | 13 (`MapFeatureComponents.swift:517`) | — | — | — | `$font-size.body3` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `period.fontWeight` | `.regular` (`MapFeatureComponents.swift:517`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `period.lineHeight` | 지정 없음 = 글꼴 기본 (`MapFeatureComponents.swift:517`) | — | — | — | `1.151` | 수정 | S-CoreDream 기본 줄 높이 1.151배(6차 D-9) |
+| `popup-preview-card` | app | `base:enabled` | `close.size` | 24 (`MapFeatureComponents.swift:527`) | — | — | — | `$dimension.s24` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `closeIcon.size` | SF 기호 `xmark` 15pt (`MapFeatureComponents.swift:525`) | — | — | — | `$dimension.s12` | 채택 | 기호 15pt를 재면 그림이 11.8이에요 |
+| `popup-preview-card` | app | `base:enabled` | `closeIcon.color` | `secondaryText` #8A8A8A (`MapFeatureComponents.swift:526`) | — | — | — | `$color.role.text-secondary` | 수정 | #8A8A8A는 토큰에 없어 가장 가까운 #777777 |
+| `popup-preview-card` | app | `base:enabled` | `footer.gap` | 8 (`MapFeatureComponents.swift:533`) | — | — | — | `$dimension.s8` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `favorite.size` | 43 (`MapFeatureComponents.swift:538`) | — | — | — | `43px` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `favorite.cornerRadius` | 10 (`MapFeatureComponents.swift:540`) | — | — | — | `$radius.medium` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `favorite.strokeColor` | `border` #E3E3E3 (`MapFeatureComponents.swift:18, :541`) | — | — | — | `$color.role.divider` | 수정 | #E3E3E3은 토큰에 없어 가장 가까운 #EEEEEE |
+| `popup-preview-card` | app | `base:enabled` | `favorite.strokeWidth` | 1 (`MapFeatureComponents.swift:541`) | — | — | — | `1px` | 채택 | 안쪽으로 그려요 |
+| `popup-preview-card` | app | `base:enabled` | `favorite.iconSize` | SF 기호 `heart` 18pt (`MapFeatureComponents.swift:536`) | — | — | — | `$dimension.s20` | 채택 | 기호 18pt를 재면 그림이 18이에요. 앱 하트 그림은 여백이 있어 20이에요 |
+| `popup-preview-card` | app | `base:enabled` | `favorite.color` | `MapColor.text` #191919 (`MapFeatureComponents.swift:537`) | — | — | — | `$color.role.text-primary` | 수정 | #191919는 토큰에 없어요. #333333과 #000000의 가운데라 역할이 같은 본문 글자색으로 둬요 |
+| `popup-preview-card` | app | `base:enabled` | `action.height` | 43 (`MapFeatureComponents.swift:554`) | — | — | — | `43px` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `action.cornerRadius` | 10 (`MapFeatureComponents.swift:555`) | — | — | — | `$radius.medium` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `action.color` | `brand` #FF7A00 (`MapFeatureComponents.swift:555`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `actionLabel.color` | `.white` (`MapFeatureComponents.swift:552`) | — | — | — | `$color.role.background` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `actionLabel.fontSize` | 15 (`MapFeatureComponents.swift:551`) | — | — | — | `$font-size.body1` | 채택 |  |
+| `popup-preview-card` | app | `base:enabled` | `actionLabel.fontWeight` | `.bold` (`MapFeatureComponents.swift:551`) | — | — | — | `$font-weight.bold` | 채택 |  |
+| `popup-preview-card` | app | `base:selected` | `favorite.strokeColor` | `brand` #FF7A00 (`MapFeatureComponents.swift:541`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `popup-preview-card` | app | `base:selected` | `favorite.color` | `brand` #FF7A00 (`MapFeatureComponents.swift:537`) | — | — | — | `$color.role.brand` | 채택 |  |
+
+### Badge (`badge`)
+
+iOS 지도 화면 카드의 `MapBadge`(`MapFeatureComponents.swift:422-454`)예요. `tone`의 `brand`가 카테고리, `neutral`이 지역이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `badge` | app | `base:enabled` | `root.height` | 17 (`MapFeatureComponents.swift:437`) | — | — | — | `17px` | 채택 |  |
+| `badge` | app | `base:enabled` | `root.paddingX` | 6 (`MapFeatureComponents.swift:436`) | — | — | — | `6px` | 채택 |  |
+| `badge` | app | `base:enabled` | `root.cornerRadius` | 5 (`MapFeatureComponents.swift:438`) | — | — | — | `$radius.small` | 채택 |  |
+| `badge` | app | `base:enabled` | `label.fontSize` | 11 (`MapFeatureComponents.swift:433`) | — | — | — | `$font-size.caption1` | 채택 |  |
+| `badge` | app | `base:enabled` | `label.fontWeight` | `.medium` (`MapFeatureComponents.swift:433`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `badge` | app | `base:enabled` | `label.maxLines` | 1 (`MapFeatureComponents.swift:435`) | — | — | — | `1` | 채택 |  |
+| `badge` | app | `tone=brand:enabled` | `root.color` | `categoryBackground` #FDEFE6 (`MapFeatureComponents.swift:23`) | — | — | — | `$color.role.brand-subtle` | 수정 | #FDEFE6은 토큰에 없어 가장 가까운 #FFF6ED |
+| `badge` | app | `tone=brand:enabled` | `label.color` | `categoryText` #D9530B (`MapFeatureComponents.swift:22`) | — | — | — | `$color.role.brand` | 수정 | #D9530B는 토큰에 없어 가장 가까운 #FF7A00 |
+| `badge` | app | `tone=neutral:enabled` | `root.color` | `regionBackground` #F4F4F4 (`MapFeatureComponents.swift:25`) | — | — | — | `$color.palette.main-white` | 수정 | #F4F4F4는 토큰에 없어 가장 가까운 #F1F1F1 |
+| `badge` | app | `tone=neutral:enabled` | `label.color` | `regionText` #AAAAAA (`MapFeatureComponents.swift:24`) | — | — | — | `$color.role.text-tertiary` | 채택 | 앱 값 그대로예요. 바탕과의 명암비가 약 2:1로 낮아요 |
+
+### InfoList (`info-list`)
+
+iOS 팝업 상세의 `InfoView`(`PopupDetailFeatureView.swift:293-370`)예요. 날짜 줄만 자간이 -1인데(`:343`), 여기서는 줄마다 같게 0으로 둬요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `info-list` | app | `base:enabled` | `list.gap` | 8 (`PopupDetailFeatureView.swift:298`) | — | — | — | `$dimension.s8` | 채택 |  |
+| `info-list` | app | `base:enabled` | `label.color` | `mainGray` #777777 (`PopupDetailFeatureView.swift:305`) | — | — | — | `$color.role.text-secondary` | 채택 |  |
+| `info-list` | app | `base:enabled` | `label.fontSize` | 15 (`PopupDetailFeatureView.swift:302`) | — | — | — | `$font-size.body1` | 채택 |  |
+| `info-list` | app | `base:enabled` | `label.fontWeight` | `.regular` (`PopupDetailFeatureView.swift:302`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `info-list` | app | `base:enabled` | `label.lineHeight` | 21pt (`PopupDetailFeatureView.swift:303`) | — | — | — | `$line-height.ratio` | 채택 | 15 × 1.4 = 21이에요 |
+| `info-list` | app | `base:enabled` | `value.color` | `mainBlack` #333333 (`PopupDetailFeatureView.swift:314`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `info-list` | app | `base:enabled` | `value.fontSize` | 15 (`PopupDetailFeatureView.swift:311`) | — | — | — | `$font-size.body1` | 채택 |  |
+| `info-list` | app | `base:enabled` | `value.fontWeight` | `.regular` (`PopupDetailFeatureView.swift:311`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `info-list` | app | `base:enabled` | `value.lineHeight` | 21pt (`PopupDetailFeatureView.swift:312`) | — | — | — | `$line-height.ratio` | 채택 | 15 × 1.4 = 21이에요 |
+| `info-list` | app | `base:enabled` | `value.marginLeft` | 20 (`PopupDetailFeatureView.swift:299`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `info-list` | app | `base:enabled` | `copyButton.size` | 20 (`PopupDetailFeatureView.swift:324`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `info-list` | app | `base:enabled` | `copyButton.marginLeft` | 20에서 -15 (`PopupDetailFeatureView.swift:299, :327`) | — | — | — | `$dimension.s5` | 채택 |  |
+| `info-list` | app | `base:enabled` | `copyButton.color` | 에셋 `copy` #AAAAAA (`copy.imageset`) | — | — | — | `$color.role.text-tertiary` | 채택 |  |
+
+### RelatedPopupCell (`related-popup-cell`)
+
+iOS 팝업 상세 "이런 팝업은 어때?"의 `RecommendPopupCell`(`PopupDetailFeatureView.swift:584-619`)이에요. 앱은 높이를 182로 고정하지만, 여기서는 내용 높이만큼이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `related-popup-cell` | app | `base:enabled` | `root.width` | 115 (`PopupDetailFeatureView.swift:587`) | — | — | — | `115px` | 채택 |  |
+| `related-popup-cell` | app | `base:enabled` | `image.height` | 115 (`PopupDetailFeatureView.swift:594`) | — | — | — | `115px` | 채택 | 정사각형이에요 |
+| `related-popup-cell` | app | `base:enabled` | `image.placeholderColor` | 없음 (`PopupDetailFeatureView.swift:591`) | — | — | — | `$color.palette.main-gray3` | 수정 | 다른 카드와 같은 회색 자리로 둬요 |
+| `related-popup-cell` | app | `base:enabled` | `address.color` | `mainBlack` #333333 (`PopupDetailFeatureView.swift:602`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `related-popup-cell` | app | `base:enabled` | `address.fontSize` | 12 (`PopupDetailFeatureView.swift:599`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `related-popup-cell` | app | `base:enabled` | `address.fontWeight` | `.regular` (`PopupDetailFeatureView.swift:599`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `related-popup-cell` | app | `base:enabled` | `address.lineHeight` | 16.8pt (`PopupDetailFeatureView.swift:600`) | — | — | — | `$line-height.ratio` | 채택 | 12 × 1.4 = 16.8이에요 |
+| `related-popup-cell` | app | `base:enabled` | `address.maxLines` | 1 (`PopupDetailFeatureView.swift:603`) | — | — | — | `1` | 채택 |  |
+| `related-popup-cell` | app | `base:enabled` | `address.marginTop` | 10 (`PopupDetailFeatureView.swift:605`) | — | — | — | `$dimension.s10` | 채택 |  |
+| `related-popup-cell` | app | `base:enabled` | `name.color` | `mainBlack` #333333 (`PopupDetailFeatureView.swift:612`) | — | — | — | `$color.role.text-primary` | 채택 |  |
+| `related-popup-cell` | app | `base:enabled` | `name.fontSize` | 12 (`PopupDetailFeatureView.swift:609`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `related-popup-cell` | app | `base:enabled` | `name.fontWeight` | `.medium` (`PopupDetailFeatureView.swift:609`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `related-popup-cell` | app | `base:enabled` | `name.lineHeight` | 16.8pt (`PopupDetailFeatureView.swift:610`) | — | — | — | `$line-height.ratio` | 채택 | 12 × 1.4 = 16.8이에요 |
+| `related-popup-cell` | app | `base:enabled` | `name.maxLines` | 1 (`PopupDetailFeatureView.swift:613`) | — | — | — | `1` | 채택 |  |
+| `related-popup-cell` | app | `base:enabled` | `name.marginTop` | 5 (`PopupDetailFeatureView.swift:615`) | — | — | — | `$dimension.s5` | 채택 |  |
+
+### BottomActionBar (`bottom-action-bar`)
+
+iOS 팝업 상세의 `BottomTabBarView`(`PopupDetailFeatureView.swift:445-479`)와 그 여백(`:169-172`)이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `bottom-action-bar` | app | `base:enabled` | `root.paddingY` | 10 (`PopupDetailFeatureView.swift:169`) | — | — | — | `$dimension.s10` | 채택 | 아래 안전 영역은 부르는 쪽이 더해요 |
+| `bottom-action-bar` | app | `base:enabled` | `root.paddingLeft` | `contentPadding` 15 (`PopupDetailFeatureView.swift:170`) | — | — | — | `$dimension.screen-horizontal` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `root.paddingRight` | 15 + 10 (`PopupDetailFeatureView.swift:170-171`) | — | — | — | `25px` | 채택 | 찜 수가 길어질 자리예요 |
+| `bottom-action-bar` | app | `base:enabled` | `root.gap` | 20 (`PopupDetailFeatureView.swift:451`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `root.color` | `mainGray4` #F8F8F8 (`PopupDetailFeatureView.swift:172`) | — | — | — | `$color.role.background-secondary` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `action.height` | 40 (`PopupDetailFeatureView.swift:457`) | — | — | — | `40px` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `action.cornerRadius` | 5 (`MainOrangeButton.swift:51`) | — | — | — | `$radius.small` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `action.color` | `mainOrange` #FF7A00 (`MainOrangeButton.swift:21`) | — | — | — | `$color.role.brand` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `actionLabel.color` | `mainWhite` #F1F1F1 (`MainOrangeButton.swift:20`) | — | — | — | `$color.role.text-on-brand` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `actionLabel.fontSize` | 12 (`PopupDetailFeatureView.swift:454`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `actionLabel.fontWeight` | `.medium` (`PopupDetailFeatureView.swift:454`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `favorite.gap` | 2 (`PopupDetailFeatureView.swift:461`) | — | — | — | `2px` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `favorite.iconSize` | 25 (`PopupDetailFeatureView.swift:638`) | — | — | — | `25px` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `favorite.color` | `.black` (`PopupDetailFeatureView.swift:639`) | — | — | — | `$color.role.text-strong` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `favoriteCount.color` | 지정 없음 = 시스템 글자색 (`PopupDetailFeatureView.swift:470`) | — | — | — | `$color.role.text-primary` | 수정 | 코드에 값이 없어요. 본문 글자색으로 둬요 |
+| `bottom-action-bar` | app | `base:enabled` | `favoriteCount.fontSize` | 12 (`PopupDetailFeatureView.swift:472`) | — | — | — | `$font-size.body4` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `favoriteCount.fontWeight` | `.medium` (`PopupDetailFeatureView.swift:472`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `bottom-action-bar` | app | `base:enabled` | `favoriteCount.lineHeight` | 15pt (`PopupDetailFeatureView.swift:473`) | — | — | — | `1.25` | 채택 | 12 × 1.25 = 15예요 |
+| `bottom-action-bar` | app | `base:pressed` | `action.scale` | 0.95 (`PressableButtonStyle.swift:16`) | — | — | — | `0.95` | 채택 |  |
+| `bottom-action-bar` | app | `base:pressed` | `action.opacity` | 0.85 (`PressableButtonStyle.swift:17`) | — | — | — | `0.85` | 채택 |  |
+| `bottom-action-bar` | app | `base:pressed` | `action.duration` | easeInOut 0.1초 (`PressableButtonStyle.swift:18`) | — | — | — | `100ms` | 채택 |  |
+| `bottom-action-bar` | app | `base:selected` | `favorite.color` | `mainOrange` #FF7A00 (`PopupDetailFeatureView.swift:639`) | — | — | — | `$color.role.brand` | 채택 |  |
+
+### StepHeader (`step-header`)
+
+iOS 회원가입의 `RegisterHeader`(`AuthFeatureV2/Sources/Presentation/RegisterComponents.swift:144-187`)예요. 가운데 막대는 [ProgressBar](#progressbar-progress-bar)예요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `step-header` | app | `base:enabled` | `root.height` | 37 (`RegisterComponents.swift:8, :173`) | — | — | — | `37px` | 채택 |  |
+| `step-header` | app | `base:enabled` | `root.paddingX` | 20 (`RegisterComponents.swift:6, :171`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `step-header` | app | `base:enabled` | `back.width` | 29 (`RegisterComponents.swift:159`) | — | — | — | `29px` | 채택 |  |
+| `step-header` | app | `base:enabled` | `back.iconSize` | SF 기호 `chevron.left` 20pt (`RegisterComponents.swift:157`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `step-header` | app | `base:enabled` | `back.color` | `registerText` #1A1A1A (`RegisterComponents.swift:158`) | — | — | — | `$color.role.text-primary` | 수정 | #1A1A1A는 토큰에 없어요. 가장 가까운 #333333 |
+| `step-header` | app | `base:enabled` | `progress.maxWidth` | 폭 270 고정 (`RegisterComponents.swift:9, :185`) | — | — | — | `270px` | 수정 | 좁은 화면에서 양옆과 겹치지 않게 줄어들어요 |
+| `step-header` | app | `base:enabled` | `step.color` | `onboardingGray` #8B8B8B (`RegisterComponents.swift:169`) | — | — | — | `$color.role.text-secondary` | 수정 | #8B8B8B는 토큰에 없어 가장 가까운 #777777 |
+| `step-header` | app | `base:enabled` | `step.fontSize` | 14 (`RegisterComponents.swift:168`) | — | — | — | `$font-size.body2` | 채택 |  |
+| `step-header` | app | `base:enabled` | `step.fontWeight` | `.medium` (`RegisterComponents.swift:168`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `step-header` | app | `base:enabled` | `step.minWidth` | 없음 (`RegisterComponents.swift:167`) | — | — | — | `29px` | 수정 | 뒤로 가기와 같은 폭을 잡아 막대가 가운데에 와요 |
+
+### Dialog (`dialog`)
+
+iOS `CustomPopupView`(`DSKit/Component/View/Popup/CustomPopupView.swift`)예요. DSKit에 있지만 지금 화면은 시스템 알림창(`.alert`)을 써요. 그래서 버튼이 둘일 때의 모습과 `tone`의 `danger`(회원 탈퇴 · 비활성화)는 시스템 알림창의 쓰임을 보고 정한 제안이에요.
+
+| 컴포넌트 | 세트 | 정의 키 | 슬롯.속성 | iOS 지금 값 | AOS 지금 값 | RN 지금 값 | FE 지금 값 | 제안 값 | 판정 | 메모 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `dialog` | app | `base:enabled` | `overlay.color` | 검정 (`CustomPopupView.swift:23`) | — | — | — | `$color.role.text-strong` | 채택 |  |
+| `dialog` | app | `base:enabled` | `overlay.opacity` | 0.4 (`CustomPopupView.swift:23`) | — | — | — | `0.4` | 채택 |  |
+| `dialog` | app | `base:enabled` | `root.marginX` | 30 (`CustomPopupView.swift:57`) | — | — | — | `30px` | 채택 |  |
+| `dialog` | app | `base:enabled` | `root.maxWidth` | 없음 | — | — | — | `330px` | 수정 | 넓은 화면에서 퍼지지 않게 막아요. 폭 390 화면에서 양옆 30을 뺀 값이에요 |
+| `dialog` | app | `base:enabled` | `root.paddingTop` | 30 (`CustomPopupView.swift:52`) | — | — | — | `30px` | 채택 |  |
+| `dialog` | app | `base:enabled` | `root.paddingX` | 20 (`CustomPopupView.swift:52`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `dialog` | app | `base:enabled` | `root.paddingBottom` | 20 (`CustomPopupView.swift:52`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `dialog` | app | `base:enabled` | `root.cornerRadius` | 16 (`CustomPopupView.swift:54`) | — | — | — | `$radius.large` | 채택 |  |
+| `dialog` | app | `base:enabled` | `root.color` | `mainWhite` #F1F1F1 (`CustomPopupView.swift:55`) | — | — | — | `$color.role.background` | 수정 | 시트 · 메뉴와 같은 흰 바탕으로 맞춰요. 회색 취소 버튼이 바탕과 나뉘어 보여요 |
+| `dialog` | app | `base:enabled` | `title.color` | 지정 없음 = 시스템 글자색 (`CustomPopupView.swift:27`) | — | — | — | `$color.role.text-primary` | 수정 | 코드에 값이 없어요. 본문 글자색으로 둬요 |
+| `dialog` | app | `base:enabled` | `title.fontSize` | 17 (`CustomPopupView.swift:28`) | — | — | — | `$font-size.title3` | 채택 |  |
+| `dialog` | app | `base:enabled` | `title.fontWeight` | `.bold` (`CustomPopupView.swift:28`) | — | — | — | `$font-weight.bold` | 채택 |  |
+| `dialog` | app | `base:enabled` | `title.lineHeight` | ppStyleFont 기본 1.4 (`CustomPopupView.swift:28`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(6차 D-9) |
+| `dialog` | app | `base:enabled` | `title.letterSpacing` | ppStyleFont 기본 0.02em (`CustomPopupView.swift:28`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `dialog` | app | `base:enabled` | `description.color` | 지정 없음 = 시스템 글자색 (`CustomPopupView.swift:31`) | — | — | — | `$color.role.text-primary` | 수정 | 코드에 값이 없어요. 본문 글자색으로 둬요 |
+| `dialog` | app | `base:enabled` | `description.fontSize` | 14 (`CustomPopupView.swift:32`) | — | — | — | `$font-size.body2` | 채택 |  |
+| `dialog` | app | `base:enabled` | `description.fontWeight` | `.regular` (`CustomPopupView.swift:32`) | — | — | — | `$font-weight.regular` | 채택 |  |
+| `dialog` | app | `base:enabled` | `description.lineHeight` | ppStyleFont 기본 1.4 (`CustomPopupView.swift:32`) | — | — | — | `1.551` | 수정 | ppStyleFont 1.4 → 그려지는 줄 높이 1.551배(6차 D-9) |
+| `dialog` | app | `base:enabled` | `description.letterSpacing` | ppStyleFont 기본 0.02em (`CustomPopupView.swift:32`) | — | — | — | `$letter-spacing.ratio` | 채택 |  |
+| `dialog` | app | `base:enabled` | `description.marginTop` | 20 (`CustomPopupView.swift:35`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `dialog` | app | `base:enabled` | `description.paddingX` | 10, 가운데 정렬이면 30 (`CustomPopupView.swift:36`) | — | — | — | `$dimension.s10` | 수정 | 가운데 정렬 하나만 둬요. 긴 글도 들어가게 10이에요 |
+| `dialog` | app | `base:enabled` | `actions.marginTop` | 20 (`CustomPopupView.swift:50`) | — | — | — | `$dimension.s20` | 채택 |  |
+| `dialog` | app | `base:enabled` | `actions.gap` | 없음 | — | — | — | `$dimension.s8` | 수정 | 버튼이 둘일 때 사이예요. PopupPreviewCard의 아래 버튼과 같아요 |
+| `dialog` | app | `base:enabled` | `confirm.height` | 글자 줄 높이 23.3 + 위아래 16 (`CustomPopupView.swift:42, :44`) | — | — | — | `55px` | 수정 | 그려지는 높이 55.3을 반올림했어요 |
+| `dialog` | app | `base:enabled` | `confirm.cornerRadius` | 10 (`CustomPopupView.swift:47`) | — | — | — | `$radius.medium` | 채택 |  |
+| `dialog` | app | `base:enabled` | `confirm.color` | `mainBlack` #333333 (`CustomPopupView.swift:46`) | — | — | — | `$color.palette.main-black` | 채택 |  |
+| `dialog` | app | `base:enabled` | `confirmLabel.color` | `mainWhite` #F1F1F1 (`CustomPopupView.swift:45`) | — | — | — | `$color.palette.main-white` | 채택 |  |
+| `dialog` | app | `base:enabled` | `confirmLabel.fontSize` | 15 (`CustomPopupView.swift:42`) | — | — | — | `$font-size.body1` | 채택 |  |
+| `dialog` | app | `base:enabled` | `confirmLabel.fontWeight` | `.medium` (`CustomPopupView.swift:42`) | — | — | — | `$font-weight.medium` | 채택 |  |
+| `dialog` | app | `base:enabled` | `cancel.color` | 없음 | — | — | — | `$color.palette.main-white` | 수정 | 앱에 없는 버튼이에요. DropdownMenu의 초기화 버튼과 같은 바탕이에요 |
+| `dialog` | app | `base:enabled` | `cancelLabel.color` | 없음 | — | — | — | `$color.role.text-primary` | 수정 | 앱에 없는 버튼이에요 |
+| `dialog` | app | `tone=danger:enabled` | `confirm.color` | 시스템 알림창의 `.destructive` 빨강 (`ProfileFeatureView.swift:244`) | — | — | — | `$color.role.error` | 수정 | 시스템 빨강 대신 오류 역할 색을 써요 |
