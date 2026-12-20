@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadComponents, resolveComponent } from '../src/model/component.mjs';
-import { FOUR, FOUR_PLATFORMS, HOME, SCREEN, SHARED } from './helpers/home-components.mjs';
+import { DETAIL, FOUR, FOUR_PLATFORMS, HOME, SCREEN, SHARED } from './helpers/home-components.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const fixture = (name) => new URL(`./fixtures/components/${name}/`, import.meta.url).pathname;
@@ -51,8 +51,12 @@ describe('component-spec', () => {
       calendar: ['enabled', 'selected'],
       'list-popup-cell': ['enabled', 'selected'],
       'page-indicator': ['enabled', 'selected'],
+      'bottom-action-bar': ['enabled', 'pressed', 'selected'],
+      'dropdown-menu': ['enabled', 'selected'],
+      'filter-chip': ['enabled', 'selected'],
+      'popup-preview-card': ['enabled', 'selected'],
     };
-    for (const c of loadComponents(root).components.filter((x) => SCREEN.includes(x.id))) {
+    for (const c of loadComponents(root).components.filter((x) => [...SCREEN, ...DETAIL].includes(x.id))) {
       expect(states(c), c.id).toEqual(want[c.id] ?? ['enabled']);
     }
   });

@@ -18,6 +18,9 @@ export const SHARED = ['navigation-bar', 'search-field', 'segmented-control', 's
 // 10차 공용 컴포넌트 id(iOS 화면 파일과 DSKit에서 뽑은 부품).
 export const SCREEN = ['calendar', 'empty-state', 'icon-button', 'keyword-chip', 'list-item', 'list-popup-cell', 'page-indicator', 'progress-bar', 'switch', 'toast'];
 
+// 11차 공용 컴포넌트 id(iOS 지도 · 팝업 상세 · 회원가입 화면과 DSKit에서 뽑은 부품).
+export const DETAIL = ['badge', 'bottom-action-bar', 'dialog', 'dropdown-menu', 'filter-chip', 'floating-button', 'info-list', 'popup-preview-card', 'related-popup-cell', 'step-header'];
+
 // 앱 세트 값 하나로 iOS · Android · React Native · 웹을 모두 그리는 컴포넌트(9차).
-export const FOUR = [...HOME, ...SHARED, ...SCREEN];
+export const FOUR = [...HOME, ...SHARED, ...SCREEN, ...DETAIL];
 export const FOUR_PLATFORMS = ['ios', 'android', 'react-native', 'web'];

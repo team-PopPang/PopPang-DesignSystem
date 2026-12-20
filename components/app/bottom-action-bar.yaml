@@ -1,0 +1,77 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: bottom-action-bar
+  name: BottomActionBar
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 상세 화면 아래에 붙는 바예요. 왼쪽에 가장 중요한 동작, 오른쪽에 찜하기를 둬요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          paddingY: { type: dimension }
+          paddingLeft: { type: dimension }
+          paddingRight: { type: dimension }
+          gap: { type: dimension }
+          color: { type: color }
+      action:
+        properties:
+          height: { type: dimension }
+          cornerRadius: { type: dimension }
+          color: { type: color }
+          scale: { type: number }
+          opacity: { type: number }
+          duration: { type: duration }
+      actionLabel:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+      favorite:
+        properties:
+          gap: { type: dimension }
+          iconSize: { type: dimension }
+          color: { type: color }
+      favoriteCount:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+    variants: {}
+  definitions:
+    base:
+      enabled:
+        root:
+          paddingY: $dimension.s10
+          paddingLeft: $dimension.screen-horizontal
+          paddingRight: 25px
+          gap: $dimension.s20
+          color: $color.role.background-secondary
+        action:
+          height: 40px
+          cornerRadius: $radius.small
+          color: $color.role.brand
+        actionLabel:
+          color: $color.role.text-on-brand
+          fontSize: $font-size.body4
+          fontWeight: $font-weight.medium
+        favorite:
+          gap: 2px
+          iconSize: 25px
+          color: $color.role.text-strong
+        favoriteCount:
+          color: $color.role.text-primary
+          fontSize: $font-size.body4
+          fontWeight: $font-weight.medium
+          lineHeight: 1.25
+      pressed:
+        action:
+          scale: 0.95
+          opacity: 0.85
+          duration: 100ms
+      selected:
+        favorite:
+          color: $color.role.brand

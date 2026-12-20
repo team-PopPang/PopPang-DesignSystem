@@ -1,0 +1,51 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: badge
+  name: Badge
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 카드 안에서 분류나 지역을 알려 주는 아주 작은 꼬리표예요. 누를 수 없어요.
+data:
+  schema:
+    slots:
+      root:
+        properties:
+          height: { type: dimension }
+          paddingX: { type: dimension }
+          cornerRadius: { type: dimension }
+          color: { type: color }
+      label:
+        properties:
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          maxLines: { type: number }
+          color: { type: color }
+    variants:
+      tone:
+        values:
+          brand: { description: 눈에 띄어야 하는 분류예요 }
+          neutral: { description: 지역처럼 덧붙는 정보예요 }
+  definitions:
+    base:
+      enabled:
+        root:
+          height: 17px
+          paddingX: 6px
+          cornerRadius: $radius.small
+        label:
+          fontSize: $font-size.caption1
+          fontWeight: $font-weight.medium
+          maxLines: 1
+    tone=brand:
+      enabled:
+        root:
+          color: $color.role.brand-subtle
+        label:
+          color: $color.role.brand
+    tone=neutral:
+      enabled:
+        root:
+          color: $color.palette.main-white
+        label:
+          color: $color.role.text-tertiary

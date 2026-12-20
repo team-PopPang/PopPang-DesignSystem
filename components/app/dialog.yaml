@@ -1,0 +1,112 @@
+# 값은 analysis/component-candidates.md에서 채택 · 수정한 행이에요. 바꾸려면 후보 표와 함께 고쳐요.
+kind: ComponentSpec
+metadata:
+  id: dialog
+  name: Dialog
+  set: app
+  platforms: [ios, android, react-native, web]
+  description: 꼭 확인하고 넘어가야 하는 일을 화면 가운데에서 묻는 창이에요.
+data:
+  schema:
+    slots:
+      overlay:
+        properties:
+          color: { type: color }
+          opacity: { type: number }
+      root:
+        properties:
+          marginX: { type: dimension }
+          maxWidth: { type: dimension }
+          paddingTop: { type: dimension }
+          paddingX: { type: dimension }
+          paddingBottom: { type: dimension }
+          cornerRadius: { type: dimension }
+          color: { type: color }
+      title:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: number }
+      description:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+          lineHeight: { type: number }
+          letterSpacing: { type: number }
+          marginTop: { type: dimension }
+          paddingX: { type: dimension }
+      actions:
+        properties:
+          marginTop: { type: dimension }
+          gap: { type: dimension }
+      confirm:
+        properties:
+          height: { type: dimension }
+          cornerRadius: { type: dimension }
+          color: { type: color }
+      confirmLabel:
+        properties:
+          color: { type: color }
+          fontSize: { type: dimension }
+          fontWeight: { type: number }
+      cancel:
+        properties:
+          color: { type: color }
+      cancelLabel:
+        properties:
+          color: { type: color }
+    variants:
+      tone:
+        values:
+          default: { description: 보통 확인이에요 }
+          danger: { description: 탈퇴 · 삭제처럼 되돌릴 수 없는 일이에요 }
+  definitions:
+    base:
+      enabled:
+        overlay:
+          color: $color.role.text-strong
+          opacity: 0.4
+        root:
+          marginX: 30px
+          maxWidth: 330px
+          paddingTop: 30px
+          paddingX: $dimension.s20
+          paddingBottom: $dimension.s20
+          cornerRadius: $radius.large
+          color: $color.role.background
+        title:
+          color: $color.role.text-primary
+          fontSize: $font-size.title3
+          fontWeight: $font-weight.bold
+          lineHeight: 1.551
+          letterSpacing: $letter-spacing.ratio
+        description:
+          color: $color.role.text-primary
+          fontSize: $font-size.body2
+          fontWeight: $font-weight.regular
+          lineHeight: 1.551
+          letterSpacing: $letter-spacing.ratio
+          marginTop: $dimension.s20
+          paddingX: $dimension.s10
+        actions:
+          marginTop: $dimension.s20
+          gap: $dimension.s8
+        confirm:
+          height: 55px
+          cornerRadius: $radius.medium
+          color: $color.palette.main-black
+        confirmLabel:
+          color: $color.palette.main-white
+          fontSize: $font-size.body1
+          fontWeight: $font-weight.medium
+        cancel:
+          color: $color.palette.main-white
+        cancelLabel:
+          color: $color.role.text-primary
+    tone=danger:
+      enabled:
+        confirm:
+          color: $color.role.error
