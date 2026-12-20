@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../layouts/DocsLayout.astro';
+import CodeBlock from '../components/shell/CodeBlock.astro';
 import { listPages } from '../content/source';
 
 export async function getStaticPaths() {
@@ -15,5 +16,5 @@ const { body: Content, toc } = await page.data.load();
 ---
 
 <DocsLayout title={page.data.title ?? ''} description={page.data.description} url={page.url} toc={toc}>
-  <Content />
+  <Content components={{ pre: CodeBlock }} />
 </DocsLayout>

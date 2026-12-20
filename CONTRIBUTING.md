@@ -120,6 +120,7 @@ Android 패키지를 앱에서 미리 써 보려면 아래 명령으로 `android
 | `docs/examples/` | 플랫폼별 예제 코드 |
 | `docs/src/` · `docs/lib/` | 문서 사이트의 화면과 데이터 읽기 |
 | `docs/checks/` | 빌드한 문서 사이트를 검사하는 코드 |
+| `mcp/` | AI 도구용 MCP 서버. `npm run docs:build`가 `docs/out/mcp.tgz`로 묶고, 데이터(`mcp.json`)는 `docs/lib/mcp-data.ts`가 만들어요 |
 | `Package.swift` | iOS 패키지 정의 |
 | `android/` | Android 패키지 정의 |
 | `packages/` | npm 패키지 5개의 정의 |
@@ -144,5 +145,5 @@ Android 패키지를 앱에서 미리 써 보려면 아래 명령으로 `android
 
 다음에 할 일은 두 가지예요.
 
-- AI 도구용 `llms.txt`, MCP 서버, Skill 만들기
+- AI 도구용 `llms.txt`와 Skill 만들기
 - 다이얼로그와 소셜 로그인 버튼 더하기
