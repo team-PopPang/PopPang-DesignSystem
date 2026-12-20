@@ -272,7 +272,7 @@ job release (ubuntu, needs swift):
 | D-31 | (1차에서 이어짐) React Native는 iOS · AOS 다음 플랫폼 | 1차 | 사용자 · 2026-11-29 | R7 |
 | D-32 | (1차에서 이어짐) React Native는 앱 세트를 쓰고 `dist/react-native/tokens.ts` | 1차 | 사용자 · 2026-11-29 | R7 |
 | D-33 | (2차에서 이어짐) 루트 npm workspaces, 패키지는 하위 폴더 workspace | 2차 | 사용자 · 2026-11-29 | D-63 |
-| D-36 | 대체됨: D-120(2차 테크 스펙). (2차에서 이어짐: 문서 사이트는 공개 저장소 team-PopPang/poppang-design의 Pages, 소스는 비공개) | 2차 | 사용자 · 2026-11-29 | R12, D-74 |
+| D-36 | 대체됨: 지금은 이 저장소의 Pages로 게시해요(2차 테크 스펙의 2026-12-20 결정). (2차에서 이어짐: 문서 사이트는 공개 저장소 team-PopPang/poppang-design의 Pages, 소스는 비공개) | 2차 | 사용자 · 2026-11-29 | R12, D-74 |
 | D-42 | (2차에서 이어짐) 글꼴 파일은 문서 사이트에 넣지 않음 | 2차 | 사용자 · 2026-11-29 | D-69 |
 | D-44 | (2차에서 이어짐) `docs.yml`: push · PR 검사 · 빌드, main push 배포 | 2차 | 사용자 · 2026-11-29 | D-74, D-76 |
 | D-46 | (2차에서 이어짐) 순수 함수 테스트는 `docs/test`, 빌드 결과 검사는 `docs/checks` | 2차 | 사용자 · 2026-11-29 | 7단계 |
