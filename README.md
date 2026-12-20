@@ -182,32 +182,44 @@ Tailwind CSS 4를 쓴다면 토큰을 클래스 이름으로 쓸 수 있어요. 
 
 ## AI 도구에서 쓰기 (MCP)
 
-MCP(Model Context Protocol)는 Claude Code나 Cursor 같은 AI 도구에 외부 정보를 연결하는 방식이에요.
+MCP(Model Context Protocol)는 Claude Code나 Cursor 같은 AI 도구에 외부 정보를 연결하는 방식이에요. 연결하면 AI가 Poppang Design의 컴포넌트 예제와 토큰 이름을 직접 찾아보고 코드를 써요.
 
-> [!NOTE]
-> Poppang Design MCP 서버는 아직 없어요. 서버를 만들면 연결 방법을 여기에 적을게요.
+**서버를 따로 켜 둘 필요는 없어요.** AI 도구가 필요할 때 여러분의 컴퓨터에서 켜고, 다 쓰면 꺼요. 로그인도 필요 없어요.
 
-지금은 AI에게 문서 주소를 알려 주세요. 문서 사이트는 공개되어 있어서 AI가 로그인 없이 컴포넌트 코드와 토큰 값을 읽을 수 있어요.
+1. 쓰는 AI 도구에 연결하세요. Node.js 20 이상이 필요해요.
 
-1. 앱 저장소의 `CLAUDE.md`나 `AGENTS.md`에 아래 내용을 붙여 넣으세요.
+   **Claude Code**: 앱 저장소 폴더의 터미널에서 실행하세요.
 
-   ```md
-   ## Poppang Design
-
-   화면을 만들거나 고칠 때 Poppang Design에 있는 컴포넌트와 토큰을 먼저 쓴다.
-
-   - 컴포넌트 목록: https://team-poppang.github.io/poppang-design/components/overview/
-   - 컴포넌트 코드와 사양: 목록에서 컴포넌트를 골라 연다. 예: https://team-poppang.github.io/poppang-design/components/switch/
-   - 토큰 값: https://team-poppang.github.io/poppang-design/tokens/tokens.json
-   - 색, 글자 크기, 간격은 숫자로 쓰지 않고 토큰 이름으로 쓴다.
-   - 문서에 없는 컴포넌트나 속성은 지어내지 않고 사용자에게 묻는다.
+   ```bash
+   claude mcp add poppang-design -- npx -y https://team-poppang.github.io/poppang-design/mcp.tgz
    ```
 
-2. 만들 화면을 말할 때 컴포넌트 이름을 함께 적으세요.
+   **Codex**: 터미널에서 실행하세요.
+
+   ```bash
+   codex mcp add poppang-design -- npx -y https://team-poppang.github.io/poppang-design/mcp.tgz
+   ```
+
+   **Cursor**: 앱 저장소의 `.cursor/mcp.json`에 넣으세요.
+
+   ```json
+   {
+     "mcpServers": {
+       "poppang-design": {
+         "command": "npx",
+         "args": ["-y", "https://team-poppang.github.io/poppang-design/mcp.tgz"]
+       }
+     }
+   }
+   ```
+
+2. AI 도구를 새로 열고, 만들 화면과 플랫폼을 말하세요.
 
    ```text
-   Poppang Design의 ListItem과 Switch로 알림 설정 화면을 만들어 줘.
+   Poppang Design으로 알림 설정 화면을 SwiftUI로 만들어 줘.
    ```
+
+팀이 함께 쓰는 설정, AI가 쓸 수 있는 도구, 연결이 안 될 때 확인할 것은 [AI 도구에서 쓰기](https://team-poppang.github.io/poppang-design/get-started/mcp/)에 있어요.
 
 ## 쓸 수 있는 컴포넌트와 토큰
 
