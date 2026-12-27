@@ -1,0 +1,55 @@
+---
+// 누르는 영역의 짧은 쪽 길이 표예요. 컴포넌트 스펙에서 계산해요.
+import { tapAreas } from '../../../lib/accessibility';
+
+const verdict = (size: number) => (size >= 48 ? 'iOS · Android 권장 크기예요' : size >= 44 ? 'iOS 권장 크기예요' : size >= 24 ? '권장 크기보다 작아요' : '최소 크기보다 작아요');
+---
+
+<div class="tap-wrap">
+  <table class="tap" data-tap-areas>
+    <thead>
+      <tr>
+        <th>컴포넌트</th>
+        <th>누르는 곳</th>
+        <th>짧은 쪽</th>
+        <th>판정</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        tapAreas().map((t) => (
+          <tr data-tap-row={t.id}>
+            <td>
+              <a href={`../../components/${t.id}/`}>{t.name}</a>
+            </td>
+            <td>{t.part}</td>
+            <td>
+              <span class="bar" style={`width:${t.size / 16}rem`} aria-hidden="true" />
+              {t.size}
+            </td>
+            <td>{verdict(t.size)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .tap-wrap {
+    margin: 1rem 0 2rem;
+    overflow-x: auto;
+  }
+  .tap {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .bar {
+    display: inline-block;
+    height: 0.5rem;
+    margin-right: 0.5rem;
+    border-radius: 999px;
+    background: var(--docs-fg-subtle);
+  }
+</style>

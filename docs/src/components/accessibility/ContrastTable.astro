@@ -1,0 +1,89 @@
+---
+// 컴포넌트가 쓰는 글자색과 바탕색 짝의 명암비 표예요. 토큰 값에서 계산해요.
+import { colorPairs, type ContrastLevel } from '../../../lib/accessibility';
+import { getComponent, type ComponentSet } from '../../../lib/components';
+
+interface Props {
+  set: ComponentSet;
+}
+
+const { set } = Astro.props;
+const LABEL: Record<ContrastLevel, string> = { text: '글자에 써도 돼요', large: '큰 글자와 아이콘만', low: '글자에는 부족해요' };
+const tail = (id: string) => id.split('.').pop();
+// 4.48이 4.5로 보이지 않게 소수 둘째 자리에서 버려요.
+const shown = (ratio: number) => (Math.floor(ratio * 100) / 100).toFixed(2);
+---
+
+<div class="contrast-wrap">
+  <table class="contrast" data-contrast={set}>
+    <thead>
+      <tr>
+        <th>보기</th>
+        <th>글자색</th>
+        <th>바탕색</th>
+        <th>명암비</th>
+        <th>판정</th>
+        <th>쓰는 곳</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        colorPairs(set).map((p) => (
+          <tr data-contrast-row={p.level}>
+            <td>
+              <span class="sample" style={`color:${p.fgHex};background:${p.bgHex}`} aria-hidden="true">
+                가나
+              </span>
+            </td>
+            <td>
+              <code>{tail(p.fg)}</code>
+            </td>
+            <td>
+              <code>{tail(p.bg)}</code>
+            </td>
+            <td>{shown(p.ratio)}</td>
+            <td class="verdict">{LABEL[p.level]}</td>
+            <td>{p.used.map((id) => getComponent(id)!.name).join(' · ')}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .contrast-wrap {
+    margin: 1rem 0 2rem;
+    overflow-x: auto;
+  }
+  .contrast {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .sample {
+    display: inline-block;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.5rem;
+    box-shadow: inset 0 0 0 1px var(--docs-border);
+    font-weight: 500;
+  }
+  .verdict::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.4375rem;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+  [data-contrast-row='text'] {
+    --dot: var(--pp-color-role-state-open);
+  }
+  [data-contrast-row='large'] {
+    --dot: var(--pp-color-role-state-upcoming);
+  }
+  [data-contrast-row='low'] {
+    --dot: var(--pp-color-role-brand);
+  }
+</style>

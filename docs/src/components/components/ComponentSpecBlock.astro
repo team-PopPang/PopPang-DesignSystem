@@ -42,11 +42,23 @@ const isColor = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
     </tbody>
   </table>
 </div>
+<p class="pp-spec-unit">
+  {
+    set === 'app'
+      ? 'px로 적은 숫자를 iOS는 pt, Android는 dp(글자는 sp), React Native는 단위 없는 숫자로 써요.'
+      : 'px로 적은 숫자를 웹 CSS는 rem으로 바꿔 써요.'
+  }
+</p>
 
 <style>
   .pp-spec-wrap {
-    margin: 1rem 0 2rem;
+    margin: 1rem 0 0.75rem;
     overflow-x: auto;
+  }
+  .pp-spec-unit {
+    margin: 0 0 2rem;
+    color: var(--docs-fg-subtle);
+    font-size: 0.875rem;
   }
   .pp-spec {
     font-size: 0.875rem;
