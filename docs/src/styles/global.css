@@ -75,10 +75,6 @@ a {
   text-decoration: none;
 }
 
-.site-title span {
-  font-weight: 400;
-}
-
 .site-version {
   color: var(--docs-fg-subtle);
   font-size: 0.75rem;
@@ -437,6 +433,18 @@ a {
   overflow-wrap: break-word;
 }
 
+/* 아직 배포하지 않은 컴포넌트 표시(lib/component-release.ts). */
+.next-badge {
+  flex: none;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--docs-fill-strong);
+  color: var(--docs-fg-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
 /* 목차. 지금 읽는 절 표시는 Toc.astro에 있어요. */
 .toc {
   position: sticky;
@@ -487,6 +495,37 @@ a {
   margin-top: 6rem;
   font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
   letter-spacing: -0.03em;
+}
+
+/* 홈의 글은 한 줄이 너무 길지 않게 해요. */
+.docs--home .docs-article > p {
+  max-width: 46rem;
+  font-size: 1.0625rem;
+}
+
+.home-situations {
+  margin: 2rem 0 2.5rem;
+}
+
+.home-situation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--docs-fg-muted);
+  word-break: keep-all;
+}
+
+.home-situation strong {
+  color: var(--docs-fg);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.home-situation-name {
+  margin-top: 0.375rem;
+  color: var(--docs-fg-subtle);
+  font-size: 0.875rem;
 }
 
 @media (min-width: 60.0625rem) {

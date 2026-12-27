@@ -1,28 +1,38 @@
 ---
-title: Poppang Design
-description: 팝팡 앱(iOS · Android · React Native)과 웹이 함께 쓰는 디자인 토큰 문서예요.
+title: PDS (PopPang Design System)
+description: 팝팡을 만드는 사람과 AI가 함께 쓰는 디자인 시스템이에요. iOS · Android · React Native · 웹의 컴포넌트와 토큰이 있어요.
 ---
 
 import FoundationCards from '../src/components/home/FoundationCards.astro';
 import HomeHero from '../src/components/home/HomeHero.astro';
-import TokenSets from '../src/components/home/TokenSets.astro';
+import HomePrinciples from '../src/components/home/HomePrinciples.astro';
+import HomeStart from '../src/components/home/HomeStart.astro';
+import { HomeSituations } from '../src/components/home/HomeSituations';
 
 <HomeHero />
+
+## 왜 만들었나요
+
+AI가 화면까지 만들어 주는 요즘, 디자인 시스템에는 무엇이 더 필요할까요? 코드를 AI가 쓴다면, 디자인 시스템도 사람뿐 아니라 AI가 이해하고 쓸 수 있어야 해요.
+
+그런데 AI가 시안을 여러 개 만들어 줘도 무엇을 고를지는 여전히 사람의 몫이에요. 기준이 없으면 결정 피로는 그대로 남아요. 그래서 PDS는 선택지를 상황에 맞는 몇 가지로 줄여요.
+
+<HomePrinciples />
+
+## 상황에 맞게 골라요
+
+같은 팝업을 보여 줘도 사용자가 무엇을 하려는지에 따라 맞는 모양이 달라요.
+
+<HomeSituations />
+
+이렇게 사용자의 목적에 맞춰 컴포넌트를 고르고 조합하는 방법을 UX 패턴이라고 해요. 앞으로 PDS에는 컴포넌트만 늘리지 않고, 언제 왜 그 방식을 골랐는지도 함께 쌓을 거예요. 그 기록이 있으면 사람도 AI도 다음 화면에서 더 좋은 결정을 내릴 수 있어요.
+
+## 시작하기
+
+<HomeStart />
 
 ## 기초
 
 색, 글자, 간격처럼 모든 화면이 함께 쓰는 값이에요. 전체 목록은 [토큰 레퍼런스](foundations/tokens/)에 있어요.
 
 <FoundationCards />
-
-## 두 세트
-
-Poppang Design은 토큰을 두 세트로 나눠요. 세트마다 지원 플랫폼이 따로 있어요.
-
-<TokenSets />
-
-- 앱 세트는 iOS 값을 기준으로 iOS · Android · React Native가 같은 색 · 크기 · 글꼴을 써요.
-- 웹 세트는 앱과 다를 수 있어요. 이름이 같아도 값이 다를 수 있어요. 다른 점은 [통일 규칙](foundations/unification/)에 있어요.
-- 값은 앱 코드에서 스크립트로 가져오지 않아요. AI가 코드를 분석해 후보를 내고, 사람이 고른 것만 원천에 더해요.
-
-플랫폼마다 어디까지 쓸 수 있는지는 [플랫폼 지원](platforms/)에 있어요.

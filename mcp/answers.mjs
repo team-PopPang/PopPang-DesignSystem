@@ -24,7 +24,7 @@ const plain = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 export function listComponents(data) {
   const kinds = [...new Set(data.components.map((c) => c.kind))];
   const groups = kinds.map((kind) => `## ${kind}\n${data.components.filter((c) => c.kind === kind).map((c) => `- ${c.name}: ${c.description}`).join('\n')}`);
-  return `# Poppang Design 컴포넌트 ${data.components.length}개 (버전 ${data.version})\n\n${groups.join('\n\n')}\n\n쓰는 법은 get_component로 확인하세요.`;
+  return `# PDS 컴포넌트 ${data.components.length}개 (버전 ${data.version})\n\n${groups.join('\n\n')}\n\n쓰는 법은 get_component로 확인하세요.`;
 }
 
 export function findComponent(data, name) {
@@ -33,7 +33,7 @@ export function findComponent(data, name) {
   if (found) return found;
   const near = want ? data.components.filter((c) => plain(c.name).includes(want) || want.includes(plain(c.name))) : [];
   const hint = near.length ? `비슷한 컴포넌트: ${near.map((c) => c.name).join(', ')}` : `있는 컴포넌트: ${data.components.map((c) => c.name).join(', ')}`;
-  throw new AnswerError(`"${name}" 컴포넌트는 Poppang Design에 없어요. ${hint}`);
+  throw new AnswerError(`"${name}" 컴포넌트는 PDS에 없어요. ${hint}`);
 }
 
 export function getComponent(data, { name, platform, include_source: includeSource = false }) {

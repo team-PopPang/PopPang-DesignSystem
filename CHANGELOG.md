@@ -7,6 +7,8 @@ Poppang Design의 버전별 변경이에요. 패키지 8개(iOS SPM · Android �
 - 공용 컴포넌트 10개(FilterChip · DropdownMenu · FloatingButton · Badge · PopupPreviewCard · InfoList · RelatedPopupCell · BottomActionBar · StepHeader · Dialog)를 앱 세트 스펙과 iOS · Android · React Native · 웹 구현 코드로 더했어요. 값은 PopPang-iOS의 지도 · 팝업 상세 · 회원가입 화면에서 가져왔고, 앱 코드에 없거나 바꾼 값은 후보 표에 이유를 적었어요.
 - 패키지에 10개가 더 들어가요: iOS `PopPangDesignComponents`, Android `poppang-design-android-components`, React Native `poppang-design-react-native-components`, 웹 `poppang-design-react/app`. 토큰과 기존 컴포넌트의 값은 0.9.0과 같아요.
 - 문서 사이드바의 종류 "시트"를 "시트 · 창"으로 바꿨어요. SelectSheet · DropdownMenu · Dialog가 들어 있어요.
+- 디자인 시스템을 PDS(PopPang Design System)라고 불러요. 문서 홈과 README에 만든 이유를 적었어요. 패키지 이름은 그대로예요.
+- 문서와 MCP에서 아직 배포하지 않은 컴포넌트에 "다음 버전" 표시를 붙여요. 배포하면 저절로 사라져요.
 
 ## 0.9.0
 
