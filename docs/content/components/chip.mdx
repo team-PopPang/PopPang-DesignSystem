@@ -5,12 +5,24 @@ description: 눌러서 선택을 켜고 끄는 칩이에요.
 
 import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
 import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import DoDont from '../../src/components/guide/DoDont.astro';
 import ComponentExample from '../../src/components/example/ComponentExample.astro';
 import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
 
 <ComponentPlatforms id="chip" />
 
 <ComponentExample name="chip/preview" />
+
+## 언제 쓰나요
+
+- 여러 조건을 한 줄에 놓고 켜고 끌 때 써요.
+- 누르면 메뉴나 시트가 열려야 하면 [FilterChip](../filter-chip/)을 써요.
+- 최근 검색어처럼 지울 수 있는 낱말은 [KeywordChip](../keyword-chip/)을 써요.
+- 누를 수 없는 분류 표시는 [Tag](../tag/)를 써요.
+
+## 좋은 예와 나쁜 예
+
+<DoDont id="chip" />
 
 ## 설치
 

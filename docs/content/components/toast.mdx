@@ -5,6 +5,7 @@ description: 방금 한 일의 결과를 잠깐 알려 주는 짧은 글이에�
 
 import ComponentPlatforms from '../../src/components/components/ComponentPlatforms.astro';
 import ComponentSpecBlock from '../../src/components/components/ComponentSpecBlock.astro';
+import DoDont from '../../src/components/guide/DoDont.astro';
 import ComponentExample from '../../src/components/example/ComponentExample.astro';
 import ComponentInstall from '../../src/components/example/ComponentInstall.astro';
 
@@ -16,6 +17,10 @@ import ComponentInstall from '../../src/components/example/ComponentInstall.astr
 
 - 주소 복사처럼 결과만 알려 주면 되는 일에 써요.
 - 사용자가 꼭 읽어야 하거나 골라야 하는 내용에는 쓰지 않아요. 1.5초 뒤에 사라져요.
+
+## 좋은 예와 나쁜 예
+
+<DoDont id="toast" />
 
 ## 눌러서 보기
 
@@ -43,7 +48,7 @@ import ComponentInstall from '../../src/components/example/ComponentInstall.astr
 
 ## 사양
 
-iOS 팝업 상세에서 주소를 복사하면 나오는 "복사되었습니다."(`PopupDetailFeatureView.swift`)예요. 값은 PopPang-iOS `origin/main` `36c5d09`에서 가져왔어요.
+앱 팝업 상세 화면에서 주소를 복사하면 나와요. 값도 그 화면에서 가져왔어요.
 
 - 앱은 폭을 200으로 고정하고 시스템 글꼴을 써요. 여기서는 글이 길면 넓어지고 앱 글꼴 13을 써요.
 
