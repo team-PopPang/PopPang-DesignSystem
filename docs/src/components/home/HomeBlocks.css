@@ -1,0 +1,125 @@
+/* 홈의 단위 그림. 앱 화면 폭 390(24.375rem)으로 그린 것을 칸에 맞게 줄여요. */
+/* 본문 목록의 들여쓰기를 지우려고 .docs-article을 붙여요. */
+.docs-article .blocks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  margin: 2rem 0 3rem;
+  padding: 0;
+  list-style: none;
+}
+.docs-article .blocks li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  word-break: keep-all;
+}
+.blocks li::before {
+  display: none;
+}
+.block-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+  height: 20rem;
+  margin-bottom: 1.125rem;
+  border-radius: var(--docs-radius);
+  background: var(--docs-fill-strong);
+}
+.blocks strong {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.docs-article .blocks p {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--docs-fg-muted);
+}
+.blocks li > a,
+.block-note {
+  margin-top: auto;
+  font-size: 0.9375rem;
+}
+.blocks li > a {
+  font-weight: 500;
+}
+.block-note {
+  color: var(--docs-fg-subtle);
+}
+.block-tokens {
+  display: grid;
+  grid-template-columns: 2.5rem auto;
+  align-items: center;
+  gap: 1.25rem 0.75rem;
+  color: var(--docs-fg-muted);
+  font-size: 0.875rem;
+}
+.block-tokens > :nth-child(odd) {
+  justify-self: center;
+  color: var(--docs-fg);
+}
+.block-swatch {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+}
+.block-space {
+  height: 2.5rem;
+  background: color-mix(in srgb, var(--docs-fg) 24%, transparent);
+}
+.block-cell {
+  zoom: 0.85;
+  width: 10.78rem;
+}
+.block-pattern,
+.block-screen {
+  flex: none;
+  box-sizing: border-box;
+  width: 24.375rem;
+  background: var(--docs-bg);
+}
+.block-pattern {
+  zoom: 0.62;
+  padding: 1.25rem 0.9375rem 1.5rem;
+  border-radius: 1.25rem;
+}
+.block-screen {
+  zoom: 0.5;
+  align-self: flex-end;
+  height: 36.5rem;
+  padding-top: 0.75rem;
+  border-radius: 2rem 2rem 0 0;
+}
+.block-inset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 0.75rem 0.9375rem 0;
+}
+.block-best {
+  display: flex;
+  gap: 0.75rem;
+  overflow: hidden;
+  margin-right: -0.9375rem;
+}
+.block-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9375rem;
+}
+.block-pattern .block-grid {
+  margin-top: 0.875rem;
+}
+@media (max-width: 75rem) {
+  .docs-article .blocks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 40rem) {
+  .docs-article .blocks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

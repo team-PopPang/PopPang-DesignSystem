@@ -136,6 +136,16 @@ describe('접근성 · 단위', () => {
     for (const [, body] of rows) expect(built(new URL(body.match(/href="([^"]+)"/)[1], `${SITE}/foundations/accessibility/`).href)).toBe(true);
   });
 
+  it('홈에 화면을 만드는 단위 네 가지가 작은 것부터 있고, 그림은 누를 수 없어요', () => {
+    const html = readOut('index.html');
+    const blocks = [...html.matchAll(/<li data-block="([^"]+)">([\s\S]*?)<\/li>/g)];
+    expect(blocks.map((b) => b[1])).toEqual(['토큰', '컴포넌트', '패턴', '화면']);
+    for (const [, name, body] of blocks) expect(body, name).toMatch(/<div class="block-stage" inert/);
+    const { components, tokens } = JSON.parse(readOut('mcp.json'));
+    expect(blocks[0][2]).toContain(`${tokens.length}개 보기`);
+    expect(blocks[1][2]).toContain(`${components.length}개 보기`);
+  });
+
   it('홈 아래쪽에 플랫폼 네 가지의 단위가 있어요', () => {
     const html = readOut('index.html');
     expect([...html.matchAll(/data-unit="([^"]+)"/g)].map((m) => m[1])).toEqual(['iOS', 'Android', 'React Native', '웹']);

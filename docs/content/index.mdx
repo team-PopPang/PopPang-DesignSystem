@@ -4,6 +4,7 @@ description: 팝팡을 만드는 사람과 AI가 함께 쓰는 디자인 시스�
 ---
 
 import FoundationCards from '../src/components/home/FoundationCards.astro';
+import { HomeBlocks } from '../src/components/home/HomeBlocks';
 import HomeHero from '../src/components/home/HomeHero.astro';
 import HomePrinciples from '../src/components/home/HomePrinciples.astro';
 import HomeStart from '../src/components/home/HomeStart.astro';
@@ -41,6 +42,14 @@ AI가 화면까지 만들어 주는 요즘, 디자인 시스템에는 무엇이 
 누구나 쓸 수 있는 화면을 만드는 기준은 [접근성](foundations/accessibility/)에 있어요.
 
 ## 단위
+
+### 화면을 만드는 단위
+
+PDS는 작은 단위를 모아 큰 단위를 만들어요. 주황색 하나가 카드의 하트가 되고, 그 카드가 모여 팝팡의 홈 화면이 돼요.
+
+<HomeBlocks />
+
+### 크기를 재는 단위
 
 값은 숫자 하나로 정하고, 플랫폼마다 자기 단위로 써요. 컴포넌트 사양 표에 px로 적힌 숫자를 이렇게 읽어요.
 
