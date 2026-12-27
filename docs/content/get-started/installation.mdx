@@ -4,6 +4,7 @@ description: 플랫폼별 패키지를 받는 방법이에요. iOS는 바로 받
 ---
 
 import InstallSnippet from '../../src/components/install/InstallSnippet.astro';
+import NextVersionNote from '../../src/components/install/NextVersionNote.astro';
 
 패키지 8개(SPM 1 · Maven 2 · npm 5)가 원천 버전 하나를 같이 써요. 아래 코드의 버전은 이 사이트의 원천 버전이에요. iOS 패키지는 공개 저장소라 인증 없이 받아요. Android · 웹 · React Native 패키지는 team-PopPang 조직에 속한 GitHub 계정으로 만든, `read:packages` 권한이 있는 토큰이 필요해요.
 
@@ -15,6 +16,8 @@ import InstallSnippet from '../../src/components/install/InstallSnippet.astro';
 | React Native | `@team-poppang/poppang-design-react-native`, `@team-poppang/poppang-design-react-native-components` | GitHub Packages npm |
 
 글꼴 파일(S-CoreDream · Pretendard)은 패키지에 들어 있지 않아요. 지금처럼 앱이 글꼴을 가지고 등록해요.
+
+<NextVersionNote />
 
 ## iOS
 

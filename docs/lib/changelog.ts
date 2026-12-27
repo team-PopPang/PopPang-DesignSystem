@@ -7,7 +7,8 @@ export interface ChangelogEntry {
 }
 
 const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
-const compare = (a: string, b: string) => {
+/** X.Y.Z 두 버전을 견줘요. a가 새 버전이면 양수예요. */
+export const compareVersions = (a: string, b: string) => {
   const pa = a.match(SEMVER)!.slice(1).map(Number);
   const pb = b.match(SEMVER)!.slice(1).map(Number);
   for (let i = 0; i < 3; i++) if (pa[i] !== pb[i]) return pa[i] - pb[i];
@@ -29,7 +30,7 @@ export function parseChangelog(md: string): ChangelogEntry[] {
   if (!entries.length) throw new Error('CHANGELOG.md에 "## X.Y.Z" 절이 없어요');
   for (const e of entries) if (!e.items.length) throw new Error(`CHANGELOG.md ${e.version}: 항목이 없어요`);
   for (let i = 1; i < entries.length; i++) {
-    if (compare(entries[i - 1].version, entries[i].version) <= 0) {
+    if (compareVersions(entries[i - 1].version, entries[i].version) <= 0) {
       throw new Error(`CHANGELOG.md는 새 버전부터 적어요: ${entries[i - 1].version} 다음에 ${entries[i].version}`);
     }
   }

@@ -1,7 +1,9 @@
 ---
 // 쪽 머리의 플랫폼 지원(R13). 스펙 metadata.platforms에서 나와요.
 // Button · Chip은 앱 3개가 앱 세트, 웹이 웹 세트 값이라 어느 세트인지 함께 보여요(1차 D-29). 네 플랫폼이 같은 값이면 세트를 적지 않아요(9차).
+import { nextVersion } from '../../../lib/component-release';
 import { componentPlatforms } from '../../../lib/components';
+import { sourceVersion } from '../../../lib/tokens';
 
 interface Props {
   id: string;
@@ -11,6 +13,7 @@ const { id } = Astro.props;
 const platforms = componentPlatforms(id);
 if (!platforms.length) throw new Error(`ComponentPlatforms: components.json에 ${id}가 없어요.`);
 const mixed = new Set(platforms.map((p) => p.set)).size > 1;
+const next = nextVersion(id);
 const SET_LABEL = { app: '앱 세트', web: '웹 세트' } as const;
 ---
 
@@ -28,6 +31,16 @@ const SET_LABEL = { app: '앱 세트', web: '웹 세트' } as const;
     ))
   }
 </ul>
+{
+  next && (
+    <p class="pp-next-note" data-next-version={next}>
+      <span class="next-badge">다음 버전</span>
+      <span>
+        패키지에는 {next}부터 들어가요. 지금 버전 {sourceVersion()}에서는 <a href="#구현-코드">구현 코드</a>를 복사해 쓰세요.
+      </span>
+    </p>
+  )
+}
 
 <style>
   .pp-support {
@@ -54,6 +67,18 @@ const SET_LABEL = { app: '앱 세트', web: '웹 세트' } as const;
   .pp-support span {
     color: var(--docs-fg-subtle);
     font-size: 0.8125rem;
+  }
+  .pp-next-note {
+    display: flex;
+    gap: 0.625rem;
+    align-items: baseline;
+    margin: -0.75rem 0 2rem;
+    color: var(--docs-fg-muted);
+    font-size: 0.9375rem;
+  }
+  .pp-next-note a {
+    font-weight: 500;
+    text-underline-offset: 0.25em;
   }
   @media (max-width: 40rem) {
     .pp-support {

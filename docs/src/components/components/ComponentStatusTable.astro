@@ -2,6 +2,7 @@
 // 컴포넌트 구현 현황(8차). SEED의 Progress Board처럼 컴포넌트 × 플랫폼을 한 표로 보여요.
 // 손으로 적지 않고 스펙 platforms(components.json)와 구현 코드 파일(docs/registry · React 패키지)에서 계산해요.
 import { COMPONENT_KINDS } from '../../../lib/component-kinds';
+import { nextVersion } from '../../../lib/component-release';
 import { componentStatus, STATUS_PLATFORMS } from '../../../lib/component-status';
 import { getComponent } from '../../../lib/components';
 import { withBase } from '../../url';
@@ -25,6 +26,7 @@ import { withBase } from '../../url';
             <tr data-status-row={id}>
               <th scope="row">
                 <a href={withBase(`/components/${id}/`)}>{getComponent(id)!.name}</a>
+                {nextVersion(id) && <span class="next-badge" data-next-version={nextVersion(id)}>다음 버전 {nextVersion(id)}</span>}
               </th>
               {componentStatus(id).map((s) => (
                 <td data-status-platform={s.platform} data-status={s.state}>
@@ -71,6 +73,9 @@ import { withBase } from '../../url';
     padding-top: 1.75rem;
     color: var(--docs-fg-subtle);
     font-size: 0.8125rem;
+  }
+  .pp-status .next-badge {
+    margin-left: 0.375rem;
   }
   .pp-status a {
     color: inherit;

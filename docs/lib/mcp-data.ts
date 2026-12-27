@@ -1,6 +1,7 @@
 // MCP 서버(mcp/)가 읽는 데이터예요. 문서 쪽과 같은 원본(스펙 · 예제 · 구현 코드 · MDX · 토큰)으로 만들어서 따로 관리하지 않아요.
 // 공개 문서 사이트에 이미 보이는 내용만 넣어요. 후보 표와 기획 문서는 넣지 않아요.
 import { COMPONENT_KINDS } from './component-kinds';
+import { nextVersion } from './component-release';
 import { componentPlatforms, getComponent, specRows, type ComponentSet, type SpecRow } from './components';
 import { exampleNames, exampleSources, registrySources, type PlatformId } from './examples';
 import { SNIPPETS, type SnippetKind } from './install-snippets';
@@ -64,6 +65,12 @@ export function guideText(mdx: string, url: string): string {
   return tidy(md);
 }
 
+/** 아직 배포하지 않은 컴포넌트면 AI가 패키지에서 불러오지 않게 알려요. */
+const releaseNote = (id: string) => {
+  const next = nextVersion(id);
+  return next ? `**다음 버전 ${next}부터 패키지에 있어요.** 지금 버전 ${sourceVersion()} 패키지에는 없으니, 구현 코드(include_source)를 앱에 복사해 쓰세요.\n\n` : '';
+};
+
 /** 짝이 맞는 닫는 괄호까지 잘라요. */
 function until(code: string, from: number, open: string, close: string): number {
   let depth = 0;
@@ -102,6 +109,7 @@ export function installGuide(heading: string): string {
   return tidy(
     `${intro}\n${section}`
       .replace(/<InstallSnippet kind="([^"]+)" \/>/g, (_, kind: SnippetKind) => `${SNIPPETS[kind].title}:\n\n\`\`\`\n${SNIPPETS[kind].code}\n\`\`\``)
+      .replace(/^<[A-Z][^\n]*\/>$/gm, '')
       .replace(/\]\((\.\.?\/[^)]*)\)/g, (_, href: string) => `](${new URL(href, `${SITE}/get-started/installation/`)})`),
   );
 }
@@ -123,7 +131,7 @@ export function mcpData(): McpData {
         kind: kind.title,
         description: c.description ?? '',
         url,
-        guide: guideText(page, url),
+        guide: `${releaseNote(c.id)}${guideText(page, url)}`,
         // 대표 예제(preview)를 맨 앞에 둬요.
         examples: exampleNames(c.id).sort((a, b) => Number(b.endsWith('/preview')) - Number(a.endsWith('/preview'))).map((name) => ({ name: name.split('/')[1]!, code: Object.fromEntries(exampleSources(name).map((s) => [s.platform, s.code])) })),
         api: Object.fromEntries(sources.map((s) => [s.platform, publicApi(s.platform, s.code)])),

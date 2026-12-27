@@ -1,12 +1,13 @@
 ---
 // 컴포넌트 전체 보기(6차 R14 · D-25). Seed Design 목록처럼 components.json의 모든 컴포넌트를 이름순 카드 격자로 그려요.
+import { nextVersion } from '../../../lib/component-release';
 import { listComponents } from '../../../lib/components';
 import { withBase } from '../../url';
 import { OverviewCards, type OverviewCard } from './OverviewCards';
 
 const cards: OverviewCard[] = [...listComponents()]
   .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
-  .map((c) => ({ id: c.id, name: c.name, href: withBase(`/components/${c.id}/`) }));
+  .map((c) => ({ id: c.id, name: c.name, href: withBase(`/components/${c.id}/`), next: nextVersion(c.id) }));
 ---
 
 <OverviewCards cards={cards} />

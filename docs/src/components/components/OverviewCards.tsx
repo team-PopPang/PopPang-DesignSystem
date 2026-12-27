@@ -9,27 +9,41 @@ export interface OverviewCard {
   id: string;
   name: string;
   href: string;
+  /** 아직 배포하지 않았으면 들어갈 버전. */
+  next: string | null;
+}
+
+/** 연한 칸에 놓은 컴포넌트 미리보기(정적 · 누를 수 없음). 홈의 상황별 카드도 함께 써요. */
+export function OverviewTile({ id }: { id: string }) {
+  const tile = overviewTile(id);
+  return (
+    <div className="pp-overview-tile" data-overview-tile data-bleed={tile.bleed || undefined} inert aria-hidden="true">
+      <div
+        className={`pp-overview-tile-inner${tile.screen ? ' pp-overview-tile-screen' : ''}`}
+        style={{ '--pp-overview-scale': String(tile.scale ?? 1) } as CSSProperties}
+      >
+        {tile.node}
+      </div>
+    </div>
+  );
 }
 
 export function OverviewCards({ cards }: { cards: OverviewCard[] }) {
   return (
     <div className="pp-overview-grid" data-overview-grid>
-      {cards.map((card) => {
-        const tile = overviewTile(card.id);
-        return (
-          <a key={card.id} className="pp-overview-card" href={card.href} data-overview-card={card.id}>
-            <div className="pp-overview-tile" data-overview-tile data-bleed={tile.bleed || undefined} inert aria-hidden="true">
-              <div
-                className={`pp-overview-tile-inner${tile.screen ? ' pp-overview-tile-screen' : ''}`}
-                style={{ '--pp-overview-scale': String(tile.scale ?? 1) } as CSSProperties}
-              >
-                {tile.node}
-              </div>
-            </div>
+      {cards.map((card) => (
+        <a key={card.id} className="pp-overview-card" href={card.href} data-overview-card={card.id}>
+          <OverviewTile id={card.id} />
+          <span className="pp-overview-label">
             <span className="pp-overview-name">{card.name}</span>
-          </a>
-        );
-      })}
+            {card.next && (
+              <span className="next-badge" data-next-version={card.next}>
+                다음 버전
+              </span>
+            )}
+          </span>
+        </a>
+      ))}
     </div>
   );
 }
