@@ -43,7 +43,7 @@ AI가 화면까지 만들어 주는 요즘, 디자인 시스템에는 무엇이 
 | React Native | React Native 0.86 이상, React 19 | `poppang-design-react-native-components` | `poppang-design-react-native` |
 | 웹 | React 19 | `poppang-design-react` | `poppang-design-web` |
 
-아래 예시의 버전은 `0.9.0`이에요. 최신 버전은 [변경 기록](CHANGELOG.md) 맨 위에서 확인하세요. 모든 패키지의 버전은 항상 같아요.
+아래 예시의 버전은 `0.10.0`이에요. 최신 버전은 [변경 기록](CHANGELOG.md) 맨 위에서 확인하세요. 모든 패키지의 버전은 항상 같아요.
 
 글꼴 파일은 패키지에 없어요. 앱은 S-CoreDream, 웹은 Pretendard를 직접 등록해야 해요.
 
@@ -64,7 +64,7 @@ gh auth token
 1. 패키지를 추가하세요. Xcode에서는 File › Add Package Dependencies에 아래 주소를 넣으면 돼요. Tuist에서는 `Tuist/Package.swift`에 적고 `tuist install`을 실행하세요.
 
    ```swift
-   .package(url: "https://github.com/team-PopPang/PopPang-DesignSystem", exact: "0.9.0"),
+   .package(url: "https://github.com/team-PopPang/PopPang-DesignSystem", exact: "0.10.0"),
    ```
 
 2. Tuist를 쓰면 `Project.swift`의 타깃 `dependencies`에 추가하세요.
@@ -116,7 +116,7 @@ gh auth token
 3. 앱의 `build.gradle.kts`에 추가하세요. 디자인 토큰 패키지는 자동으로 따라와요.
 
    ```kotlin
-   implementation("com.poppang.design:poppang-design-android-components:0.9.0")
+   implementation("com.poppang.design:poppang-design-android-components:0.10.0")
    ```
 
 4. 화면에서 불러와 쓰세요.
@@ -238,7 +238,7 @@ MCP(Model Context Protocol)는 Claude Code나 Cursor 같은 AI 도구에 외부 
 
 ### 컴포넌트
 
-40개 모두 네 플랫폼에서 쓸 수 있어요. 다만 FilterChip, FloatingButton, PopupPreviewCard, RelatedPopupCell, StepHeader, BottomActionBar, DropdownMenu, Dialog, Badge, InfoList는 다음 버전인 `0.10.0`부터 패키지에 들어가요. 그 전에는 코드를 복사해 쓰세요. 이름을 [전체 보기](https://team-poppang.github.io/PopPang-DesignSystem/components/overview/)에서 찾으면 미리보기, 코드, 속성이 나와요.
+40개 모두 네 플랫폼에서 패키지로 쓸 수 있어요. 이 가운데 FilterChip, FloatingButton, PopupPreviewCard, RelatedPopupCell, StepHeader, BottomActionBar, DropdownMenu, Dialog, Badge, InfoList는 `0.10.0`부터 들어 있어요. 이름을 [전체 보기](https://team-poppang.github.io/PopPang-DesignSystem/components/overview/)에서 찾으면 미리보기, 코드, 속성이 나와요.
 
 | 종류 | 컴포넌트 |
 | --- | --- |
