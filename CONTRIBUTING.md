@@ -145,5 +145,5 @@ Android 패키지를 앱에서 미리 써 보려면 아래 명령으로 `android
 
 다음에 할 일은 두 가지예요.
 
-- AI 도구용 `llms.txt`와 Skill 만들기
+- AI 도구용 Skill 만들기
 - 소셜 로그인 버튼 더하기(카카오 노랑이 iOS와 Android에서 달라 값을 먼저 정해야 해요)
