@@ -46,7 +46,7 @@ serveStdio(() => {
     { name: 'poppang-design', version },
     {
       instructions: [
-        '팝팡의 iOS · Android · React Native · 웹 화면을 만들거나 고칠 때 쓴다.',
+        '팝팡의 디자인 시스템 PDS(PopPang Design System)다. 팝팡의 iOS · Android · React Native · 웹 화면을 만들거나 고칠 때 쓴다.',
         '1. list_components로 맞는 컴포넌트가 있는지 본다.',
         '2. get_component로 그 플랫폼의 예제와 선언을 읽고 그대로 쓴다.',
         '3. 색 · 글자 크기 · 간격은 숫자로 쓰지 않고 get_tokens의 이름으로 쓴다.',
@@ -56,7 +56,7 @@ serveStdio(() => {
   );
   server.registerTool(
     'list_components',
-    { title: '컴포넌트 목록', description: 'Poppang Design 컴포넌트의 이름과 쓰임새를 종류별로 보여 준다. 화면을 만들기 전에 먼저 부른다.', inputSchema: z.object({}), annotations },
+    { title: '컴포넌트 목록', description: 'PDS(PopPang Design System) 컴포넌트의 이름과 쓰임새를 종류별로 보여 준다. 화면을 만들기 전에 먼저 부른다.', inputSchema: z.object({}), annotations },
     answer(listComponents),
   );
   server.registerTool(
@@ -85,7 +85,7 @@ serveStdio(() => {
   );
   server.registerTool(
     'get_install_guide',
-    { title: '설치 방법', description: 'Poppang Design 패키지를 앱에 설치하는 방법을 플랫폼별로 보여 준다.', inputSchema: z.object({ platform }), annotations },
+    { title: '설치 방법', description: 'PDS(PopPang Design System) 패키지를 앱에 설치하는 방법을 플랫폼별로 보여 준다.', inputSchema: z.object({ platform }), annotations },
     answer(getInstallGuide),
   );
   return server;

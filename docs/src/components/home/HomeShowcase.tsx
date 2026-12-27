@@ -1,5 +1,4 @@
-// 홈 머리의 컴포넌트 모음. 웹 컴포넌트를 그대로 놓고 정적으로 그려요(누를 수 없음, island 없음).
-import { Button, Chip } from '@team-poppang/poppang-design-react';
+// 홈 머리의 컴포넌트 모음. 앱과 같은 모습의 컴포넌트만 놓고(웹 세트의 Button · Chip은 색이 달라 섞지 않아요) 정적으로 그려요(누를 수 없음, island 없음).
 import {
   PopPangBestPopupCell,
   PopPangComingPopupCell,
@@ -7,9 +6,10 @@ import {
   PopPangHomeBestHeader,
   PopPangHomeFilterHeader,
   PopPangHomeNavigationBar,
+  PopPangKeywordChip,
+  PopPangSegmentedControl,
 } from '@team-poppang/poppang-design-react/app';
 import { PopupArt } from '../../../examples/web/popup-art';
-import '../../../../dist/web/poppang-components.css';
 import './HomeShowcase.css';
 
 const nothing = () => {};
@@ -25,10 +25,9 @@ export function HomeShowcase() {
       <div className="home-showcase-side home-showcase-side--start">
         <PopPangComingPopupCell {...DESSERT} daysUntilOpen={3} />
         <PopPangComingPopupCell {...LIFESTYLE} daysUntilOpen={0} />
-        <div className="home-showcase-row">
-          <Chip selected>전체</Chip>
-          <Chip>디저트</Chip>
-          <Chip>패션</Chip>
+        <div className="home-showcase-panel home-showcase-row">
+          <PopPangKeywordChip label="성수" onClick={nothing} onRemove={nothing} />
+          <PopPangKeywordChip label="디저트" onClick={nothing} onRemove={nothing} />
         </div>
       </div>
       <div className="home-showcase-screen">
@@ -50,9 +49,8 @@ export function HomeShowcase() {
         <div className="home-showcase-cell">
           <PopPangGridPopupCell {...CHARACTER} {...PERIOD} favorited />
         </div>
-        <div className="home-showcase-row">
-          <Button size="medium">팝업 보러 가기</Button>
-          <Button size="medium" variant="outline">지도</Button>
+        <div className="home-showcase-panel home-showcase-segments">
+          <PopPangSegmentedControl segments={['리스트', '캘린더']} selected={0} onSelect={nothing} />
         </div>
       </div>
     </div>

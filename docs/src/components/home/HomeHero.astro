@@ -4,8 +4,9 @@ import { HomeShowcase } from './HomeShowcase';
 ---
 
 <section class="hero">
+  <p class="hero-name"><strong>PDS</strong> PopPang Design System</p>
   <h1>팝팡의 화면을 만드는<br />하나의 기준</h1>
-  <p>iOS · Android · React Native와 웹이 함께 쓰는 색, 글자, 간격, 컴포넌트예요.</p>
+  <p>여러 사람과 AI가 함께 쓰고, 다시 쓰는 UI 레고 블록 세트예요.</p>
   <div class="hero-links">
     <a class="hero-link hero-link--main" href="components/overview/">컴포넌트 보기</a>
     <a class="hero-link" href="get-started/installation/">설치 안내</a>
@@ -27,6 +28,15 @@ import { HomeShowcase } from './HomeShowcase';
     color: var(--docs-fg-muted);
     font-size: 1.125rem;
     text-wrap: balance;
+  }
+  .hero .hero-name {
+    margin: 0 0 1.25rem;
+    font-size: 1rem;
+  }
+  .hero-name strong {
+    margin-right: 0.25rem;
+    color: var(--docs-fg);
+    font-weight: 700;
   }
   .hero-links {
     display: flex;

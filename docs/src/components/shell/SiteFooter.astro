@@ -1,5 +1,5 @@
 ---
-// 사이트 발: 이름 · 절 링크예요.
+// 사이트 발: 이름 · 절 · GitHub 링크예요.
 import { sectionPages, type Nav } from '../../../lib/nav';
 import { withSlash } from '../../url';
 
@@ -11,9 +11,10 @@ const { nav } = Astro.props;
 ---
 
 <footer class="site-footer">
-  <p>Poppang Design</p>
+  <p>PDS · PopPang Design System</p>
   <ul>
     {nav.sections.map((s) => <li><a href={withSlash(sectionPages(s)[0].url)}>{s.title}</a></li>)}
+    <li><a href="https://github.com/team-PopPang/PopPang-DesignSystem">GitHub</a></li>
   </ul>
 </footer>
 
@@ -37,6 +38,7 @@ const { nav } = Astro.props;
   }
   ul {
     display: flex;
+    flex-wrap: wrap;
     gap: 1.5rem;
     list-style: none;
   }

@@ -24,7 +24,7 @@ const section = sectionOf(nav, url);
 const isHome = sameUrl(url, withBase('/'));
 // 목차(h2 · h3)가 없는 쪽(전체 보기 등)은 오른쪽 칸을 빼고 본문을 넓혀요(6차 D-27).
 const hasToc = !isHome && toc.some((item) => item.depth >= 2 && item.depth <= 3);
-const pageTitle = isHome ? title : `${title} · Poppang Design`;
+const pageTitle = isHome ? title : `${title} · PDS`;
 ---
 
 <!doctype html>

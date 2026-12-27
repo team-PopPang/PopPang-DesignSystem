@@ -25,6 +25,15 @@
   display: flex;
   gap: 0.5rem;
 }
+/* 바탕이 없거나 옅은 컴포넌트는 앱 화면 조각처럼 흰 판에 놓아요. */
+.home-showcase-panel {
+  padding: 0.75rem 0.9375rem;
+  border-radius: 1rem;
+  background: var(--docs-bg);
+}
+.home-showcase-segments {
+  width: min(16rem, 100%);
+}
 .home-showcase-screen {
   align-self: start;
   margin-top: 3.5rem;

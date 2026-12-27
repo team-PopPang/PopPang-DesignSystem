@@ -32,7 +32,7 @@ describe('shell', () => {
   it('검색 색인에 홈 제목과 토큰 id가 있어요', () => {
     const json = readOut('api/search.json');
     expect(() => JSON.parse(json)).not.toThrow();
-    expect(json).toContain('Poppang Design');
+    expect(json).toContain('PopPang Design System');
     expect(json).toContain('$color.role.brand');
   });
 });
