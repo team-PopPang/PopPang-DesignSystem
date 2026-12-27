@@ -154,6 +154,35 @@ a {
   color: var(--docs-fg-subtle);
 }
 
+/* 단축키 표시. 검색창을 쓰는 동안과 키보드가 없는 기기에서는 숨겨요. */
+.search-key {
+  position: absolute;
+  top: 50%;
+  right: 0.625rem;
+  min-width: 1.25rem;
+  padding: 0 0.3125rem;
+  border-radius: 0.375rem;
+  background: var(--docs-bg);
+  color: var(--docs-fg-subtle);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  text-align: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search-input:focus ~ .search-key,
+.search-input:not(:placeholder-shown) ~ .search-key {
+  display: none;
+}
+
+@media (hover: none) {
+  .search-key {
+    display: none;
+  }
+}
+
 .search-results {
   position: absolute;
   right: 0;
@@ -181,7 +210,7 @@ a {
 }
 
 .search-row a:hover,
-.search-row a:focus-visible {
+.search-row[aria-selected='true'] a {
   background: var(--docs-fill);
 }
 
@@ -197,7 +226,7 @@ a {
 }
 
 .search-empty {
-  padding: 0.5rem 0.75rem;
+  padding: 1rem 1.25rem;
   color: var(--docs-fg-muted);
 }
 

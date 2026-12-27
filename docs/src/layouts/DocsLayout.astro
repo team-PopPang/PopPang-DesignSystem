@@ -8,16 +8,18 @@ import SiteHeader from '../components/shell/SiteHeader.astro';
 import Toc from '../components/shell/Toc.astro';
 import { buildNav, sameUrl, sectionOf } from '../../lib/nav';
 import { getPageTree } from '../content/source';
-import { withBase } from '../url';
+import { withBase, withSlash } from '../url';
 
 interface Props {
   title: string;
   description?: string;
   url: string;
   toc: TOCItemType[];
+  /** 404처럼 검색 결과에 나오면 안 되는 쪽이에요. */
+  noindex?: boolean;
 }
 
-const { title, description, url, toc } = Astro.props;
+const { title, description, url, toc, noindex = false } = Astro.props;
 const nav = buildNav(await getPageTree());
 const section = sectionOf(nav, url);
 // 홈은 제목 · 사이드바 · 목차 없이 본문(index.mdx)이 쪽 전체를 그려요.
@@ -25,6 +27,8 @@ const isHome = sameUrl(url, withBase('/'));
 // 목차(h2 · h3)가 없는 쪽(전체 보기 등)은 오른쪽 칸을 빼고 본문을 넓혀요(6차 D-27).
 const hasToc = !isHome && toc.some((item) => item.depth >= 2 && item.depth <= 3);
 const pageTitle = isHome ? title : `${title} · PDS`;
+const canonical = new URL(withSlash(url), Astro.site).href;
+const image = new URL(withBase('/og.png'), Astro.site).href;
 ---
 
 <!doctype html>
@@ -34,6 +38,22 @@ const pageTitle = isHome ? title : `${title} · PDS`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.png')} type="image/png" sizes="180x180" />
+    <link rel="apple-touch-icon" href={withBase('/favicon.png')} />
+    <link rel="sitemap" href={withBase('/sitemap.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PDS · PopPang Design System" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content={pageTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PDS, PopPang Design System. 팝팡의 화면을 만드는 하나의 기준" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <SiteHeader nav={nav} section={section} />

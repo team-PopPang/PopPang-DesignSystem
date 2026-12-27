@@ -4,6 +4,9 @@ import { loader } from 'fumadocs-core/source';
 import type { AdvancedIndex } from 'fumadocs-core/search/server';
 import { toFumadocsSource } from '@fumadocs/astro/source';
 import { BASE, withSlash } from '../url';
+import { COMPONENT_ALIASES } from '../../lib/component-aliases';
+import { COMPONENT_GUIDES } from '../../lib/component-guides';
+import { ALIAS_PREFIX } from '../../lib/search-rows';
 import { anchorId, getTokens } from '../../lib/tokens';
 
 async function createSource() {
@@ -24,6 +27,15 @@ export async function getPageTree() {
   return (await getSource()).getPageTree();
 }
 
+/** 본문에 없는 말(한글 이름 · 비슷한 말, 좋은 예와 나쁜 예의 글)을 컴포넌트 쪽 색인에 더해요. */
+function extraContents(slugs: string[]) {
+  const [section, id] = slugs;
+  if (section !== 'components' || !id) return [];
+  const aliases = COMPONENT_ALIASES[id];
+  const guides = COMPONENT_GUIDES[id] ?? [];
+  return [...(aliases ? [`${ALIAS_PREFIX}${aliases.join(', ')}`] : []), ...guides.flatMap((g) => [g.do, g.dont])].map((content) => ({ heading: undefined, content }));
+}
+
 /** 쪽 색인 + 토큰 83개 색인(D-45). 토큰은 레퍼런스 쪽 해당 행 앵커로 가요. */
 export async function getSearchIndexes(): Promise<AdvancedIndex[]> {
   const pages = await listPages();
@@ -35,7 +47,7 @@ export async function getSearchIndexes(): Promise<AdvancedIndex[]> {
         title: page.data.title ?? '',
         description: page.data.description,
         url: withSlash(page.url),
-        structuredData,
+        structuredData: { ...structuredData, contents: [...extraContents(page.slugs), ...structuredData.contents] },
       } satisfies AdvancedIndex;
     }),
   );

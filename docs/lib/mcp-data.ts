@@ -1,5 +1,6 @@
 // MCP 서버(mcp/)가 읽는 데이터예요. 문서 쪽과 같은 원본(스펙 · 예제 · 구현 코드 · MDX · 토큰)으로 만들어서 따로 관리하지 않아요.
 // 공개 문서 사이트에 이미 보이는 내용만 넣어요. 후보 표와 기획 문서는 넣지 않아요.
+import { guideMarkdown } from './component-guides';
 import { COMPONENT_KINDS } from './component-kinds';
 import { nextVersion } from './component-release';
 import { componentPlatforms, getComponent, specRows, type ComponentSet, type SpecRow } from './components';
@@ -58,6 +59,8 @@ export function guideText(mdx: string, url: string): string {
   let md = sections(body(mdx))
     .filter((s) => !/^## (설치|구현 코드)\n/.test(s))
     .join('')
+    // 좋은 예와 나쁜 예는 그림 대신 글로 전해요.
+    .replace(/^<DoDont id="([^"]+)" \/>$/gm, (_, id: string) => guideMarkdown(id))
     .replace(/^<[A-Z][^\n]*\/>$/gm, '')
     .replace(/\]\((\.\.?\/[^)]*)\)/g, (_, href: string) => `](${new URL(href, url)})`);
   // 태그를 빼서 내용이 없어진 제목을 지워요(낮은 제목부터).

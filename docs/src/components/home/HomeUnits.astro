@@ -1,0 +1,88 @@
+---
+// 홈의 단위 카드. 같은 토큰을 플랫폼마다 어떤 이름과 단위로 쓰는지 보여요. 숫자와 이름은 tokens.json에서 읽어요.
+import { displayValue, getToken } from '../../../lib/tokens';
+
+const spacing = getToken('app', '$dimension.s20')!;
+const card = getToken('web', '$radius.card')!;
+const n = parseFloat(displayValue(spacing));
+const UNITS = [
+  { platform: 'iOS', unit: 'pt', text: '길이도 글자도 pt예요.', name: spacing.names.swift, value: `${n}pt` },
+  { platform: 'Android', unit: 'dp · sp', text: '길이는 dp, 글자는 sp예요.', name: spacing.names.kotlin, value: `${n}.dp` },
+  { platform: 'React Native', unit: '숫자', text: '단위 없이 숫자만 써요. 크기는 dp와 같아요.', name: spacing.names.reactNative, value: `${n}` },
+  { platform: '웹', unit: 'px · rem', text: '앱과 같은 컴포넌트는 px, 웹 세트의 CSS는 rem이에요.', name: card.names.css, value: `${parseFloat(displayValue(card)) / 16}rem = ${displayValue(card)}` },
+];
+---
+
+<ul class="units">
+  {
+    UNITS.map((u) => (
+      <li data-unit={u.platform}>
+        <span class="unit-platform">{u.platform}</span>
+        <strong>{u.unit}</strong>
+        <p>{u.text}</p>
+        <code>{u.name}</code>
+        <span class="unit-value">{u.value}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .units {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border-radius: var(--docs-radius);
+    background: var(--docs-fill);
+    word-break: keep-all;
+  }
+  .unit-platform {
+    color: var(--docs-fg-muted);
+    font-size: 0.9375rem;
+  }
+  strong {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  p {
+    margin: 0.5rem 0 1.5rem;
+    color: var(--docs-fg-muted);
+    font-size: 0.9375rem;
+  }
+  code {
+    margin-top: auto;
+    font-size: 0.75rem;
+  }
+  .unit-value {
+    margin-top: 0.375rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 75rem) {
+    .units {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 40rem) {
+    .units {
+      gap: 0.75rem;
+    }
+    li {
+      padding: 1rem;
+    }
+    strong {
+      font-size: 1.375rem;
+    }
+  }
+</style>

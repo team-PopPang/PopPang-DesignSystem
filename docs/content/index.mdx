@@ -7,6 +7,7 @@ import FoundationCards from '../src/components/home/FoundationCards.astro';
 import HomeHero from '../src/components/home/HomeHero.astro';
 import HomePrinciples from '../src/components/home/HomePrinciples.astro';
 import HomeStart from '../src/components/home/HomeStart.astro';
+import HomeUnits from '../src/components/home/HomeUnits.astro';
 import { HomeSituations } from '../src/components/home/HomeSituations';
 
 <HomeHero />
@@ -36,3 +37,14 @@ AI가 화면까지 만들어 주는 요즘, 디자인 시스템에는 무엇이 
 색, 글자, 간격처럼 모든 화면이 함께 쓰는 값이에요. 전체 목록은 [토큰 레퍼런스](foundations/tokens/)에 있어요.
 
 <FoundationCards />
+
+누구나 쓸 수 있는 화면을 만드는 기준은 [접근성](foundations/accessibility/)에 있어요.
+
+## 단위
+
+값은 숫자 하나로 정하고, 플랫폼마다 자기 단위로 써요. 컴포넌트 사양 표에 px로 적힌 숫자를 이렇게 읽어요.
+
+<HomeUnits />
+
+- 행간과 자간은 길이가 아니라 글자 크기에 곱하는 배수예요.
+- 투명도는 0에서 1 사이의 숫자예요. 0이면 보이지 않아요.
